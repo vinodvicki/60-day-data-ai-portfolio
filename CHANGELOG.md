@@ -50,6 +50,10 @@ threshold is a floor, not a target. Streamlit `app.py` files are the
 largest uncovered share (they are exercised by the smoke test, not by
 pytest).
 
+## 2026-11-28 — Day 21: Company Financial Health Analyzer
+
+- SEC EDGAR 10-K filings (46 company-years, FY2019 to the latest filed year): NVIDIA revenue 18.4x since FY2019 (USD 11.7B → USD 215.9B, 51.6% CAGR); net margins NVIDIA 55.6%, Microsoft 40.3%, Walmart 3.1%; Altman Z′ (book-equity variant) Safe for NVIDIA (5.26) and Walmart (3.28), Grey zone for Apple (2.59), Microsoft (2.06), Amazon (1.87); J&J not classifiable (no operating-income tag). Long-term debt/equity below 0.7x for all six. pytest 35/35, coverage 75.47%.
+
 ## 2026-11-27 — Day 20: Inflation & Cost of Living Dashboard
 
 - BLS consumer prices via FRED (248 months, Mar 2006 – Oct 2026): headline CPI +69.0% since Mar 2006 (199.70 → 337.48); the fixed $100 basket now costs $168.99 and $1 is worth $0.30; inflation peaked at 8.98% YoY (Jun 2022), latest readable YoY 3.72% (Sep 2026) — Oct 2026 YoY undefined, BLS published no Oct 2025 CPI (2025 lapse in appropriations). Housing +80.0%, food +79.4%, medical care +79.1% vs apparel +15.0%; energy +20.4% YoY (Sep 2026). Real hourly pay +12.2% in twenty years ($10.04 → $11.26) and −0.54% YoY in Sep 2026. pytest 41/41, coverage 64.88%.
