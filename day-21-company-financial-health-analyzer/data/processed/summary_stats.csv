@@ -1,0 +1,15 @@
+metric,value
+n_companies,6
+n_company_years,46
+fy_min,2019
+fy_max,2026
+latest_year_combined_revenue_usd,2544141000000.0
+highest_net_margin_latest_ticker,NVDA
+highest_net_margin_latest,0.5560253406070261
+highest_current_ratio_latest_ticker,NVDA
+highest_current_ratio_latest,3.905263812455306
+lowest_debt_to_equity_latest_ticker,NVDA
+lowest_debt_to_equity_latest,0.047484630593859864
+n_safe_band_latest,2
+n_grey_band_latest,3
+n_distress_band_latest,0

@@ -1,0 +1,52 @@
+{
+  "source": "live",
+  "synthetic": false,
+  "seed": null,
+  "generated_at_utc": "2026-11-28T14:21:00Z",
+  "fetched_at_utc": "2026-11-28T14:21:00Z",
+  "companies": [
+    "AAPL",
+    "MSFT",
+    "NVDA",
+    "AMZN",
+    "WMT",
+    "JNJ"
+  ],
+  "fy_min": 2019,
+  "fy_max": 2026,
+  "fetch_report": {
+    "AAPL": {
+      "bytes": 4273594,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json"
+    },
+    "MSFT": {
+      "bytes": 5472275,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json"
+    },
+    "NVDA": {
+      "bytes": 4534615,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001045810.json"
+    },
+    "AMZN": {
+      "bytes": 5046788,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001018724.json"
+    },
+    "WMT": {
+      "bytes": 4178781,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000104169.json"
+    },
+    "JNJ": {
+      "bytes": 4671174,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000200406.json"
+    },
+    "DGS10": {
+      "bytes": 269535,
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10"
+    },
+    "BAA": {
+      "bytes": 20885,
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAA"
+    }
+  },
+  "n_company_years": 46
+}
