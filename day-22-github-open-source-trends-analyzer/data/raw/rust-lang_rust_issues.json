@@ -1,0 +1,575 @@
+[
+  {
+    "closed_at": null,
+    "created_at": "2026-11-29T14:23:49Z",
+    "number": 166750
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-29T14:19:06Z",
+    "number": 166749,
+    "pull_request": true
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-29T14:13:03Z",
+    "number": 166748,
+    "pull_request": true
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-29T13:47:34Z",
+    "number": 166747,
+    "pull_request": true
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-29T13:01:39Z",
+    "number": 166746
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-29T11:44:32Z",
+    "number": 166745,
+    "pull_request": true
+  },
+  {
+    "closed_at": "2026-11-29T14:18:44Z",
+    "created_at": "2026-11-29T11:24:03Z",
+    "number": 166744,
+    "pull_request": true
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-29T10:42:11Z",
+    "number": 166743,
+    "pull_request": true
+  },
+  {
+    "closed_at": "2026-11-29T12:33:51Z",
+    "created_at": "2026-11-29T10:40:15Z",
+    "number": 166742,
+    "pull_request": true
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-29T09:16:24Z",
+    "number": 166741,
+    "pull_request": true
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-29T09:14:19Z",
+    "number": 166740
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-29T09:11:18Z",
+    "number": 166739
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-29T07:34:36Z",
+    "number": 166738
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-29T07:33:53Z",
+    "number": 166737
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-29T07:09:03Z",
+    "number": 166736
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-29T06:48:46Z",
+    "number": 166735,
+    "pull_request": true
+  },
+  {
+    "closed_at": "2026-11-29T09:23:09Z",
+    "created_at": "2026-11-29T05:03:52Z",
+    "number": 166734,
+    "pull_request": true
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-29T04:03:34Z",
+    "number": 166733
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-29T03:23:03Z",
+    "number": 166732,
+    "pull_request": true
+  },
+  {
+    "closed_at": "2026-11-29T05:03:21Z",
+    "created_at": "2026-11-29T02:08:13Z",
+    "number": 166731,
+    "pull_request": true
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-29T00:02:43Z",
+    "number": 166730,
+    "pull_request": true
+  },
+  {
+    "closed_at": "2026-11-29T12:54:59Z",
+    "created_at": "2026-11-28T22:12:47Z",
+    "number": 166729,
+    "pull_request": true
+  },
+  {
+    "closed_at": "2026-11-29T07:13:28Z",
+    "created_at": "2026-11-28T22:09:21Z",
+    "number": 166728,
+    "pull_request": true
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-28T21:39:59Z",
+    "number": 166727
+  },
+  {
+    "closed_at": "2026-11-28T22:48:22Z",
+    "created_at": "2026-11-28T21:37:42Z",
+    "number": 166726
+  },
+  {
+    "closed_at": "2026-11-29T09:29:26Z",
+    "created_at": "2026-11-28T19:36:47Z",
+    "number": 166725,
+    "pull_request": true
+  },
+  {
+    "closed_at": "2026-11-28T22:09:37Z",
+    "created_at": "2026-11-28T19:20:48Z",
+    "number": 166724,
+    "pull_request": true
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-28T18:20:30Z",
+    "number": 166723,
+    "pull_request": true
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-28T17:31:11Z",
+    "number": 166722
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-28T17:29:55Z",
+    "number": 166721,
+    "pull_request": true
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-28T17:16:59Z",
+    "number": 166720,
+    "pull_request": true
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-28T17:13:30Z",
+    "number": 166719
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-28T16:59:44Z",
+    "number": 166718
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-28T16:55:17Z",
+    "number": 166717,
+    "pull_request": true
+  },
+  {
+    "closed_at": "2026-11-28T21:36:38Z",
+    "created_at": "2026-11-28T16:47:17Z",
+    "number": 166716,
+    "pull_request": true
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-28T16:17:14Z",
+    "number": 166715,
+    "pull_request": true
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-28T16:04:55Z",
+    "number": 166714,
+    "pull_request": true
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-28T15:50:06Z",
+    "number": 166713,
+    "pull_request": true
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-28T15:40:52Z",
+    "number": 166712
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-28T15:23:47Z",
+    "number": 166711
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-28T14:40:11Z",
+    "number": 166710,
+    "pull_request": true
+  },
+  {
+    "closed_at": "2026-11-28T18:11:59Z",
+    "created_at": "2026-11-28T14:34:29Z",
+    "number": 166709,
+    "pull_request": true
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-28T14:09:44Z",
+    "number": 166708,
+    "pull_request": true
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-28T13:57:50Z",
+    "number": 166707,
+    "pull_request": true
+  },
+  {
+    "closed_at": "2026-11-28T14:34:07Z",
+    "created_at": "2026-11-28T13:09:01Z",
+    "number": 166706,
+    "pull_request": true
+  },
+  {
+    "closed_at": "2026-11-29T09:23:09Z",
+    "created_at": "2026-11-28T13:06:40Z",
+    "number": 166705,
+    "pull_request": true
+  },
+  {
+    "closed_at": "2026-11-28T12:54:05Z",
+    "created_at": "2026-11-28T12:19:31Z",
+    "number": 166704,
+    "pull_request": true
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-28T12:15:36Z",
+    "number": 166703,
+    "pull_request": true
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-28T12:08:04Z",
+    "number": 166702,
+    "pull_request": true
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-28T11:57:23Z",
+    "number": 166701
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-28T11:45:36Z",
+    "number": 166700,
+    "pull_request": true
+  },
+  {
+    "closed_at": "2026-11-28T18:11:59Z",
+    "created_at": "2026-11-28T10:53:31Z",
+    "number": 166699,
+    "pull_request": true
+  },
+  {
+    "closed_at": "2026-11-28T21:36:39Z",
+    "created_at": "2026-11-28T10:46:16Z",
+    "number": 166698,
+    "pull_request": true
+  },
+  {
+    "closed_at": "2026-11-28T21:36:38Z",
+    "created_at": "2026-11-28T10:02:55Z",
+    "number": 166697,
+    "pull_request": true
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-28T09:33:32Z",
+    "number": 166696,
+    "pull_request": true
+  },
+  {
+    "closed_at": "2026-11-28T13:09:28Z",
+    "created_at": "2026-11-28T09:21:31Z",
+    "number": 166695,
+    "pull_request": true
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-28T09:07:17Z",
+    "number": 166694,
+    "pull_request": true
+  },
+  {
+    "closed_at": "2026-11-28T18:11:59Z",
+    "created_at": "2026-11-28T08:55:31Z",
+    "number": 166693,
+    "pull_request": true
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-28T08:35:56Z",
+    "number": 166692,
+    "pull_request": true
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-28T08:25:03Z",
+    "number": 166691,
+    "pull_request": true
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-28T07:47:29Z",
+    "number": 166690,
+    "pull_request": true
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-28T07:39:25Z",
+    "number": 166689,
+    "pull_request": true
+  },
+  {
+    "closed_at": "2026-11-28T16:12:58Z",
+    "created_at": "2026-11-28T03:55:51Z",
+    "number": 166688
+  },
+  {
+    "closed_at": "2026-11-28T10:55:25Z",
+    "created_at": "2026-11-28T03:42:18Z",
+    "number": 166687
+  },
+  {
+    "closed_at": "2026-11-28T09:44:43Z",
+    "created_at": "2026-11-28T03:39:00Z",
+    "number": 166686,
+    "pull_request": true
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-28T02:48:58Z",
+    "number": 166685,
+    "pull_request": true
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-28T02:23:15Z",
+    "number": 166684,
+    "pull_request": true
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-28T01:40:05Z",
+    "number": 166683,
+    "pull_request": true
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-28T01:04:23Z",
+    "number": 166682,
+    "pull_request": true
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-28T01:02:11Z",
+    "number": 166681
+  },
+  {
+    "closed_at": "2026-11-28T06:18:43Z",
+    "created_at": "2026-11-28T00:54:28Z",
+    "number": 166680,
+    "pull_request": true
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-27T23:04:30Z",
+    "number": 166679,
+    "pull_request": true
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-27T20:30:51Z",
+    "number": 166678,
+    "pull_request": true
+  },
+  {
+    "closed_at": "2026-11-28T13:09:29Z",
+    "created_at": "2026-11-27T20:13:26Z",
+    "number": 166677,
+    "pull_request": true
+  },
+  {
+    "closed_at": "2026-11-28T09:44:44Z",
+    "created_at": "2026-11-27T19:40:02Z",
+    "number": 166676,
+    "pull_request": true
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-27T19:31:34Z",
+    "number": 166675,
+    "pull_request": true
+  },
+  {
+    "closed_at": "2026-11-27T22:13:18Z",
+    "created_at": "2026-11-27T19:21:48Z",
+    "number": 166674,
+    "pull_request": true
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-27T19:08:13Z",
+    "number": 166673,
+    "pull_request": true
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-27T18:34:50Z",
+    "number": 166672,
+    "pull_request": true
+  },
+  {
+    "closed_at": "2026-11-27T19:21:19Z",
+    "created_at": "2026-11-27T18:07:32Z",
+    "number": 166671,
+    "pull_request": true
+  },
+  {
+    "closed_at": "2026-11-29T09:23:09Z",
+    "created_at": "2026-11-27T17:56:35Z",
+    "number": 166670,
+    "pull_request": true
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-27T17:54:07Z",
+    "number": 166669
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-27T17:42:37Z",
+    "number": 166668
+  },
+  {
+    "closed_at": "2026-11-28T09:44:43Z",
+    "created_at": "2026-11-27T17:31:23Z",
+    "number": 166667,
+    "pull_request": true
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-27T16:53:54Z",
+    "number": 166666,
+    "pull_request": true
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-27T16:51:44Z",
+    "number": 166665,
+    "pull_request": true
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-27T16:10:25Z",
+    "number": 166664,
+    "pull_request": true
+  },
+  {
+    "closed_at": "2026-11-28T18:11:59Z",
+    "created_at": "2026-11-27T16:08:12Z",
+    "number": 166663,
+    "pull_request": true
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-27T15:55:28Z",
+    "number": 166662,
+    "pull_request": true
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-27T15:44:11Z",
+    "number": 166661
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-27T14:52:32Z",
+    "number": 166660
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-27T13:42:04Z",
+    "number": 166659
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-27T13:38:04Z",
+    "number": 166658
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-27T13:33:35Z",
+    "number": 166657
+  },
+  {
+    "closed_at": "2026-11-27T20:32:44Z",
+    "created_at": "2026-11-27T12:58:04Z",
+    "number": 166656,
+    "pull_request": true
+  },
+  {
+    "closed_at": "2026-11-27T22:13:18Z",
+    "created_at": "2026-11-27T12:52:12Z",
+    "number": 166655,
+    "pull_request": true
+  },
+  {
+    "closed_at": "2026-11-27T16:56:32Z",
+    "created_at": "2026-11-27T12:33:33Z",
+    "number": 166654,
+    "pull_request": true
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-27T12:04:37Z",
+    "number": 166653,
+    "pull_request": true
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-27T11:44:36Z",
+    "number": 166652
+  },
+  {
+    "closed_at": null,
+    "created_at": "2026-11-27T09:47:13Z",
+    "number": 166651,
+    "pull_request": true
+  }
+]

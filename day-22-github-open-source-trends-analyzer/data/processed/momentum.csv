@@ -1,0 +1,11 @@
+repo,momentum,push_recency,release_cadence_score,issue_responsiveness,contributor_breadth
+rust-lang/rust,95.3,100,100,100.0,76.4
+nodejs/node,95.1,100,100,100.0,75.6
+vercel/next.js,94.4,100,100,100.0,72.2
+microsoft/vscode,92.5,100,100,95.0,68.9
+pytorch/pytorch,88.5,100,80,88.4,82.2
+kubernetes/kubernetes,88.0,80,100,98.3,72.3
+pandas-dev/pandas,87.9,100,80,100.0,64.6
+microsoft/typescript,78.3,100,40,100.0,66.4
+react/react,73.0,80,100,42.8,66.5
+tensorflow/tensorflow,61.2,100,20,50.0,68.7

@@ -1,0 +1,11 @@
+repo,release_count_12mo,release_cadence_days,latest_stable_release,latest_stable_published_at,latest_release_age_days
+microsoft/vscode,70,5.214285714285714,1.148.0,2026-11-25T09:44:02Z,4.0
+nodejs/node,63,5.7936507936507935,v27.0.0-alpha.0.2.0,2026-11-26T08:45:39Z,3.0
+kubernetes/kubernetes,45,8.11111111111111,v1.37.3,2026-11-25T14:55:41Z,4.0
+react/react,31,11.774193548387096,v19.3.1,2026-10-14T17:06:15Z,46.0
+rust-lang/rust,16,22.8125,1.100.1,2026-11-27T19:31:41Z,2.0
+vercel/next.js,12,30.416666666666668,v16.4.6,2026-11-09T20:27:17Z,20.0
+pandas-dev/pandas,9,40.55555555555556,v3.1.1,2026-11-04T15:46:25Z,25.0
+pytorch/pytorch,8,45.625,v2.15.0,2026-10-28T17:09:49Z,32.0
+microsoft/typescript,3,121.66666666666667,v7.0.2,2026-08-20T18:09:49Z,101.0
+tensorflow/tensorflow,1,365.0,v2.21.0,2026-03-06T19:48:15Z,268.0

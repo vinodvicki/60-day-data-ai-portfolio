@@ -1,0 +1,9 @@
+metric,value
+top_momentum_repo,rust-lang/rust
+top_momentum_score,95.3
+total_stars_10_repos,1438725
+median_days_to_close_across_repos,0.1
+total_releases_12mo_10_repos,258
+mean_issue_closure_rate,0.9179
+repos_analysed,10
+fetch_date,2026-11-29

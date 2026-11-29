@@ -1,0 +1,42 @@
+{
+  "contributors_top100_shape": "login + contributions array (page 1)",
+  "contributors_top100_verified": true,
+  "date_qualifier_fallback": false,
+  "date_qualifier_verified": true,
+  "endpoints": [
+    "GET /repos/{repo}",
+    "GET /repos/{repo}/releases?per_page=100",
+    "GET /repos/{repo}/contributors?per_page=1&anon=true",
+    "GET /repos/{repo}/contributors?per_page=100",
+    "GET /repos/{repo}/issues?state=all&per_page=100",
+    "GET /search/issues?q=repo:{repo}+type:issue (total/open/closed/created>=90d/closed>=90d)"
+  ],
+  "fetch_calls": {
+    "core": 50,
+    "search": 50
+  },
+  "fetch_date": "2026-11-29",
+  "generated_at": "2026-11-29T14:30:04.900096+00:00",
+  "rate_limits": {
+    "core_limit_per_hour_unauthenticated": 60,
+    "search_limit_per_minute_unauthenticated": 10
+  },
+  "reference_date": "2026-11-29",
+  "repos": [
+    "microsoft/vscode",
+    "react/react",
+    "tensorflow/tensorflow",
+    "pytorch/pytorch",
+    "kubernetes/kubernetes",
+    "rust-lang/rust",
+    "nodejs/node",
+    "microsoft/typescript",
+    "pandas-dev/pandas",
+    "vercel/next.js"
+  ],
+  "seed": null,
+  "source": "live",
+  "synthetic": false,
+  "window_12mo_start": "2025-11-29",
+  "window_90d_start": "2026-08-31"
+}

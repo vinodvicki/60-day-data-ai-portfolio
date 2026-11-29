@@ -1,0 +1,402 @@
+[
+  {
+    "contributions": 49317,
+    "login": "bors"
+  },
+  {
+    "contributions": 13334,
+    "login": "matthiaskrgr"
+  },
+  {
+    "contributions": 11172,
+    "login": "RalfJung"
+  },
+  {
+    "contributions": 8552,
+    "login": "GuillaumeGomez"
+  },
+  {
+    "contributions": 6333,
+    "login": "oli-obk"
+  },
+  {
+    "contributions": 5945,
+    "login": "bjorn3"
+  },
+  {
+    "contributions": 5731,
+    "login": "alexcrichton"
+  },
+  {
+    "contributions": 5685,
+    "login": "matklad"
+  },
+  {
+    "contributions": 5513,
+    "login": "brson"
+  },
+  {
+    "contributions": 5124,
+    "login": "JonathanBrouwer"
+  },
+  {
+    "contributions": 4646,
+    "login": "Veykril"
+  },
+  {
+    "contributions": 4546,
+    "login": "compiler-errors"
+  },
+  {
+    "contributions": 4349,
+    "login": "nikomatsakis"
+  },
+  {
+    "contributions": 4260,
+    "login": "nnethercote"
+  },
+  {
+    "contributions": 4229,
+    "login": "Centril"
+  },
+  {
+    "contributions": 3812,
+    "login": "Manishearth"
+  },
+  {
+    "contributions": 3466,
+    "login": "Dylan-DPC"
+  },
+  {
+    "contributions": 3375,
+    "login": "JohnTitor"
+  },
+  {
+    "contributions": 3120,
+    "login": "estebank"
+  },
+  {
+    "contributions": 2987,
+    "login": "Zalathar"
+  },
+  {
+    "contributions": 2829,
+    "login": "pcwalton"
+  },
+  {
+    "contributions": 2559,
+    "login": "jhpratt"
+  },
+  {
+    "contributions": 2554,
+    "login": "cjgillot"
+  },
+  {
+    "contributions": 2268,
+    "login": "petrochenkov"
+  },
+  {
+    "contributions": 2233,
+    "login": "graydon"
+  },
+  {
+    "contributions": 2195,
+    "login": "nrc"
+  },
+  {
+    "contributions": 2179,
+    "login": "flip1995"
+  },
+  {
+    "contributions": 1897,
+    "login": "eddyb"
+  },
+  {
+    "contributions": 1897,
+    "login": "tshepang"
+  },
+  {
+    "contributions": 1880,
+    "login": "tgross35"
+  },
+  {
+    "contributions": 1868,
+    "login": "Mark-Simulacrum"
+  },
+  {
+    "contributions": 1841,
+    "login": "kennytm"
+  },
+  {
+    "contributions": 1819,
+    "login": "Kobzol"
+  },
+  {
+    "contributions": 1798,
+    "login": "steveklabnik"
+  },
+  {
+    "contributions": 1777,
+    "login": "lcnr"
+  },
+  {
+    "contributions": 1697,
+    "login": "ChayimFriedman2"
+  },
+  {
+    "contributions": 1629,
+    "login": "lnicola"
+  },
+  {
+    "contributions": 1615,
+    "login": "topecongiro"
+  },
+  {
+    "contributions": 1571,
+    "login": "jieyouxu"
+  },
+  {
+    "contributions": 1544,
+    "login": "workingjubilee"
+  },
+  {
+    "contributions": 1523,
+    "login": "catamorphism"
+  },
+  {
+    "contributions": 1504,
+    "login": "jyn514"
+  },
+  {
+    "contributions": 1421,
+    "login": "m-ou-se"
+  },
+  {
+    "contributions": 1387,
+    "login": "antoyo"
+  },
+  {
+    "contributions": 1353,
+    "login": "notriddle"
+  },
+  {
+    "contributions": 1316,
+    "login": "pnkfelix"
+  },
+  {
+    "contributions": 1302,
+    "login": "Amanieu"
+  },
+  {
+    "contributions": 1176,
+    "login": "michaelwoerister"
+  },
+  {
+    "contributions": 1148,
+    "login": "folkertdev"
+  },
+  {
+    "contributions": 1135,
+    "login": "frewsxcv"
+  },
+  {
+    "contributions": 1133,
+    "login": "fmease"
+  },
+  {
+    "contributions": 1126,
+    "login": "WaffleLapkin"
+  },
+  {
+    "contributions": 1114,
+    "login": "emilyalbini"
+  },
+  {
+    "contributions": 1099,
+    "login": "varkor"
+  },
+  {
+    "contributions": 1055,
+    "login": "samueltardieu"
+  },
+  {
+    "contributions": 1007,
+    "login": "marijnh"
+  },
+  {
+    "contributions": 1000,
+    "login": "spastorino"
+  },
+  {
+    "contributions": 982,
+    "login": "ehuss"
+  },
+  {
+    "contributions": 978,
+    "login": "cuviper"
+  },
+  {
+    "contributions": 967,
+    "login": "davidtwco"
+  },
+  {
+    "contributions": 960,
+    "login": "Jarcho"
+  },
+  {
+    "contributions": 915,
+    "login": "llogiq"
+  },
+  {
+    "contributions": 907,
+    "login": "Zoxc"
+  },
+  {
+    "contributions": 893,
+    "login": "camelid"
+  },
+  {
+    "contributions": 888,
+    "login": "flodiebold"
+  },
+  {
+    "contributions": 849,
+    "login": "scottmcm"
+  },
+  {
+    "contributions": 813,
+    "login": "jseyfried"
+  },
+  {
+    "contributions": 809,
+    "login": "huonw"
+  },
+  {
+    "contributions": 801,
+    "login": "lqd"
+  },
+  {
+    "contributions": 798,
+    "login": "Urgau"
+  },
+  {
+    "contributions": 795,
+    "login": "Aaron1011"
+  },
+  {
+    "contributions": 780,
+    "login": "thestinger"
+  },
+  {
+    "contributions": 780,
+    "login": "ecstatic-morse"
+  },
+  {
+    "contributions": 749,
+    "login": "mark-i-m"
+  },
+  {
+    "contributions": 741,
+    "login": "erickt"
+  },
+  {
+    "contributions": 719,
+    "login": "dtolnay"
+  },
+  {
+    "contributions": 714,
+    "login": "Nadrieril"
+  },
+  {
+    "contributions": 714,
+    "login": "tmiasko"
+  },
+  {
+    "contributions": 701,
+    "login": "ChrisDenton"
+  },
+  {
+    "contributions": 699,
+    "login": "bit-aloo"
+  },
+  {
+    "contributions": 681,
+    "login": "phansch"
+  },
+  {
+    "contributions": 680,
+    "login": "matthewjasper"
+  },
+  {
+    "contributions": 677,
+    "login": "ada4a"
+  },
+  {
+    "contributions": 670,
+    "login": "onur-ozkan"
+  },
+  {
+    "contributions": 667,
+    "login": "fee1-dead"
+  },
+  {
+    "contributions": 660,
+    "login": "mcarton"
+  },
+  {
+    "contributions": 643,
+    "login": "tmandry"
+  },
+  {
+    "contributions": 642,
+    "login": "eholk"
+  },
+  {
+    "contributions": 627,
+    "login": "A4-Tacks"
+  },
+  {
+    "contributions": 625,
+    "login": "Noratrieb"
+  },
+  {
+    "contributions": 602,
+    "login": "saethlin"
+  },
+  {
+    "contributions": 589,
+    "login": "BoxyUwU"
+  },
+  {
+    "contributions": 588,
+    "login": "ShoyuVanilla"
+  },
+  {
+    "contributions": 576,
+    "login": "solson"
+  },
+  {
+    "contributions": 571,
+    "login": "kjeremy"
+  },
+  {
+    "contributions": 564,
+    "login": "chenyukang"
+  },
+  {
+    "contributions": 562,
+    "login": "calebzulawski"
+  },
+  {
+    "contributions": 558,
+    "login": "est31"
+  },
+  {
+    "contributions": 536,
+    "login": "edwin0cheng"
+  },
+  {
+    "contributions": 534,
+    "login": "TaKO8Ki"
+  }
+]

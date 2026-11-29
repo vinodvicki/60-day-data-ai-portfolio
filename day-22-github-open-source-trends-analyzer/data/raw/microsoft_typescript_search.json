@@ -1,0 +1,22 @@
+{
+  "closed": {
+    "incomplete_results": false,
+    "total_count": 38922
+  },
+  "closed_90d": {
+    "incomplete_results": false,
+    "total_count": 593
+  },
+  "created_90d": {
+    "incomplete_results": false,
+    "total_count": 493
+  },
+  "open": {
+    "incomplete_results": false,
+    "total_count": 4988
+  },
+  "total": {
+    "incomplete_results": false,
+    "total_count": 43910
+  }
+}
