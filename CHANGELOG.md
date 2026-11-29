@@ -50,6 +50,10 @@ threshold is a floor, not a target. Streamlit `app.py` files are the
 largest uncovered share (they are exercised by the smoke test, not by
 pytest).
 
+## 2026-11-29 — Day 22: GitHub Open-Source Trends Analyzer
+
+- GitHub REST API (10 flagship repos, fetched 2026-11-29; 50 core + 50 search calls, all HTTP 200): maintenance-momentum composite (fixed-weight formula 0.30/0.25/0.25/0.20, always with all four sub-scores) tops out at rust-lang/rust 95.3, nodejs/node 95.1, vercel/next.js 94.4; react/react has the most stars (252,931) but ranks 9th (73.0) and tensorflow/tensorflow last (61.2) with 1 stable release in 12 months. Total stars 1,438,725; 258 stable releases in 12 months; mean lifetime issue closure rate 0.9179. Median days to close is a thin-sample estimate (n=0–8 closed non-PR issues in the newest 100). pytest 25/25, coverage 63.97%.
+
 ## 2026-11-28 — Day 21: Company Financial Health Analyzer
 
 - SEC EDGAR 10-K filings (46 company-years, FY2019 to the latest filed year): NVIDIA revenue 18.4x since FY2019 (USD 11.7B → USD 215.9B, 51.6% CAGR); net margins NVIDIA 55.6%, Microsoft 40.3%, Walmart 3.1%; Altman Z′ (book-equity variant) Safe for NVIDIA (5.26) and Walmart (3.28), Grey zone for Apple (2.59), Microsoft (2.06), Amazon (1.87); J&J not classifiable (no operating-income tag). Long-term debt/equity below 0.7x for all six. pytest 35/35, coverage 75.47%.
