@@ -1,0 +1,11 @@
+metric,class,value
+precision,bug,0.9402985074626866
+recall,bug,0.9692307692307692
+f1,bug,0.9545454545454546
+support,bug,65.0
+precision,feature,0.7142857142857143
+recall,feature,0.5555555555555556
+f1,feature,0.625
+support,feature,9.0
+accuracy,overall,0.918918918918919
+macro_f1,overall,0.7897727272727273

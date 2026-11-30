@@ -1,0 +1,931 @@
+[
+  {
+    "number": 72435,
+    "title": "CI: pandas-stubs tests fail against pandas nightly",
+    "body": "@pandas-dev/pandas-stubs-team the pandas-stubs tests are failing against pandas nightly.\nThis issue is managed by the `stubs_tests` job in\n`.github/workflows/wheels.yml` and closes on the next passing run.\nClosing it by hand while the tests still fail opens a new one on the next failing run.\n\nFailing run: https://github.com/pandas-dev/pandas/actions/runs/46347793521",
+    "labels": [
+      "CI",
+      "Typing"
+    ],
+    "state": "open",
+    "created_at": "2026-11-30T05:51:56Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "pandas-dev/pandas",
+    "html_url": "https://github.com/pandas-dev/pandas/issues/72435",
+    "user_login": "github-actions[bot]"
+  },
+  {
+    "number": 72434,
+    "title": "CI: Nightly wheel builds are failing",
+    "body": "The scheduled wheel build failed, so no nightly wheels were uploaded.\nThis issue is managed by the `report_failure` job in\n`.github/workflows/wheels.yml` and closes on the next passing night.\nClosing it by hand while builds still fail opens a new one on the next failing night.\n\nFailing run: https://github.com/pandas-dev/pandas/actions/runs/46347793521",
+    "labels": [
+      "CI"
+    ],
+    "state": "open",
+    "created_at": "2026-11-30T05:50:44Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "pandas-dev/pandas",
+    "html_url": "https://github.com/pandas-dev/pandas/issues/72434",
+    "user_login": "github-actions[bot]"
+  },
+  {
+    "number": 72428,
+    "title": "DOC: DataFrame API refrence is incomplete",
+    "body": "### Pandas version checks\n\n- [x] I have checked that the issue still exists on the latest versions of the docs on `main` [here](https://pandas.pydata.org/docs/dev/)\n\n\n### Location of the documentation\n\nhttps://pandas.pydata.org/docs/reference/frame.html\n\n### Documentation problem\n\n__getitem__ magic function is not documented for DataFrame while it is documented for Series .\n\n\n\n### Suggested fix for documentation\n\nPlease add the __getitem__ method documentation for DataFrame .\nbecause a reference, by its nature, implies completeness and authority ,and, most of users expect it to be a single source of truth.\n",
+    "labels": [
+      "Docs",
+      "Needs Triage"
+    ],
+    "state": "open",
+    "created_at": "2026-11-29T20:11:50Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "pandas-dev/pandas",
+    "html_url": "https://github.com/pandas-dev/pandas/issues/72428",
+    "user_login": "Smm70"
+  },
+  {
+    "number": 72413,
+    "title": "BUG: read_csv(engine=\"python\") drops one blank row after header when skip_blank_lines=False",
+    "body": "### Pandas version checks\n\n- [x] I have checked that this issue has not already been reported.\n\n- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.\n\n- [ ] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.\n\n\n### Reproducible Example\n\n```python\nfrom io import StringIO\nimport pandas as pd\n\ncsv = \"a,b\\n\\n1,2\\n\"\nfor engine in (\"c\", \"python\"):\n    print(engine, pd.read_csv(\n        StringIO(csv), engine=engine, skip_blank_lines=False\n    ).to_dict(\"split\"))\n```\n\n### Issue Description\n\nOn pandas 3.1.1, `read_csv` with `engine=\"python\"` silently drops one empty CSV record when exactly one blank line appears immediately after the header and `skip_blank_lines=False`. With the same input and `engine=\"c\"`, pandas returns that record as a row of missing values. The Python engine retains the blank rows when there are two or more consecutive blank lines, so this appears to be a one-blank-row boundary case.\n\n### Expected Behavior\n\nWith `skip_blank_lines=False`, the empty record should be retained as a row of missing values. Both engines should return two rows: `[NaN, NaN]` followed by `[1, 2]`.\n\n### Installed Versions\n\nINSTALLED VERSIONS\n------------------\ncommit                : 3dcc6fbbbebc5e85dd3e83fe49b382ca7735cae1\npython                : 3.12.3\npython-bits            : 64\nOS                    : Linux\nOS-release            : 6.18.38+\nVersion               : #1 SMP PREEMPT_DYNAMIC Thu Oct 1 05:01:56 UTC 2026\nmachine               : x86_64\nprocessor             : x86_64\nbyteorder             : little\nLC_ALL                : None\nLANG                  : C.UTF-8\nLOCALE                : C.UTF-8\npandas                : 3.1.1\nnumpy                 : 2.5.4\ndateutil              : 2.9.0.post0\npip                   : 24.0\nCython                : None\nsphinx                : None\nIPython    ",
+    "labels": [
+      "Bug",
+      "Needs Triage"
+    ],
+    "state": "open",
+    "created_at": "2026-11-28T17:00:29Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "pandas-dev/pandas",
+    "html_url": "https://github.com/pandas-dev/pandas/issues/72413",
+    "user_login": "Akhil-Pisipati"
+  },
+  {
+    "number": 72399,
+    "title": "BUG: to_json raises NotImplementedError for date32[pyarrow] and date64[pyarrow] (regression in 3.0)",
+    "body": "### Pandas version checks\n\n- [x] I have checked that this issue has not already been reported.\n\n- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.\n\n- [x] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.\n\n\n### Reproducible Example\n\n```python\nimport datetime\n\nimport pandas as pd\nimport pyarrow as pa\n\nser = pd.Series([datetime.date(2024, 1, 1), None], dtype=pd.ArrowDtype(pa.date32()))\nprint(ser.to_json())\n# NotImplementedError: as_unit not implemented for date32[day]\n```\n\n### Issue Description\n\n`to_json()` with the default `date_format=\"epoch\"` raises for `date32[pyarrow]` and `date64[pyarrow]` data. It fails the same way for a Series, a DataFrame column and an index, and for every `orient` except `\"table\"`. `date_format=\"iso\"` works. pandas 2.3.3 writes `{\"0\":1704067200000,\"1\":null}` for the example above.\n\nSince #63666, the epoch path converts datetime-likes up front with `.dt.as_unit(date_unit)`, and `_has_dt_accessor` picks them by `dtype.kind in \"Mm\"`. Arrow dates report kind `\"M\"`, but `ArrowExtensionArray._dt_as_unit` only handles timestamp and duration, so it raises.\n\nThese dtypes come out of the usual pyarrow-backed readers: `pd.read_parquet(path, dtype_backend=\"pyarrow\")` on a file with a date column, or `pd.read_csv(..., engine=\"pyarrow\", dtype_backend=\"pyarrow\")` on values like `2024-01-01`. Both then fail in `to_json()` on 3.1.1 and work on 2.3.3. We ran into it through Ray Data's `write_json`, which converts Arrow data to `ArrowDtype` by default (ray-project/ray#68089).\n\nThe test suite already hits this: #65127 marked `test_values_for_json` and `test_json_roundtrip` for date32/date64 in `pandas/tests/extension/test_arrow.py` as xfail with \"as_unit not implemented for date\".\n\nI'm working on a fix: `_has_dt_accessor` returns False for Arrow date types, so the ",
+    "labels": [
+      "Bug",
+      "Needs Triage"
+    ],
+    "state": "open",
+    "created_at": "2026-11-28T05:51:35Z",
+    "closed_at": null,
+    "comments": 3,
+    "repo": "pandas-dev/pandas",
+    "html_url": "https://github.com/pandas-dev/pandas/issues/72399",
+    "user_login": "rayo5o"
+  },
+  {
+    "number": 72375,
+    "title": "BUG: Arrow time64[ns] Index treats distinct nanosecond values as duplicate keys",
+    "body": "### Pandas version checks\n\n- [x] I have checked that this issue has not already been reported.\n\n- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.\n\n- [ ] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.\n\n\n### Reproducible Example\n\n```python\nfrom datetime import time\n\nimport pandas as pd\nimport pyarrow as pa\n\ndtype = pa.time64(\"ns\")\nvalues = pa.array([0, 1, 2], type=dtype)\nidx = pd.Index(values, dtype=pd.ArrowDtype(dtype))\n\nprint(idx.is_unique)\nprint(idx.get_loc(time(0, 0)))\n```\n\n### Issue Description\n\nAn Arrow time64[ns] index contains three distinct values: midnight, one nanosecond after midnight, and two nanoseconds after midnight. idx.is_unique returns False, and idx.get_loc(time(0, 0)) returns slice(0, 3, None), matching all three positions. This reproduces the time64[ns] lookup problem listed under Indexing in #66626.\n\n### Expected Behavior\n\nidx.is_unique should return True because the three values are distinct. idx.get_loc(time(0, 0)) should return 0 because only the first value is exactly midnight.\n\n### Installed Versions\n\nINSTALLED VERSIONS\n------------------\ncommit                : 3dcc6fbbbebc5e85dd3e83fe49b382ca7735cae1\npython                : 3.12.16\npython-bits           : 64\nOS                    : Windows\nOS-release            : 11\nVersion               : 10.0.26200\nmachine               : AMD64\nprocessor             : Intel64 Family 6 Model 186 Stepping 2, GenuineIntel\nbyteorder             : little\nLC_ALL                : C.UTF-8\nLANG                  : C.UTF-8\nLOCALE                : English_United States.1252\n\npandas                : 3.1.1\nnumpy                 : 2.5.5\ndateutil              : 4.0.0\npip                   : None\nCython                : None\nsphinx                : None\nIPython               : None\nadbc-driver-postgresql: None\nadbc-driv",
+    "labels": [
+      "Bug",
+      "Needs Triage"
+    ],
+    "state": "open",
+    "created_at": "2026-11-27T02:22:03Z",
+    "closed_at": null,
+    "comments": 3,
+    "repo": "pandas-dev/pandas",
+    "html_url": "https://github.com/pandas-dev/pandas/issues/72375",
+    "user_login": "muanch18"
+  },
+  {
+    "number": 72373,
+    "title": "DOC: clarify and expand weights parameter, edge cases, and examples in plot.kde",
+    "body": "### Pandas version checks\n\n- [x] I have checked that the issue still exists on the latest versions of the docs on `main` [here](https://pandas.pydata.org/docs/dev/)\n\n\n### Location of the documentation\n\n* https://pandas.pydata.org/docs/reference/api/pandas.Series.plot.kde.html\n* https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.plot.kde.html\n* https://pandas.pydata.org/docs/dev/reference/api/pandas.Series.plot.density.html\n* https://pandas.pydata.org/docs/dev/reference/api/pandas.DataFrame.plot.density.html\n\nSource:\n\n* `pandas/plotting/_core.py`, `PlotAccessor.kde`:\n\nhttps://github.com/pandas-dev/pandas/blob/3dcc6fbbbebc5e85dd3e83fe49b382ca7735cae1/pandas/plotting/_core.py#L1978-L2091\n\n### Documentation problem\n\nThe `weights` parameter was added to `PlotAccessor.kde` (and its alias `density`) in pandas 3.0, but its documentation is currently minimal and omits key usage details, edge cases, and examples:\n\n1. **Incomplete parameter type and semantics**: The docstring currently states:\n   > **weights** : *NumPy array, optional*\n   > Weights of datapoints. This must be the same shape as datapoints. If None (default), the samples are assumed to be equally weighted.\n\n   - It does not mention that weights are automatically normalized internally (they do not need to sum to 1), nor does it cross-reference `scipy.stats.gaussian_kde` the way `bw_method` does.\n\n2. **Ambiguous shape behavior for `DataFrame.plot.kde`**: Because `Series.plot.kde` and `DataFrame.plot.kde` share the same docstring, *\"This must be the same shape as datapoints\"* is unclear when plotting a multi-column `DataFrame`. Specifically, whether `weights` should be a 1D array-like of length `len(df)` applied to each column, or a 2D array matching `df.shape`.\n\n3. **Undocumented edge cases**: Common failure modes and edge cases are not described:\n   - **Negative or all-zero weights**: Passing negative weights or weights summing to zero raises a `ValueError` in `scipy.stats.gaussian_kde`.\n   - **Missing",
+    "labels": [
+      "Docs",
+      "Needs Triage"
+    ],
+    "state": "open",
+    "created_at": "2026-11-27T01:05:33Z",
+    "closed_at": null,
+    "comments": 2,
+    "repo": "pandas-dev/pandas",
+    "html_url": "https://github.com/pandas-dev/pandas/issues/72373",
+    "user_login": "brendanmccall11"
+  },
+  {
+    "number": 72356,
+    "title": "BUG: Series.isin with bool[pyarrow] dtype matches True for nonzero numbers and truthy strings",
+    "body": "### Pandas version checks\n\n- [x] I have checked that this issue has not already been reported.\n- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.\n- [x] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.\n\n### Reproducible Example\n\n```python\nimport pandas as pd\n\ns = pd.Series([True, False, None], dtype=\"bool[pyarrow]\")\n\nprint(s.isin([2]).tolist())\nprint(s.isin([1.5]).tolist())\nprint(s.isin([\"true\"]).tolist())\n```\n\n### Issue Description\n\nCalling `isin` on a `bool[pyarrow]` `Series` (and likewise `Index.isin` and `DataFrame.isin`) returns `True` for `True` entries whenever `values` contains any nonzero number (such as `2` or `1.5`) or a string that PyArrow parses as truthy (such as `\"true\"`):\n\n```\n[True, False, False]\n[True, False, False]\n[True, False, False]\n```\n\nIn `ArrowExtensionArray.isin` (`pandas/core/arrays/arrow/array.py`), `self._box_pa(values)` preserves the inferred type of `values` (`int64`, `double`, `string`, etc.), and `pc.is_in(self._pa_array, value_set=value_set)` casts `value_set` to `bool`, turning nonzero numbers and `\"true\"` into `True`.\n\n*(AI disclosure: I used Claude Code with Claude Opus 5.5 at max effort to help trace this bug and draft this report, and I reproduced and verified the results myself on pandas 3.1.1 and `main`.)*\n\n### Expected Behavior\n\n`bool[pyarrow]` should match the behavior of NumPy `bool` and pandas nullable `\"boolean\"`, where values only match if they compare equal (so `1` / `1.0` match `True` and `0` / `0.0` match `False`, while `2`, `1.5`, and `\"true\"` do not):\n\n```python\npd.Series([True, False, None], dtype=\"boolean\").isin([2]).tolist()\n# [False, False, False]\npd.Series([True, False, None], dtype=\"boolean\").isin([1.5]).tolist()\n# [False, False, False]\npd.Series([True, False, None], dtype=\"boolean\").isin([\"true\"]).tolist()\n# [Fa",
+    "labels": [
+      "Needs Triage"
+    ],
+    "state": "open",
+    "created_at": "2026-11-26T18:24:35Z",
+    "closed_at": null,
+    "comments": 5,
+    "repo": "pandas-dev/pandas",
+    "html_url": "https://github.com/pandas-dev/pandas/issues/72356",
+    "user_login": "lance-lii"
+  },
+  {
+    "number": 72353,
+    "title": "DataFrame.loc setitem with all-False mask raises ValueError when column list includes a new column",
+    "body": "### Pandas version checks\n\n- [x] I have checked that this issue has not already been reported.\n\n- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.\n\n- [x] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.\n\n\n### Reproducible Example\n\n```python\nimport pandas as pd\n\ndf = pd.DataFrame({'A': [1, 2, 3]})\nnew_values = pd.DataFrame({'A': [0, 2, 3], 'B': [4, 5, 6]})\ndf.loc[df['A'] == 0, ['A', 'B']] = new_values[['A', 'B']]\n```\n\n### Issue Description\n\nWhen assigning values of a list of columns, where one column is a new column, and the row index is empty, code snippet raises \n`ValueError: setting an array element with a sequence.` \n\n### Expected Behavior\n\nas in pandas 2.3.3, values for column A should not change and column B should be added as NaN\n\n### Installed Versions\n\n<details>\n\nINSTALLED VERSIONS\n------------------\ncommit                : 9c8bc3e55188c8aff37207a74f1dd144980b8874\npython                : 3.14.10\npython-bits           : 64\nOS                    : Windows\nOS-release            : 11\nVersion               : 10.0.26300\nmachine               : AMD64\nprocessor             : AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD\nbyteorder             : little\nLC_ALL                : None\nLANG                  : None\nLOCALE                : English_United Kingdom.1252\n\npandas                : 2.3.3\nnumpy                 : 2.5.4\npytz                  : 2026.5\ndateutil              : 2.9.0.post0\npip                   : None\nCython                : None\nsphinx                : None\nIPython               : 9.17.1\nadbc-driver-postgresql: None\nadbc-driver-sqlite    : None\nbs4                   : None\nblosc                 : None\nbottleneck            : None\ndataframe-api-compat  : None\nfastparquet           : None\nfsspec                : None\nhtml5lib              : None\nhypothesi",
+    "labels": [
+      "Bug",
+      "Needs Triage"
+    ],
+    "state": "open",
+    "created_at": "2026-11-26T10:48:49Z",
+    "closed_at": null,
+    "comments": 3,
+    "repo": "pandas-dev/pandas",
+    "html_url": "https://github.com/pandas-dev/pandas/issues/72353",
+    "user_login": "tenokami11"
+  },
+  {
+    "number": 72328,
+    "title": "BUG: Setting an int too large for a signed dtype but within its unsigned range raises \"AssertionError: Something has gone wrong",
+    "body": "### Pandas version checks\n\n- [x] I have checked that this issue has not already been reported.\n\n- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.\n\n- [x] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.\n\n\n### Reproducible Example\n\n```python\nimport pandas as pd\n\nser = pd.Series([1, 2], dtype=\"int8\")\nser[0] = 200\n# AssertionError: Something has gone wrong, please report a bug at https://github.com/pandas-dev/pandas/issues\n\nser.replace(1, 200)          # same AssertionError\nser.where([False, True], 200)  # same AssertionError\n\npd.Series([1, 2])[0] = 2**63   # same AssertionError for int64\npd.Series([1, 2])[0] = 2**64   # ValueError: Invalid integer data type 'O'.\n```\n\n### Issue Description\n\nFor a signed integer dtype, any value above its maximum that still fits the unsigned dtype of the same size (128 to 255 for `int8`, 32768 to 65535 for `int16`, 2**31 to 2**32 - 1 for `int32`, 2**63 to 2**64 - 1 for `int64`) hits the internal \"Something has gone wrong\" assertion. This happens in setitem, `.loc`/`.iloc`, `where`, `mask` and `replace`. One step further out, such as 256 for `int8`, everything works: setitem raises `TypeError: Invalid value '256' for dtype 'int8'` and `where`/`replace` upcast to `int16`. Values above the `uint64` range raise `ValueError: Invalid integer data type 'O'.` instead.\n\nThe cause is `find_result_type` in `pandas/core/dtypes/cast.py`. For a positive Python int and a signed left dtype, it checks the value against the max of `np.min_scalar_type(value)`, which is the unsigned dtype, and then returns the signed dtype of the same size, which can't hold the value. The comment above that branch says it means to check the signed dtype. For values above `uint64`, `np.min_scalar_type` returns `object` and `np.iinfo(object)` raises the `ValueError`.\n\nSame beha",
+    "labels": [
+      "Bug",
+      "Needs Triage"
+    ],
+    "state": "open",
+    "created_at": "2026-11-26T02:22:22Z",
+    "closed_at": null,
+    "comments": 3,
+    "repo": "pandas-dev/pandas",
+    "html_url": "https://github.com/pandas-dev/pandas/issues/72328",
+    "user_login": "maharanay22"
+  },
+  {
+    "number": 72326,
+    "title": "BUG: DataFrame.diff(axis=1) raises TypeError for nullable boolean and for mixed frames with adjacent bool columns",
+    "body": "### Pandas version checks\n\n- [x] I have checked that this issue has not already been reported.\n\n- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.\n\n- [x] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.\n\n\n### Reproducible Example\n\n```python\nimport pandas as pd\n\n# 1. nullable boolean\ndf = pd.DataFrame({\"a\": [True, False], \"b\": [False, False]}, dtype=\"boolean\")\ndf.diff()        # works: xor along axis=0\ndf.diff(axis=1)  # TypeError: numpy boolean subtract ...\n\n# 2. bool columns next to each other in a mixed frame\ndf = pd.DataFrame({\"a\": [1, 2], \"b\": [True, False], \"c\": [False, False]})\ndf.diff(axis=1)  # TypeError: numpy boolean subtract ...\n```\n\n### Issue Description\n\nFound this while working on #72258. Summary written with Claude Code (claude-opus-5-5, medium effort), checked by me:\n\n> This is a follow-up to #52579. PR #72258 fixes `DataFrame.diff(axis=1)` for frames where every column is numpy bool, but two related cases still raise `TypeError: numpy boolean subtract`.\n>\n> 1. Frames with nullable `\"boolean\"` columns. `diff()` along axis=0 already works for these: it uses xor, keeps the `boolean` dtype, and propagates NA. With `axis=1` it raises.\n> 2. Frames that mix bool with other dtypes, when two bool columns are `periods` apart. A bool column next to an int column works fine, but two adjacent bool columns hit the same subtraction error.\n\n### Expected Behavior\n\n> Both cases should work like diff along axis=0: column pairs where both columns are bool use xor, and every other pair is subtracted as it is today.\n>\n> For example 1, column `a` is all `<NA>` and column `b` is `b ^ a`, with `boolean` dtype.\n> For example 2, column `b` is `b - a` (unchanged) and column `c` is `c ^ b` (bool).\n\n### Installed Versions\n\n<details>\n\nINSTALLED VERSIONS\n------------------\ncommit    ",
+    "labels": [
+      "Bug",
+      "Needs Triage"
+    ],
+    "state": "open",
+    "created_at": "2026-11-25T16:45:36Z",
+    "closed_at": null,
+    "comments": 3,
+    "repo": "pandas-dev/pandas",
+    "html_url": "https://github.com/pandas-dev/pandas/issues/72326",
+    "user_login": "dilksh-sharma"
+  },
+  {
+    "number": 72322,
+    "title": "CI: Nightly wheel builds are failing",
+    "body": "The scheduled wheel build failed, so no nightly wheels were uploaded.\nThis issue is managed by the `report_failure` job in\n`.github/workflows/wheels.yml` and closes on the next passing night.\nClosing it by hand while builds still fail opens a new one on the next failing night.\n\nFailing run: https://github.com/pandas-dev/pandas/actions/runs/45540525396",
+    "labels": [
+      "CI"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-25T04:01:03Z",
+    "closed_at": "2026-11-26T02:43:00Z",
+    "comments": 5,
+    "repo": "pandas-dev/pandas",
+    "html_url": "https://github.com/pandas-dev/pandas/issues/72322",
+    "user_login": "github-actions[bot]"
+  },
+  {
+    "number": 72318,
+    "title": "BUG: pd.concat and find_common_type cast to object when combining differing-unit DatetimeTZDtype with equivalent timezones",
+    "body": "### Pandas version checks\n\n- [x] I have checked that this issue has not already been reported.\n- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.\n- [x] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.\n\n### Reproducible Example\n\n```python\nfrom datetime import UTC\nimport zoneinfo\nimport pandas as pd\n\n# Two series with equivalent UTC timezone but differing unit and timezone implementation\n# (e.g. Parquet file loaded with pyarrow >= 25 returning ZoneInfo(\"UTC\") [ns] and pandas 3.x [us])\ns_ns = pd.Series(pd.DatetimeIndex([\"2024-01-01\", \"2024-01-02\"], tz=zoneinfo.ZoneInfo(\"UTC\")).as_unit(\"ns\"))\ns_us = pd.Series(pd.DatetimeIndex([\"2024-01-03\", \"2024-01-04\"], tz=UTC).as_unit(\"us\"))\n\nresult = pd.concat([s_ns, s_us], ignore_index=True)\nprint(\"Result dtype:\", result.dtype)\n# Actual: object\n# Expected: datetime64[ns, UTC]\n\n# Sibling regression in DatetimeIndex set operations:\nidx1 = pd.DatetimeIndex([\"2000-01-01\", \"2000-01-03\"], tz=zoneinfo.ZoneInfo(\"UTC\")).as_unit(\"ns\")\nidx2 = pd.DatetimeIndex([\"2000-01-03\", \"2000-01-06\"], tz=UTC).as_unit(\"us\")\nprint(\"Union tz:\", idx1.union(idx2).tz)\n# Actual: datetime.timezone.utc (converted to UTC unconditionally)\n# Expected: zoneinfo.ZoneInfo(key='UTC') (preserves left timezone)\n```\n\n### Issue Description\n\nWhen combining `DatetimeTZDtype` objects with differing time units (e.g. `ns` and `us`) and semantically equivalent timezone objects across different timezone implementations (such as `zoneinfo.ZoneInfo(\"UTC\")` vs `datetime.timezone.utc`, `dateutil.tz.tzutc()`, or equivalent `pytz` vs `ZoneInfo` non-UTC zones):\n\n1. **`pd.concat` & `find_common_type` fall back to `object`**:\n   `DatetimeTZDtype.__eq__` uses `tz_compare` (so matching-unit dtypes like `us` + `us` compare equal), but `DatetimeTZDtype._get_common_dtype` (`pandas/core/dtypes/dtype",
+    "labels": [
+      "Needs Triage"
+    ],
+    "state": "open",
+    "created_at": "2026-11-24T20:16:25Z",
+    "closed_at": null,
+    "comments": 2,
+    "repo": "pandas-dev/pandas",
+    "html_url": "https://github.com/pandas-dev/pandas/issues/72318",
+    "user_login": "YuvrajLamba01"
+  },
+  {
+    "number": 72303,
+    "title": "BUG:  DataFrame.value_counts includes unobserved categorical combinations",
+    "body": "### Pandas version checks\n\n- [x] I have checked that this issue has not already been reported.\n\n- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.\n\n- [ ] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.\n\n\n### Reproducible Example\n\n```python\nimport pandas as pd\n\ndf = pd.DataFrame({\n    \"a\": pd.Categorical([\"a\", \"b\"], categories=[\"a\", \"b\", \"c\"]),\n    \"b\": pd.Categorical([\"x\", \"y\"], categories=[\"x\", \"y\", \"z\"]),\n})\n\nprint(df.value_counts(sort=False))\n```\n\n### Issue Description\n\nThe DataFrame contains only two distinct rows: (\"a\", \"x\") and (\"b\", \"y\"). However, DataFrame.value_counts() also returns combinations that do not occur, with a count of 0.\n\nThe documentation describes this method as returning the frequency of each distinct row. Since DataFrame.value_counts() does not provide an observed parameter, it is unclear how callers can request counts only for combinations present in the data.\n\nActual output includes all combinations of the categories, such as (\"a\", \"y\") and (\"c\", \"z\"), with count 0. I expected it to return only (\"a\", \"x\") and (\"b\", \"y\"), each with count 1.\n\nIf including unobserved categorical combinations is intentional, please clarify this behavior in the documentation or consider adding an observed option.\n\n### Expected Behavior\n\nACTUAL BEHAVIOR\na  b\na  x    1\n   y    0\n   z    0\nb  x    0\n   y    1\n   z    0\nc  x    0\n   y    0\n   z    0\nEXPECTED BEHAVIOR\na  b\na  x    1\nb  y    1\n\n### Installed Versions\n\nimport pandas as pd\npd.show_versions()",
+    "labels": [
+      "Bug",
+      "Needs Triage"
+    ],
+    "state": "open",
+    "created_at": "2026-11-24T15:31:13Z",
+    "closed_at": null,
+    "comments": 2,
+    "repo": "pandas-dev/pandas",
+    "html_url": "https://github.com/pandas-dev/pandas/issues/72303",
+    "user_login": "HussainZaman920"
+  },
+  {
+    "number": 72296,
+    "title": "BUG: read_sql_table ignores dtype_backend for an empty table",
+    "body": "### Pandas version checks\n\n- [x] I have checked that this issue has not already been reported.\n\n- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.\n\n- [x] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.\n\n\n### Reproducible Example\n\n```python\nimport pandas as pd\nimport sqlalchemy as sa\n\neng = sa.create_engine(\"sqlite://\")\npd.DataFrame({\"a\": pd.Series([], dtype=\"int64\"), \"c\": pd.Series([], dtype=\"float64\")}).to_sql(\"e\", eng, index=False)\npd.DataFrame({\"a\": [1], \"c\": [1.5]}).to_sql(\"n\", eng, index=False)\n\nprint(\"empty, default:        \", pd.read_sql_table(\"e\", eng).dtypes.to_dict())\nprint(\"empty, numpy_nullable: \", pd.read_sql_table(\"e\", eng, dtype_backend=\"numpy_nullable\").dtypes.to_dict())\nprint(\"non-empty, nullable:   \", pd.read_sql_table(\"n\", eng, dtype_backend=\"numpy_nullable\").dtypes.to_dict())\n```\n\n### Issue Description\n\nI called `pd.read_sql_table` on an empty SQLite table (with `int64` and `float64` columns) using `dtype_backend=\"numpy_nullable\"`. Both columns come back as `object`, and `dtype_backend=\"pyarrow\"` does the same. A non-empty table gives `Int64`/`Float64`, and an empty table without `dtype_backend` gives `int64`/`float64`.\n\n```\nempty, default:         {'a': dtype('int64'), 'c': dtype('float64')}\nempty, numpy_nullable:  {'a': dtype('O'), 'c': dtype('O')}\nnon-empty, nullable:    {'a': Int64Dtype(), 'c': Float64Dtype()}\n```\n\n### Expected Behavior\n\nThe columns should be `Int64`/`Float64` with `numpy_nullable` and `int64[pyarrow]`/`double[pyarrow]` with `pyarrow`, matching the non-empty case.\n\n### Installed Versions\n\n<details>\n\nINSTALLED VERSIONS\n------------------\ncommit                : 3dcc6fbbbebc5e85dd3e83fe49b382ca7735cae1\npython                : 3.12.16\npython-bits           : 64\nOS                    : Darwin\nOS-release            : 25.6.0\nVersion ",
+    "labels": [
+      "Bug",
+      "Needs Triage"
+    ],
+    "state": "open",
+    "created_at": "2026-11-24T00:52:14Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "pandas-dev/pandas",
+    "html_url": "https://github.com/pandas-dev/pandas/issues/72296",
+    "user_login": "mayank145"
+  },
+  {
+    "number": 72289,
+    "title": "BUG: read_sql with chunksize ignores index_col and parse_dates for an empty result",
+    "body": "### Pandas version checks\n\n- [x] I have checked that this issue has not already been reported.\n\n- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.\n\n- [x] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.\n\n\n### Reproducible Example\n\n```python\nimport sqlite3\nimport pandas as pd\n\ncon = sqlite3.connect(\":memory:\")\npd.DataFrame({\"a\": [1], \"d\": [\"2020-01-01\"]}).to_sql(\"t\", con, index=False)\n\nq = \"select * from t where a > 5\"   # returns no rows\nkw = dict(index_col=\"a\", parse_dates=[\"d\"])\n\nfull = pd.read_sql(q, con, **kw)\nchunk = next(pd.read_sql(q, con, chunksize=10, **kw))\n\nprint(\"without chunksize:\", full.index.name, full.dtypes.to_dict())\nprint(\"with chunksize:   \", chunk.index.name, chunk.dtypes.to_dict())\n```\n\n### Issue Description\n\nI called `pd.read_sql` with `index_col=\"a\"` and `parse_dates=[\"d\"]` on a sqlite3 connection, using a query that returns no rows, once without `chunksize` and once with `chunksize=10`. With `chunksize`, the first chunk has no index set and `d` is not parsed to a datetime.\n\n```\nwithout chunksize: a {'d': dtype('<M8[s]')}\nwith chunksize:    None {'a': dtype('O'), 'd': dtype('O')}\n```\n\n### Expected Behavior\n\n`chunksize` should only change how rows are delivered, so an empty result should come back with the same index and dtypes as it does without `chunksize`.\n\n### Installed Versions\n\n<details>\n\n\nINSTALLED VERSIONS\n------------------\ncommit                : d68ece3856df62c1f29fc2ea0b80a1f49ad6383a\npython                : 3.12.16\npython-bits           : 64\nOS                    : Darwin\nOS-release            : 25.6.0\nVersion               : Darwin Kernel Version 25.6.0: Fri Jul 31 19:11:03 PDT 2026; root:xnu-12377.161.14~5/RELEASE_ARM64_T8132\nmachine               : arm64\nprocessor             : arm\nbyteorder             : little\nLC_ALL            ",
+    "labels": [
+      "Bug",
+      "IO SQL"
+    ],
+    "state": "open",
+    "created_at": "2026-11-23T20:36:24Z",
+    "closed_at": null,
+    "comments": 5,
+    "repo": "pandas-dev/pandas",
+    "html_url": "https://github.com/pandas-dev/pandas/issues/72289",
+    "user_login": "mayank145"
+  },
+  {
+    "number": 72282,
+    "title": "ENH: Add a Series.fillmean() method",
+    "body": "### Feature Type\n\n- [x] Adding new functionality to pandas\n\n- [x] Changing existing functionality in pandas\n\n- [ ] Removing existing functionality in pandas\n\n\n### Problem Description\n\nCurrently, filling missing values with a Series' own mean requires:\n`s.fillna(s.mean())`\n\n### Feature Description\n\nIt would be convenient to have a dedicated method for this:\n`s.fillmean()`\nThis would simply calculate the Series' mean and use it to fill missing values, equivalent to `s.fillna(s.mean())`.\n\n**For example:**\n```\nimport pandas as pd\n\ns = pd.Series([10, 20, None, 30, None])\n\ns.fillmean()\n```\n\n**Expected output:**\n```\n0    10.0\n1    20.0\n2    20.0\n3    30.0\n4    20.0\ndtype: float64\n```\n\n### Alternative Solutions\n\nThe existing alternative is:\n```python\ns.fillna(s.mean())\n```\n\nThis already provides the same functionality, but a dedicated `s.fillmean()` method would offer a shorter and more lazy and convenient way to perform the operation.\n\n### Additional Context\n\nRelated discussion: GH-33030 proposed` fillna('mean')`, which was **declined** due to ambiguity with literal string values.\nThis proposal takes a **different approach** by introducing a dedicated method instead.\n**Would** this be a useful addition to the pandas API?",
+    "labels": [
+      "Enhancement",
+      "Needs Triage"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-23T05:24:23Z",
+    "closed_at": "2026-11-23T16:26:26Z",
+    "comments": 3,
+    "repo": "pandas-dev/pandas",
+    "html_url": "https://github.com/pandas-dev/pandas/issues/72282",
+    "user_login": "bijoy-chandra-roy"
+  },
+  {
+    "number": 72279,
+    "title": "CI: Nightly wheel builds are failing",
+    "body": "The scheduled wheel build failed, so no nightly wheels were uploaded.\nThis issue is managed by the `report_failure` job in\n`.github/workflows/wheels.yml` and closes on the next passing night.\nClosing it by hand while builds still fail opens a new one on the next failing night.\n\nFailing run: https://github.com/pandas-dev/pandas/actions/runs/45106522967",
+    "labels": [
+      "CI"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-23T04:25:59Z",
+    "closed_at": "2026-11-23T16:30:56Z",
+    "comments": 2,
+    "repo": "pandas-dev/pandas",
+    "html_url": "https://github.com/pandas-dev/pandas/issues/72279",
+    "user_login": "github-actions[bot]"
+  },
+  {
+    "number": 72276,
+    "title": "BUG: grouped aggregations of pyarrow-backed columns don't stay pyarrow-backed",
+    "body": "### Pandas version checks\n\n- [x] I have checked that this issue has not already been reported.\n\n- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.\n\n- [x] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.\n\n\n### Reproducible Example\n\n```python\n>>> import pandas as pd\n>>> df = pd.DataFrame({'a': [1,2,3], 'b': [4,4,6]}, dtype='Int64[pyarrow]')\n>>> df.groupby('b')['a'].nunique()\nb\n4    2\n6    1\nName: a, dtype: int64\n```\n\n### Issue Description\n\n\ud83e\udd14  should the return type be `Int64[pyarrow]`, so that it stays pyarrow-backed?\n\n### Expected Behavior\n\n```\n>>> df.groupby('b')['a'].nunique()\nb\n4    2\n6    1\nName: a, dtype: Int64[pyarrow]\n```\n\n### Installed Versions\n\n<details>\n\nINSTALLED VERSIONS\n------------------\ncommit                : 2905718b126579d2cf0fe5bae05bd75facb67d77\npython                : 3.13.13\npython-bits           : 64\nOS                    : Linux\nOS-release            : 6.6.87.2-microsoft-standard-WSL2\nVersion               : #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025\nmachine               : x86_64\nprocessor             : x86_64\nbyteorder             : little\nLC_ALL                : None\nLANG                  : C.UTF-8\nLOCALE                : C.UTF-8\n\npandas                : 3.0.6\nnumpy                 : 2.5.3\ndateutil              : 2.9.0.post0\npip                   : None\nCython                : None\nsphinx                : None\nIPython               : 9.17.1\nadbc-driver-postgresql: None\nadbc-driver-sqlite    : None\nbs4                   : None\nbottleneck            : None\nfastparquet           : None\nfsspec                : None\nhtml5lib              : None\nhypothesis            : 6.170.17\ngcsfs                 : None\njinja2                : 3.1.6\nlxml.etree            : None\nmatplotlib            : None\nnumba                 : None\nnumexpr            ",
+    "labels": [
+      "Bug",
+      "Groupby",
+      "pyarrow dtype retention"
+    ],
+    "state": "open",
+    "created_at": "2026-11-22T22:42:28Z",
+    "closed_at": null,
+    "comments": 2,
+    "repo": "pandas-dev/pandas",
+    "html_url": "https://github.com/pandas-dev/pandas/issues/72276",
+    "user_login": "MarcoGorelli"
+  },
+  {
+    "number": 72259,
+    "title": "BUG: var/std on nullable dtypes return inf instead of NA when ddof >= number of values",
+    "body": "### Pandas version checks\n\n- [x] I have checked that this issue has not already been reported.\n- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.\n- [x] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.\n\n### Reproducible Example\n\n```python\nimport pandas as pd\n\npd.Series([1, 2], dtype=\"Int64\").var(ddof=2)    # inf\npd.Series([1, 2], dtype=\"Int64\").std(ddof=2)    # inf\npd.Series([1, 2], dtype=\"Float64\").var(ddof=2)  # inf\npd.DataFrame({\"a\": pd.array([1, 2], dtype=\"Int64\")}).var(ddof=2)  # a    inf\n\n# for comparison\npd.Series([1.0, 2.0]).var(ddof=2)                      # nan\npd.Series([1, 2], dtype=\"int64[pyarrow]\").var(ddof=2)  # <NA>\npd.Series([1, 1], dtype=\"Int64\").var(ddof=2)           # <NA>\n```\n\n### Issue Description\n\nFor the masked dtypes (Int64, Float64, boolean), `var` and `std` return `inf` when there are `ddof` or fewer non-missing values and they aren't all equal. The NumPy-backed and pyarrow-backed versions return a missing value for the same input, and so does the masked version when the values happen to be equal. `axis=1` and groupby already return NA.\n\nIt looks like `var()` and `std()` in `pandas/core/array_algos/masked_reductions.py` pass `ddof` straight to `np.var`/`np.std`. NumPy divides by `max(n - ddof, 0)`, which gives inf here, while nanops returns NaN when the count is at most `ddof`.\n\nI have a small fix with tests ready and can open a PR if this is accepted.\n\nAI disclosure: I found this and wrote the fix with help from Claude Code (claude-opus-5-5, effort max). I reran the examples and reviewed the patch myself.\n\n### Expected Behavior\n\n`<NA>`, consistent with the other backends.\n\n### Installed Versions\n\n<details>\n\n```\n\nINSTALLED VERSIONS\n------------------\ncommit                : 1e36a1be41ed335a5e5ba968c73ced666a883191\npython                : 3.13.",
+    "labels": [
+      "Bug",
+      "NA - MaskedArrays",
+      "Reduction Operations"
+    ],
+    "state": "open",
+    "created_at": "2026-11-20T19:01:51Z",
+    "closed_at": null,
+    "comments": 5,
+    "repo": "pandas-dev/pandas",
+    "html_url": "https://github.com/pandas-dev/pandas/issues/72259",
+    "user_login": "lance-lii"
+  },
+  {
+    "number": 72256,
+    "title": "ENH: Series plot should warn about wrong call to plot or simply terminate if possible crash could happen",
+    "body": "### Feature Type\n\n- [ ] Adding new functionality to pandas\n\n- [x] Changing existing functionality in pandas\n\n- [ ] Removing existing functionality in pandas\n\n\n### Problem Description\n\nWith series plot function it does not raises warning about wrong call or possible crash or time delay, if we could have any such messages to help user know that this operation might take time or it would simply crash .\n\n### Feature Description\n\nSeries plot call \n1. Check if possible to make that plot \n2. If it exceeds the threshold then simply terminate to prompt for using selectors instead\n\n### Alternative Solutions\n\nA wrapper around the plot call, to specify these simple check at run for ensuring it wont make problems\n\n\n### Additional Context\n\n_No response_",
+    "labels": [
+      "Enhancement",
+      "Needs Info",
+      "Closing Candidate"
+    ],
+    "state": "open",
+    "created_at": "2026-11-20T07:55:18Z",
+    "closed_at": null,
+    "comments": 4,
+    "repo": "pandas-dev/pandas",
+    "html_url": "https://github.com/pandas-dev/pandas/issues/72256",
+    "user_login": "24f3004979"
+  },
+  {
+    "number": 72247,
+    "title": "CategoricalIndex.__contains__ returns False for the first category",
+    "body": "### Pandas version checks\n\n- [x] I have checked that this issue has not already been reported.\n\n- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.\n\n- [ ] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.\n\n\n### Reproducible Example\n\n```python\nimport pandas as pd\nprint(pd.__version__)\nindex = pd.CategoricalIndex(range(1, 11), ordered=True, name='index')\nprint(index)\nprint(index.tolist())\nprint(1 in index) #First index returns false despite being valid, this is the bug\nprint(5 in index)\nprint(10 in index)\nprint(1 in index.tolist()) #This is the workaround for now\n\n#Second example shows the bug is invariant to the value of the int, it derives from the position\nprint(pd.__version__)\nindex = pd.CategoricalIndex(range(2, 12), ordered=True, name='index')\nprint(index)\nprint(index.tolist())\nprint(2 in index) #First index returns false despite being valid, this is the bug\nprint(6 in index)\nprint(11 in index)\nprint(2 in index.tolist()) #This is the workaround for now\n```\n\n### Issue Description\n\nTerminal prints: \n```3.1.1\nCategoricalIndex([1, 2, 3, 4, 5, 6, 7, 8, 9, 10],\n                 categories=[1, 2, 3, 4, ..., 7, 8, 9, 10], ordered=True,\n                 dtype='category', name='index')\n[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\nFalse      (This is the bug)\nTrue\nTrue\nTrue\n3.1.1\nCategoricalIndex([2, 3, 4, 5, 6, 7, 8, 9, 10, 11],\n                 categories=[2, 3, 4, 5, ..., 8, 9, 10, 11], ordered=True,\n                 dtype='category', name='index')\n[2, 3, 4, 5, 6, 7, 8, 9, 10, 11]\nFalse      (This is the bug)\nTrue\nTrue\nTrue\n```\n\nAn 'if' statement for the first value being within a CategoricalIndex (when valid) returns False, despite that it should return True. When we convert the CategoricalIndex to a list, the result shows True as it should do, given that 1 (2) is in the first (second) ",
+    "labels": [
+      "Bug",
+      "Categorical"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-19T16:25:11Z",
+    "closed_at": "2026-11-23T16:37:11Z",
+    "comments": 6,
+    "repo": "pandas-dev/pandas",
+    "html_url": "https://github.com/pandas-dev/pandas/issues/72247",
+    "user_login": "finn-corbett"
+  },
+  {
+    "number": 72246,
+    "title": "ENH: add same pandas.Series.value_counts arguments to pd.Categorical.value_counts",
+    "body": "### Feature Type\n\n- [x] Adding new functionality to pandas\n\n- [ ] Changing existing functionality in pandas\n\n- [ ] Removing existing functionality in pandas\n\n\n### Problem Description\n\nThe `pandas.Series.value_counts` method has arguments `(normalize=False, sort=True, ascending=False, bins=None, dropna=True)`, see [doc](https://pandas.pydata.org/docs/reference/api/pandas.Series.value_counts.html).\n\nI needed to call `value_counts(normalize=True)` to a `pd.Categorical` object, and got an error, and then I discovered that the argument `normalize` does not exist for `pd.Categorical.value_counts`, whereas I feel like it should. Calling `help(y.value_counts)`, where `y` is a `pd.Categorical` object, I got the following:\n```\nHelp on method value_counts in module pandas.core.arrays.categorical:\n\nvalue_counts(dropna: 'bool' = True) -> 'Series' method of pandas.core.arrays.categorical.Categorical instance\n    Return a Series containing counts of each category.\n    \n    Every category will have an entry, even those with a count of 0.\n    \n    Parameters\n    ----------\n    dropna : bool, default True\n        Don't include counts of NaN.\n    \n    Returns\n    -------\n    counts : Series\n    \n    See Also\n    --------\n    Series.value_counts\n\n```\nso the only argument of `pandas.Series.value_counts` available to `pandas.Categorical.value_counts` is `dropna`, which, again, does not feel right to me.\n\n### Feature Description\n\nI wish `pandas.Categorical.value_counts` method also had arguments `(normalize=False, sort=True, ascending=False, bins=None, dropna=True)`, to match `pandas.Series.value_counts`.\n\n### Alternative Solutions\n\nUsing `y.value_counts()/len(y)` actually replicates the behavior I want.\n\n### Additional Context\n\n_No response_",
+    "labels": [
+      "Enhancement",
+      "Needs Discussion"
+    ],
+    "state": "open",
+    "created_at": "2026-11-19T15:39:31Z",
+    "closed_at": null,
+    "comments": 4,
+    "repo": "pandas-dev/pandas",
+    "html_url": "https://github.com/pandas-dev/pandas/issues/72246",
+    "user_login": "durandg12"
+  },
+  {
+    "number": 72244,
+    "title": "BUG: Series.map matches missing values inconsistently between dict and defaultdict",
+    "body": "### Pandas version checks\n\n- [x] I have checked that this issue has not already been reported.\n\n- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.\n\n- [x] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.\n\n\n### Reproducible Example\n\n```python\nfrom collections import defaultdict\n\nimport numpy as np\nimport pandas as pd\n\ns = pd.Series([\"a\", None], dtype=\"str\")\ns.map({\"a\": 10, None: -1})                         # [10, -1]\ns.map(defaultdict(lambda: 0, {\"a\": 10, None: -1})) # [10, 0]\n\ns = pd.Series([1, None], dtype=\"Int64\")\ns.map({1: 10, None: -1})                           # [10, -1]\ns.map(defaultdict(lambda: 0, {1: 10, None: -1}))   # [10, 0]\n\ns = pd.Series([\"a\", None], dtype=\"object\")\ns.map({\"a\": 10, np.nan: -1})                         # [10, -1]\ns.map(defaultdict(lambda: 0, {\"a\": 10, np.nan: -1})) # [10, 0]\n```\n\n### Issue Description\n\nA follow up from #72094 and this discussion #72097 \n\nPlain `dict` and `defaultdict` show inconsistent behavior when dealing with missing values for some dtype/missing-value key combinations\n\nPlain `dict` is converted to a `Series` and the mapping goes through a vectorized `Index.get_indexer` lookup. Besides the speedup, building the `Index` also converges missing values (in most cases) to the inferred dtype's missing value and `get_indexer` casts keys and values to a common dtype.\n\nThe defaultdict path looks up each element directly in the dict, with only a couple of special cases for NaN (#48813, #72094). Hence the inconsistencies shown above.\n\n### Expected Behavior\n\nKeep plain `dict` and `defaultdict` in sync for all dtype/missing-value key combinations.\n\nNote that the plain `dict` path isn't always right either. It doesn't find its own exact `None` key here:\n\n``` python\n>>> pd.Series([1, None], dtype=object).map({1: 10, None: -1})\n0    10",
+    "labels": [
+      "Bug",
+      "Needs Triage"
+    ],
+    "state": "open",
+    "created_at": "2026-11-19T11:43:41Z",
+    "closed_at": null,
+    "comments": 2,
+    "repo": "pandas-dev/pandas",
+    "html_url": "https://github.com/pandas-dev/pandas/issues/72244",
+    "user_login": "trifangrobert"
+  },
+  {
+    "number": 72217,
+    "title": "BUG: Series.dt.isocalendar() on ArrowDtype timestamps returns 0 instead of NA for missing values",
+    "body": "### Pandas version checks\n\n- [x] I have checked that this issue has not already been reported.\n\n- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.\n\n- [x] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.\n\n\n### Reproducible Example\n\n```python\nimport pandas as pd\n\nts = [pd.Timestamp(\"2020-02-16 18:51:10\"), None, pd.Timestamp(\"2021-01-03\")]\n\n# NumPy-backed: the missing row is <NA>\nprint(pd.Series(pd.to_datetime(ts)).dt.isocalendar())\n#    year  week   day\n# 0  2020     7     7\n# 1  <NA>  <NA>  <NA>\n# 2  2020    53     7\n\n# PyArrow-backed: the missing row becomes 0, 0, 0\nser = pd.Series(pd.array(ts, dtype=\"timestamp[us][pyarrow]\"))\nprint(ser.dt.isocalendar())\n#    year  week  day\n# 0  2020     7    7\n# 1     0     0    0      <-- should be <NA>\n# 2  2020    53    7\n\n# Every other accessor keeps the NA for the same data\nprint(ser.dt.year.tolist())   # [2020, <NA>, 2021]\n```\n\n### Issue Description\n\nFor an ArrowDtype timestamp Series, `Series.dt.isocalendar()` silently replaces missing values with 0 in all three columns (year, week, day). The NumPy-backed equivalent returns <NA>, and every other `.dt` field on the Arrow-backed data (`year`, `month`, `dayofweek`, `is_leap_year`, ...) also keeps the NA. A year 0, week 0, day 0 row is a plausible-looking value that can silently flow into later calculations such as filters, joins and group-bys.\n\nIt also happens for tz-aware timestamps, ns resolution, and `date32` columns.\n\nCause: `pyarrow.compute.iso_calendar` returns a struct array whose own null bitmap marks the missing rows, while its child arrays contain 0 and have no nulls. In `pandas/core/indexes/accessors.py` (`ArrowTemporalProperties.isocalendar`) the columns are taken with `result.field(i)`, which returns the raw child and ignores the struct's null bitmap:\n\n    >>> res = ",
+    "labels": [
+      "Bug",
+      "Needs Triage"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-18T21:58:34Z",
+    "closed_at": "2026-11-29T20:21:03Z",
+    "comments": 3,
+    "repo": "pandas-dev/pandas",
+    "html_url": "https://github.com/pandas-dev/pandas/issues/72217",
+    "user_login": "mant-raj"
+  },
+  {
+    "number": 72215,
+    "title": "BUG: PeriodIndex resample(...).asfreq(fill_value=...) silently ignores fill_value",
+    "body": "### Pandas version checks\n\n- [x] I have checked that this issue has not already been reported.\n\n- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.\n\n- [x] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.\n\n\n### Reproducible Example\n\n```python\nimport pandas as pd\n\n# DatetimeIndex: fill_value is honored\ndti = pd.Series(\n    [1.0, 2.0],\n    index=pd.to_datetime([\"2020-01-01\", \"2020-01-03\"]),\n)\nprint(dti.resample(\"D\").asfreq(fill_value=0).tolist())\n# [1.0, 0.0, 2.0]\n\n# PeriodIndex: fill_value is silently ignored\nper = pd.Series(\n    [1.0, 2.0],\n    index=pd.PeriodIndex([\"2020-01\", \"2020-03\"], freq=\"M\"),\n)\nprint(per.resample(\"M\").asfreq(fill_value=0).tolist())\n# [1.0, nan, 2.0]\n\n# Same when upsampling (quarterly -> monthly): every gap stays NaN\nq = pd.Series(\n    [1.0, 2.0],\n    index=pd.PeriodIndex([\"2020Q1\", \"2020Q3\"], freq=\"Q\"),\n)\nprint(q.resample(\"M\").asfreq(fill_value=0).tolist())\n# [1.0, nan, nan, nan, nan, nan, 2.0, nan, nan]\n```\n\n### Issue Description\n\n`Resampler.asfreq` documents a `fill_value` argument (\"Value to use for missing values, applied during upsampling\"). It works for a `DatetimeIndex` but is silently ignored for a `PeriodIndex`: missing periods stay NaN, with no error and no warning.\n\nThe cause is in `pandas/core/resample.py`. `PeriodIndexResampler._upsample` accepts `fill_value` but never uses it. It calls `_take_new_index(obj, indexer, new_index)`, and that helper has no `fill_value` parameter. `DatetimeIndexResampler._upsample` passes `fill_value` through to `reindex`, which is why the DatetimeIndex case works.\n\nReproduced on pandas 3.1.1 (latest release) and on the main-branch nightly wheel 3.2.0.dev0+703.g269b4876ef, where the PeriodIndex example above still prints `[1.0, nan, 2.0]`. The same flaw is visible in the main-branch source (commit 269b487)",
+    "labels": [
+      "Bug",
+      "Needs Triage"
+    ],
+    "state": "open",
+    "created_at": "2026-11-18T21:33:25Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "pandas-dev/pandas",
+    "html_url": "https://github.com/pandas-dev/pandas/issues/72215",
+    "user_login": "mant-raj"
+  },
+  {
+    "number": 72210,
+    "title": "API/DEPR: read_csv etc `names` behavior",
+    "body": "Broken off from #72099.\n\n`read_csv`, `read_table`, `read_fwf`, `read_excel`, `read_xml` have a `names` keyword.  That keyword controls 4 things (read_xml excludes some of these)\n\n1) Labels the output columns.  This is the main use (and the one I want to keep).\n\n2) Tells the parser how to pad short rows when the `names` are longer than the first row:\n\n```\n>>> pd.read_csv(StringIO(\"1,2\\n3,4,5\"), names=[\"x\", \"y\", \"z\"])\n   x  y    z\n0  1  2  NaN\n1  3  4  5.0\n```\n\nWithout `names` this file can't be read (`header=None` raises \"Expected 2 fields in line 2, saw 3\"), so users often pass e.g. `names=range(n)` just to set the width.\n\n3) Tells the parser to infer index columns when `names` are shorter than the first row:\n\n```\n>>> pd.read_csv(StringIO(\"1,2,3\\n4,5,7\"), names=[\"x\", \"y\"])\n   x  y\n1  2  3\n4  5  7\n```\n\n(This can also have wonky impacts on how ordinary mal-formed files are read.  e.g. a trailing delimiter or an extra field in the first row.  Examples excluded for brevity but available on request)\n\n4) Changes how other arguments are interprted. Columns referred to by label in `dtype`, `converters`, `index_col`, `parse_dates` and `usecols` are looked up in `names`, not in the file's own labels:\n\n```\n>>> pd.read_csv(StringIO(\"01,2\\n02,3\"), names=[\"id\", \"n\"], dtype={\"id\": str})\n   id  n\n0  01  2\n1  02  3\n```\n\nWhen the file has a header, its labels stop working as keys, silently for `dtype` and `converters`:\n\n```\n>>> pd.read_csv(StringIO(\"a,b\\n01,2\"), header=0, names=[\"id\", \"n\"], dtype={\"a\": str}).dtypes\nid    int64\nn     int64\ndtype: object\n```\n\n(above the user probably wanted \"id\" to have a str dtype)\n\nSo `names` is not a rename of the result; it has to be applied before the other arguments are interpreted, in every engine. Integer `names` can then collide with positional keys (GH-67005).\n\n# Other API Problems\n\ni) `names` has two valid lengths depending on `usecols`. It can label the selected columns or every column in the file:\n\n```\n>>> pd.read_csv(StringIO(\"1,2,3\\n4,5,",
+    "labels": [
+      "API Design",
+      "IO CSV",
+      "Deprecate",
+      "Needs Discussion",
+      "API - Consistency"
+    ],
+    "state": "open",
+    "created_at": "2026-11-18T18:42:00Z",
+    "closed_at": null,
+    "comments": 3,
+    "repo": "pandas-dev/pandas",
+    "html_url": "https://github.com/pandas-dev/pandas/issues/72210",
+    "user_login": "jbrockmendel"
+  },
+  {
+    "number": 72206,
+    "title": "BUG: `.loc` with list-like key raises bogus KeyError or returns wrong rows when MultiIndex level 0 is a CategoricalIndex",
+    "body": "### Pandas version checks\n\n- [x] I have checked that this issue has not already been reported.\n\n- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.\n\n- [x] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.\n\n\n### Reproducible Example\n\nCreate a `DataFrame` where the first column `\"p\"` is categorical:\n\n```python\ncategories = [\"a\", \"b\", \"c\", \"d\"]\ndf = pd.DataFrame(\n    {\n        \"p\": pd.Categorical(categories, categories=categories),\n        \"x\": [1, 2, 3, 4],\n        \"v\": [1, 2, 3, 4],\n    }\n)\n```\n\nRemove the first row (it contains the categorical value `\"a\"`) and perform a `groupby()`\noperation with `\"p\"` (i.e., the categorical column) and `\"x\"` as the grouping columns.\nSpecify `observed=True`, such that `\"a\"` does not appear in the index of the result.\nFinally, aggregate using `.max()` or similar:\n\n```python\n>>> g = df.iloc[1:].groupby([\"p\", \"x\"], observed=True)[\"v\"].max()\n>>> g\np  x\nb  2    2\nc  3    3\nd  4    4\nName: v, dtype: int64\n```\n\nThe result `g` is a `Series` with a `MultiIndex` whose level 0 uses the categories\nderived from the column `\"p\"` of `df`.\n\n```python\n>>> g.index\nMultiIndex([('b', 2),\n            ('c', 3),\n            ('d', 4)],\n           names=['p', 'x'])\n>>> g.index.get_level_values(0)\nCategoricalIndex(['b', 'c', 'd'], categories=['a', 'b', 'c', 'd'], ordered=False, dtype='category', name='p')\n```\n\nAccess the value where the index label is `\"d\"` but wrap the label in a list:\n\n```python\n>>> g.loc[[\"d\"]]\nKeyError: \"['d'] not in index\"\n```\n\nRepeat the same with label `\"c\"`:\n\n```python\n>>> g.loc[[\"c\"]]\np  x\nd  4    4\nName: v, dtype: int64\n```\n\n### Issue Description\n\nInternally, pandas probably represents the values of a categorical datatype as special\ncodes. When using `observed=True` in a `groupby()` operation, it appears the values and\nthe codes can som",
+    "labels": [
+      "Bug",
+      "Needs Triage"
+    ],
+    "state": "open",
+    "created_at": "2026-11-18T12:42:50Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "pandas-dev/pandas",
+    "html_url": "https://github.com/pandas-dev/pandas/issues/72206",
+    "user_login": "schweikl"
+  },
+  {
+    "number": 72202,
+    "title": "CI: pandas-stubs tests fail against pandas nightly",
+    "body": "@pandas-dev/pandas-stubs-team the pandas-stubs tests are failing against pandas nightly.\nThis issue is managed by the `stubs_tests` job in\n`.github/workflows/wheels.yml` and closes on the next passing run.\nClosing it by hand while the tests still fail opens a new one on the next failing run.\n\nFailing run: https://github.com/pandas-dev/pandas/actions/runs/44230691029",
+    "labels": [
+      "CI",
+      "Typing"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-18T03:55:15Z",
+    "closed_at": "2026-11-24T03:55:41Z",
+    "comments": 7,
+    "repo": "pandas-dev/pandas",
+    "html_url": "https://github.com/pandas-dev/pandas/issues/72202",
+    "user_login": "github-actions[bot]"
+  },
+  {
+    "number": 72194,
+    "title": "BUG: SparseArray converts nullable Float64 dtype to float64, causing comparison issues with nullable Series",
+    "body": "### Pandas version checks\n\n- [x] I have checked that this issue has not already been reported.\n\n- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.\n\n- [ ] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.\n\n\n### Reproducible Example\n\n```python\nimport pandas as pd\n\ndf = pd.DataFrame({\n    \"q_gen\": pd.Series([1.0, 2.0, pd.NA], dtype=\"Float64\"),\n    \"q_gen_max\": pd.Series([2.0, 1.0, pd.NA], dtype=\"Float64\"),\n})\n\ndf[\"q_gen_max\"] = pd.arrays.SparseArray(df[\"q_gen_max\"])\n\nprint(df[\"q_gen\"].dtype)\n# Float64\n\nprint(df[\"q_gen_max\"].dtype)\n# Sparse[float64, <NA>]\n\nresult = df[\"q_gen\"] > df[\"q_gen_max\"]\n```\n\n### Issue Description\n\n\u0421omparing a regular pandas Series with nullable Float64 dtype against a SparseArray created from another Float64 Series fail due to dtype incompatibility.\n\n```\nTraceback (most recent call last):\n  File \"C:\\Users\\barbarans\\PyCharmProjects\\SandBox\\test.py\", line 33, in <module>\n    result = df[\"q_gen\"] > df[\"q_gen_max\"]\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\barbarans\\PyCharmProjects\\SandBox\\.venv\\Lib\\site-packages\\pandas\\core\\ops\\common.py\", line 140, in new_method\n    return method(self, other)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\barbarans\\PyCharmProjects\\SandBox\\.venv\\Lib\\site-packages\\pandas\\core\\arraylike.py\", line 61, in __gt__\n    return self._cmp_method(other, operator.gt)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\barbarans\\PyCharmProjects\\SandBox\\.venv\\Lib\\site-packages\\pandas\\core\\series.py\", line 7372, in _cmp_method\n    res_values = ops.comparison_op(lvalues, rvalues, op)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\barbarans\\PyCharmProjects\\SandBox\\.venv\\Lib\\site-packages\\pandas\\core\\ops\\array_ops.py\", line 344, in comparison_op\n    res_values = op(lvalues, rval",
+    "labels": [
+      "Bug",
+      "Sparse",
+      "Needs Discussion"
+    ],
+    "state": "open",
+    "created_at": "2026-11-17T09:00:09Z",
+    "closed_at": null,
+    "comments": 5,
+    "repo": "pandas-dev/pandas",
+    "html_url": "https://github.com/pandas-dev/pandas/issues/72194",
+    "user_login": "Asparus"
+  },
+  {
+    "number": 72163,
+    "title": "DOC: Update tabulate minimum version in installation documentation",
+    "body": "\n**Pandas version checks**\n\n- [x] I have checked that the issue still exists on the latest versions of the docs on `main`.\n\n**Location of the documentation**\n\nhttps://pandas.pydata.org/pandas-docs/stable/getting_started/install.html#dependencies\n\nhttps://pandas.pydata.org/docs/dev/getting_started/install.html#dependencies\n\n**Documentation problem**\n\nThe pandas Installation documentation currently lists the minimum supported version of `tabulate` as `0.9.0` in the Optional dependencies \u2192 Visualization section.\n\nHowever, the correct minimum version for pandas 3.1 is `0.10.0`, as confirmed by Dr-Irv during pandas-stubs#1891.\n\nThe current documentation source on the pandas main branch already lists `0.10.0`, but both the published stable and development documentation pages still show `0.9.0`.\n\nThis creates an inconsistency between the documentation source and the published documentation.\n\n**Suggested fix for documentation**\n\nPlease ensure that the published pandas Installation documentation reflects the correct minimum supported version of `tabulate`, which is `0.10.0`.\n\nThe Visualization optional-dependencies table should list:\n\n`tabulate | 0.10.0 | output-formatting`\n\nThe documentation should also be rebuilt or redeployed so that the published pages match the current documentation source.",
+    "labels": [
+      "Needs Triage"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-16T17:40:07Z",
+    "closed_at": "2026-11-16T18:02:18Z",
+    "comments": 1,
+    "repo": "pandas-dev/pandas",
+    "html_url": "https://github.com/pandas-dev/pandas/issues/72163",
+    "user_login": "Prem-gosavi45"
+  },
+  {
+    "number": 72160,
+    "title": "BUG: `pd.merge` fails on empty DataFrames with more than one column",
+    "body": "### Pandas version checks\n\n- [x] I have checked that this issue has not already been reported.\n\n- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.\n\n- [x] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.\n\n\n### Reproducible Example\n\n```python\nimport pandas as pd\n\ndf = pd.DataFrame(columns=[\"a\", \"b\"], dtype=\"str\").set_index([\"a\", \"b\"])\npd.merge(df, df, how=\"outer\", on=[\"a\", \"b\"])\n```\n\n### Issue Description\n\nCalling `merge` on two empty DataFrames used to return an empty DataFrame. This now throws with\n\n```\nArrowInvalid: cannot construct ChunkedArray from empty vector and omitted type\n```\n\nThe bug only appears when merging on more than one column.\n\n### Expected Behavior\n\nReturns an empty DataFrame, which is the behavior on Pandas 3.0.\n\n### Installed Versions\n\n<details>\n\nINSTALLED VERSIONS\n------------------\ncommit                : 3dcc6fbbbebc5e85dd3e83fe49b382ca7735cae1\npython                : 3.14.5\npython-bits           : 64\nOS                    : Linux\nOS-release            : 7.0.0-1013-aws\nVersion               : #13-Ubuntu SMP PREEMPT Fri Sep  4 17:02:11 UTC 2026\nmachine               : x86_64\nprocessor             :\nbyteorder             : little\nLC_ALL                : None\nLANG                  : C.UTF-8\nLOCALE                : C.UTF-8\n\npandas                : 3.1.1\nnumpy                 : 2.5.4\ndateutil              : 2.9.0.post0\npip                   : None\nCython                : None\nsphinx                : None\nIPython               : None\nadbc-driver-postgresql: None\nadbc-driver-sqlite    : None\nbs4                   : None\nbottleneck            : 1.6.0\nfastparquet           : None\nfsspec                : 2026.9.0\nhtml5lib              : None\ngcsfs                 : None\njinja2                : 3.1.6\nlxml.etree            : None\nmatplotlib            : None",
+    "labels": [
+      "Reshaping",
+      "Regression",
+      "Strings"
+    ],
+    "state": "open",
+    "created_at": "2026-11-16T14:12:59Z",
+    "closed_at": null,
+    "comments": 8,
+    "repo": "pandas-dev/pandas",
+    "html_url": "https://github.com/pandas-dev/pandas/issues/72160",
+    "user_login": "y4n9squared"
+  },
+  {
+    "number": 72101,
+    "title": "CI: pandas-stubs tests fail against pandas nightly",
+    "body": "@pandas-dev/pandas-stubs-team the pandas-stubs tests are failing against pandas nightly.\nThis issue is managed by the `stubs_tests` job in\n`.github/workflows/wheels.yml` and closes on the next passing run.\nClosing it by hand while the tests still fail opens a new one on the next failing run.\n\nFailing run: https://github.com/pandas-dev/pandas/actions/runs/43551818657",
+    "labels": [
+      "CI",
+      "Typing"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-14T03:59:54Z",
+    "closed_at": "2026-11-16T03:57:46Z",
+    "comments": 4,
+    "repo": "pandas-dev/pandas",
+    "html_url": "https://github.com/pandas-dev/pandas/issues/72101",
+    "user_login": "github-actions[bot]"
+  },
+  {
+    "number": 72099,
+    "title": "API: usecols in read_csv/read_excel",
+    "body": "`usecols`+`names` is an API wart:\n\n- `pd.read_csv`, `pd.read_excel`, `pd.read_fwf`, `pd.read_table`, `pd.read_clipboard` and `pd.read_spss` use it, while other readers (and the `DataFrame` constructor) use `columns`.  (#29771)\n- passing a list of integers means positions, passing a list of strings means labels.  If the `names` happen to be integers the integer list usecols are ambiguous.\n- `names` is mostly like a post-call `.rename(names)`, unless your file is ragged, in which case they tell the reader how long to pad the file.\n- order of usecols is ignored (#61386)\n- except for the pyarrow engine (#67010)\n- in read_excel it can also accept letter ranges like \"A:C,E\".  I'm mostly ignoring this case except to note the keyword is overloaded.\n\n`usecols` is pretty widely used, so im iffy on a deprecation, but if we do, here's my proposed API:\n\n- `columns` keyword matching everywhere else.\n- `columns=[\"foo\", \"bar\", \"baz\"]` behaves just like you'd expect\n- add `pd.columns` (xref #64308) for referencing by position.  so `columns=pd.columns[[1, 0, 2, 4]]` selects by position (respecting order)\n- `names` gets deprecated and users pointed to `.rename`\n- the padding use case for `names` gets a new keyword with a clearer name.\n- The excel range case either gets a new keyword or a `pd.columns` method like `from_excel_spec`\n",
+    "labels": [
+      "Enhancement",
+      "IO CSV",
+      "Needs Discussion",
+      "API - Consistency"
+    ],
+    "state": "open",
+    "created_at": "2026-11-13T23:48:26Z",
+    "closed_at": null,
+    "comments": 8,
+    "repo": "pandas-dev/pandas",
+    "html_url": "https://github.com/pandas-dev/pandas/issues/72099",
+    "user_login": "jbrockmendel"
+  },
+  {
+    "number": 72098,
+    "title": "BUG: DataFrame.stack raises duplicate column error if columns contains NA value",
+    "body": "### Pandas version checks\n\n- [x] I have checked that this issue has not already been reported.\n\n- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.\n\n- [x] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.\n\n\n### Reproducible Example\n\n```python\nimport pandas as pd\n\ndf = pd.DataFrame({\"a\": [1,2], None: [3,2]})\n\ndf.stack(0, future_stack=True)\n```\n\n### Issue Description\n\nRaises: \n\"/usr/local/lib/python3.14/site-packages/pandas/core/reshape/reshape.py\", line 974, in stack_v3\n    raise ValueError(\"Columns with duplicate values are not supported in stack\")\n\nIs caused by this check for duplicates uses dropna=True by default: frame.columns.nunique() != len(frame.columns)\n\n\n### Expected Behavior\n\nI assume this is a bug/unintended behavior since the error message makes no mention of NA values specifically.\nThe expected behavior is presumably what would result from an equivalent multiindex stack, which does not raise an error. \n\ndf = pd.DataFrame({\"a\": [1,2], None: [3,2]})\ndf.columns = pd.MultiIndex.from_arrays([df.columns])\ndf.stack(0, future_stack=True)\n\n\n### Installed Versions\n\n<details>\n\nINSTALLED VERSIONS\n------------------\ncommit                : 2905718b126579d2cf0fe5bae05bd75facb67d77\npython                : 3.14.8\npython-bits           : 64\nOS                    : Linux\nOS-release            : 6.8.0-142-generic\nVersion               : #142-Ubuntu SMP PREEMPT_DYNAMIC Wed Sep  2 14:24:27 UTC 2026\nmachine               : x86_64\nprocessor             : \nbyteorder             : little\nLC_ALL                : None\nLANG                  : None\nLOCALE                : C.UTF-8\n\npandas                : 3.0.6\nnumpy                 : 2.5.3\ndateutil              : 2.9.0.post0\npip                   : 26.2.1\nCython                : None\nsphinx                : None\nIPython               : ",
+    "labels": [
+      "Bug",
+      "Reshaping"
+    ],
+    "state": "open",
+    "created_at": "2026-11-13T23:20:43Z",
+    "closed_at": null,
+    "comments": 3,
+    "repo": "pandas-dev/pandas",
+    "html_url": "https://github.com/pandas-dev/pandas/issues/72098",
+    "user_login": "Voynec"
+  },
+  {
+    "number": 72094,
+    "title": "BUG: Series.map with a defaultdict not matching pd.NA to a np.nan key (regression since 3.1)",
+    "body": "### Pandas version checks\n\n- [x] I have checked that this issue has not already been reported.\n\n- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.\n\n- [x] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.\n\n\n### Reproducible Example\n\n```python\nimport numpy as np\nimport pandas as pd\nfrom collections import defaultdict\n\ns = pd.Series([1, None], dtype=\"Int64\")\n\ns.map({1: 10, np.nan: -1})                         # [10, -1]: <NA> matches the nan key\ns.map(defaultdict(lambda: 0, {1: 10, np.nan: -1})) # [10, 0]: <NA> does NOT match the nan key\n```\n\n### Issue Description\n\n`Series.map` with a `defaultdict` is not consistent with a plain `dict` when matching pd.NA in nullable types to a np.nan key.\n\nAs shown in the example above, the plain dict matches pd.NA to the np.nan key and returns -1, while the `defaultdict` falls back to its default value 0 instead.\n\nThis worked in pandas=3.0.6, but has been broken since 3.1.0 and is still broken on main.\n\n### Expected Behavior\n\nA `defaultdict` and a plain dict mapper should give the same result for the same keys ([10, -1] in the example above).\n\n### Installed Versions\n\n<details>\n\nINSTALLED VERSIONS\n------------------\ncommit                : e37bffd68f510abf69533d410a38de055ef9fbd2\npython                : 3.13.16\npython-bits           : 64\nOS                    : Darwin\nOS-release            : 27.2.0\nVersion               : Darwin Kernel Version 27.2.0: Wed Oct 14 23:44:56 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6041\nmachine               : arm64\nprocessor             : arm\nbyteorder             : little\nLC_ALL                : None\nLANG                  : en_US.UTF-8\nLOCALE                : en_US.UTF-8\n\npandas                : 3.2.0.dev0+644.ge37bffd68f\nnumpy                 : 2.4.6\ndateutil              : 2.9.0.post0\npip          ",
+    "labels": [
+      "Missing-data",
+      "Regression",
+      "Apply"
+    ],
+    "state": "open",
+    "created_at": "2026-11-13T18:05:14Z",
+    "closed_at": null,
+    "comments": 5,
+    "repo": "pandas-dev/pandas",
+    "html_url": "https://github.com/pandas-dev/pandas/issues/72094",
+    "user_login": "trifangrobert"
+  },
+  {
+    "number": 72090,
+    "title": "ENH: American/British Spelling Tolerance",
+    "body": "### Feature Type\n\n- [ ] Adding new functionality to pandas\n\n- [x] Changing existing functionality in pandas\n\n- [ ] Removing existing functionality in pandas\n\n\n### Problem Description\n\nWhen changing a color in a pandas plot, I saw that my code was not working even though it looked good and it took me very very long, to find that the problem was that pandas only accepts one spelling of \"color\"/\"colour\" and I believe it would be super helpful to accept both the British and American spellings to keep people from wondering why the perfect looking code is not working.\n\nThanks for considering my suggestion :)\n\n### Feature Description\n\nIm not actually sure how exactly this is done \n\n### Alternative Solutions\n\n.\n\n### Additional Context\n\n_No response_",
+    "labels": [
+      "Bug",
+      "Visualization"
+    ],
+    "state": "open",
+    "created_at": "2026-11-13T14:39:07Z",
+    "closed_at": null,
+    "comments": 9,
+    "repo": "pandas-dev/pandas",
+    "html_url": "https://github.com/pandas-dev/pandas/issues/72090",
+    "user_login": "nora-tm1"
+  },
+  {
+    "number": 72087,
+    "title": "BUG: Series.str.get_dummies drops the original index with dtype=\"Int8\"",
+    "body": "### Pandas version checks\n\n- [x] I have checked that this issue has not already been reported.\n\n- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.\n\n- [x] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.\n\n\n### Reproducible Example\n\n```python\nimport pandas as pd\n\ntags = pd.Series(\n    [\"sale|gift\", \"gift\", \"sale\"],\n    index=pd.Index([101, 205, 101], name=\"product_id\"),\n)\n\nprint(\"pandas version:\", pd.__version__)\nprint(\"Original:\", tags.index)\nprint(\"int8:\", tags.str.get_dummies(dtype=\"int8\").index)\nprint(\"Int8:\", tags.str.get_dummies(dtype=\"Int8\").index)\n```\n\n### Issue Description\n\nThe input Series has the row labels [101, 205, 101] and an index named product_id. With dtype=\"int8\", Series.str.get_dummies() keeps the labels and the index name. Changing only the dtype to \"Int8\" gives an unnamed RangeIndex with the labels [0, 1, 2].\n\n### Expected Behavior\n\nChanging dtype should only change the data type of the new columns. Both calls should preserve the original row labels, including the repeated 101, and the index name product_id.\n\n### Installed Versions\n\n<details>\n<summary>Installed versions</summary>\n\n```text\nINSTALLED VERSIONS\n------------------\ncommit                : 3dcc6fbbbebc5e85dd3e83fe49b382ca7735cae1\npython                : 3.12.14\npython-bits           : 64\nOS                    : Darwin\nOS-release            : 25.6.0\nVersion               : Darwin Kernel Version 25.6.0: Fri Jul 31 19:17:12 PDT 2026; root:xnu-12377.161.14~5/RELEASE_ARM64_T8103\nmachine               : arm64\nprocessor             : arm\nbyteorder             : little\nLC_ALL                : C.UTF-8\nLANG                  : C.UTF-8\nLOCALE                : C.UTF-8\n\npandas                : 3.1.1\nnumpy                 : 2.5.4\ndateutil              : 4.0.0\npip                   : None\nCython          ",
+    "labels": [
+      "Bug",
+      "Strings",
+      "ExtensionArray"
+    ],
+    "state": "open",
+    "created_at": "2026-11-13T07:52:35Z",
+    "closed_at": null,
+    "comments": 3,
+    "repo": "pandas-dev/pandas",
+    "html_url": "https://github.com/pandas-dev/pandas/issues/72087",
+    "user_login": "Oscar-man-shrestha"
+  },
+  {
+    "number": 72070,
+    "title": "BUG: DataFrame.reindex fails on overlapping IntervalIndex despite exact interval matches",
+    "body": "### Pandas version checks\n\n- [x] I have checked that this issue has not already been reported.\n\n- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.\n\n- [x] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.\n\n\n### Reproducible Example\n\n```python\nimport pandas as pd\n\nindex = pd.interval_range(\n    start=0,\n    freq=1,\n    periods=3,\n    closed=\"both\",  # -> Overlapping intervals\n)\ndf = pd.DataFrame(index=index)\ndf.reindex(index[:-1])  # -> ValueError: cannot reindex on an axis with duplicate labels\n```\n\n### Issue Description\n\nReindexing a `DataFrame` with overlapping `IntervalIndex` raises `ValueError`. I would expect to be able to reindex with another `IntervalIndex` as long as the original index is unique. Overlapping intervals should only be an issue when reindexing with scalar values.\n\nAt the very least, the error message calls out the wrong issue, as there are no duplicate labels.\n\n```\n/path/to/project/.venv/bin/python /path/to/project/test_pandas.py \nTraceback (most recent call last):\n  File \"/path/to/project/test_pandas.py\", line 10, in <module>\n    df.reindex(index[:-1])  # -> ValueError: cannot reindex on an axis with duplicate labels\n    ~~~~~~~~~~^^^^^^^^^^^^\n  File \"/path/to/project/.venv/lib/python3.14/site-packages/pandas/core/frame.py\", line 6815, in reindex\n    return super().reindex(\n           ~~~~~~~~~~~~~~~^\n        labels=labels,\n        ^^^^^^^^^^^^^^\n    ...<8 lines>...\n        copy=copy,\n        ^^^^^^^^^^\n    )\n    ^\n  File \"/path/to/project/.venv/lib/python3.14/site-packages/pandas/core/generic.py\", line 5594, in reindex\n    return self._reindex_axes(\n           ~~~~~~~~~~~~~~~~~~^\n        axes, level, limit, tolerance, method, fill_value\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ).__finalize__(self, method=\"reindex\")\n    ^\n  Fil",
+    "labels": [
+      "Bug",
+      "Interval",
+      "Index"
+    ],
+    "state": "open",
+    "created_at": "2026-11-12T11:40:07Z",
+    "closed_at": null,
+    "comments": 2,
+    "repo": "pandas-dev/pandas",
+    "html_url": "https://github.com/pandas-dev/pandas/issues/72070",
+    "user_login": "wodaniels"
+  },
+  {
+    "number": 72069,
+    "title": "API: process generic Mapping objects the same as dict input to DataFrame() constructor",
+    "body": "Context: this came up in https://github.com/pandas-dev/pandas/issues/71853, now that `frozendict` is another builtin dictionary that is not actually a `dict` subclass.\n\nBoth DataFrame and Series constructors have a special code path for dict-like input: for DataFrame to treat it as \"column -> column values\" input, and for Series to treat it as \"index label -> value\" input. \nHowever, DataFrame checks for `dict` instances to take this code path, while Series checks for `Mapping`:\n\nhttps://github.com/pandas-dev/pandas/blob/c3a8f5065de9bcaa2dce7d23619f9b9abde2594b/pandas/core/frame.py#L537-L539\n\nvs\n\nhttps://github.com/pandas-dev/pandas/blob/c3a8f5065de9bcaa2dce7d23619f9b9abde2594b/pandas/core/series.py#L459-L460\n\nAs a result, non-dict Mappings are treated differently in the DataFrame constructor:\n\n```python\nfrom types import MappingProxyType\n\nd = {\"a\": [1, 2, 3], \"b\": [0.1, 0.2, 0.3]}\n\n>>> pd.DataFrame(d)\n   a    b\n0  1  0.1\n1  2  0.2\n2  3  0.3\n>>> pd.DataFrame(MappingProxyType(d))\n   0\n0  a\n1  b\n```\n(the input is not recognized as a dict, and thus treated as generic iterable -> mapping iterates over the keys)\n\nwhile for Series is is consistent:\n\n```python\n>>> d = {\"a\": 1, \"b\": 2}\n>>> pd.Series(d)\na    1\nb    2\ndtype: int64\n>>> pd.Series(MappingProxyType(d))\na    1\nb    2\ndtype: int64\n```\n\nFrom the standard library, the `collections`' `OrderdDict` and `defaultdict` are actual subclasses of `dict`, and so are already treated the same. But eg `collections.UserDict` (https://github.com/pandas-dev/pandas/issues/59737) or `types.MappingProxyType` (and now builtin `frozendict` in Python 3.15) are not subclasses, and get currently treated as iterable.\n\n---\n\n- Do we want to change this? (there is an easy workaround by passing `dict(data)` to DataFrame(), but it is also confusing / unexpected behaviour and inconsistent with Series)\n  - (in theory we could also only change this in `DataFrame.from_dict`, and keep `DataFrame()` stricter) \n- Existing use cases that might be impacted",
+    "labels": [
+      "API Design",
+      "Needs Discussion",
+      "Constructors"
+    ],
+    "state": "open",
+    "created_at": "2026-11-12T09:25:33Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "pandas-dev/pandas",
+    "html_url": "https://github.com/pandas-dev/pandas/issues/72069",
+    "user_login": "jorisvandenbossche"
+  },
+  {
+    "number": 72068,
+    "title": "DEPR: relax deprecation in DataFrame.from_dict to allow Mapping",
+    "body": "> Related to the discussion we are having on dict vs frozendict vs Mapping, I suppose we should still accept general mappings in this constructor? (it has the same unexpected behaviour, though, since for the default orient it just passes through to the main constructor)\n> \n> ```suggestion\n>         if not isinstance(data, Mapping):\n> ``` \n\n _Originally posted by @jorisvandenbossche in [#64725](https://github.com/pandas-dev/pandas/pull/64725/changes#r4548188463)_",
+    "labels": [
+      "Deprecate",
+      "Needs Discussion",
+      "Constructors"
+    ],
+    "state": "open",
+    "created_at": "2026-11-12T08:46:14Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "pandas-dev/pandas",
+    "html_url": "https://github.com/pandas-dev/pandas/issues/72068",
+    "user_login": "jorisvandenbossche"
+  },
+  {
+    "number": 72035,
+    "title": "BUG: describe_option shows \"use `` instead\" for deprecated options without a replacement",
+    "body": "### Pandas version checks\n\n- [x] I have checked that this issue has not already been reported.\n- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.\n- [x] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.\n\n### Reproducible Example\n\n```python\nimport pandas as pd\npd.describe_option(\"mode.copy_on_write\")\n```\n\n### Issue Description\n\nThe description ends with:\n\n```\n(Deprecated, use `` instead.)\n```\n\nNone of the deprecated options has a replacement key, so all five of them (`future.no_silent_downcasting`, `future.infer_string`, `mode.copy_on_write`, `mode.chained_assignment`, `io.hdf.dropna_table`) show an empty replacement name. The same text appears in the \"Available options\" list of the user guide, which runs `pd.describe_option()`.\n\n`_build_option_description` in `pandas/_config/config.py` always appends \", use `{rkey}` instead.\", with an empty string when `rkey` is None. The deprecation warning path already handles a missing `rkey`.\n\n### Expected Behavior\n\n`(Deprecated)` when there is no replacement, and `(Deprecated, use `new.key` instead.)` only when there is one.\n\n### Installed Versions\n\n<details>\n\n```\nINSTALLED VERSIONS\n------------------\ncommit                : 3dcc6fbbbebc5e85dd3e83fe49b382ca7735cae1\npython                : 3.14.2\npython-bits           : 64\nOS                    : Windows\nOS-release            : 11\nVersion               : 10.0.26200\nmachine               : AMD64\nprocessor             : AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD\nbyteorder             : little\nLC_ALL                : None\nLANG                  : None\nLOCALE                : English_India.1252\npandas                : 3.1.1\nnumpy                 : 2.5.4\ndateutil              : 4.0.0\npip                   : 25.3\nCython                : None\nsphinx                : None\nIPython     ",
+    "labels": [
+      "Needs Triage"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-12T02:01:00Z",
+    "closed_at": "2026-11-12T18:02:56Z",
+    "comments": 2,
+    "repo": "pandas-dev/pandas",
+    "html_url": "https://github.com/pandas-dev/pandas/issues/72035",
+    "user_login": "G26karthik"
+  },
+  {
+    "number": 72013,
+    "title": "BUG: outer merge on integer categorical keys with different categories raises AssertionError",
+    "body": "### Pandas version checks\n\n- [x] I have checked that this issue has not already been reported.\n\n- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.\n\n- [x] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.\n\n\n### Reproducible Example\n\n```python\nimport numpy as np\nimport pandas as pd\n\na = pd.DataFrame({\"k\": pd.Series([1], dtype=\"category\"), \"x\": [0]})\nb = pd.DataFrame({\"k\": pd.Series([3], dtype=\"category\"), \"y\": [0]})\n\na.merge(b, on=\"k\", how=\"outer\")\n# AssertionError: Something has gone wrong, please report a bug at https://github.com/pandas-dev/pandas/issues\n\n# The same error is raised without any merge:\npd.Series([1, 0]).where([True, False], pd.Categorical([np.nan, 3]))\n```\n\n### Issue Description\n\nAn outer merge on categorical keys with integer categories fails with pandas' internal `AssertionError: Something has gone wrong, please report a bug` when the two frames have different categories.\n\nOther cases work with the same data: inner, left and right merges, and outer merges on float or string categories. Only integer categories fail.\n\nThe error can also be triggered without a merge. `Series.where`, `Series.mask` and `Index.where` raise it when `self` is an integer Series (or Index) and `other` is a `Categorical` that contains a NaN.\n\nI believe the cause is in `_maybe_add_join_keys` (`pandas/core/reshape/merge.py`, around line 1381). For an outer join, it builds the key column as an `int64` Index and then calls `.where(~mask_left, rvals)`, where `rvals` is a `Categorical` containing NaN at the unmatched positions. `find_result_type(int64, category[int64])` returns `int64`, so `Block.coerce_to_target_dtype` sees no need to upcast. The NaN cannot be held in `int64`, so the `GH#52927` guard at `pandas/core/internals/blocks.py` (around line 458) raises the `AssertionError`.\n\n",
+    "labels": [
+      "Reshaping",
+      "Regression"
+    ],
+    "state": "open",
+    "created_at": "2026-11-11T07:19:29Z",
+    "closed_at": null,
+    "comments": 10,
+    "repo": "pandas-dev/pandas",
+    "html_url": "https://github.com/pandas-dev/pandas/issues/72013",
+    "user_login": "mant-raj"
+  },
+  {
+    "number": 72010,
+    "title": "BUG: merge_asof raises MergeError when datetime keys have different resolutions (e.g. datetime64[us] and datetime64[s])",
+    "body": "### Pandas version checks\n\n- [X] I have checked that this issue has not already been reported.\n\n- [X] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.\n\n- [X] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.\n\n\n### Reproducible Example\n\n```python\nimport pandas as pd\n\nleft = pd.DataFrame(\n    {\n        \"time\": pd.to_datetime([\"2024-01-01 10:00\", \"2024-01-01 11:00\"]),  # datetime64[us]\n        \"price\": [100, 101],\n    }\n)\nright = pd.DataFrame(\n    {\n        \"time\": pd.to_datetime([\"2024-01-01 09:30\", \"2024-01-01 10:30\"]).as_unit(\"s\"),  # datetime64[s]\n        \"rate\": [1.0, 1.1],\n    }\n)\n\npd.merge(left, right, on=\"time\", how=\"outer\")  # works\npd.merge_asof(left, right, on=\"time\")\n# MergeError: incompatible merge keys [0] dtype('<M8[us]') and dtype('<M8[s]'), must be the same type\n```\n\n### Issue Description\n\n`merge_asof` raises `MergeError` when the datetime keys of the two DataFrames differ only in resolution (for example, `datetime64[us]` and `datetime64[s]`). However, under the same condition, `pd.merge` merges them successfully, because it aligns both keys to the finer resolution.\n\nThis is likely to come up more often since pandas 3.0. Before 3.0, pandas created datetimes in nanoseconds by default, so the two keys usually matched. Since 3.0, `to_datetime` and `date_range` return `datetime64[us]` by default, while data from other sources, such as NumPy arrays or existing files, is often in `s` or `ns`, so merging new data with existing data can hit this error.\n\nFor example, LennardFe/Kickbase-Trading-Advisor#6, defeat-beta/defeatbeta-api#157 and [martin-ueding/geo-activity-playground#433](https://github.com/martin-ueding/geo-activity-playground/issues/433#issuecomment-4329590037) all hit this error after upgrading to pandas 3.\n\nThis strict check may not be intentional for dat",
+    "labels": [
+      "Bug",
+      "Reshaping",
+      "Non-Nano"
+    ],
+    "state": "open",
+    "created_at": "2026-11-11T03:21:53Z",
+    "closed_at": null,
+    "comments": 4,
+    "repo": "pandas-dev/pandas",
+    "html_url": "https://github.com/pandas-dev/pandas/issues/72010",
+    "user_login": "hzmsh"
+  },
+  {
+    "number": 72008,
+    "title": "DOC: clarify object inputs in isna and notna",
+    "body": "### Pandas version checks\n\n- [x] I have checked that the issue still exists on the latest versions of the docs on `main` [here](https://pandas.pydata.org/docs/dev/)\n\n\n### Location of the documentation\n\npandas.isna and pandas.notna\n\n### Documentation problem\n\n> The summaries describe scalar or array-like inputs, but ordinary Python objects also work. pd.isna(object()) returns False and pd.notna(object()) returns True.\n>\n> AI-assisted evidence prepared with Codex (GPT-6.1 Sol xHigh)\n\n### Suggested fix for documentation\n\n> Describe the input as object, update both summaries, and add ordinary-object examples. A tested docstring-only patch is prepared.",
+    "labels": [
+      "Docs"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-11T01:38:29Z",
+    "closed_at": "2026-11-12T01:49:00Z",
+    "comments": 2,
+    "repo": "pandas-dev/pandas",
+    "html_url": "https://github.com/pandas-dev/pandas/issues/72008",
+    "user_login": "hector2394"
+  },
+  {
+    "number": 71996,
+    "title": "ENH: Add random hot-deck (frequency-proportional) option to fillna for categorical data",
+    "body": "### Feature Type\n\n- [x] Adding new functionality to pandas\n\n- [ ] Changing existing functionality in pandas\n\n- [ ] Removing existing functionality in pandas\n\n\n### Problem Description\n\nFilling missing values in a categorical column with the mode inflates the most frequent category and distorts the column's distribution. A common alternative is random hot-deck imputation, where each missing value is drawn from the observed values, so category proportions are preserved on average. Today this needs a few lines of custom code with value_counts and numpy random choice, and there is no built-in or documented way to do it with fillna.\nI searched existing issues for \"fillna random\", \"fillna sample\" and \"hot deck\" and found no direct proposal for this.\n\n### Feature Description\n\nAn optional way to fill missing values by sampling from the observed distribution, for example:\ns.fillna(method_or_strategy=\"sample\", random_state=42)\nPossible variants:\n\u2022 Random draw: each missing value is drawn independently using the observed category proportions.\n\u2022 Quota: the number of imputations per category is set to match the observed proportions as closely as possible, then shuffled into the missing positions.\n\u2022 top_k: restrict sampling to the k most frequent categories, with renormalized weights.\nExample of the current workaround:\nimport numpy as np\nprobs = s.dropna().value_counts(normalize=True)\nmask = s.isna()\ns[mask] = np.random.default_rng(42).choice(probs.index, size=mask.sum(), p=probs.values)\n\n### Alternative Solutions\n\nThis can be done with the workaround above, with feature-engine's RandomSampleImputer, or in a custom Series accessor. I am happy to publish it first as an external package or accessor if the maintainers feel it does not belong in core pandas.\n\n### Additional Context\n\nhot-deck imputation is well established in the survey statistics literature, for example Andridge and Little (2010), \"A Review of Hot Deck Imputation for Survey Non-response\". I would welcome feedback on w",
+    "labels": [
+      "Enhancement",
+      "Missing-data",
+      "Categorical"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-10T18:17:18Z",
+    "closed_at": "2026-11-21T14:03:40Z",
+    "comments": 3,
+    "repo": "pandas-dev/pandas",
+    "html_url": "https://github.com/pandas-dev/pandas/issues/71996",
+    "user_login": "Tayyab-Khan1"
+  },
+  {
+    "number": 71988,
+    "title": "DOC: to_datetime docstring does not explain format inference when format=None (e.g. ISO strings with and without fractional seconds)",
+    "body": "### Pandas version checks\n\n- [x] I have checked that the issue still exists on the latest versions of the docs on `main` [here](https://pandas.pydata.org/docs/dev/)\n\n\n### Location of the documentation\n\n- https://pandas.pydata.org/docs/dev/reference/api/pandas.to_datetime.html\n- https://pandas.pydata.org/docs/dev/user_guide/timeseries.html#providing-a-format-argument\n\nSource:\n- `pandas/core/tools/datetimes.py`, the `format` parameter of `to_datetime`: https://github.com/pandas-dev/pandas/blob/8fd69d482de4c8a249c0c58b7b2fd053b749b073/pandas/core/tools/datetimes.py#L917-L948\n- `doc/source/user_guide/timeseries.rst`, section \"Providing a format argument\"\n\n### Documentation problem\n\nSince PDEP-4, when `format` is not given, `to_datetime` infers the format from the first non-null element (if it is a string) and applies that format strictly to every element. The `to_datetime` docstring does not describe this. The `format` parameter lists `\"ISO8601\"` and `\"mixed\"`, but does not say what happens when `format=None`.\n\nThis used to be documented. In 2.x the explanation lived in the description of the deprecated `infer_datetime_format` parameter ([v2.2.0](https://github.com/pandas-dev/pandas/blob/v2.2.0/pandas/core/tools/datetimes.py#L783-L790)). When that parameter was removed in 3.0, the explanation was removed with it. Today it only appears in the 2.0.0 release notes and in the \"Inferring datetime format\" section of the IO user guide ([io.rst, v3.1.1](https://github.com/pandas-dev/pandas/blob/v3.1.1/doc/source/user_guide/io.rst#L873-L905)). Users who only read the `to_datetime` API page have no way to find it.\n\nA common failure case is also undocumented. The standard library's `str(datetime)` and `datetime.isoformat()` omit the fractional part when `microsecond == 0`. So perfectly normal data can contain a mix of `'...05.123456'` and `'...05'`, and `to_datetime` fails on it:\n\n```python\nimport datetime as dt\nimport pandas as pd\n\nvalues = [str(dt.datetime(2025, 1, 1, 17, 45, 5,",
+    "labels": [
+      "Docs",
+      "Datetime",
+      "Dtype Conversions"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-10T05:39:15Z",
+    "closed_at": "2026-11-29T22:38:46Z",
+    "comments": 7,
+    "repo": "pandas-dev/pandas",
+    "html_url": "https://github.com/pandas-dev/pandas/issues/71988",
+    "user_login": "minjun-tilda"
+  },
+  {
+    "number": 71987,
+    "title": "BUG: to_datetime skips format inference (PDEP-4) for np.str_ and str subclasses, silently parsing mixed formats",
+    "body": "### Pandas version checks\n\n- [x] I have checked that this issue has not already been reported.\n\n- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.\n\n- [x] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.\n\n\n### Reproducible Example\n\n```python\nimport numpy as np\nimport pandas as pd\n\ndata = [\"12-01-2000\", \"13-01-2000\"]\n\npd.to_datetime(data)\n# ValueError: time data \"13-01-2000\" doesn't match format \"%m-%d-%Y\". You might want to try: ...\n\npd.to_datetime([np.str_(x) for x in data])\n# DatetimeIndex(['2000-12-01', '2000-01-13'], dtype='datetime64[us]', freq=None)\n\nclass MyStr(str):\n    __slots__ = ()\n\npd.to_datetime([MyStr(x) for x in data])\n# DatetimeIndex(['2000-12-01', '2000-01-13'], dtype='datetime64[us]', freq=None)\n\n# the motivating example from PDEP-4 itself, wrapped in np.str_:\npd.to_datetime([np.str_(\"12-01-2000 00:00:00\"), np.str_(\"13-01-2000 00:00:00\")])\n# DatetimeIndex(['2000-12-01', '2000-01-13'], dtype='datetime64[us]', freq=None)\n\n# the result depends on whether the cache is used (len > 50 with duplicates):\nvals = [np.str_(\"2000-01-01 00:00:00.5\")] * 30 + [np.str_(\"2000-01-01 00:00:00\")] * 30\npd.to_datetime(vals) # ValueError\npd.to_datetime(vals, cache=False) # parses without error\n```\n\n### Issue Description\n\nUnder PDEP-4, when `format` is not given, `to_datetime` guesses the format from the first non-null element and then applies it strictly to every element. Plain `str` input follows this rule: in the example above, `\"13-01-2000\"` does not match the inferred `%m-%d-%Y` and a `ValueError` is raised.\n\nWhen the elements are `np.str_` or any other `str` subclass, format inference is skipped entirely. Each element is then parsed independently, so values with mixed day/month order are parsed **silently** into inconsistent dates. This also happens with the motivating ",
+    "labels": [
+      "Bug",
+      "Datetime"
+    ],
+    "state": "open",
+    "created_at": "2026-11-10T05:30:16Z",
+    "closed_at": null,
+    "comments": 3,
+    "repo": "pandas-dev/pandas",
+    "html_url": "https://github.com/pandas-dev/pandas/issues/71987",
+    "user_login": "minjun-tilda"
+  },
+  {
+    "number": 71978,
+    "title": "BUG: Series.sort_values changes object dtype to str when it reorders string values",
+    "body": "### Pandas version checks\n\n- [x] I have checked that this issue has not already been reported.\n\n- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.\n\n- [x] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.\n\n\n### Reproducible Example\n\n```python\nimport pandas as pd\n\n# Already in order: the dtype is kept\nprint(pd.Series([\"a\", \"b\"], dtype=object).sort_values().dtype)  # object\n\n# Out of order: the sorted result comes back as str\nprint(pd.Series([\"b\", \"a\"], dtype=object).sort_values().dtype)  # str\n\n# Other ways of reordering the same Series keep object dtype\ns = pd.Series([\"b\", \"a\"], dtype=object)\nprint(s.sort_index(ascending=False).dtype)                 # object\nprint(s.iloc[[1, 0]].dtype)                                # object\nprint(pd.DataFrame({\"k\": s}).sort_values(\"k\")[\"k\"].dtype)  # object\nprint(pd.Index(s).sort_values().dtype)                     # object\n\n# With values that the str dtype cannot hold, sorting fails\nser = pd.Series([\"\\ud83d\", \"\u2600\"], dtype=object)\nprint(ser.value_counts().to_dict())                        # works\nser.sort_values()                                          # UnicodeEncodeError\n```\n\n### Issue Description\n\nThe quoted text in this issue was written with Claude Code (Claude Opus 5.5); I reproduced the example on pandas 3.1.1 and on main.\n\n> `Series.sort_values` on an object-dtype Series of strings returns a `str`-dtype result whenever the sort changes\n> the order, while input that is already sorted keeps `object` dtype. Because the migration guide recommends\n> `dtype=object` for strings that the `str` dtype cannot store, such as lone surrogates, `sort_values()` on such data\n> raises `UnicodeEncodeError` instead of sorting.\n\n### Expected Behavior\n\n> `sort_values` only reorders the values, so the result should keep the input's `object` dtype, a",
+    "labels": [
+      "Bug",
+      "Strings"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-09T08:50:59Z",
+    "closed_at": "2026-11-15T16:14:14Z",
+    "comments": 9,
+    "repo": "pandas-dev/pandas",
+    "html_url": "https://github.com/pandas-dev/pandas/issues/71978",
+    "user_login": "Chaptyziok"
+  },
+  {
+    "number": 71953,
+    "title": "BUG: Series.dt.total_seconds raises ArrowInvalid for duration[ns][pyarrow] longer than ~104 days",
+    "body": "### Pandas version checks\n\n- [x] I have checked that this issue has not already been reported.\n\n- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.\n\n- [x] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.\n\n\n### Reproducible Example\n\n```python\nimport pandas as pd\n\nser = pd.Series([pd.Timedelta(days=200)], dtype=\"duration[ns][pyarrow]\")\nser.dt.total_seconds()\n# pyarrow.lib.ArrowInvalid: Integer value 17280000000000000 not in range: -9007199254740992 to 9007199254740992\n\nser.astype(\"timedelta64[ns]\").dt.total_seconds()  # works: 17280000.0\n```\n\n### Issue Description\n\n`.dt.total_seconds()` on a `duration[ns][pyarrow]` Series raises `ArrowInvalid` when the duration is longer than about 104 days. With a 200-day duration, the error is `Integer value 17280000000000000 not in range`.\n\n* 103 days works and returns `8899200.0`, but 105 days fails.\n* The same 200-day value as `timedelta64[ns]` works and returns `17280000.0`.\n* pandas 2.3.3 returns `17280000.0`, but pandas main (3.2.0.dev0) raises the error, so this looks like a regression. PR #63422 is the likely cause.\n\nTraceback:\n\n```\nTraceback (most recent call last):\n  File \"repro.py\", line 4, in <module>\n    ser.dt.total_seconds()\n  File \".../site-packages/pandas/core/accessor.py\", line 128, in f\n    return self._delegate_method(name, *args, **kwargs)\n  File \".../site-packages/pandas/core/indexes/accessors.py\", line 282, in _delegate_method\n    result = getattr(self._parent.array, f\"_dt_{name}\")(*args, **kwargs)\n  File \".../site-packages/pandas/core/arrays/arrow/array.py\", line 4473, in _dt_total_seconds\n    result = pc.divide(pc.cast(self._pa_array, pa.int64()), unit_per_second[unit])\n  File \".../site-packages/pyarrow/compute.py\", line 255, in wrapper\n    return func.call(args, None, memory_pool)\n  File \"pyarrow/_compute.pyx\",",
+    "labels": [
+      "Bug",
+      "Regression",
+      "Timedelta",
+      "Arrow"
+    ],
+    "state": "open",
+    "created_at": "2026-11-08T09:52:45Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "pandas-dev/pandas",
+    "html_url": "https://github.com/pandas-dev/pandas/issues/71953",
+    "user_login": "Oscar-man-shrestha"
+  },
+  {
+    "number": 71941,
+    "title": "BUG: to_sql writes timedelta64 columns in their own unit instead of nanoseconds (1000x too small with the default \"us\")",
+    "body": "### Pandas version checks\n\n- [x] I have checked that this issue has not already been reported.\n- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.\n- [x] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.\n\n\n### Reproducible Example\n\n```python\nimport sqlite3\nimport pandas as pd\n\ndf = pd.DataFrame({\"duration\": pd.to_timedelta([\"00:00:01.5\", \"02:30:00\"])})\nprint(df.duration.dtype)  # timedelta64[us]\n\ncon = sqlite3.connect(\":memory:\")\ndf.to_sql(\"t\", con, index=False)  # warns: \"... written as integer values (ns frequency) ...\"\nprint(con.execute(\"select duration from t\").fetchall())\n# [(1500000,), (9000000000,)]\n```\n\n### Issue Description\n\nto_sql stores a timedelta64 column as integers. The warning it raises and the IO docs (\"columns with type timedelta64 will be written as integer values as nanoseconds\") both say those integers are nanoseconds, but a numpy-backed column is written in its own unit. In pandas 3 the default unit is \"us\", so the stored values are 1000x too small: 1.5 seconds is stored as 1500000, which reads back as 1.5 ms. The same data as duration[us][pyarrow] is converted to nanoseconds and stored correctly (1500000000), and pandas 2 always wrote nanoseconds.\n\n\n### Expected Behavior\n\nThe stored integers should be nanoseconds whatever the column's unit, as the warning and the IO docs say: [(1500000000,), (9000000000000,)]. That is what pandas 2 wrote, and what the same data stored as duration[us][pyarrow] writes today.\n\n\n### Installed Versions\n\n<details>\n\n\nINSTALLED VERSIONS\n------------------\ncommit                : e832c367f1f9a71876264e83f73ff04184a7fe98\npython                : 3.12.10\npython-bits           : 64\nOS                    : Windows\nOS-release            : 11\nVersion               : 10.0.26200\nmachine               : AMD64\nprocessor             : I",
+    "labels": [
+      "Bug",
+      "IO SQL",
+      "Timedelta",
+      "Needs Discussion"
+    ],
+    "state": "open",
+    "created_at": "2026-11-07T06:59:39Z",
+    "closed_at": null,
+    "comments": 9,
+    "repo": "pandas-dev/pandas",
+    "html_url": "https://github.com/pandas-dev/pandas/issues/71941",
+    "user_login": "maharanay22"
+  },
+  {
+    "number": 71940,
+    "title": "BUG: groupby/resample ohlc raises ValueError for pyarrow numeric dtypes",
+    "body": "### Pandas version checks\n\n- [x] I have checked that this issue has not already been reported.\n\n- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.\n\n- [x] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.\n\n\n### Reproducible Example\n\n```python\nimport pandas as pd\n\nser = pd.Series([1.0, 2.0, 3.0], dtype=\"float64[pyarrow]\")\nser.groupby([\"a\", \"a\", \"b\"]).ohlc()\n# ValueError: Mask must be 1D array\n\nser.astype(\"Float64\").groupby([\"a\", \"a\", \"b\"]).ohlc()  # works\n```\n\n### Issue Description\n\n`ohlc` on a groupby of a pyarrow-backed Series (`float64[pyarrow]`) raises `ValueError: Mask must be 1D array` instead of returning the open/high/low/close result.\n\nThe same data stored as numpy `float64` or pandas `Float64` gives the correct result, so the behavior depends on the underlying storage, which it should not.\n\nThis is not limited to one call or one type. A groupby on a Series, a groupby on a DataFrame, `.agg(\"ohlc\")` and `resample().ohlc()` all fail in the same way, as do all the pyarrow integer and float types (see the table below). Reproduced on pandas 2.3.3 and on main (3.2.0.dev0+555.g831f55cdb3).\n\nThe pyarrow values are converted to `Float64`, processed, and converted back again. `ohlc` returns four values per group, so the intermediate `Float64` result is 2D (groups \u00d7 4), and the conversion back to pyarrow only accepts 1D arrays, which is where the error is raised.\n\nTraceback:\n\n```\nTraceback (most recent call last):\n  File \"repro.py\", line 5, in <module>\n    ser.groupby([\"a\", \"a\", \"b\"]).ohlc()\n  File \".../site-packages/pandas/core/groupby/groupby.py\", line 3502, in ohlc\n    res_values = self._grouper._cython_operation(\n        obj._values, \"ohlc\", axis=0, min_count=-1\n    )\n  File \".../site-packages/pandas/core/groupby/ops.py\", line 1077, in _cython_operation\n    return cy_op",
+    "labels": [
+      "Bug",
+      "Groupby",
+      "Arrow"
+    ],
+    "state": "open",
+    "created_at": "2026-11-07T06:22:27Z",
+    "closed_at": null,
+    "comments": 6,
+    "repo": "pandas-dev/pandas",
+    "html_url": "https://github.com/pandas-dev/pandas/issues/71940",
+    "user_login": "Oscar-man-shrestha"
+  },
+  {
+    "number": 71918,
+    "title": "BUG: np.nan not masked in FloatingArray when Series initialized with dtype=\"Float64\" from list containing strings",
+    "body": "### Pandas version checks\n\n- [x] I have checked that this issue has not already been reported.\n\n- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.\n\n- [x] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.\n\n\n### Reproducible Example\n\n```python\nimport numpy as np\n  import pandas as pd\n \n  # Initializing with strings and np.nan\n  bad = pd.Series([\"1\", 2.0, np.nan], dtype=\"Float64\")\n  good = pd.Series([1.0, 2.0, np.nan], dtype=\"Float64\")\n\n  print(\"bad._values._data:\", bad._values._data)\n  print(\"bad._values._mask:\", bad._values._mask)\n  # main: (array([ 1.,  2., nan]), array([False, False, False]))\n  # should be: (array([ 1.,  2., nan]), array([False, False,  True]))\n\n  print(\"\\nbad.isna():\")\n  print(bad.isna())\n\n  print(\"\\nbad.dropna():\")\n  print(bad.dropna())\n\n  print(\"\\ngood._values._mask:\", good._values._mask)\n  # (array([False, False,  True]))\n```\n\n### Issue Description\n\nWhen constructing a nullable float Series (or pd.array /\n  FloatingArray) with dtype=\"Float64\" from a list containing mixed\n  string and numeric scalars alongside np.nan (e.g. [\"1\", 2.0, np.nan]),\n  np.nan is stored unmasked in FloatingArray._data with _mask remaining\n  False.\n\n  As a consequence:\n\n  1. bad.isna() returns False for the missing entry.\n  2. bad.dropna() does not drop the NaN.\n\n  Root Cause:\n  In pandas/core/arrays/numeric.py (_coerce_to_data_and_mask):\n  \u2022 Passing a list with mixed strings and floats/NaNs to np.\n  asarray(values) creates a NumPy string array (<U...), which\n  stringifies np.nan to 'nan'.\n  \u2022 libmissing.is_numeric_na(values) on this string array does not\n  recognize the string 'nan' as missing data (mask is all False).\n  \u2022 Subsequently, values.astype(dtype) converts 'nan' back to float NaN\n  in _data, but _mask was never marked True for that index.\n\n  (Identified during rev",
+    "labels": [
+      "Bug",
+      "Missing-data",
+      "NA - MaskedArrays"
+    ],
+    "state": "open",
+    "created_at": "2026-11-05T17:03:59Z",
+    "closed_at": null,
+    "comments": 3,
+    "repo": "pandas-dev/pandas",
+    "html_url": "https://github.com/pandas-dev/pandas/issues/71918",
+    "user_login": "GiTaDi-CrEaTe"
+  },
+  {
+    "number": 71916,
+    "title": "BUG: excess precision when printing float32 values",
+    "body": "### Pandas version checks\n\n- [x] I have checked that this issue has not already been reported.\n\n- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.\n\n- [ ] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.\n\n\n### Reproducible Example\n\n```python\nimport pandas as pd\nprint(pd.Series([100.1], dtype=\"float32\"))\n```\n\n### Issue Description\n\nPandas does not make a difference in how it displays float32 and float64 values, resulting in excess precision:\n```python\n>>> import pandas as pd\n>>> s = pd.Series([100.1], dtype=\"float32\"); s\n0    100.099998\ndtype: float32\n>>> print(s.iloc[0])  # Print the raw numpy.float32\n100.1\n>>> s.to_numpy()\narray([100.1], dtype=float32)\n```\n\nPandas prints `100.099998` while Numpy knows that it's a float32 and prints it as `100.1`. I'm well aware that this may be working as intented because of the default 6-digits precision that Pandas uses. This works well for float64 but not so much for float32.\n\nNote that this issue is specifically about *printing* the series (including Jupyter's pretty-printed table display) and is unrelated to conversions like `s.to_list()`. Also note that `round()` doesn't help, as the issue is really with the display of the underlying float32 value and `round()` doesn't change that:\n```python\n>>> import pandas as pd\n>>> pd.Series([100.1], dtype=\"float32\").round(1)\n0    100.099998\ndtype: float32\n```\n\n### Expected Behavior\n\n```python\n>>> import pandas as pd\n>>> s = pd.Series([100.1], dtype=\"float32\"); s\n0    100.1\ndtype: float32\n```\n\n### Installed Versions\n\n<details>\n\nINSTALLED VERSIONS\n------------------\ncommit                : 3dcc6fbbbebc5e85dd3e83fe49b382ca7735cae1\npython                : 3.14.4\npython-bits           : 64\nOS                    : Linux\nOS-release            : 6.6.87.2-microsoft-standard-WSL2\nVersion              ",
+    "labels": [
+      "Bug",
+      "Output-Formatting"
+    ],
+    "state": "open",
+    "created_at": "2026-11-05T10:41:29Z",
+    "closed_at": null,
+    "comments": 7,
+    "repo": "pandas-dev/pandas",
+    "html_url": "https://github.com/pandas-dev/pandas/issues/71916",
+    "user_login": "jdemeyer"
+  },
+  {
+    "number": 71914,
+    "title": "BUG: Timestamp.strftime raises AttributeError instead of TypeError for non-string format",
+    "body": "### Pandas version checks\n\n- [x] I have checked that this issue has not already been reported.\n\n- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.\n\n- [x] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.\n\n\n### Reproducible Example\n\n```python\nimport pandas as pd\n\nts = pd.Timestamp(\"2024-01-01\")\nts.strftime(5)\n# AttributeError: 'int' object has no attribute 'replace'\n```\n\n### Issue Description\n\nPassing a non-string argument (such as `5`, `None`, or `b\"%Y\"`) to `Timestamp.strftime()` raises a confusing `AttributeError` instead of pointing out the invalid argument type. In pandas 3.0.6, the exact same code raised a clear `TypeError`, making this a regression.\n\n### Expected Behavior\n\nIt should raise a `TypeError` as it did previously, consistent with Python's `datetime.strftime`: `TypeError: strftime() argument 1 must be str, not int`.\n\n### Installed Versions\n\nINSTALLED VERSIONS\n------------------\ncommit                : 329016b78b2e9530b58f4eeaf29c472d1b50da3a\npython                : 3.14.5\npython-bits           : 64\nOS                    : Darwin\nOS-release            : 27.2.0\nVersion               : Darwin Kernel Version 27.2.0: Wed Oct 14 23:48:06 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T8142\nmachine               : arm64\nprocessor             : arm\nbyteorder             : little\nLC_ALL                : None\nLANG                  : en_IN.UTF-8\nLOCALE                : en_IN.UTF-8\n\npandas                : 3.2.0.dev0+266.g329016b78b\nnumpy                 : 2.5.4\ndateutil              : 2.9.0.post0\npip                   : 26.2.1\nCython                : 3.3.0\nsphinx                : 9.1.0\nIPython               : 9.17.1\nadbc-driver-postgresql: None\nadbc-driver-sqlite    : None\nbs4                   : 4.15.0\nbottleneck            : 1.6.0\nfastparquet           : 2026.9.0\n",
+    "labels": [
+      "Bug",
+      "Error Reporting"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-05T04:18:17Z",
+    "closed_at": "2026-11-05T22:18:58Z",
+    "comments": 4,
+    "repo": "pandas-dev/pandas",
+    "html_url": "https://github.com/pandas-dev/pandas/issues/71914",
+    "user_login": "ishan-one8"
+  },
+  {
+    "number": 71887,
+    "title": "BUG: Series.str.get_dummies adds \"NaN\" / \"\" column for categorical / Arrow-backed strings",
+    "body": "Ref: #70812\n\n```python\ns = pd.Series([\"a|b\", \"a\", None, \"\"], dtype=object)\nprint(s.str.get_dummies(\"|\"))\n#    a  b\n# 0  1  1\n# 1  1  0\n# 2  0  0\n# 3  0  0\n\nprint(s.astype(\"category\").str.get_dummies(\"|\"))\n#    NaN  a  b\n# 0    0  1  1\n# 1    0  1  0\n# 2    1  0  0\n# 3    0  0  0\n\nprint(pd.Series([\"a|b\", \"a\", None, \"\"], dtype=\"str\").str.get_dummies(\"|\"))\n#       a  b\n# 0  0  1  1\n# 1  0  1  0\n# 2  0  0  0\n# 3  1  0  0\n```\n\nEvery dtype should give the same result as object dtype: NA values and empty strings get a row of zeros, with no \"NaN\" or \"\" column:\n\n```\n   a  b\n0  1  1\n1  1  0\n2  0  0\n3  0  0\n```",
+    "labels": [
+      "Bug",
+      "Missing-data",
+      "Reshaping"
+    ],
+    "state": "open",
+    "created_at": "2026-11-03T23:33:48Z",
+    "closed_at": null,
+    "comments": 6,
+    "repo": "pandas-dev/pandas",
+    "html_url": "https://github.com/pandas-dev/pandas/issues/71887",
+    "user_login": "rhshadrach"
+  },
+  {
+    "number": 71867,
+    "title": "BUG: Mapping categorical dtypes to list fails (TypeError: unhashable type: 'list')",
+    "body": "### Pandas version checks\n\n- [x] I have checked that this issue has not already been reported.\n\n- [x] I have confirmed this bug exists on the [latest version](https://pandas.pydata.org/docs/whatsnew/index.html) of pandas.\n\n- [ ] I have confirmed this bug exists on the [main branch](https://pandas.pydata.org/docs/dev/getting_started/install.html#installing-the-development-version-of-pandas) of pandas.\n\n\n### Reproducible Example\n\n```python\nimport pandas as pd\n\ndef test_cat():\n    df = pd.DataFrame(\n        {\n            \"str_col\": [\"a\", \"b\", \"a\", \"x\"],\n            \"cat_col\": pd.Categorical([\"a\", \"b\", \"a\", \"x\"]),\n        }\n    )\n\n    # Works fine with frozenset\n    # d = {\"a\": frozenset([\"41\"]), \"b\": frozenset([\"x\", \"y\", \"z\"])}\n\n    d = {\"a\": [\"41\"], \"b\": [\"x\", \"y\", \"z\"]}\n\n    df[\"map_from_str\"] = df.str_col.map(d)  # works fine\n    df[\"map_from_cat\"] = df.cat_col.map(d)  # fails\n    \n    return df\n\n\ntest_cat()\n```\n\n### Issue Description\n\nWhen mapping categorical columns to a dict with lists, I get the following error:\n\n```\nTypeError                                 Traceback (most recent call last)\nCell In[41], line 20\n     16 \n     17     return df\n     18 \n     19 \n---> 20 test_cat()\n\nCell In[41], line 15\n     11 \n     12     d = {\"a\": [\"41\"], \"b\": [\"x\", \"y\", \"z\"]}\n     13 \n     14     df[\"map_from_str\"] = df.str_col.map(d)  # works fine\n---> 15     df[\"map_from_cat\"] = df.cat_col.map(d)  # fails\n     16 \n     17     return df\n\nFile ~/.../.venv/lib/python3.15/site-packages/pandas/core/series.py:5187, in Series.map(self, func, na_action, engine, **kwargs)\n   5183             return result.__finalize__(self, method=\"map\")\n   5184 \n   5185         if callable(func):\n   5186             func = functools.partial(func, **kwargs)\n-> 5187         new_values = self._map_values(func, na_action=na_action)\n   5188         return self._constructor(new_values, index=self.index, copy=False).__finalize__(\n   5189             self, method=\"map\"\n   5190         )\n\nFile ~/.../.venv/lib",
+    "labels": [
+      "Bug",
+      "Needs Triage"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-03T17:25:23Z",
+    "closed_at": "2026-11-04T10:48:44Z",
+    "comments": 4,
+    "repo": "pandas-dev/pandas",
+    "html_url": "https://github.com/pandas-dev/pandas/issues/71867",
+    "user_login": "behrenhoff"
+  }
+]

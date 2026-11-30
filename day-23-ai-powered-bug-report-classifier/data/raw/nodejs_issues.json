@@ -1,0 +1,879 @@
+[
+  {
+    "number": 67878,
+    "title": "Option to wait for all promises in `Stream.prototype.forEach` queue to finish before rejecting with a thrown error",
+    "body": "### What is the problem this feature will solve?\n\nPreventing side effects from running after `Stream.prototype.forEach` has returned when `concurrency` is greater than 1 and a promise has rejected (which currently results in `forEach` immediately rejecting, leaving already started promises running).\n\nIn the following example up to 63 existing calls to `processAsset` may be running if one call throws an exception, resulting in observable side effects.\n```ts\nexport async function generateBrotliArtifacts(\n  manifests: Manifest[],\n  appRootDir: AbsolutePath,\n): Promise<void> {\n  async function processAsset(assetPath: RelativePath) {\n    const chunkBuffer = await fs.readFile(AbsolutePath.join(appRootDir, assetPath));\n\n    // Generate plain brotli artifact for non-batched requests\n    const brotliPath = AbsolutePath.join(appRootDir, assetPath + BROTLI_EXT);\n    const compressedBrotliData = await compress(chunkBuffer);\n    await fs.writeFile(brotliPath, compressedBrotliData);\n  }\n\n  await Readable.from(getPrecompressedAssetPaths(manifests))\n    .forEach(processAsset, { concurrency: 64 });\n}\n```\nThis is problematic when used in combination with `import('node:fs/promises').mkdtempDisposable` (disposal occurs while writes can still occur), or with tests where multiple tests cases reuse a common directly (or re-assign with a `before` callback).\n\n### What is the feature you are proposing to solve the problem?\n\nA new option to wait for already started promises to be completed. If additional promise rejections or thrown errors occur, they are bundled up into a single `AggregateError` (so no error is silently discarded).\n\nA potential further optimisation would be triggering the `AbortSignal` given to callees (wrapping one provided to `forEach` with `AbortSignal.any()`) and discarding _expected_ errors (functions properly implementing the [abortable API](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal#implementing_an_abortable_api) contract reject with the provided rea",
+    "labels": [
+      "feature request"
+    ],
+    "state": "open",
+    "created_at": "2026-11-30T01:34:47Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "nodejs/node",
+    "html_url": "https://github.com/nodejs/node/issues/67878",
+    "user_login": "Silic0nS0ldier"
+  },
+  {
+    "number": 67855,
+    "title": "net: listening on a BoundSocket ignores signal",
+    "body": "### Version\n\nv26.13.0\n\n### Platform\n\n```text\nMicrosoft Windows NT 10.0.19045.0 x64\n```\n\n### Subsystem\n\nnet\n\n### What steps will reproduce the bug?\n\n```js\nimport net from 'node:net';\n\nconst ac = new AbortController();\nconst server = net.createServer();\n\nserver.on('close', () => {\n  console.log('Server closed');\n});\n\nserver.listen({\n  handle: new net.BoundSocket(),\n  signal: ac.signal,\n}, () => {\n  ac.abort();\n});\n```\n\n### How often does it reproduce? Is there a required condition?\n\nalways\n\n### What is the expected behavior? Why is that the expected behavior?\n\nit should close the server, print and allow the process to exit cleanly (just like `{ port: 0, signal: ac.signal }`).\n\n### What do you see instead?\n\nnothing gets printed and the process hangs\n\n### Additional information\n\n_No response_",
+    "labels": [
+      "net"
+    ],
+    "state": "open",
+    "created_at": "2026-11-28T20:06:02Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "nodejs/node",
+    "html_url": "https://github.com/nodejs/node/issues/67855",
+    "user_login": "outslept"
+  },
+  {
+    "number": 67850,
+    "title": "fs: write a file and its times in a single thread pool request",
+    "body": "### What is the problem this feature will solve?\n\nWriting a small file with its metadata takes several thread pool round trips, each with its own scheduling and callback cost. `fs.writeFile()` opens, writes and closes with separate requests, and setting the times (`fs.futimes()`) or the mode adds more.\n\nExtracting an archive of many small files makes thousands of these requests: open with `O_EXCL`, write, `futimes`, close, which is 4 round trips per file. They also queue in front of everything else on the thread pool. In my tar extractor, the reads of the archive itself wait 15 to 25 ms behind the file operations that the previous chunk created, which stalls the parser.\n\n### What is the feature you are proposing to solve the problem?\n\nLet `fs.writeFile()` (and `fsPromises.writeFile()`), when given a path, do open, write, optional metadata, and close as a single thread pool request:\n\n```js\nfs.writeFile(path, data, { flag: 'wx', mode: 0o644, mtime, atime }, callback)\n```\n\n`mtime` and `atime` are new options, applied with `futimens()` before closing. A file is then one request instead of three to five.\n\n### What alternatives have you considered?\n\n- Separate `open`/`write`/`futimes`/`close` calls: 4 round trips per file.\n- `fs.writeFile()` followed by `fs.utimes()`: still several round trips, and `utimes()` resolves the path again.\n- Worker threads doing the operations with sync calls: the data has to be moved to the worker, and there is the cost of the threads.\n- Raising `UV_THREADPOOL_SIZE`: in my measurements, more threads make this slower, because the kernel serializes much of the work.\n",
+    "labels": [
+      "feature request"
+    ],
+    "state": "open",
+    "created_at": "2026-11-28T15:27:11Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "nodejs/node",
+    "html_url": "https://github.com/nodejs/node/issues/67850",
+    "user_login": "mcollina"
+  },
+  {
+    "number": 67849,
+    "title": "fs: add copyFileRange() to copy a byte range between file descriptors",
+    "body": "### What is the problem this feature will solve?\n\nThere is no way to copy a byte range from one file to another without going through user space. `fs.copyFile()` only copies whole files.\n\nTools that extract archives (tar, cpio, other uncompressed containers) need to copy file bodies from given offsets of an archive file into new files. Today that means `fs.read()` into a buffer, then `fs.write()` from it: two copies through user space, and two thread pool round trips per chunk. When extracting large files this copying is most of the time. For example, a tar extraction of 4 files of 25 MiB, with reads and writes running in parallel, is bound by it (80 to 100 ms on my machine).\n\n### What is the feature you are proposing to solve the problem?\n\nA range copy between file descriptors, for example:\n\n```js\nfs.copyFileRange(fdIn, inOffset, fdOut, outOffset, length, callback) // resolves to the bytes copied\nfsPromises.copyFileRange(...) // and fs.copyFileRangeSync(...)\n```\n\nOn Linux it would use `copy_file_range(2)`, which also allows reflinks and server-side copies on file systems that support them. Elsewhere it would fall back to a read/write loop. libuv already has `uv_fs_sendfile(out_fd, in_fd, in_offset, length)`, but it writes at the current position of the output descriptor; an explicit output offset would make it usable from several requests at once.\n\n### What alternatives have you considered?\n\n- `fs.read()`/`fs.write()` loops: two user-space copies per byte.\n- `fs.copyFile()`: whole files only.\n- Native addons: a compiled dependency for one syscall.\n",
+    "labels": [
+      "feature request"
+    ],
+    "state": "open",
+    "created_at": "2026-11-28T15:27:08Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "nodejs/node",
+    "html_url": "https://github.com/nodejs/node/issues/67849",
+    "user_login": "mcollina"
+  },
+  {
+    "number": 67848,
+    "title": "fs: document readStream.start and readStream.end",
+    "body": "### What is the problem this feature will solve?\n\nWhen a library is given an `fs.ReadStream`, it can do much better by reading the file directly than by consuming the stream. For example, a tar lister can seek over file bodies instead of reading them. On a 100 MiB archive of 4 files, that is 11 ms instead of 91 ms. Doing this is only correct if the stream has not been read yet, and if it covers the whole file.\n\n`readStream.path`, `readStream.bytesRead` and `readStream.pending` are documented. The range the stream was created with is not. It is available as the undocumented `readStream.start` and `readStream.end` properties (`end` is `Infinity` by default).\n\n### What is the feature you are proposing to solve the problem?\n\nDocument `readStream.start` and `readStream.end` as read-only properties: the byte range given to `fs.createReadStream()` (`start` is `undefined` or a number, and `end` is `Infinity` by default).\n\n### What alternatives have you considered?\n\n- Asking the caller to pass a path instead of a stream: it is not always the caller's choice.\n- Reading the undocumented properties, which works today but has no guarantee.\n",
+    "labels": [
+      "doc"
+    ],
+    "state": "open",
+    "created_at": "2026-11-28T15:27:05Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "nodejs/node",
+    "html_url": "https://github.com/nodejs/node/issues/67848",
+    "user_login": "mcollina"
+  },
+  {
+    "number": 67847,
+    "title": "doc: document the Buffer.prototype.*Slice() methods",
+    "body": "### Affected URL(s)\n\nhttps://nodejs.org/api/buffer.html\n\n### Description of the problem\n\n`Buffer.prototype` has seven encoding-specific methods that are public, supported in practice, and undocumented: `asciiSlice()`, `base64Slice()`, `base64urlSlice()`, `hexSlice()`, `latin1Slice()`, `ucs2Slice()` and `utf8Slice()`. `addBufferPrototypeMethods()` in `lib/internal/buffer.js` attaches them. They are not mentioned in `doc/api/buffer.md` on `main`, `v24.x` or `v26.x`.\n\nThey are used in the ecosystem because they decode a range without the work `buf.toString(encoding, start, end)` does first: clamping `start`/`end` with `MathTrunc()` and looking up the encoding with `getEncodingOps()`. Both end up in the same native functions. For short strings the difference is significant. For example, a tar header parser decodes several strings of 10 to 100 bytes per entry, and `buf.utf8Slice(start, end)` takes 122 ns per 20-byte string against 141 to 165 ns for `buf.toString('utf8', start, end)` (Node.js 24; 136 against 156 ns on 26.13.1).\n\n#46467 raised this. Commenters favoured documenting them over leaving them public and undocumented, but it was closed as stale without a change.\n\nI propose documenting them, for example as one section, `buf.<encoding>Slice([start[, end]])`, that says:\n\n- they decode `buf[start, end)` with the given encoding, like `buf.toString(encoding, start, end)`, without looking up the encoding;\n- `start` defaults to `0` and `end` to `buf.length`, and fractional values are truncated;\n- unlike `toString()`, indexes outside of the buffer are not clamped: they throw `ERR_OUT_OF_RANGE` (`Buffer.from('abc').utf8Slice(0, 100)`), while `start > end` returns `''`;\n- `toString()` remains the recommended general API, and these are for when the encoding is known in advance.\n\nI measured this behaviour on Node.js 24.22.3 and 26.13.1, and it is the same on both.\n\nThe matching `*Write()` methods (`utf8Write()`, `latin1Write()`, \u2026) are attached and undocumented in the same wa",
+    "labels": [
+      "doc"
+    ],
+    "state": "open",
+    "created_at": "2026-11-28T15:27:03Z",
+    "closed_at": null,
+    "comments": 2,
+    "repo": "nodejs/node",
+    "html_url": "https://github.com/nodejs/node/issues/67847",
+    "user_login": "mcollina"
+  },
+  {
+    "number": 67846,
+    "title": "zlib: add a public synchronous incremental API with caller-provided buffers",
+    "body": "### What is the problem this feature will solve?\n\nThere is no public way to decompress (or compress) incrementally and synchronously into buffers the caller provides. The public options are:\n\n- the one-shot sync functions (`zlib.gunzipSync()` and friends), which need the whole input in memory and return the whole output as one buffer;\n- the streams, which run every chunk through the thread pool, allocate a new output buffer for every chunk and add the `Transform` overhead.\n\nFor a parser that consumes the decompressed data right away, such as a tar parser, both are a poor fit. So libraries drive the private handle instead, as I am doing:\n\n```js\nconst stream = zlib.createGunzip()\nconst handle = stream._handle\nconst state = stream._writeState // Uint32Array: [availOutAfter, availInAfter]\nhandle.onerror = (message, errno) => { /* reported synchronously during writeSync() */ }\nhandle.writeSync(stream._defaultFlushFlag, input, inOff, inLen, out, outOff, outLen)\n// ...then stream._finishFlushFlag at the end, and handle.reset() to reuse it.\n```\n\nWith Node.js 24 on Linux, for a tar parser working on a 100 MiB `.tar.gz`, the handle is about 3x faster than `zlib.createGunzip()` with any `chunkSize`: 92 ms against 270 ms. On a 200 KiB package, `gunzipSync()` takes 650 \u00b5s and the handle 370 \u00b5s. Making a new stream for each archive costs 20 to 60 \u00b5s, which matters for small archives, so the handles are also kept and `reset()`. #61286 shows how exposed these internals are.\n\n### What is the feature you are proposing to solve the problem?\n\nA public, incremental, synchronous API for all the algorithms (deflate/gzip, brotli, zstd), along these lines:\n\n```js\nconst inflater = zlib.createGunzipSync(options) // or new zlib.Inflater('gzip', options)\nconst { bytesRead, bytesWritten, finished } = inflater.process(input, output, { flush })\n// throws on errors; process() again with the rest of the input or a new output buffer\ninflater.end(output) // finish flush\ninflater.reset() // to reuse it",
+    "labels": [
+      "feature request"
+    ],
+    "state": "open",
+    "created_at": "2026-11-28T15:27:00Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "nodejs/node",
+    "html_url": "https://github.com/nodejs/node/issues/67846",
+    "user_login": "mcollina"
+  },
+  {
+    "number": 67826,
+    "title": "Some Set*Method helpers do not define the method's function name",
+    "body": "### Version\n\nReproduced on v22.23.5 and v26.13.1 on Linux x64. v20.20.2 retains the exported function names.\n\n### Reproduction\n\n```js\nconst { types } = require('node:util');\n\nfor (const key of ['isProxy', 'isRegExp', 'isDate', 'isAnyArrayBuffer', 'isTypedArray']) {\n  console.log(key, JSON.stringify(types[key].name));\n}\n\nconsole.log(types.isProxy(new Proxy({}, {})), types.isProxy({}));\n```\n\nOn v20.20.2, all five functions report their exported names. On v22.23.5 and v26.13.1, the first four functions report `\"\"`, while `isTypedArray` still reports `\"isTypedArray\"`. The last line prints `true false` in all three runtimes, so the predicate behavior itself remains correct.\n\nThis is observable in runtime diagnostics and code that identifies these built-ins by their names. A private compiler check in [Router PR 811](https://github.com/link-assistant/router/pull/811) currently retains Node 20 for the compiler process while the remaining checks run on Node 26.\n\nThe naming change coincides with the move from `SetMethodNoSideEffect` in [the v20 registration](https://github.com/nodejs/node/blob/v20.20.2/src/node_types.cc) to `SetFastMethodNoSideEffect` in [the v26 registration](https://github.com/nodejs/node/blob/v26.13.1/src/node_types.cc). Would it make sense to preserve the exported classifying name when creating the fast-API binding? A util types test could assert `types.isProxy.name === 'isProxy'` and check that the predicate continues to distinguish proxies from plain objects.\n",
+    "labels": [
+      "lib / src"
+    ],
+    "state": "open",
+    "created_at": "2026-11-27T14:01:09Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "nodejs/node",
+    "html_url": "https://github.com/nodejs/node/issues/67826",
+    "user_login": "konard"
+  },
+  {
+    "number": 67823,
+    "title": "Wrong 3rd parameter in util.isDeepStrictEqual signature",
+    "body": "### Affected URL(s)\n\nhttps://nodejs.org/api/util.html#utilisdeepstrictequalval1-val2-options\n\n### Description of the problem\n\nThe heading states `util.isDeepStrictEqual(val1, val2[, options])`, while the parameter list and implementation take a boolean `skipPrototype`.\n\n",
+    "labels": [
+      "doc"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-27T12:54:15Z",
+    "closed_at": "2026-11-29T13:53:12Z",
+    "comments": 0,
+    "repo": "nodejs/node",
+    "html_url": "https://github.com/nodejs/node/issues/67823",
+    "user_login": "outslept"
+  },
+  {
+    "number": 67806,
+    "title": "REPL error when previewing a getter property on the prototype chain that throws",
+    "body": "### Version\n\nv26.13.1\n\n### Platform\n\n```text\nDarwin _ 23.6.0 Darwin Kernel Version 23.6.0: arm64\n```\n\n### Subsystem\n\n_No response_\n\n### What steps will reproduce the bug?\n\n```\n> node\nWelcome to Node.js v26.13.1.\nType \".help\" for more information.\n> const Dog = new (\n|    class {\n|      speak() {\n|       return 'woof';\n|      }}\n|    )();\nundefined\n```\nThe next line one enters `Dog.constructor.arguments` without a newline and exit occurs as shown:\n```\n> Dog.constructor.argumentsnode:internal/readline/emitKeypressEvents:74\n            throw err;\n            ^\n\nTypeError: 'caller', 'callee', and 'arguments' properties may not be accessed on strict mode functions or the arguments objects for calls to them\n    at get arguments (<anonymous>)\n    at propHasGetterOrIsProxy (node:internal/repl/completion:791:18)\n    at hasGetterOrIsProxy (node:internal/repl/completion:740:14)\n    at node:internal/repl/completion:684:16\n    at node:internal/repl/completion:714:20\n    at finishExecution (node:repl:588:9)\n    at defaultEval (node:repl:682:9)\n    at REPLEvalInContext (node:repl:693:9)\n    at AsyncLocalStorage.run (node:internal/async_local_storage/async_context_frame:66:14)\n    at REPLEval (node:repl:692:19)\n```\n\n### How often does it reproduce? Is there a required condition?\n\nReproducible using steps above.\n\n### What is the expected behavior? Why is that the expected behavior?\n\nThe REPL shows an error or warning, but does not exit `node`.\n\n### What do you see instead?\n\nExit of `node` back to terminal.\n\n### Additional information\n\n_No response_",
+    "labels": [
+      "repl",
+      "v24.x",
+      "v26.x"
+    ],
+    "state": "open",
+    "created_at": "2026-11-27T02:00:48Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "nodejs/node",
+    "html_url": "https://github.com/nodejs/node/issues/67806",
+    "user_login": "jd-foster"
+  },
+  {
+    "number": 67794,
+    "title": "Expose the signature hash algorithm of X509Certificate",
+    "body": "### What is the problem this feature will solve?\n\nThe `X509Certificate` class currently exposes the certificate's signature algorithm through `signatureAlgorithm` and `signatureAlgorithmOid`, but does not directly expose the digest algorithm used by the signature.\n\nFor traditional signature algorithms such as `sha256WithRSAEncryption`, the digest algorithm can be inferred from the signature algorithm OID. However, this is not possible for parameterized signature algorithms such as RSASSA-PSS (`1.2.840.113549.1.1.10`), where the digest algorithm is specified in the ASN.1 signature algorithm parameters.\n\nCurrently, applications need to parse the ASN.1 DER-encoded certificate themselves to obtain this information.\n\n### What is the feature you are proposing to solve the problem?\n\nAdd a read-only property to `crypto.X509Certificate`:\n\n`x509.signatureHashAlgorithm`\n\nThe property would return the name of the hash algorithm used in the certificate's signature, such as `sha256`, `sha384`, or `sha512`, or `undefined` when no separate hash algorithm is associated with the signature.\n\nOpenSSL already provides this information through `X509_get_signature_info()`.\n\nI have a working implementation, including documentation and regression tests covering:\n\n- RSA signatures\n- RSASSA-PSS with explicit hash parameters\n- RSASSA-PSS with implicit SHA-1 default parameters\n- RSASSA-PSS with different signature and MGF1 hash algorithms\n- Ed25519 signatures\n\nThe implementation has also been tested against a larger collection of certificates in an external test suite, where the resulting channel binding hashes match those calculated using OpenSSL.\n\nI have a patch ready to submit as a pull request.\n\n\n### What alternatives have you considered?\n\nImplement a custom ASN.1 parser to extract the required information, which is the approach I currently use.\n\nAnother alternative would be to use a third-party ASN.1 or X.509 parsing library. However, this introduces an additional external dependency that ",
+    "labels": [
+      "feature request"
+    ],
+    "state": "open",
+    "created_at": "2026-11-26T15:28:36Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "nodejs/node",
+    "html_url": "https://github.com/nodejs/node/issues/67794",
+    "user_login": "bobnil"
+  },
+  {
+    "number": 67782,
+    "title": "stdin.pause() does not stop the TTY read before spawnSync(); child loses keystrokes on Windows",
+    "body": "### Version\n\nv24.22.3\n\n### Platform\n\n```text\nMicrosoft Windows 11 Pro 10.0.26300 x64\n(Windows Terminal 1.25.3131.0, PowerShell 7.7.0)\n```\n\n### Subsystem\n\nprocess, tty\n\n### What steps will reproduce the bug?\n\n```js\nconst { spawnSync } = require('child_process');\nprocess.stdin.setRawMode(true);\nprocess.stdin.resume();\nconsole.log('press any key to launch the editor');\nprocess.stdin.once('data', () => {\n  process.stdin.setRawMode(false);\n  process.stdin.pause();\n  spawnSync(process.env.EDITOR || 'vim', ['--clean'], { stdio: 'inherit' });\n  process.exit(0);\n});\n```\n\nRun it in a Windows console, press a key, then type in vim.\n\nA version without vim, where the child prints every chunk it receives\n(type `abcdef`, then `q`):\n\n```js\nconst { spawnSync } = require('child_process');\nconst child = `process.stdin.setRawMode(true);\nprocess.stdin.on('data', (d) => {\n  console.log('child got', JSON.stringify(d.toString()));\n  if (d.includes('q')) process.exit(0);\n});`;\nprocess.stdin.setRawMode(true);\nprocess.stdin.resume();\nprocess.stdin.once('data', () => {\n  process.stdin.setRawMode(false);\n  process.stdin.pause();\n  spawnSync(process.execPath, ['-e', child], { stdio: 'inherit' });\n  process.exit(0);\n});\n```\n\n\n### How often does it reproduce? Is there a required condition?\n\nAlways on Windows with the repro above, when `setRawMode(false)` and\n`pause()` are called (in either order) and then the event loop is blocked\n(`spawnSync()` with inherited stdin) in the same tick. A variant without\n`setRawMode()` reproduces intermittently (see below).\n\nIt does not reproduce if the blocking call is deferred by at least one tick\n(`process.nextTick`, `queueMicrotask`, `setImmediate`, `setTimeout`), if\nasync `spawn()` is used, or if the native read is stopped manually\n(`process.stdin._handle.readStop()`) before `spawnSync()`.\n\n\n### What is the expected behavior? Why is that the expected behavior?\n\nAfter `process.stdin.pause()` returns, the parent should no longer read from\nthe terminal, so the chi",
+    "labels": [
+      "windows",
+      "process"
+    ],
+    "state": "open",
+    "created_at": "2026-11-26T04:13:25Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "nodejs/node",
+    "html_url": "https://github.com/nodejs/node/issues/67782",
+    "user_login": "tanaeakihiko"
+  },
+  {
+    "number": 67773,
+    "title": "zlib: native zstd decompression sporadically reports ZSTD_error_checksum_wrong on valid frames and aborts with a `!closed_` assertion",
+    "body": "### Version\n\n## Version  - `v24.21.0` (also reproduced on `v24.22.3` and `v26.13.1`) - Windows 11 x64 (official node.exe binaries)\n\n### Platform\n\n```text\n\n```\n\n### Subsystem\n\n_No response_\n\n### What steps will reproduce the bug?\n\n## Expected behavior\n\nDecompressing structurally valid, intact Zstandard frames always succeeds, and concurrent compression + decompression in one process never aborts the process.\n\n## Actual behavior\n\nTwo manifestations, both non-deterministic, with **intact frame bytes**:\n\n1. `zlib.zstdDecompressSync(frame)` on a valid frame sporadically throws\n   `Error: Restored data doesn't match checksum` (`code: 'ZSTD_error_checksum_wrong'`).\n   The same frame decodes successfully on most attempts and after a retry.\n2. With concurrent `zlib.zstdCompress` (async, libuv threadpool) and\n   `zlib.zstdDecompressSync`/stream `writeSync` (main thread) in the same process,\n   the process aborts:\n\n```\nAssertion failed: !closed_ && \"already finalized\"\n  node::CompressionStream<node::ZstdDecompressContext>::Write(\n    uint32_t, const char *, uint32_t, char *, uint32_t)\n  [CompressionContext = node::ZstdDecompressContext, async = false] at src\\node_zlib.cc:553\n```\n\n\n\n\n### How often does it reproduce? Is there a required condition?\n\n[repro_zstd_bug.js](https://github.com/user-attachments/files/35405693/repro_zstd_bug.js)\n\n### What is the expected behavior? Why is that the expected behavior?\n\n## Reproduction\n\nSelf-contained (no external data); compress 1500 low-compressibility records into\nconcatenated checksummed frames, then:\n\n```js\nconst zlib = require('zlib');\nconst { promisify } = require('util');\nconst zstdCompressAsync = promisify(zlib.zstdCompress);\nconst CK = { params: { [zlib.constants.ZSTD_c_checksumFlag]: 1 } };\n\nlet seed = 123456789;\nconst rnd = () => (seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;\nconst A = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';\nconst text = n => { let s = ''; for (let i = 0; i < n; i++) s +",
+    "labels": [
+      "windows"
+    ],
+    "state": "open",
+    "created_at": "2026-11-25T10:07:17Z",
+    "closed_at": null,
+    "comments": 4,
+    "repo": "nodejs/node",
+    "html_url": "https://github.com/nodejs/node/issues/67773",
+    "user_login": "Kern-Neumann-Homogenizer"
+  },
+  {
+    "number": 67770,
+    "title": "vm: timeout is lost when it fires while a promise rejection is being reported",
+    "body": "### Version\n\nv26.12.1, v24.22.3, v22.23.3\n\n### Platform\n\n```text\nMicrosoft Windows NT 10.0.19045.0 x64 (v26.12.1)\nLinux x64, official Docker images, 2 CPUs (v24.22.3, v22.23.3)\n```\n\n### Subsystem\n\nvm\n\n### What steps will reproduce the bug?\n\n```js\nconst vm = require('node:vm');\n\nprocess.on('unhandledRejection', () => {});\n\nconst bodies = {\n  'Promise.resolve(1)': 'Promise.resolve(1);',\n  'Promise.reject(1)': 'Promise.reject(1);',\n  'async function that throws': '(async () => { throw 1; })();',\n};\n\n(async () => {\n  console.log(process.version, process.platform, process.arch);\n  for (const [name, body] of Object.entries(bodies)) {\n    let lost = 0;\n    let slowest = 0;\n    for (let i = 0; i < 25; i++) {\n      const context = vm.createContext({ finished: false });\n      // The loop ends by itself after 500 ms, so a lost stop does not hang this process.\n      const code = `const end = Date.now() + 500; while (Date.now() < end) { ${body} } finished = true;`;\n      const start = Date.now();\n      try {\n        vm.runInContext(code, context, { timeout: 50 });\n      } catch (err) {\n        if (err.code !== 'ERR_SCRIPT_EXECUTION_TIMEOUT') throw err;\n      }\n      slowest = Math.max(slowest, Date.now() - start);\n      if (context.finished) lost++;\n      await new Promise((resolve) => setTimeout(resolve, 10));\n    }\n    console.log(`${name}: ran past its timeout to its end in ${lost} of 25 runs, slowest ${slowest} ms`);\n  }\n})();\n```\n\n### How often does it reproduce? Is there a required condition?\n\nThe script has to be rejecting a promise that has no handler at the moment the timeout fires. In these loops that happened in 9 to 24 of 25 runs. The `Promise.resolve(1)` loop always stopped in time.\n\n### What is the expected behavior? Why is that the expected behavior?\n\nThe script stops after about 50 ms and `vm.runInContext()` throws `ERR_SCRIPT_EXECUTION_TIMEOUT`, as it does for the `Promise.resolve(1)` loop. The documentation says `timeout` is the number of milliseconds to execut",
+    "labels": [
+      "vm",
+      "v8 engine"
+    ],
+    "state": "open",
+    "created_at": "2026-11-25T05:48:21Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "nodejs/node",
+    "html_url": "https://github.com/nodejs/node/issues/67770",
+    "user_login": "MichaelLeeHobbs"
+  },
+  {
+    "number": 67766,
+    "title": "MessagePort: segfault in receiveMessageOnPort() on a transferred port and in structuredClone() of a closed port",
+    "body": "### Version\n\nv26.13.1 (v24.22.3 and v22.23.5 crash the same way)\n\n### Platform\n\nLinux x64 and arm64 (official `node:26.13.1-bookworm-slim` image) and macOS arm64 (official v26.13.1 binary); v24.22.3 and v22.23.5 checked on Linux x64\n\n### Subsystem\n\nworker_threads / messaging\n\n### What steps will reproduce the bug?\n\nTwo separate scripts. Each one crashes the process with SIGSEGV.\n\n```js\n// 1. receiveMessageOnPort() on a port that was just transferred\nconst { MessageChannel, receiveMessageOnPort } = require('node:worker_threads');\nconst { port1 } = new MessageChannel();\nconst other = new MessageChannel();\nother.port1.postMessage(null, [port1]);\nreceiveMessageOnPort(port1); // Segmentation fault\n```\n\n```js\n// 2. structuredClone() (without transfer) of a port whose close has completed\nconst { MessageChannel } = require('node:worker_threads');\nconst { port1 } = new MessageChannel();\nport1.close(() => {\n  setImmediate(() => structuredClone(port1)); // Segmentation fault\n});\n```\n\n### How often does it reproduce? Is there a required condition?\n\nAlways.\n\n### What is the expected behavior? Why is that the expected behavior?\n\n1. `receiveMessageOnPort(port1)` returns `undefined`, the same as for a port whose close has completed (`MessagePort::ReceiveMessage` already returns `no_message_symbol` when `Unwrap()` gives `nullptr`).\n2. `structuredClone(port1)` throws a `DataCloneError`. The transfer-list path already handles this case: `structuredClone(port1, { transfer: [port1] })` throws \"MessagePort in transfer list is already detached\". Posting a port right after `close()`, as in #56362, also throws a `DataCloneError` (\"Cannot clone object of unsupported type.\") on v26.13.1.\n\n### What do you see instead?\n\n`Segmentation fault` (exit code 139).\n\n### Additional information\n\n1. `MessagePort::TransferForMessaging()` calls `Close()` and then `Detach()`, which leaves `data_` null while the handle is still closing, so `Unwrap()` still returns the port. `MessagePort::ReceiveMessage(const ",
+    "labels": [
+      "worker"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-25T02:40:07Z",
+    "closed_at": "2026-11-29T00:04:51Z",
+    "comments": 1,
+    "repo": "nodejs/node",
+    "html_url": "https://github.com/nodejs/node/issues/67766",
+    "user_login": "ketd"
+  },
+  {
+    "number": 67756,
+    "title": "windows installer: `install_tools.bat` fails to install `visualstudio2026buildtools` when MSI is launched via `runas`",
+    "body": "### Version\n\nv26.13.1\n\n### Platform\n\n```text\nMicrosoft Windows NT 10.0.26200.0 x64\n```\n\n### Subsystem\n\nwindows / installer\n\n### What steps will reproduce the bug?\n\n1. From a standard (non-elevated) user session on Windows, open a Command Prompt as an administrator account using `runas`:\n   ```cmd\n   runas /noprofile /user:administrator cmd\n   ```\n2. In the newly opened Command Prompt window, launch the Node.js Windows MSI installer:\n   ```cmd\n   msiexec /i node-v26.13.1-x64.msi\n   ```\n3. Proceed through the installer wizard, accept the UAC prompt for the MSI installation, and check **\"Automatically install the necessary tools\"** (Tools for Native Modules).\n4. Allow the post-install script (`install_tools.bat`) to run Chocolatey to install Python and the Visual Studio Build Tools (`visualstudio2026-workload-vctools` / `visualstudio2026buildtools`).\n\n### How often does it reproduce? Is there a required condition?\n\nReproduces consistently (100% of the time) when the MSI is started from a `runas /noprofile /user:administrator cmd` session rather than a UAC-elevated shell.\n\n### What is the expected behavior? Why is that the expected behavior?\n\n`install_tools.bat` should successfully elevate the PowerShell process used to invoke Chocolatey so that `visualstudio2026-workload-vctools` (and its dependency `visualstudio2026buildtools`) has write access to `%ProgramFiles%`. If elevation cannot be obtained in a `runas` / filtered-token context, the script should detect the missing administrative privileges and fail early with a clear message instead of letting Chocolatey fail partway through the installation.\n\n### What do you see instead?\n\nThe Node.js MSI itself succeeds after prompting for UAC elevation, and `install_tools.bat` runs, but the Chocolatey installation of `visualstudio2026buildtools` fails with an access error when trying to access `%ProgramFiles%`.\n\n```\nC:\\Windows\\System32>choco install visualstudio2026buildtools --force\nChocolatey v2.7.5\nChocolatey detected you ",
+    "labels": [
+      "wontfix",
+      "windows",
+      "install"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-24T17:08:30Z",
+    "closed_at": "2026-11-25T05:29:38Z",
+    "comments": 1,
+    "repo": "nodejs/node",
+    "html_url": "https://github.com/nodejs/node/issues/67756",
+    "user_login": "eduardomozart"
+  },
+  {
+    "number": 67746,
+    "title": "util: styleText restores overridden color after nested style when format is an array",
+    "body": "### Version\n\nv26.13.0\n\n### Platform\n\n```text\nMicrosoft Windows NT 10.0.19045.0 x64\n```\n\n### Subsystem\n\nutil\n\n### What steps will reproduce the bug?\n\n```bash\nnode -p \"util.styleText(['red', 'green'], 'a' + util.styleText('blue', 'b') + 'a')\"\n```\n\n### How often does it reproduce? Is there a required condition?\n\nalways\n\n### What is the expected behavior? Why is that the expected behavior?\n\nBoth `'a'` characters (before and after the nested blue `'b'`) should be colored **green** (`\\u001b[32m`).\n\nThis works correctly in chalk:\n\n```js\nimport chalk from 'chalk';\n\nconsole.log(chalk.red.green('a' + chalk.blue('b') + 'a'));\n```\n\n### What do you see instead?\n\nThe first `a` is green (\\u001b[32m), `b` is blue (\\u001b[34m), and the second `a` is red (\\u001b[31m):\n\n\n### Additional information\n\nMay be related https://github.com/nodejs/node/pull/59098",
+    "labels": [
+      "util"
+    ],
+    "state": "open",
+    "created_at": "2026-11-24T12:24:10Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "nodejs/node",
+    "html_url": "https://github.com/nodejs/node/issues/67746",
+    "user_login": "outslept"
+  },
+  {
+    "number": 67745,
+    "title": "util: callbackify throws when function length or name property is deleted",
+    "body": "### Version\n\nv26.13.0\n\n### Platform\n\n```text\nMicrosoft Windows NT 10.0.19045.0 x64\n```\n\n### Subsystem\n\nutil\n\n### What steps will reproduce the bug?\n\n```js\nnode -e \"async function fn() {} delete fn.length; util.callbackify(fn)\"\n// deleting fn.name throws as well\n```\n\n### How often does it reproduce? Is there a required condition?\n\nalways\n\n### What is the expected behavior? Why is that the expected behavior?\n\n`util.callbackify(fn)` should return the callbackified function without throwing (`util.promisify` does the same already)\n\n\n### What do you see instead?\n\n```\nnode:util:422\n  if (typeof descriptors.length.value === 'number') {\n                                ^\n\nTypeError: Cannot read properties of undefined (reading 'value')\n    at Object.callbackify (node:util:422:33)\n    at [eval]:1:47\n    at runScriptInThisContext (node:internal/vm:219:10)\n    at node:internal/process/execution:485:12\n    at [eval]-wrapper:6:24\n    at runScriptInContext (node:internal/process/execution:483:60)\n    at evalFunction (node:internal/process/execution:317:30)\n    at evalTypeScript (node:internal/process/execution:329:3)\n    at node:internal/main/eval_string:71:3\n```\n\n### Additional information\n\n_No response_",
+    "labels": [
+      "util"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-24T11:49:35Z",
+    "closed_at": "2026-11-30T11:56:19Z",
+    "comments": 1,
+    "repo": "nodejs/node",
+    "html_url": "https://github.com/nodejs/node/issues/67745",
+    "user_login": "outslept"
+  },
+  {
+    "number": 67739,
+    "title": "New issue",
+    "body": "### Affected URL(s)\n\n_No response_\n\n### Description of the problem\n\nAdd sub issue ",
+    "labels": [
+      "doc"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-24T01:12:28Z",
+    "closed_at": "2026-11-24T03:47:53Z",
+    "comments": 0,
+    "repo": "nodejs/node",
+    "html_url": "https://github.com/nodejs/node/issues/67739",
+    "user_login": "maxmudyasin"
+  },
+  {
+    "number": 67737,
+    "title": "npx create-next-app@latest kora-live cd kora-live npm run dev",
+    "body": "### Affected URL(s)\n\nTypeScript: Yes ESLint: Yes Tailwind CSS: Yes src directory: Yes App Router: Yes Import alias: Yes\n\n### Description of the problem\n\nTypeScript: Yes\nESLint: Yes\nTailwind CSS: Yes\nsrc directory: Yes\nApp Router: Yes\nImport alias: Yes\n",
+    "labels": [
+      "invalid"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-23T22:15:33Z",
+    "closed_at": "2026-11-23T22:45:17Z",
+    "comments": 0,
+    "repo": "nodejs/node",
+    "html_url": "https://github.com/nodejs/node/issues/67737",
+    "user_login": "farsmdsnsn1244-glitch"
+  },
+  {
+    "number": 67735,
+    "title": "test-shared fails on x86_64-darwin",
+    "body": "`x86_64-darwin: with shared libraries` is failing in `main`\n\nFor example https://github.com/nodejs/node/actions/runs/45225727176/job/137872471445\n\n\n```console\n         error: Nixpkgs 26.11 has dropped support for x86_64-darwin.\n\n         The 26.05 stable branch still supports x86_64-darwin, and will\n         receive security fixes until the end of 2026. If you use channels,\n         you can switch to 26.05 as follows:\n\n             $ sudo nix-channel --add https://nixos.org/channels/nixpkgs-26.05-darwin nixpkgs\n             $ sudo nix-channel --update\n\n         If this doesn\u2019t work, you may need to run:\n\n             # Lack of sudo is deliberate:\n             $ nix-channel --remove nixpkgs\n\n         If you use flakes, switch your flake input:\n\n             inputs.nixpkgs = {\n               url = \"github:NixOS/nixpkgs/nixpkgs-26.05-darwin\";\n             };\n\n         See the release notes for more information and alternatives:\n\n           https://nixos.org/manual/nixpkgs/unstable/release-notes#x86_64-darwin-26.11\n```\n",
+    "labels": [
+      "meta",
+      "macos"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-23T20:40:27Z",
+    "closed_at": "2026-11-24T00:12:23Z",
+    "comments": 0,
+    "repo": "nodejs/node",
+    "html_url": "https://github.com/nodejs/node/issues/67735",
+    "user_login": "MikeMcC399"
+  },
+  {
+    "number": 67711,
+    "title": "fs.globSync: time grows quadratically with the number of brace expansions",
+    "body": "### Version\n\nv26.13.1\n\n### Platform\n\n```text\nWindows 11 x64 (10.0.26300)\n```\n\n### Subsystem\n\nfs (`fs.glob`, `fs.globSync`)\n\n### What steps will reproduce the bug?\n\nSave as `repro.mjs` and run `node repro.mjs 15 2`, then `node repro.mjs 7 4`. It globs a pattern of N brace groups with K alternatives each, such as `{a,b}{a,b}{a,b}.html`, in an empty temporary folder. It has no dependencies.\n\n```js\n// Time fs.globSync on a pattern of N brace groups of K alternatives each, in an empty folder.\nimport fs from \"node:fs\";\nimport os from \"node:os\";\nimport path from \"node:path\";\nconst dir = fs.mkdtempSync(path.join(os.tmpdir(), \"brace-\"));\nconst max = Number(process.argv[2] ?? 14);\nconst alts = Number(process.argv[3] ?? 2);\nfor (let n = 1; n <= max; n += 1) {\n  const group = `{${Array.from({ length: alts }, (_, i) => String.fromCharCode(97 + i)).join(\",\")}}`;\n  const pattern = group.repeat(n) + \".html\";\n  const start = performance.now();\n  fs.globSync(pattern, { cwd: dir });\n  console.log(`node ${process.version} groups=${n} alternatives=${alts} expansions=${alts ** n} ${(performance.now() - start).toFixed(1)} ms`);\n}\nfs.rmSync(dir, { recursive: true });\n```\n\n### How often does it reproduce? Is there a required condition?\n\nEvery run. The only condition is a pattern whose braces expand to thousands of patterns. The folder can be empty.\n\n### What is the expected behavior? Why is that the expected behavior?\n\nTime roughly proportional to the number of expanded patterns. With no files to match, each pattern should cost about the same however many there are.\n\n### What do you see instead?\n\nThe cost of each pattern grows with the number of patterns, so the total grows roughly quadratically:\n\n```text\ngroups=10 alternatives=2 expansions=1024     56.2 ms   (~55 \u00b5s per pattern)\ngroups=11 alternatives=2 expansions=2048    115.6 ms\ngroups=12 alternatives=2 expansions=4096    272.9 ms\ngroups=13 alternatives=2 expansions=8192    729.7 ms\ngroups=14 alternatives=2 expansions=16384  4660.6 ms\ngr",
+    "labels": [
+      "dependencies",
+      "v24.x",
+      "v26.x"
+    ],
+    "state": "open",
+    "created_at": "2026-11-22T21:21:50Z",
+    "closed_at": null,
+    "comments": 2,
+    "repo": "nodejs/node",
+    "html_url": "https://github.com/nodejs/node/issues/67711",
+    "user_login": "gustavohrm"
+  },
+  {
+    "number": 67702,
+    "title": "[REPL] Builtin objects cannot be accessed after `delete globalThis`",
+    "body": "### Version\n\nv27.0.0-alpha.0.1.1\n\n### Platform\n\n```text\nMicrosoft Windows NT 10.0.26300.0 x64\n```\n\n### Subsystem\n\n_No response_\n\n### What steps will reproduce the bug?\n\nIn node repl:\n```\n> delete globalThis\ntrue\n> Math\nUncaught Error [ERR_INSPECTOR_NOT_AVAILABLE]: Inspector is not available\n    at ReplInspectorChannel.toLiveValue (node:internal/repl/inspector:202:15)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {\n  code: 'ERR_INSPECTOR_NOT_AVAILABLE'\n}\n> JSON\nUncaught Error [ERR_INSPECTOR_NOT_AVAILABLE]: Inspector is not available\n    at ReplInspectorChannel.toLiveValue (node:internal/repl/inspector:202:15)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {\n  code: 'ERR_INSPECTOR_NOT_AVAILABLE'\n}\n```\n\nWhat's more, when an undefined identifier is entered, the input behavior never stops.\n```\n> delete globalThis\ntrue\n> a\n| b\n| c\n| ;\n| !@#$%^&[]\n|\n```\n\n### How often does it reproduce? Is there a required condition?\n\nalways\n",
+    "labels": [
+      "repl"
+    ],
+    "state": "open",
+    "created_at": "2026-11-22T17:13:32Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "nodejs/node",
+    "html_url": "https://github.com/nodejs/node/issues/67702",
+    "user_login": "Withered-Flower-0422"
+  },
+  {
+    "number": 67700,
+    "title": "`styleText` fast path bypasses `options` and `options.validateStream` validation",
+    "body": "### Version\n\nv26.13.0\n\n### Platform\n\n```text\nMicrosoft Windows NT 10.0.19045.0 x64\n```\n\n### Subsystem\n\nutil\n\n### What steps will reproduce the bug?\n\n```bash\nnode -e \"const { styleText } = require('node:util'); const opts = { validateStream: 0 }; console.log(styleText('red', 'text', opts)); styleText(['red'], 'text', opts);\"\n```\n\n### How often does it reproduce? Is there a required condition?\n\nalways\n\n### What is the expected behavior? Why is that the expected behavior?\n\nboth `styleText('red', 'text', opts)` and `styleText(['red'], 'text', opts)` should throw a TypeError.\n\naccording to the documentation, options must be an `<Object>` and `options.validateStream` must be a `<boolean>`. the first call should not bypass validation (https://nodejs.org/api/util.html#utilstyletextformat-text-options)\n\n### What do you see instead?\n\nthe first call bypasses validation and prints the styled 'text', while the second call throws `ERR_INVALID_ARG_TYPE`\n\n\n\n### Additional information\n\n_No response_",
+    "labels": [
+      "util"
+    ],
+    "state": "open",
+    "created_at": "2026-11-22T15:19:44Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "nodejs/node",
+    "html_url": "https://github.com/nodejs/node/issues/67700",
+    "user_login": "outslept"
+  },
+  {
+    "number": 67682,
+    "title": "worker.terminate() sometimes doesn't stop a worker that's just started a busy task when --enable-source-maps is on",
+    "body": "### Version\n\nv24.22.3 (also v24.11.0, v24.14.0, v24.18.1, v24.19.0, v24.21.0 and v26.13.1)\n\n### Platform\n\n```text\nDarwin 27.2.0 arm64 (macOS 27.2.1)\n```\n\n### Subsystem\n\nworker_threads\n\n### What steps will reproduce the bug?\n\n```js\n// repro.js\nconst { Worker } = require('node:worker_threads');\n\nconst workerCode = `\n  const { parentPort } = require('node:worker_threads');\n  parentPort.on('message', async (code) => { await null; eval(code); });\n  parentPort.postMessage('ready');\n`;\n\n(async () => {\n  for (let i = 1; i <= 200; i++) {\n    const worker = new Worker(workerCode, { eval: true });\n    await new Promise((resolve) => worker.once('message', resolve));\n    const exited = new Promise((resolve) => worker.once('exit', () => resolve(true)));\n\n    worker.postMessage('while(true);');\n    worker.terminate();\n\n    const ok = await Promise.race([exited, new Promise((resolve) => setTimeout(() => resolve(false), 1000))]);\n    if (!ok) {\n      console.log(`worker ${worker.threadId} still running after terminate() (iteration ${i})`);\n      process.exit(1);\n    }\n  }\n  console.log('every worker exited');\n})();\n```\n\n`node --enable-source-maps repro.js`\n\n### How often does it reproduce? Is there a required condition?\n\nOften on the first or second iteration, sometimes not for a few dozen - it's a race. It needs `--enable-source-maps`: without the flag I haven't seen it happen at all on any version. I couldn't reproduce it on v20.15.1 or v22.11.0, with or without the flag.\n\nIt also seems to need `terminate()` to land right as the worker starts the task. If I wait 50 ms or 500 ms after `postMessage()` before calling `terminate()`, every worker exits. An idle task (eg. a long `setTimeout`) instead of a busy loop exits fine too.\n\n### What is the expected behavior? Why is that the expected behavior?\n\n`terminate()` stops the worker and it emits `'exit'`, same as without `--enable-source-maps`.\n\n### What do you see instead?\n\nThe worker never exits and keeps a CPU core busy until the proc",
+    "labels": [
+      "v8 engine",
+      "worker",
+      "source maps"
+    ],
+    "state": "open",
+    "created_at": "2026-11-21T16:46:43Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "nodejs/node",
+    "html_url": "https://github.com/nodejs/node/issues/67682",
+    "user_login": "davecardwell"
+  },
+  {
+    "number": 67680,
+    "title": "Log file name in node test reported",
+    "body": "### What is the problem this feature will solve?\n\nSay you have two test files, `test/a.js` and `test/b.js`. Both files have the following content:\n\n```js\nimport { describe, test } from 'node:test'\n\ndescribe('describe block A', () => {\n  test('test case A', () => {})\n\n  test('test case B', () => {})\n})\n\ndescribe('describe block B', () => {\n  test('test case A', () => {})\n\n  test('test case B', () => {})\n})\n```\n\nThere\u2019s also an empty file named `testc.js`.\n\nIf you run `node --test`, this emits:\n\n```console\n$ node --test\n\u25b6 describe block A\n  \u2714 test case A (0.408184ms)\n  \u2714 test case B (3.565091ms)\n\u2714 describe block A (4.674605ms)\n\u25b6 describe block B\n  \u2714 test case A (0.087119ms)\n  \u2714 test case B (0.06021ms)\n\u2714 describe block B (0.275746ms)\n\u25b6 describe block A\n  \u2714 test case A (0.410494ms)\n  \u2714 test case B (3.642989ms)\n\u2714 describe block A (4.863342ms)\n\u25b6 describe block B\n  \u2714 test case A (0.193488ms)\n  \u2714 test case B (0.120418ms)\n\u2714 describe block B (0.575732ms)\n\u2714 test/c.js (21.739458ms)\n\u2139 tests 9\n\u2139 suites 4\n\u2139 pass 9\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 52.575358\n```\n\nThe problem here is that `test/a.js` and `test/b.js` log the exact same output. It\u2019s not obvious which describe blocks or test cases ran in which file. The status of `test/c.js` is logged, because it contains no tests.\n\nThis example is contrived of course, but it\u2019s not unthinkable that two or more files have the same top-level describe block or test names.\n\n### What is the feature you are proposing to solve the problem?\n\nLog a test file name the same way as a describe block:\n\n```\n\u25b6 test/a.js\n  \u25b6 describe block A\n    \u2714 test case A (0.408184ms)\n    \u2714 test case B (3.565091ms)\n  \u2714 describe block A (4.674605ms)\n  \u25b6 describe block B\n    \u2714 test case A (0.087119ms)\n    \u2714 test case B (0.06021ms)\n  \u2714 describe block B (0.275746ms)\n\u2714 test/a.js (\u2026ms)\n\u25b6 test/b.js\n  \u25b6 describe block A\n    \u2714 test case A (0.410494ms)\n    \u2714 test case B (3.642989ms)\n  \u2714 describe block A (4.863342ms)\n  \u25b6 describe block B\n    \u2714 test cas",
+    "labels": [
+      "feature request"
+    ],
+    "state": "open",
+    "created_at": "2026-11-21T15:14:58Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "nodejs/node",
+    "html_url": "https://github.com/nodejs/node/issues/67680",
+    "user_login": "remcohaszing"
+  },
+  {
+    "number": 67679,
+    "title": "Utf8Stream writes duplicate bytes when a short write splits a multi-byte character",
+    "body": "### Version\n\nv28.0.0-pre (main), v26.13.1, v24.22.3\n\n### Platform\n\n```text\nDarwin 24.6.0 arm64\n```\n\n### Subsystem\n\nfs\n\n### What steps will reproduce the bug?\n\nWhen `fs.write()` commits only partial of a string and the cut lands inside a multi byte UTF-8 character, `fs.Utf8Stream` leaves the already written lead bytes on the **_fd_** and then **_writes the whole character again_**.\n\nSee repro below forces one short write through the `fs` option. The short write itself is real: 4 of the 9 bytes of `'abc\u4e2ddef'` reach the fd, which cuts `\u4e2d` (`e4 b8 ad`) after its first byte.\n\n``` js\n'use strict';\nconst fs = require('node:fs');\nconst os = require('node:os');\nconst path = require('node:path');\n\nconst file = path.join(os.tmpdir(), `utf8stream-${process.pid}.txt`);\nconst fd = fs.openSync(file, 'w');\n\nlet shortWriteDone = false;\nconst stream = new fs.Utf8Stream({\n  fd,\n  fs: {\n    // Simulate a short write: the first call commits only 4 of 9 bytes,\n    // which cuts '\u4e2d' (e4 b8 ad) after its first byte.\n    write(fd, data, ...rest) {\n      if (shortWriteDone) return fs.write(fd, data, ...rest);\n      shortWriteDone = true;\n      fs.write(fd, Buffer.from(data).subarray(0, 4), rest.at(-1));\n    },\n  },\n});\n\nstream.on('ready', () => {\n  stream.write('abc\u4e2ddef');\n  stream.end();\n});\n\nstream.on('close', () => {\n  const actual = fs.readFileSync(file);\n  fs.unlinkSync(file);\n  console.log('expected:', Buffer.from('abc\u4e2ddef').toString('hex'));\n  console.log('actual:  ', actual.toString('hex'), JSON.stringify(actual.toString()));\n});\n```\n\n### How often does it reproduce? Is there a required condition?\n\nAlways\n\n### What is the expected behavior? Why is that the expected behavior?\n\n``` text\nexpected: 616263e4b8ad646566\n```\n\n### What do you see instead?\n\n``` text\nactual:   616263e4e4b8ad646566 \"abc\ufffd\u4e2ddef\"\n```\n\n### Additional information\n\n_No response_",
+    "labels": [
+      "fs"
+    ],
+    "state": "open",
+    "created_at": "2026-11-21T13:58:46Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "nodejs/node",
+    "html_url": "https://github.com/nodejs/node/issues/67679",
+    "user_login": "jakecastelli"
+  },
+  {
+    "number": 67655,
+    "title": "riscv64: every script segfaults in Runtime_InstallBaselineCode since v24.22.0 (backport of V8 0b94a9fd23ba dropped the runtime argument)",
+    "body": "### Version\n\nv24.22.1, built from source. v24.22.3 and the head of `v24.x` carry the same line. v24.21.0 and `main` are not affected.\n\n### Platform\n\n```text\nLinux 6.18 riscv64 (SpacemiT K3), Ubuntu 26.04, gcc 15.2, `./configure --openssl-no-asm`\n```\n\n### Subsystem\n\ndeps (V8, riscv64 port)\n\n### What steps will reproduce the bug?\n\nBuild v24.22.1 natively on riscv64 and run any script:\n\n```\n$ out/Release/node --version\nv24.22.1\n$ out/Release/node -p 1+1\nSegmentation fault (core dumped)\n```\n\n`--no-sparkplug` and `--jitless` both avoid it.\n\n### How often does it reproduce? Is there a required condition?\n\nAlways, on the first function that takes the baseline path.\n\n### What is the expected behavior? Why is that the expected behavior?\n\n`2`\n\n### What do you see instead?\n\n```\nThread 1 \"MainThread\" received signal SIGSEGV, Segmentation fault.\n#0  v8::internal::Runtime_InstallBaselineCode(int, unsigned long*, v8::internal::Isolate*) ()\n#1  Builtins_CEntry_Return1_ArgvOnStack_NoBuiltinExit ()\n```\n\n### Additional information\n\n#65753 (backport of V8 0b94a9fd23ba, in v24.22.0) rewrote `MacroAssembler::GenerateTailCallToReturnedCode` in `deps/v8/src/codegen/riscv/macro-assembler-riscv.cc`. The `Push` went from four registers to three and lost the second `kJavaScriptCallTargetRegister`, which is the one argument of the `CallRuntime(function_id, 1)` that follows. The runtime function then reads the slot below as its argument: in the crash `args[0]` is `0x100000000`, the Smi-tagged argument count, not a `JSFunction`. The disassembly of `Builtins_InterpreterEntryTrampoline` shows three stores before the call; the v24.21.0 source pushes four.\n\n`main` pushes the function separately before the call, so only the backport is affected. Restoring the register fixes it:\n\n```diff\n--- a/deps/v8/src/codegen/riscv/macro-assembler-riscv.cc\n+++ b/deps/v8/src/codegen/riscv/macro-assembler-riscv.cc\n@@ -202,7 +202,7 @@\n     Push(kJavaScriptCallDispatchHandleRegister);\n #endif\n     Push(kJavaScriptCallT",
+    "labels": [
+      "riscv64"
+    ],
+    "state": "open",
+    "created_at": "2026-11-20T13:28:30Z",
+    "closed_at": null,
+    "comments": 2,
+    "repo": "nodejs/node",
+    "html_url": "https://github.com/nodejs/node/issues/67655",
+    "user_login": "wbar"
+  },
+  {
+    "number": 67649,
+    "title": "Event Loop Additional Metrics to make event-loop stalls more visible",
+    "body": "### What is the problem this feature will solve?\n\nHey!\nThis feature will help with more precise detection of long-running tasks in Node.js event loop. \nWhen calculating p99, it will help make long event-loop stalls more visible\n\n\n\n### What is the feature you are proposing to solve the problem?\n\nMy proposal is to add additional metrics like:\n- exceededIntervalCounter / okIntervalCounter\n   - to calculate ratio between both of them\n- exceededIntervalDelay\n\nThanks to them, it would be easier to detect event-loop stalls.\nCause `ok samples` and `exceeded samples` are treated separately.\n\n\n\nBefore going further let me first explain current metrics, to be sure, that my understanding is correct.\nCause maybe there is something, I still don't understand well and this issue doesn't make sense.\n\nNote: During issue I'm writing typically about `task duration`. But I'm aware that more precise interpretation is `event loop probe delay`.\n\n#### Event Loop Utilisation\n\nMy understanding of Event Loop Utilization (ELU) is:\n- ELU isn't aware about task duration\n- ELU is similar to CPU utilization, but it's not CPU utilization\n- ELU like 85% may mean:\n  - there is a problem with event loop\n  - there is no problem with event loop, all tasks are short and event loop is healthy\n- ELU is great to detect skew in node.js cluster mode\n  - worker1: ELU 20%\n  - worker2: ELU 15%\n  - worker3: ELU 85% - probably something wrong with this worker\n\n<img width=\"1808\" height=\"768\" alt=\"utilization\" src=\"https://github.com/user-attachments/assets/01a9b21d-af07-4080-bde5-fadfa20c4359\" />\n\n#### Event Loop Delay\n\nMy understanding of Event Loop Delay (ELD) is:\n- when calculating `p99`\n  - it can be low, because a lot of short tasks can hide long tasks\n- `max` is always helpful\n- it's rather like: catastrophe detector\n\nCode looks like this:\n```javascript\nfunction monitorSample(diffNanos) {\n  delay.observe(diffNanos / 1e9);\n  // delay.observe((diffNanos - intervalNanos ) / 1e9); i'm not sure\n}\n```\n\n\n<img width=\"",
+    "labels": [
+      "feature request"
+    ],
+    "state": "open",
+    "created_at": "2026-11-20T11:34:55Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "nodejs/node",
+    "html_url": "https://github.com/nodejs/node/issues/67649",
+    "user_login": "mateusz-nalepa"
+  },
+  {
+    "number": 67643,
+    "title": "meta: macos-14 used in v22.x no longer available since Nov 2, 2026",
+    "body": "Workflow [.github/workflows/test-macos.yml](https://github.com/nodejs/node/blob/v22.x/.github/workflows/test-macos.yml) in `v22.x` includes `runs-on: macos-14`\n\nSee [GitHub Actions: macOS 14 runner image retirement](https://github.blog/changelog/2026-10-01-github-actions-macos-14-runner-image-retirement/), Oct 1, 2026 which states\n\n> The macOS 14 runner image will be retired on November 2, 2026.\n\nThis has caused a CI failure for https://github.com/nodejs/node/pull/67630 targeting `v22.x-staging`.\n\n## Background\n\nIn practice, Apple supports the latest 3 macOS versions:\n\n- macOS 27 (Golden Gate)\n- macOS 26 (Tahoe)\n- macOS 15 (Sequoia)\n\nmacOS14 (Sonoma) is regarded as unsupported since Sep 14, 2026 when macOS 27 (Golden Gate) was released.",
+    "labels": [
+      "macos",
+      "v22.x"
+    ],
+    "state": "open",
+    "created_at": "2026-11-20T08:45:22Z",
+    "closed_at": null,
+    "comments": 3,
+    "repo": "nodejs/node",
+    "html_url": "https://github.com/nodejs/node/issues/67643",
+    "user_login": "MikeMcC399"
+  },
+  {
+    "number": 67632,
+    "title": "Type stripping invalidates V8's ArrayBufferDetaching protector, slowing typed-array code for the rest of the process",
+    "body": "### Version\n\nv26.13.0 (V8 14.6.202.34-node.40, amaro 1.1.11) and v27.0.0-alpha (V8 15.6.75.25-node.10, amaro 1.1.11)\n\n### Platform\n\n```text\nDarwin arm64 (Apple M2 Pro)\n```\n\n### Subsystem\n\nmodule, typescript (deps: amaro)\n\n### What steps will reproduce the bug?\n\nStripping the types of a TypeScript source of more than about 2 KB invalidates V8's `ArrayBufferDetaching` protector. Running a `.ts` file does it, and so does `module.stripTypeScriptTypes()`:\n\n```js\n// strip.mjs\nimport { stripTypeScriptTypes } from 'node:module';\n\nconst count = Number(process.argv[2]);\nlet source = '';\nfor (let i = 0; i < count; i++) {\n    source += `export function f${i}(a: number, b: number): number { return a + b; }\\n`;\n}\n\nstripTypeScriptTypes(source);\nconsole.log(`stripped ${source.length} bytes`);\n```\n\n```console\n$ node --no-warnings --trace-protector-invalidation strip.mjs 20\nstripped 1350 bytes\n$ node --no-warnings --trace-protector-invalidation strip.mjs 30\nInvalidating protector cell ArrayBufferDetaching\nstripped 2030 bytes\n```\n\nA 2.7 KB `.ts` entry point prints the same line, a 670-byte one doesn't, and the 2.7 KB file with its types removed by hand and saved as `.mjs` doesn't either.\n\nOnce the protector is invalid, optimized code checks typed-array accesses for detached buffers, in every module, until the process exits:\n\n```js\n// repro.mjs\n// node repro.mjs          protector intact\n// node repro.mjs strip    strips 20 KB of TypeScript first\nimport { stripTypeScriptTypes } from 'node:module';\n\nif (process.argv[2] === 'strip') {\n    let source = '';\n    for (let i = 0; i < 300; i++) {\n        source += `export function f${i}(a: number, b: number): number { return a + b; }\\n`;\n    }\n    stripTypeScriptTypes(source);\n}\n\nconst values = new Float64Array(1000).map((_, i) => i);\n\nfunction sum() {\n    let total = 0;\n    for (let i = 0; i < values.length; i++) total += values[i];\n    return total;\n}\n\nlet sink = 0;\nfor (let i = 0; i < 200_000; i++) sink += sum();\n\nlet best = Infinity;\nfor (",
+    "labels": [
+      "strip-types"
+    ],
+    "state": "open",
+    "created_at": "2026-11-19T22:47:09Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "nodejs/node",
+    "html_url": "https://github.com/nodejs/node/issues/67632",
+    "user_login": "snovader"
+  },
+  {
+    "number": 67619,
+    "title": "Node.js 27 regression: repl implicitly awaits Promise objects",
+    "body": "### Version\n\nv27.0.0-alpha.0.1.1\n\n### Platform\n\n```text\n\n```\n\n### Subsystem\n\nrepl\n\n### What steps will reproduce the bug?\n\nIn the `node` repl:\n```\n> await 2\n2\n> Promise.resolve(2)\n2\n> await 1; Promise.resolve(2);\n2\n> new Promise(() => {})\n```\n\n### How often does it reproduce? Is there a required condition?\n\nalways\n\n### What is the expected behavior? Why is that the expected behavior?\n\nThose four lines should log respectively `2`, `Promise { 2 }`, `Promise { 2 }`, and `Promise { <pending> }`, since it's what their contents complete to (potentially asynchronously).\n\nThat is how it works in Node.js 26, and how it works in Chrome devtools (and how it _should_ work in Firefox devtools, see https://bugzilla.mozilla.org/show_bug.cgi?id=1918327).\n\n### What do you see instead?\n\nWhenever a line completes with a promise, Node.js 27 implicitly awaits it. It always prints the _contents_ of the promise rather than the promise itself, and for cases like `new Promise(() => {})` it just hangs forever.\n\n### Additional information\n\nThis bug was also reported years ago (https://github.com/nodejs/node/issues/43777) and it was fixed in Node.js 19 (https://github.com/nodejs/node/pull/43827), but now it's back.\n\nI believe it's caused by https://github.com/nodejs/node/pull/64034. That PR deleted the tests introduced by https://github.com/nodejs/node/pull/43827 (in `parallel/test-repl-top-level-await.js`), claiming \"No need to test TLA \u2014 it's supported natively by the inspector\".",
+    "labels": [
+      "repl",
+      "v27.x"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-19T15:14:02Z",
+    "closed_at": "2026-11-26T21:56:12Z",
+    "comments": 4,
+    "repo": "nodejs/node",
+    "html_url": "https://github.com/nodejs/node/issues/67619",
+    "user_login": "nicolo-ribaudo"
+  },
+  {
+    "number": 67604,
+    "title": "Small TextDecoder decode() change",
+    "body": "See https://github.com/whatwg/encoding/pull/369 for details. It hasn't quite merged, but I suspect it will within the next couple of days.",
+    "labels": [
+      "encoding",
+      "web-standards"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-19T08:23:05Z",
+    "closed_at": "2026-11-26T16:19:36Z",
+    "comments": 1,
+    "repo": "nodejs/node",
+    "html_url": "https://github.com/nodejs/node/issues/67604",
+    "user_login": "annevk"
+  },
+  {
+    "number": 67598,
+    "title": "Readable.unshift() can silently drop data during synchronous flow",
+    "body": "### Version\n\nv28.0.0-pre (current main)\n\n### Platform\n\n```text\nmacOS\n```\n\n### Subsystem\n\nstream\n\n### What steps will reproduce the bug?\n\nCalling `unshift()` from a `'data'` listener can lose data when a byte-mode `Readable` produces chunks synchronously. The stream then emits `'end'` without reporting an error.\n\nThe example below consumes `A` from the first chunk and puts `B` back so it can be read before `CD`:\n\n```js\nconst { Readable } = require('node:stream');\n\nconst chunks = [Buffer.from('AB'), Buffer.from('CD')];\nconst stream = new Readable({\n  read() {\n    this.push(chunks.shift() ?? null);\n  },\n});\n\nconst received = [];\nlet firstChunk = true;\n\nstream.on('data', (chunk) => {\n  if (firstChunk) {\n    firstChunk = false;\n\n    // Consume A and put B back for the next read.\n    received.push(chunk.subarray(0, 1));\n    stream.unshift(chunk.subarray(1));\n  } else {\n    received.push(chunk);\n  }\n});\n\nstream.on('end', () => {\n  console.log(Buffer.concat(received).toString());\n});\n```\n\n### How often does it reproduce? Is there a required condition?\n\nevery time, no condition required\n\n### What is the expected behavior? Why is that the expected behavior?\n\nExpected output:\n\n```\nABCD\n```\n\n### What do you see instead?\n\nActual output:\n\n```\nACD\n```\n\n### Additional information\n\n`B` is never delivered, even though `unshift()` was called before the stream ended. When `'end'` fires, `B` is still in `state.buffer` while `state.length` is `0`.",
+    "labels": [
+      "stream"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-19T02:43:51Z",
+    "closed_at": "2026-11-24T19:42:37Z",
+    "comments": 0,
+    "repo": "nodejs/node",
+    "html_url": "https://github.com/nodejs/node/issues/67598",
+    "user_login": "jakecastelli"
+  },
+  {
+    "number": 67593,
+    "title": "test_runner: `clearTimeout()` of a timer from a previous test's mock removes a timer of the current test",
+    "body": "### Version\n\nv26.13.1\n\n### Platform\n\n```text\nLinux x64\n```\n\n### Subsystem\n\ntest_runner (mock timers)\n\n### What steps will reproduce the bug?\n\n```js\n// stale-clear.test.mjs \u2014 run with: node --test stale-clear.test.mjs\nimport { test } from 'node:test';\nimport assert from 'node:assert/strict';\n\nlet stale;\ntest('first test leaves a timer behind', (t) => {\n  t.mock.timers.enable({ apis: ['setTimeout'] });\n  stale = setTimeout(() => {}, 1000);\n});\n\ntest(\"a timer of the second test fires after the first test's timer is cleared\", (t) => {\n  t.mock.timers.enable({ apis: ['setTimeout'] });\n  let fired = false;\n  setTimeout(() => { fired = true; }, 10);\n  clearTimeout(stale); // a timer object from the previous test's mock\n  t.mock.timers.runAll();\n  assert.equal(fired, true);\n});\n```\n\n### How often does it reproduce? Is there a required condition?\n\nEvery run. The condition: a timer object made under one test's mock timers is cleared while a later test's mock timers are enabled.\n\n### What is the expected behavior? Why is that the expected behavior?\n\nThe second test passes: clearing a timer that is not in the current mock's queue should change nothing, as `clearTimeout()` of an unknown or already-fired timer does with the real timers.\n\n### What do you see instead?\n\n```text\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\nfalse !== true\n```\n\nThe second test's own timer never fires, not even with `runAll()`. Removing the `clearTimeout(stale)` line makes the test pass.\n\n### Additional information\n\n`MockTimers`' `#clearTimer` (`lib/internal/test_runner/mock/mock_timers.js`) removes by the timer's stored position without checking that the timer belongs to the current queue:\n\n```js\n#clearTimer(timer) {\n  if (timer?.priorityQueuePosition !== undefined) {\n    this.#executionQueue.removeAt(timer.priorityQueuePosition);\n```\n\nSo a stale timer's position removes whatever sits at that position in the new test's queue. This looks like the same family as #50365.\n\nTested ",
+    "labels": [
+      "test_runner"
+    ],
+    "state": "open",
+    "created_at": "2026-11-18T19:34:05Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "nodejs/node",
+    "html_url": "https://github.com/nodejs/node/issues/67593",
+    "user_login": "yufei-pan"
+  },
+  {
+    "number": 67589,
+    "title": "CI/Windows: build failing on newer rustc",
+    "body": "The coverage-windows workflow has [started to fail](https://github.com/nodejs/node/actions/runs/44325696450/job/134876238609#step:6:5249) on main.\n\nThis appears to be due to a couple of overlapping factors:\n- the `rustup` command in that workflow has been silently failing for some time, resulting in the build being run with rustc latest rather than 1.88; the latest rustc version on the runners has just today ticked over to 1.100\n- the crates build leans on Rust features that now require `synchronization.lib` in win32, which we are [not currently linking](https://github.com/nodejs/node/blob/dd425b79bfd39e2f6f0d17cbc68aeeea8e6d9e00/deps/crates/crates.gyp#L82-L85)",
+    "labels": [
+      "windows",
+      "build"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-18T17:34:58Z",
+    "closed_at": "2026-11-26T02:33:10Z",
+    "comments": 0,
+    "repo": "nodejs/node",
+    "html_url": "https://github.com/nodejs/node/issues/67589",
+    "user_login": "Renegade334"
+  },
+  {
+    "number": 67587,
+    "title": "[SPAM]",
+    "body": "testing if gitGost allows anonymous issue creation in arbitrary repos\n\n---\n\n*gitGost helps developers protect their privacy by removing identifying information from commits and squashing changes.*\n\n*While this may limit context for maintainers, remember that not everyone enjoys the same freedoms. For some, privacy is a necessity.*\n\n[Advertising removed]",
+    "labels": [
+      "invalid"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-18T16:37:40Z",
+    "closed_at": "2026-11-18T17:20:36Z",
+    "comments": 1,
+    "repo": "nodejs/node",
+    "html_url": "https://github.com/nodejs/node/issues/67587",
+    "user_login": "gitgost-anonymous"
+  },
+  {
+    "number": 67574,
+    "title": "buffer: fill ignores an explicit end when offset is undefined",
+    "body": "### Version\n\nNode.js v24.22.2, v26.13.0 and v26.13.1\n\n### Platform\n\n```text\nmacOS 15.2, Darwin 24.2.0, arm64.\n```\n\n### Subsystem\n\nbuffer\n\n### What steps will reproduce the bug?\n\nSave as `repro.cjs`:\n\n```js\nfor (const value of [1, 'a', Buffer.from([7])]) {\n  console.log('undefined offset:', Buffer.alloc(4).fill(value, undefined, 2));\n  console.log('zero offset:', Buffer.alloc(4).fill(value, 0, 2));\n}\n```\n\nRun:\n\n```sh\nnode repro.cjs\n```\n\n### How often does it reproduce? Is there a required condition?\n\nEvery run when offset is undefined and end is explicitly supplied. The example uses number, string and Buffer fill values.\n\n### What is the expected behavior? Why is that the expected behavior?\n\n```text\nundefined offset: <Buffer 01 01 00 00>\nzero offset: <Buffer 01 01 00 00>\nundefined offset: <Buffer 61 61 00 00>\nzero offset: <Buffer 61 61 00 00>\nundefined offset: <Buffer 07 07 00 00>\nzero offset: <Buffer 07 07 00 00>\n```\n\nThe [buf.fill documentation](https://nodejs.org/api/buffer.html#buffillvalue-offset-end-encoding) gives offset a default of 0 and defines end as the exclusive stopping position. Defaulting offset should preserve the explicitly supplied end, giving the same result as offset=0.\n\n### What do you see instead?\n\nThe listed versions produce:\n\n```text\nundefined offset: <Buffer 01 01 01 01>\nzero offset: <Buffer 01 01 00 00>\nundefined offset: <Buffer 61 61 61 61>\nzero offset: <Buffer 61 61 00 00>\nundefined offset: <Buffer 07 07 07 07>\nzero offset: <Buffer 07 07 00 00>\n```\n\n### Additional information\n\nIn [_fill](https://github.com/nodejs/node/blob/v26.13.1/lib/buffer.js), the undefined-offset branches set both offset=0 and end=buf.length. The reproduction keeps end within bounds to isolate this behavior.\n\nAI tools assisted with analysis and preparation of this report and its reproduction. A human has reviewed and confirmed the issue and verified that it is reproducible.\n\nCredit: UCSB PLSE \u2014 https://ucsbplse.github.io/",
+    "labels": [
+      "buffer"
+    ],
+    "state": "open",
+    "created_at": "2026-11-18T13:04:35Z",
+    "closed_at": null,
+    "comments": 3,
+    "repo": "nodejs/node",
+    "html_url": "https://github.com/nodejs/node/issues/67574",
+    "user_login": "archidoge0"
+  },
+  {
+    "number": 67564,
+    "title": "Difficult-to-understand documentation due to AI-generated text",
+    "body": "### Affected URL(s)\n\nhttps://nodejs.org/docs/latest/api/test.html#test-tags\n\n### Description of the problem\n\nThe \"Test tags\" section contains passages such as the following:\n\n> Tag values must be non-empty strings that contain no whitespace, no operator characters (& | ! ( ) *), and are not the reserved words 'and', 'or', or 'not' in any casing.\n\n> Duplicates within a single tags array are collapsed on the lowercased form, preserving the first-seen declaration order.\n\n> They run as part of their owning suite, which carries the suite's tags.\n\n(This is a selection; there are more cases.)\n\nThis type of flowery, preferentially-negating and overly metaphorical and anthropomorphizing run-on language is typical of Claude, and makes it very difficult to (accurately) understand the documentation text, moreso for non-native readers. Indeed, this section stands out in how much harder it is to understand than the sections surrounding it.\n\nFurthermore, the [original PR introducing (much of) this text](https://github.com/nodejs/node/pull/63221) did not declare the use of AI tools, against [the project's own policies](https://github.com/nodejs/node/blob/main/doc/contributing/ai-guidelines.md).",
+    "labels": [
+      "doc"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-17T22:06:08Z",
+    "closed_at": "2026-11-29T17:36:34Z",
+    "comments": 1,
+    "repo": "nodejs/node",
+    "html_url": "https://github.com/nodejs/node/issues/67564",
+    "user_login": "joepie91"
+  },
+  {
+    "number": 67561,
+    "title": "Streaming `TextDecoder` drops a U+FEFF that follows bytes held over from the previous call",
+    "body": "### Version\n\nv24.20.0\n\n### Platform\n\n```text\nDarwin 24.6.0 Darwin Kernel Version 24.6.0: Tue Apr 21 20:18:13 PDT 2026; root:xnu-11417.140.69.710.16~1/RELEASE_ARM64_T8132 arm64\n```\n\n### Subsystem\n\nutil (`TextDecoder`)\n\n### What steps will reproduce the bug?\n\n```js\nconst decoder = new TextDecoder();\ndecoder.decode(new Uint8Array([0xe2, 0x82]), { stream: true });\nconst text = decoder.decode(new Uint8Array([0xac, 0xef, 0xbb, 0xbf]), { stream: true });\nconsole.log([...text].map((c) => c.codePointAt(0).toString(16)));\n```\n\nThe bytes are the UTF-8 for U+20AC (`\u20ac`) followed by U+FEFF, split inside the `\u20ac`.\n\n### How often does it reproduce? Is there a required condition?\n\nAlways, when all of these hold:\n\n- the decoder is UTF-8, with `ignoreBOM` false (the default), and `{ stream: true }` is passed\n- no earlier call has produced any output\n- the call starts with bytes held over from an earlier call, and the bytes after the sequence they start begin with `EF BB BF`\n\nWith `ignoreBOM: true`, or once an earlier call has produced output, the U+FEFF is kept, as it is when the same bytes are decoded in one call. `TextDecoderStream` drops it too.\n\n### What is the expected behavior? Why is that the expected behavior?\n\n```text\n[ '20ac', 'feff' ]\n```\n\nDeno 2.7.10 and Bun 1.4.4 print this.\n\nIn the [Encoding Standard](https://encoding.spec.whatwg.org/), only the first scalar value a streaming decoder outputs is checked for a BOM:\n\n- [`decode()`](https://encoding.spec.whatwg.org/#dom-textdecoder-decode) step 1 resets the decoder and sets BOM seen to false only when do not flush is false. The first call sets do not flush to true, so the second call keeps the decoder's state and BOM seen.\n- The first call outputs nothing: `E2 82` leaves the UTF-8 decoder needing one more byte, so [serialize I/O queue](https://encoding.spec.whatwg.org/#concept-td-serialize) reads no item and BOM seen stays false.\n- In the second call, `AC` completes U+20AC and `EF BB BF` decodes to U+FEFF. Serialize I/O queue",
+    "labels": [
+      "encoding"
+    ],
+    "state": "open",
+    "created_at": "2026-11-17T20:54:59Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "nodejs/node",
+    "html_url": "https://github.com/nodejs/node/issues/67561",
+    "user_login": "TomStrepsil"
+  },
+  {
+    "number": 67535,
+    "title": "permission: --allow-fs-read/--allow-fs-write never match a Windows UNC path",
+    "body": "### Version\n\nv26.12.1\n\n### Platform\n\n```text\nMicrosoft Windows NT 10.0.26100.0 x64\n```\n\n### Subsystem\n\npermission\n\n### What steps will reproduce the bug?\n\nOn Windows, with a reachable SMB share `\\\\server\\share` containing `data.txt`:\n\n1. Create a local script `C:\\test\\test.js`:\n\n```js\nconst fs = require('fs');\nconst dir = process.argv[2];\nconsole.log(fs.readFileSync(dir + '\\\\data.txt', 'utf8'));\nfs.writeFileSync(dir + '\\\\written.txt', 'ok');\nconsole.log('write ok');\n```\n\n2. Run it with the share granted:\n\n```\nnode --permission --allow-fs-read=C:\\test --allow-fs-read=\\\\server\\share --allow-fs-write=\\\\server\\share C:\\test\\test.js \\\\server\\share\n```\n\nThe same ERR_ACCESS_DENIED happens with every grant form tried:\n- `\\\\server\\share`\n- `\\\\server\\share\\*`\n- `\\\\?\\UNC\\server\\share`\n- `\\\\?\\UNC\\server\\share\\*`\n- short and long forms granted together\n\nIt also happens when the entry script itself is on the share (`node --permission --allow-fs-read=\\\\server\\share \\\\server\\share\\test.js`), and when the share is reached through a directory symlink (`mklink /D C:\\link \\\\server\\share`, granting `C:\\link`).\n\n\n### How often does it reproduce? Is there a required condition?\n\nAlways, whenever the accessed path is on a network share (UNC). Tested on v26.12.1, v24.22.1 and v24.15.0.\n\nThe same share mapped to a drive letter (New-SmbGlobalMapping -LocalPath Y:) with --allow-fs-read=Y:\\ works on all three versions. --allow-fs-read=* also works.\n\n\n### What is the expected behavior? Why is that the expected behavior?\n\nAn explicitly granted UNC path should be readable/writable, the same as a granted local path. Today a network share can only be used with --allow-fs-read=* / --allow-fs-write=*, which turns the file-system permission model off entirely.\n\n\n### What do you see instead?\n\n```\nError: Access to this API has been restricted. Use --allow-fs-read to manage permissions.\n  code: 'ERR_ACCESS_DENIED',\n  permission: 'FileSystemRead',\n  resource: '\\\\\\\\?\\\\UNC\\\\server\\\\share\\\\data.txt'\n```\n\n\n### ",
+    "labels": [
+      "windows"
+    ],
+    "state": "open",
+    "created_at": "2026-11-17T02:37:14Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "nodejs/node",
+    "html_url": "https://github.com/nodejs/node/issues/67535",
+    "user_login": "arslan-alimov-centric"
+  },
+  {
+    "number": 67518,
+    "title": "doc: errors in the v24 API reference (audited v24.22.1, re-checked against v24.22.3)",
+    "body": "### Affected URL(s)\n\nhttps://nodejs.org/docs/latest-v24.x/api/\n\n### Description of the problem\n\nThe items below are documentation errors in the v24 API reference that came out of an audit of the v24.22.1 docs; each was re-checked on 16 November 2026 against v24.22.3 and `main`, and all of them are still in the v24.22.3 docs. Each section gives the page, the current text, what happens (run on Node.js v24.15.0 unless it says it was checked against the source) and a suggested change. Each item can be checked against the current documentation; what matters is whether it is correct and whether it is fixed, not who found it or how.\n\n### cli.md: the configuration-file example sets `watch-preserve-output` twice\n\nPage: https://nodejs.org/docs/latest-v24.x/api/cli.html#--experimental-config-fileconfig\nSource (main): https://github.com/nodejs/node/blob/main/doc/api/cli.md#L858-L875\n\nOn main the section is now `--config-file` (the flag was renamed; `--experimental-config-file` remains an alias). The example and the duplicate check are unchanged there.\n\nCurrent text (main, `doc/api/cli.md` lines 861-873, 980):\n\n~~~text\n  \"nodeOptions\": {\n...\n    \"watch-preserve-output\": true\n  },\n...\n  \"watch\": {\n    \"watch-preserve-output\": true\n  }\n...\nKeys cannot be duplicated within the same or different namespaces.\n~~~\n\nWhat happens: the key is set in `nodeOptions` and again in the `watch` namespace, which the same section forbids. With the example saved verbatim as `node.config.json` (Node.js v24.15.0):\n\n~~~text\n$ node --experimental-config-file=node.config.json app.js\nOption --watch-preserve-output is already defined\nnode: node.config.json: invalid content\n(exit code 9)\n~~~\n\nRemoving the `watch` block makes the file parse. On main the check is in `src/node_config_file.cc`: one `unique_options` set (line 397) is passed for every namespace (line 496), and lines 253-256 reject the repeat.\n\nSuggested change (keep the key in one place):\n\n~~~diff\n   \"test\": {\n     \"test-isolation\": \"process\"\n- ",
+    "labels": [
+      "doc"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-16T11:55:56Z",
+    "closed_at": "2026-11-16T15:12:21Z",
+    "comments": 1,
+    "repo": "nodejs/node",
+    "html_url": "https://github.com/nodejs/node/issues/67518",
+    "user_login": "ondrejdvorak78"
+  },
+  {
+    "number": 67509,
+    "title": "Independent audit of the Node.js v24.22.1 API documentation (Nacodex, October 2026), in two parts",
+    "body": "These audits examined the Node.js API reference (doc/api) for release v24.22.1 as published on the dates given below, not this repository's issue tracker or its source at any particular commit. The pages may have changed since. Some findings may already be addressed or tracked elsewhere; we did not check existing issues. We did not compare the findings with later releases or commits.\n\nNacodex is an independent code and documentation audit service. The public audits are ready to read:\n\n- [Node.js API documentation, part 1 of 2](https://nacodex.help/samples/nodejs-api-docs-1/), 22 October 2026 (pages fetched 21 October 2026): 16 findings after review; 0 High after review, 5 Medium after review, 9 Low after review, 2 Info after review, 0 excluded on review.\n  Every finding on this page carries its evidence and a suggested fix.\n- [Node.js API documentation, part 2 of 2](https://nacodex.help/samples/nodejs-api-docs-2/), 22 October 2026 (pages fetched 21 October 2026): 35 findings after review; 0 High after review, 11 Medium after review, 17 Low after review, 7 Info after review, 0 excluded on review.\n  Every finding on this page carries its evidence and a suggested fix.\n\nWhat we found (both parts):\n\n- Medium: Load-hook sample throws away its own source rewrite (`module.md:1039`)\n- Medium: Synchronous import-map hook sample calls readFileSync on the promises module (`module.md:1813`)\n- Medium: WebAssembly text sample exports an identifier it never defined (`esm.md:805`)\n- Medium: Suggested replacement for util.isDate() is never true (`deprecations.md:1147`)\n- Medium: Config-file example contains a key the page says is forbidden (`cli.md:1033`)\n\nand 46 more findings (11 Medium, 26 Low, 9 Info), each with evidence and a suggested fix on the page.\n\nThese audits predate our updated detection guides and our new auditor. We recommend fixing the items already identified, then running a fresh audit with the current method, in which the auditor is asked to write a concrete fix for",
+    "labels": [
+      "invalid"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-16T08:11:51Z",
+    "closed_at": "2026-11-16T10:37:37Z",
+    "comments": 2,
+    "repo": "nodejs/node",
+    "html_url": "https://github.com/nodejs/node/issues/67509",
+    "user_login": "ondrejdvorak78"
+  },
+  {
+    "number": 67505,
+    "title": "v26: computed property lookups with concatenated keys that miss keep every key alive (unbounded heap growth)",
+    "body": "### Version\n\nv26.13.1 (V8 14.6.202.34-node.40). Also reproduced on v26.5.0. Also observed on Linux with v26.10.0.\n\n### Platform\n\n```text\nDarwin arm64 (macOS); also Linux\n```\n\n### Subsystem\n\nV8\n\n### What steps will reproduce the bug?\n\nA computed property load on a plain object, where the key is a freshly concatenated string and the property is absent, keeps every such key reachable for the life of the process. Heap grows without bound.\n\n```js\n// node --expose-gc repro.mjs [concat|plain|hasOwn]\nconst table = {};\nfor (let i = 0; i < 300; i++) table[`key-${i}`] = i;\n\nconst lookups = {\n  concat: (s) => table[s + \".x\"],                // grows without bound on Node 26\n  plain: (s) => table[s],                        // stable\n  hasOwn: (s) => Object.hasOwn(table, s + \".x\"), // stable\n};\nconst lookup = lookups[process.argv[2] ?? \"concat\"];\n\nconst heapMB = () => {\n  globalThis.gc();\n  return Math.round(process.memoryUsage().heapUsed / 1048576);\n};\n\nconsole.log(process.version, process.argv[2] ?? \"concat\", \"start\", heapMB(), \"MB\");\nfor (let round = 1; round <= 8; round++) {\n  for (let i = 0; i < 400_000; i++) lookup(`some/unique/string-${Math.random()}-${i}`);\n  console.log(\"after\", round * 400_000, \"misses:\", heapMB(), \"MB\");\n}\n```\n\n### How often does it reproduce? Is there a required condition?\n\nEvery time on v26.x. The key has to come from a concatenation (`s + \".x\"`) and miss on the object. With a pre-existing string key (`table[s]`), `Object.hasOwn`, `in` or `Map#has`, the heap stays flat.\n\n### What is the expected behavior? Why is that the expected behavior?\n\nHeap after `gc()` stays flat. That is what v20.20.2, v22.22.3, v24.15.0 and v24.18.0 (V8 13.6) do with the same script:\n\n```text\nv24.18.0 concat start 3 MB\nafter 3200000 misses: 3 MB\n```\n\n### What do you see instead?\n\n```text\nv26.13.1 concat start 4 MB\nafter 400000 misses: 69 MB\nafter 800000 misses: 133 MB\nafter 1200000 misses: 182 MB\nafter 1600000 misses: 263 MB\nafter 2000000 misses: 312 MB\nafter 2400000 misses: ",
+    "labels": [
+      "v8 engine"
+    ],
+    "state": "open",
+    "created_at": "2026-11-16T00:36:44Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "nodejs/node",
+    "html_url": "https://github.com/nodejs/node/issues/67505",
+    "user_login": "dogfootruler-kr"
+  },
+  {
+    "number": 67504,
+    "title": "Proposal: experimental `node:json` module with lazy views and schema-driven decoding",
+    "body": "### What is the problem this feature will solve?\n\nNode.js programs often parse large JSON documents to read only a few fields: API responses, configuration and manifest files, log records, NDJSON streams. `JSON.parse()` must build a JavaScript object for every value in the document, even the ones that are never read. Data read from files or sockets also arrives as bytes, so it must first be decoded to a string with `buffer.toString()`, which adds to the cost.\n\nNode.js already bundles [simdjson](https://simdjson.org/) (`deps/simdjson`, used for configuration files and the inspector). The simdjson library parses JSON at gigabytes per second straight from UTF-8 bytes, but it is not exposed to users.\n\n### What is the feature you are proposing to solve the problem?\n\nAn experimental `node:json` module, behind `--experimental-json`, with two functions: lazy views over a parsed document, and decoding into objects shaped by a schema. Both ideas are well established in other ecosystems and in npm packages (see *Prior work* below). The API is closest to the Python library [fastpysimdjson](https://github.com/simdjson/fastpysimdjson) ([lazy views](https://github.com/simdjson/fastpysimdjson#parse-lazy-views), [typed decoding](https://github.com/simdjson/fastpysimdjson#type-typed-decoding)).\n\n**`json.parse(input)`** returns read-only, lazy views. The document is parsed at once, but JavaScript values are created only for the parts that are read:\n\n```js\nconst { parse } = require('node:json');\n\nconst doc = parse(fs.readFileSync('twitter.json'));  // Buffer, no toString()\nfor (const status of doc.get('statuses')) {\n  console.log(status.get('id'), status.get('user').get('screen_name'));\n}\ndoc.atPointer('/statuses/0/user/name');   // JSON Pointer (RFC 6901)\ndoc.get('search_metadata').toObject();    // convert a subtree, like JSON.parse\n```\n\n`JSONObject` views are `Map`-like (`get`, `has`, `size`, `keys`, `values`, `entries`, iteration). `JSONArray` views have `at()`, `length` and iterat",
+    "labels": [
+      "feature request"
+    ],
+    "state": "open",
+    "created_at": "2026-11-15T23:01:51Z",
+    "closed_at": null,
+    "comments": 8,
+    "repo": "nodejs/node",
+    "html_url": "https://github.com/nodejs/node/issues/67504",
+    "user_login": "lemire"
+  },
+  {
+    "number": 67485,
+    "title": "worker.terminate() during zlib stream construction aborts the process: Assertion failed: init_done_ && \"close before init\"",
+    "body": "### Version\n\nv22.14.0 (also present in the source of v22.23.5, v24.11, v26.13.1, and main).\n\n### Platform\n\n```text\nLinux x86_64 (Ubuntu, GCP e2/c3d instances). Not tested on macOS or Windows.\n```\n\n### Subsystem\n\nzlib, worker_threads\n\n### What steps will reproduce the bug?\n\n<details>\n<summary>repro.mjs</summary>\n\n```js\n// Minimal Node repro: terminate() a worker that is busy building zlib streams. One trial = one child process (an abort kills it).\n// node repro.mjs <trials> <mode: terminate|graceful> <api: zlib|web>\nimport { spawnSync } from 'node:child_process';\nimport { Worker } from 'node:worker_threads';\nconst [, , trialsArg = '100', mode = 'terminate', api = 'web', role] = process.argv;\nconst body = api === 'zlib'\n  ? `const zlib = require('node:zlib'); const { parentPort } = require('node:worker_threads'); let stop = false; parentPort.on('message', () => { stop = true; process.exit(0); });\n     (function loop() { for (let i = 0; i < 200; i++) zlib.createInflateRaw().close(); if (!stop) setImmediate(loop); })();`\n  : `const { parentPort } = require('node:worker_threads'); parentPort.on('message', () => process.exit(0));\n     const b = new Uint8Array(require('node:zlib').deflateRawSync(Buffer.alloc(4096, 7)));\n     (async function loop() { for (;;) { await Promise.all(Array.from({ length: 8 }, () => new Response(new ReadableStream({ start(c) { c.enqueue(b); c.close(); } }).pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer())); } })();`;\nif (role === 'child') {\n  const w = new Worker(body, { eval: true });\n  await new Promise((r) => setTimeout(r, 20 + Math.random() * 60));\n  if (mode === 'terminate') await w.terminate();\n  else { const exited = new Promise((r) => w.once('exit', r)); w.postMessage('close'); await exited; }\n  process.exit(0);\n} else {\n  let aborts = 0, other = 0;\n  for (let i = 0; i < Number(trialsArg); i++) {\n    const r = spawnSync(process.execPath, [new URL(import.meta.url).pathname, '1', mode, api, 'child'], { encoding: 'utf8' });",
+    "labels": [
+      "zlib"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-15T13:03:50Z",
+    "closed_at": "2026-11-25T17:19:21Z",
+    "comments": 1,
+    "repo": "nodejs/node",
+    "html_url": "https://github.com/nodejs/node/issues/67485",
+    "user_login": "nicolasdma"
+  },
+  {
+    "number": 67484,
+    "title": "v26.x: Intl.DateTimeFormat specification bugs when formatting Temporal objects",
+    "body": "### Version\n\nv26.12.1 (V8 14.6.202.34-node.40, ICU 78.3)\n\n### Platform\n\n```text\nDarwin 27.0.0 arm64\n```\n\n### Subsystem\n\nintl (V8 Temporal formatting)\n\n### What steps will reproduce the bug?\n\n```js\nconst ym = Temporal.PlainYearMonth.from({ calendar: \"gregory\", year: 2026, month: 10 });\nconsole.log(\"1\", ym.toLocaleString(\"en-US\", { calendar: \"gregory\", era: \"short\" }));\nconst date = Temporal.PlainDate.from(\"2024-12-25\");\nconsole.log(\"2\", date.toLocaleString(\"zh-CN\", { calendar: \"gregory\", year: \"numeric\", month: \"long\", day: \"numeric\" }));\nconsole.log(\"3\", date.toLocaleString(\"ja-JP\", { calendar: \"gregory\", year: \"numeric\", month: \"long\", day: \"numeric\" }));\n```\n\n### How often does it reproduce? Is there a required condition?\n\nAlways.\n\n### What is the expected behavior? Why is that the expected behavior?\n\n```text\n1 10/2026 AD\n2 2024\u5e7412\u670825\u65e5\n3 2024\u5e7412\u670825\u65e5\n```\n\nChrome for Testing 158.0.8127.18 prints these lines.\n\n- Line 1: an `era` option alone does not count as a year or month field, so the year-month defaults still apply and the year and month are printed next to the era.\n- Lines 2 and 3: the caller asked for `month: \"long\"`. In Node 26, `new Intl.DateTimeFormat(\"zh-CN\", { year: \"numeric\", month: \"long\", day: \"numeric\" }).format(new Date(2024, 11, 25))` prints `2024\u5e7412\u670825\u65e5`, so `toLocaleString` should print the same. Passing the `PlainDate` to that formatter's `format()` prints `2024/12/25` too.\n\n### What do you see instead?\n\n```text\n1 AD\n2 2024/12/25\n3 2024/12/25\n```\n\n### Additional information\n\nBoth are fixed in V8, after the 14.6 branch:\n\n- Line 1: https://chromium.googlesource.com/v8/v8/+/d785c2ad7a2cc15bd1faa05410cb2b82d966de57 (\"[intl] Do not let era suppress DateTimeFormat defaults\"), first in V8 15.7.\n- Lines 2 and 3: https://chromium.googlesource.com/v8/v8/+/93603e3f07a9ba73ad8e9a61ab4066838097befb (\"[intl] Clone DateTimeFormat for Temporal when skeleton is unchanged\"), first in V8 15.5.\n\n`main` is on V8 15.6, so it has the second fix, and the open V8 15.7 an",
+    "labels": [
+      "v8 engine",
+      "v26.x"
+    ],
+    "state": "open",
+    "created_at": "2026-11-15T10:32:03Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "nodejs/node",
+    "html_url": "https://github.com/nodejs/node/issues/67484",
+    "user_login": "craig-o-curtis"
+  },
+  {
+    "number": 67482,
+    "title": "Add --verify flag for verbose syntax checking with success confirmation",
+    "body": "### What is the problem this feature will solve?\n\nWhen running `node -c script.js` (or `node --check script.js`) interactively in the terminal, a successful syntax check exits with code `0` and produces zero output.\n\nWhile silent execution is ideal for CI/CD pipelines and automated scripts, it causes ambiguity during manual, interactive use. Total silence makes it unclear whether the command actually executed, processed the intended file, or completed without issues. Having an explicit visual confirmation would significantly improve the interactive developer experience.\n\n### What is the feature you are proposing to solve the problem?\n\nIntroduce a new `--verify` CLI flag that performs the exact same syntax check as `--check` (`-c`), but prints a brief, Unix-friendly confirmation message to `stdout` when the check succeeds (e.g., `OK: script.js`). If syntax errors are found, it behaves identically to `--check` by printing the errors to `stderr` and exiting with a non-zero exit code.\n\nExample usage:\n```bash\n$ node --verify script.js\nOK: script.js\n```\n\n### What alternatives have you considered?\n\n1. **Combining `--check` with a `--verbose` flag (`node -c --verbose script.js`):** This would also achieve the desired opt-in behavior without breaking existing scripts, and could be implemented either alongside `--verify` or instead of it. However, `--verify` is shorter and more ergonomic for frequent manual use.\n2. **Changing the default behavior of `--check` (`-c`):** Avoided, as printing output on success by default would break backward compatibility and add unwanted noise to existing automated scripts and build pipelines.\n3. **Writing a custom shell wrapper or alias:** Possible locally (e.g., checking `$LASTEXITCODE` or `$?`), but having built-in support directly in Node.js provides a consistent, cross-platform experience across Windows, macOS, and Linux without requiring per-machine setup.",
+    "labels": [
+      "feature request"
+    ],
+    "state": "open",
+    "created_at": "2026-11-15T08:53:55Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "nodejs/node",
+    "html_url": "https://github.com/nodejs/node/issues/67482",
+    "user_login": "hakontdal"
+  },
+  {
+    "number": 67480,
+    "title": "v8: JSON.stringify fast path allocates memory proportional to string length before throwing on a cyclic object",
+    "body": "### Version\n\nv26.13.1 (V8 14.6.202.34), v26.7.0 (V8 14.6.202.34), v28.0.0-v8-canary2026111459e40f5e3c (V8 16.0.40). v24.22.3 (V8 13.6.233.17) only with `--json-stringify-fast-path`.\n\n### Platform\n\n```text\nLinux 7.0.0-42-generic x86_64 (Ubuntu 24.04)\n```\n\n### Subsystem\n\nv8 (`JSON.stringify` fast path)\n\n### What steps will reproduce the bug?\n\n```js\n// repro.js\nconst len = Number(process.argv[2] ?? 6000)\nlet text = 'a'.repeat(len)\ntext = JSON.parse(JSON.stringify(text)) // flat sequential string\nconst cycle = { text }\ncycle.self = cycle\nconst t0 = performance.now()\ntry {\n  JSON.stringify(cycle)\n} catch (err) {\n  console.log(`${err.constructor.name} after ${Math.round(performance.now() - t0)} ms`)\n}\n```\n\n```console\n$ /usr/bin/time -f 'peak %M KB' node repro.js 6000\nTypeError after 2626 ms\npeak 2043956 KB\n```\n\n### How often does it reproduce? Is there a required condition?\n\nEvery run. The object must contain a cycle and a flat string. With a cons string (drop the `JSON.parse(JSON.stringify(...))` line) the TypeError is immediate, presumably because cons strings go to the slow path.\n\nTime and peak memory before the TypeError grow linearly with the string length, at roughly 340 bytes of peak RSS per character:\n\n| Build | len 600 | len 6000 |\n| --- | --- | --- |\n| v22.23.5 | 0 ms, 45 MB | 0 ms, 45 MB |\n| v24.22.3 | 0 ms, 48 MB | 0 ms, 47 MB |\n| v24.22.3 `--json-stringify-fast-path` | 212 ms, 192 MB | 2635 ms, 2.0 GB |\n| v26.13.1 | 185 ms, 193 MB | 2626 ms, 2.0 GB |\n| v26.13.1 `--no-json-stringify-fast-path` | 0 ms, 51 MB | 0 ms, 51 MB |\n| v28.0.0-v8-canary2026111459e40f5e3c | 181 ms, 193 MB | 2595 ms, 2.0 GB |\n\n### What is the expected behavior? Why is that the expected behavior?\n\n`TypeError: Converting circular structure to JSON` right away with constant memory, as with the slow path and Node 22/24 defaults.\n\n### What do you see instead?\n\nThe fast path keeps serializing the cycle and only throws after allocating memory proportional to the string length. With a 280 KB strin",
+    "labels": [
+      "wontfix",
+      "v8 engine"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-15T04:01:52Z",
+    "closed_at": "2026-11-17T15:02:19Z",
+    "comments": 1,
+    "repo": "nodejs/node",
+    "html_url": "https://github.com/nodejs/node/issues/67480",
+    "user_login": "panjinhe"
+  },
+  {
+    "number": 67469,
+    "title": "[SPAM]",
+    "body": "",
+    "labels": [
+      "invalid"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-14T15:48:08Z",
+    "closed_at": "2026-11-14T16:05:24Z",
+    "comments": 0,
+    "repo": "nodejs/node",
+    "html_url": "https://github.com/nodejs/node/issues/67469",
+    "user_login": "abwbraalfqyh004-jpg"
+  },
+  {
+    "number": 67457,
+    "title": "Temporal on v26.x: until() and round() add one smallestUnit to a whole number of years, months or weeks (temporal_rs 0.2.3)",
+    "body": "### Version\n\nv26.13.1 (V8 14.6.202.34-node.40). Also v26.12.1 and v26.13.0.\n\n### Platform\n\n```text\nDarwin 27.0.0 arm64\n```\n\n### Subsystem\n\ntemporal, deps/crates (temporal_rs)\n\n### What steps will reproduce the bug?\n\n```js\nconst start = Temporal.PlainDate.from(\"2000-01-01\");\nconst opts = (roundingMode, smallestUnit = \"months\") => ({ largestUnit: \"years\", smallestUnit, roundingMode });\n\nconsole.log(start.until(\"2001-01-01\", opts(\"halfExpand\")).toString());\nconsole.log(start.until(\"2003-01-01\", opts(\"ceil\")).toString());\nconsole.log(start.until(\"2001-01-01\", opts(\"ceil\", \"weeks\")).toString());\nconsole.log(Temporal.Duration.from(\"P31D\").round({ largestUnit: \"months\", smallestUnit: \"weeks\", roundingMode: \"ceil\", relativeTo: \"2012-01-01\" }).toString());\nconsole.log(Temporal.Duration.from(\"P7D\").round({ largestUnit: \"weeks\", smallestUnit: \"days\", relativeTo: \"2024-11-01T00:00:00+00:00[UTC]\" }).toString());\n```\n\n### How often does it reproduce? Is there a required condition?\n\nEvery time the result is a whole number of a larger unit, so the smallest unit comes out as 0, `smallestUnit` is `months` or `weeks` (or `days` from a `ZonedDateTime`), and the rounding mode can round up (`ceil`, `expand` or one of the `half` modes). `trunc` and `floor` give the right result, and so does `smallestUnit: \"days\"` from a `PlainDate` or `PlainDateTime`. `PlainDateTime`, `ZonedDateTime` and `since` are affected in the same way, in every calendar.\n\n### What is the expected behavior? Why is that the expected behavior?\n\n```text\nP1Y\nP3Y\nP1Y\nP1M\nP1W\n```\n\nEach end is exactly one or three years, one month or one week after the start, so there is nothing left to round up. Chromium 153.0.8010.12 and WebKit 26.6 print these five lines.\n\n### What do you see instead?\n\n```text\nP1Y1M\nP3Y1M\nP1Y1W\nP1M1W\nP1W1D\n```\n\nEach result has one extra unit of `smallestUnit`.\n\n### Additional information\n\nThe cause is in temporal_rs 0.2.3, which `deps/crates/Cargo.toml` pins on v26.x. When it builds the rounding window, ",
+    "labels": [
+      "v8 engine",
+      "v26.x"
+    ],
+    "state": "open",
+    "created_at": "2026-11-13T15:50:12Z",
+    "closed_at": null,
+    "comments": 2,
+    "repo": "nodejs/node",
+    "html_url": "https://github.com/nodejs/node/issues/67457",
+    "user_login": "craig-o-curtis"
+  },
+  {
+    "number": 67455,
+    "title": "https: pipelined request during a response drain fails with HPE_PAUSED",
+    "body": "### Version\n\nv26.13.1\n\n### Platform\n\n```text\nDarwin foo.local 27.2.0 Darwin Kernel Version 27.2.0: Wed Oct 14 23:44:56 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6041 arm64\n```\n\n### Subsystem\n\nhttp, tls\n\n### What steps will reproduce the bug?\n\n```shellsession\n$ openssl req -x509 -newkey rsa:2048 -nodes -keyout key.pem -out cert.pem -days 1 -subj /CN=localhost\n$ node repro.js\n```\n\n```ts\nconst fs = require('fs');\nconst https = require('https');\nconst tls = require('tls');\n\nconst server = https.createServer({\n  key: fs.readFileSync('key.pem'),\n  cert: fs.readFileSync('cert.pem'),\n}, (req, res) => {\n  if (req.method === 'GET') {\n    // Sends a response too large to flush at once, so the socket must drain.\n    // While it drains, the server pauses reading and parsing to apply\n    // backpressure to pipelined requests.\n    res.end(Buffer.alloc(1e7));\n  } else {\n    // Reaching the end of the POST body means it was parsed after the drain.\n    req.resume().on('end', () => process.exit(console.log('ok')));\n  }\n});\n\n// On the bug, the paused parser rejects the POST body and the server destroys\n// the connection.\nserver.on('clientError', (err) => process.exit(console.log(err.code)));\n\nserver.listen(0, () => {\n  const client = tls.connect({ port: server.address().port, rejectUnauthorized: false });\n  client.write('GET / HTTP/1.1\\r\\nHost: x\\r\\n\\r\\n');\n\n  // Pipelines a POST once the GET response starts, while it is still draining.\n  // The POST headers pause the server, but its 100 KB body spans several TLS\n  // records that can arrive in one TCP read. TLS keeps delivering those\n  // records after the pause, and they hit the paused parser.\n  client.once('data', () => {\n    client.write(`POST / HTTP/1.1\\r\\nHost: x\\r\\nContent-Length: 100000\\r\\n\\r\\n${'x'.repeat(1e5)}`);\n  });\n});\n\n```\n\n### How often does it reproduce? Is there a required condition?\n\nThe script above reproduces the failure every time.\n\n### What is the expected behavior? Why is that the expected behavior?\n\n`ok`.",
+    "labels": [
+      "tls",
+      "http"
+    ],
+    "state": "open",
+    "created_at": "2026-11-13T13:32:50Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "nodejs/node",
+    "html_url": "https://github.com/nodejs/node/issues/67455",
+    "user_login": "ajeetdsouza"
+  },
+  {
+    "number": 67453,
+    "title": "[SPAM]",
+    "body": "",
+    "labels": [
+      "invalid"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-13T09:07:03Z",
+    "closed_at": "2026-11-13T10:35:57Z",
+    "comments": 0,
+    "repo": "nodejs/node",
+    "html_url": "https://github.com/nodejs/node/issues/67453",
+    "user_login": "y7173565-cmd"
+  },
+  {
+    "number": 67440,
+    "title": "Faster contributor setup with the dev container",
+    "body": "In 2026 I ran two Node.js Code and Learn events. They went really well, but the main issue at both was getting people set up efficiently. The existing [nodejs/devcontainer](https://github.com/nodejs/devcontainer) work helped tremendously: we hit far fewer platform-specific issues. Anyone who has been to a past Code and Learn knows what a headache the various Windows setups were. Though the dev container process isn't perfect. It asks a lot of first-time contributors, and I believe most of that can be avoided. This issue outlines how the devcontainer setup works today, the problems it has, and a roadmap for how I think we can improve it.\n\nThis isn't just for first-time contributors either. I prefer to use the devcontainer myself since it has the latest nightly build ready to go for me whenever I want to contribute something. **The goal is to improve the contributor setup process overall through optimizing our official devcontainer system.**\n\n## How it works today\n\n1. Every night, `nodejs/devcontainer` builds an image. It contains a shallow clone of `main`, the Nix toolchain, and a full build in `out/`. The build alone takes ~2 h 20 min on a 4-core GitHub runner.\n2. Contributors clone their fork and open it in the dev container ([`.devcontainer/base/devcontainer.json`](https://github.com/nodejs/node/blob/main/.devcontainer/base/devcontainer.json)). Their checkout is mounted over the image's copy, and the image's `out/` becomes the build cache.\n3. Ninja rebuilds any output that is older than its inputs. A fresh clone stamps every file with the current time, so the whole tree looks changed.\n4. To prevent that, the container runs `git restore-mtime`, which sets each file's time to its last commit. Files that haven't changed since the image are then older than the cache, and ninja skips them. This is why the docs need a full clone (`restore-mtime` reads the whole `nodejs/node` repo history).\n5. direnv loads the toolchain from the checkout's `shell.nix`. If the checkout's ",
+    "labels": [
+      "build",
+      "tools"
+    ],
+    "state": "open",
+    "created_at": "2026-11-12T16:50:36Z",
+    "closed_at": null,
+    "comments": 4,
+    "repo": "nodejs/node",
+    "html_url": "https://github.com/nodejs/node/issues/67440",
+    "user_login": "Ethan-Arrowood"
+  },
+  {
+    "number": 67428,
+    "title": "build: riscv64 Clang 19 build fails in V8 MutablePage cache-line assertion",
+    "body": "### Version\n\nNode.js master branch (upstream origin/master, tested on November 6, 2026; exact commit not record).\n\n### Platform\n\n```text\nLinux v100-001 7.0.0-42-generic #42.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Oct 16 15:53:30 UTC 2026 riscv64 GNU/Linux\n```\n\n### Subsystem\n\nv8\n\n### What steps will reproduce the bug?\n\n``` nodejs\n    ./configure --error-on-warn --v8-enable-temporal-support \n    make -j\"$(getconf _NPROCESSORS_ONLN)\" \n    make test-ci -j1 V=1 TEST_CI_ARGS=\"-p actions --measure-flakiness 9\n```\n\n### How often does it reproduce? Is there a required condition?\n\nalways\n\n### What is the expected behavior? Why is that the expected behavior?\n\nBuild and test will be passed.\n\n### What do you see instead?\n\nBut it fail to build on this riscv64 hardware\n\n```nodejs\n#8 1157.2   132 | # define _GLIBCXX20_DEPRECATED_SUGGEST(ALT) _GLIBCXX_DEPRECATED_SUGGEST(ALT)\n#8 1157.2       |                                             ^\n#8 1157.2 /usr/lib/gcc/riscv64-linux-gnu/14/../../../../include/riscv64-linux-gnu/c++/14/bits/c++config.h:100:19: note: expanded from macro '_GLIBCXX_DEPRECATED_SUGGEST'\n#8 1157.2   100 |   __attribute__ ((__deprecated__ (\"use '\" ALT \"' instead\")))\n#8 1157.2       |                   ^\n#8 1157.3   CXX(target) /home/jenkins/node/out/Release/obj.target/v8_base_without_compiler/deps/v8/src/ic/ic-stats.o\n#8 1157.6 2 warnings generated.\n#8 1157.8   CXX(target) /home/jenkins/node/out/Release/obj.target/v8_base_without_compiler/deps/v8/src/ic/ic.o\n#8 1158.0 ../deps/v8/src/heap/mutable-page.cc:53:7: error: static assertion failed due to requirement 'kOffsetOfFirstFastField / std::hardware_destructive_interference_size == kOffsetOfLastFastField / std::hardware_destructive_interference_size'\n#8 1158.0    53 |       kOffsetOfFirstFastField / std::hardware_destructive_interference_size ==\n#8 1158.0       |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n#8 1158.0    54 |       kOffsetOfLastFastField / std::hardware_destructive_interferen",
+    "labels": [
+      "v8 engine",
+      "riscv64"
+    ],
+    "state": "open",
+    "created_at": "2026-11-12T02:34:50Z",
+    "closed_at": null,
+    "comments": 2,
+    "repo": "nodejs/node",
+    "html_url": "https://github.com/nodejs/node/issues/67428",
+    "user_login": "yuzibo"
+  },
+  {
+    "number": 67427,
+    "title": "sqlite: should `Database` close its connection on garbage collection?",
+    "body": "### Background\n\nIf a `Database` is garbage-collected while still open, its destructor ([`Database::~Database()` in `src/node_sqlite.cc`](https://github.com/nodejs/node/blob/main/src/node_sqlite.cc)) finalizes outstanding statements, deletes sessions, and closes the connection without notice.\n\n`fs.FileHandle` used to behave the same way and moved away from it. Closing on GC was runtime-deprecated in v14 and became End-of-Life (it throws) in v25 ([DEP0137](https://nodejs.org/api/deprecations.html#DEP0137)). @BurningEnlightenment raised this in #57445 as something to settle before `node:sqlite` is stable, because tightening the behavior afterward would be semver-major.\n\n### Why it might matter for SQLite\n\n- Until it's collected, an unclosed connection keeps its file locks, and in WAL mode it may delay the checkpoint. That timing depends on GC, so other connections or processes can hit `SQLITE_BUSY` at unpredictable times.\n- A connection closed implicitly can hide bugs, such as a forgotten `close()` in a transaction path.\n\n### Prior art\n\n- [better-sqlite3](https://github.com/WiseLibs/better-sqlite3/blob/master/src/objects/database.cpp) does what we do today: its destructor finalizes statements and closes the connection without notice, and it closes any remaining connections when the addon unloads. Matching it eases migration, which is a frequent request (e.g. #67353).\n- SQLite's official WASM build ([`@sqlite.org/sqlite-wasm`](https://github.com/sqlite/sqlite-wasm)) never closes on GC. Its docs say GC \"will never trigger close()\", so an unclosed connection leaks.\n- `fs.FileHandle` went from closing on GC to throwing ([DEP0137](https://nodejs.org/api/deprecations.html#DEP0137)). Part of the reason was async operations racing a GC-driven close, which doesn't apply here: all `node:sqlite` operations are synchronous, so nothing can be in flight when the destructor runs.\n- `using` / `Symbol.dispose` already provide explicit cleanup.\n\n### Options\n\n1. Keep the current behavior",
+    "labels": [
+      "question",
+      "sqlite"
+    ],
+    "state": "open",
+    "created_at": "2026-11-12T02:15:17Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "nodejs/node",
+    "html_url": "https://github.com/nodejs/node/issues/67427",
+    "user_login": "TrevorBurnham"
+  },
+  {
+    "number": 67400,
+    "title": "util.parseEnv and --env-file: an empty value followed by a space takes the next line as its value",
+    "body": "### Version\n\nv26.11.1, also v24.22.1\n\n### Platform\n\nmacOS 26.6 arm64\n\n### Subsystem\n\nutil, dotenv\n\n### What steps will reproduce the bug?\n\n```console\n$ node -p 'util.parseEnv(\"SENTRY_DSN= \\nDATABASE_URL=postgres://localhost/app\")'\n{ SENTRY_DSN: 'DATABASE_URL=postgres://localhost/app' }\n```\n\n`--env-file` reads a file holding those two lines the same way, so `DATABASE_URL` is unset.\n\n### How often does it reproduce? Is there a required condition?\n\nAlways, when a value is empty and a space or tab follows the `=`.\n\n### What is the expected behavior? Why is that the expected behavior?\n\n`{ SENTRY_DSN: '', DATABASE_URL: 'postgres://localhost/app' }`. The [DotEnv docs](https://nodejs.org/api/environment_variables.html#variable-values) say unquoted values are restricted to a single line, and `SENTRY_DSN=` with nothing after it already reads as `''`. The dotenv package, Bun and a shell's `source` read the file this way.\n\n### What do you see instead?\n\n`{ SENTRY_DSN: 'DATABASE_URL=postgres://localhost/app' }`\n\n### Additional information\n\n`Dotenv::ParseContent` checks for an empty value before it trims the value, and `trim_spaces` also strips `\\n`, so the next line becomes the value: https://github.com/nodejs/node/blob/e8c1160d202f324122689c9a7f24905bb73839e2/src/node_dotenv.cc#L197-L203\n",
+    "labels": [
+      "dotenv"
+    ],
+    "state": "open",
+    "created_at": "2026-11-11T02:16:50Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "nodejs/node",
+    "html_url": "https://github.com/nodejs/node/issues/67400",
+    "user_login": "colinhacks"
+  }
+]

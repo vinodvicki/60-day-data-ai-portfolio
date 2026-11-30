@@ -1,0 +1,790 @@
+[
+  {
+    "number": 130837,
+    "title": "ResizeNearestNeighborGrad silently corrupts BF16/FP16 gradients due to low-precision CPU accumulation",
+    "body": "### Issue type\n\nBug\n\n### Have you reproduced the bug with TensorFlow Nightly?\n\nYes\n\n### Source\n\nbinary\n\n### TensorFlow version\n\n TensorFlow Stable: 2.21.0 \nGit version: v2.21.0-rc1-5-ga481b10260d  \nTensorFlow Nightly: 2.23.0-dev20261129 \nGit version: v1.12.1-150588-gb98d81b0a6a\n\n### Custom code\n\nYes\n\n\n\n### Python version\n\n Python 3.13\n\n\n### Current behavior?\n\n\n\n\n`tf.image.resize(..., method=\"nearest\")` silently produces incorrect gradients for `bfloat16` and, at larger replication factors, `float16` on CPU.\n\nThe issue is independently reproduced on TensorFlow 2.21.0 and TensorFlow Nightly 2.23.0-dev20261129.\n\nWhen resizing a 16\u00d716 BF16 tensor to 384\u00d7384, each input element contributes to 576 output elements. With an upstream gradient of 1 for every output element, the mathematically expected input gradient is **576**, but TensorFlow returns **256**.\n\nBoth 576 and 256 are exactly representable in BF16. Therefore, the discrepancy is not caused by the expected result being outside the representable range.\n\nNo exception or warning is raised.\n\n## Expected vs. Actual Behavior\n\n| Input \u2192 Output | Dtype | Expected Gradient | Actual Gradient | Relative Error |\n|---|---|---:|---:|---:|\n| 16\u00d716 \u2192 384\u00d7384 | bfloat16 | 576 | 256 | 55.56% |\n| 4\u00d74 \u2192 384\u00d7384 | bfloat16 | 9216 | 256 | 97.22% |\n| 4\u00d74 \u2192 384\u00d7384 | float16 | 9216 | 2048 | 77.78% |\n| 4\u00d74 \u2192 384\u00d7384 | float32 | 9216 | 9216 | 0% |\n\nThe same behavior was reproduced independently with `tf.raw_ops.ResizeNearestNeighborGrad`.\n\n## End-to-End Trainable-Weight Gradient Corruption\n\nTo investigate practical training impact, I evaluated a controlled segmentation-style pipeline consisting of:\n\n`Conv2D \u2192 BF16 feature maps \u2192 nearest-neighbor resize \u2192 convolutional prediction head \u2192 binary cross-entropy loss`\n\nFour mathematically equivalent forward implementations were compared:\n\n1. Direct `tf.image.resize` with a single large upsampling factor.\n2. Successive 2\u00d7 `tf.image.resize` operations.\n3. `tf.repeat` along the spatial dimensions.\n4",
+    "labels": [
+      "type:bug"
+    ],
+    "state": "open",
+    "created_at": "2026-11-30T08:38:13Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "tensorflow/tensorflow",
+    "html_url": "https://github.com/tensorflow/tensorflow/issues/130837",
+    "user_login": "BlazeSR10hawk"
+  },
+  {
+    "number": 130836,
+    "title": "[XLA] Complex inverse/hyperbolic special values deviate from C99 Annex G",
+    "body": "### Issue type\n\nBug\n\n### Have you reproduced the bug with TensorFlow Nightly?\n\nYes\n\n### Source\n\nbinary\n\n### TensorFlow version\n\n`2.23.0-dev20261126` (also `2.21.0`).\n\n### Custom code\n\nYes\n\n### OS platform and distribution\n\nUbuntu 20.04.6 LTS, x86_64.\n\n### Mobile device\n\nN/A.\n\n### Python version\n\n3.12.16 (nightly env); 3.10.20 (2.21 env).\n\n### Bazel version\n\nN/A (pre-built wheel).\n\n### GCC/compiler version\n\nN/A (pre-built wheel).\n\n### CUDA/cuDNN version\n\nNVIDIA driver 575.57.08, CUDA 12.9; cuDNN 9.10.2.21 (`nvidia-cudnn-cu12` pip package). The nightly wheel is a CUDA build. Most cases also reproduce on CPU.\n\n### GPU model and memory\n\nNVIDIA GeForce RTX 3080 Ti, 12288 MiB.\n\n### Current behavior?\n\n\nA group of complex special-value cases still differ between XLA and eager.\nEager (and `numpy`/`cmath`) follow the C99 Annex G component rules; XLA does\nnot.\n\n| Op | Input | eager / cmath | XLA |\n|---|---|---|---|\n| `acosh` | `-1 - 0i` | `-\u03c0i` | `+\u03c0i` |\n| `asin` | `2 - 0i` | `1.5707963 - 1.316958i` | `1.5707964 + 1.316958i` |\n| `acos` | `2 - 0i` | `+1.316958i` | `-1.316958i` |\n| `asinh` | `-0 - 2i` | `-1.316958 - 1.570796i` | `+1.316958 - 1.570796i` |\n| `acosh` | `-2 - 0i` | `1.316958 - \u03c0i` | `1.316958 + \u03c0i` |\n| `atanh` | `+Inf + NaN i` | `0 + NaN i` | `0 - \u03c0/2 i` |\n| `sinh` | `0 + NaN i` | `0 + NaN i` | `NaN + NaN i` |\n| `sinh` | `0 + Inf i` | `0 + NaN i` | `NaN + NaN i` |\n| `cosh` | `0 + NaN i` | `NaN + 0 i` | `NaN + NaN i` |\n| `cosh` | `0 + Inf i` | `NaN + 0 i` | `NaN + NaN i` |\n| `asin` | `0 + NaN i` | `0 + NaN i` | `NaN + NaN i` |\n| `acos` | `0 + NaN i` | `\u03c0/2 + NaN i` | `NaN + NaN i` |\n| `atan` | `0 + 0i` | imag `+0` | imag `-0` |\n\nBackend scope (2.23.0-dev20261126):\n\n| Case group | CPU XLA vs CPU eager | GPU XLA vs GPU eager |\n|---|---|---|\n| A: negative-zero branch side (acosh/asin/acos/asinh) | mismatch | mismatch (same XLA values) |\n| B: `atanh(+Inf+NaN*i)` | mismatch | mismatch (same XLA values) |\n| C: `asin/acos(0+NaN*i)`, `atan(0+0i)` | mismatch | mismatch (same ",
+    "labels": [
+      "type:bug"
+    ],
+    "state": "open",
+    "created_at": "2026-11-30T07:37:45Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "tensorflow/tensorflow",
+    "html_url": "https://github.com/tensorflow/tensorflow/issues/130836",
+    "user_login": "passerbyooo"
+  },
+  {
+    "number": 130835,
+    "title": "[XLA] tf.argsort(stable=True) reorders +0.0 and -0.0",
+    "body": "### Issue type\n\nBug\n\n### Have you reproduced the bug with TensorFlow Nightly?\n\nYes\n\n### Source\n\nbinary\n\n### TensorFlow version\n\n`2.23.0-dev20261126` (also `2.21.0`).\n\n### Custom code\n\nYes\n\n### OS platform and distribution\n\nUbuntu 20.04.6 LTS, x86_64.\n\n### Mobile device\n\nN/A.\n\n### Python version\n\n3.12.16 (nightly env); 3.10.20 (2.21 env).\n\n### Bazel version\n\nN/A (pre-built wheel).\n\n### GCC/compiler version\n\nN/A (pre-built wheel).\n\n### CUDA/cuDNN version\n\nNVIDIA driver 575.57.08, CUDA 12.9; cuDNN 9.10.2.21 (`nvidia-cudnn-cu12` pip package). The nightly wheel is a CUDA build. This also reproduces on CPU.\n\n### GPU model and memory\n\nNVIDIA GeForce RTX 3080 Ti, 12288 MiB.\n\n### Current behavior?\n\n\n`tf.argsort([+0.0, -0.0], direction=\"ASCENDING\", stable=True)` returns\n`[1, 0]` under **both XLA CPU and XLA GPU**. Eager, ordinary `tf.function` and\nNumPy return `[0, 1]`.\n\n`+0.0` and `-0.0` compare equal under IEEE `<`, so a stable sort must preserve\ntheir input order. Under XLA they are ordered by total order\n(`-0.0 < +0.0`), and the result no longer depends on input order.\n\n| input | NumPy / eager | CPU XLA | GPU XLA |\n|---|---|---|---|\n| `[+0, -0]` | `[0, 1]` | `[1, 0]` \u2717 | `[1, 0]` \u2717 |\n| `[-0, +0]` | `[0, 1]` | `[0, 1]` \u2713 | `[0, 1]` \u2713 |\n| `[+0, +0, -0, -0]` | `[0, 1, 2, 3]` | `[2, 3, 0, 1]` \u2717 | `[2, 3, 0, 1]` \u2717 |\n\nExpected behavior: stable argsort should keep the original relative order of\nequal keys, i.e. `[0, 1]`.\n\n### Likely root cause\n\nThe HLO before optimizations shows the TF `TopKV2` lowering emitting a\ntotal-order comparison and a stable sort:\n\n```text\n%compare-greater-than (p0: f32[], p1: f32[], ...) -> pred[] {\n  ROOT %compare = pred[] compare(%p0, %p1), direction=GT, order=TOTAL\n}\n\n%TopKV2 = (f32[2], s32[2]) sort(%neg, %iota), dimensions={0},\n          is_stable=true, to_apply=%compare-greater-than\n```\n\nUnder `order=TOTAL`, `-0.0 < +0.0`, so the two values are not ties and\n`is_stable=true` cannot preserve input order. The lowering is shared, so CPU\nand GPU return ",
+    "labels": [
+      "type:bug"
+    ],
+    "state": "open",
+    "created_at": "2026-11-30T07:35:22Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "tensorflow/tensorflow",
+    "html_url": "https://github.com/tensorflow/tensorflow/issues/130835",
+    "user_login": "passerbyooo"
+  },
+  {
+    "number": 130834,
+    "title": "[XLA] tf.math.abs and tf.math.sqrt mishandle complex NaN components",
+    "body": "### Issue type\n\nBug\n\n### Have you reproduced the bug with TensorFlow Nightly?\n\nYes\n\n### Source\n\nbinary\n\n### TensorFlow version\n\n`2.23.0-dev20261126` (also `2.21.0`).\n\n### Custom code\n\nYes\n\n### OS platform and distribution\n\nUbuntu 20.04.6 LTS, x86_64.\n\n### Mobile device\n\nN/A.\n\n### Python version\n\n3.12.16 (nightly env); 3.10.20 (2.21 env).\n\n### Bazel version\n\nN/A (pre-built wheel).\n\n### GCC/compiler version\n\nN/A (pre-built wheel).\n\n### CUDA/cuDNN version\n\nNVIDIA driver 575.57.08, CUDA 12.9; cuDNN 9.10.2.21 (`nvidia-cudnn-cu12` pip package). The nightly wheel is a CUDA build. The CPU-only `0+NaN*i` case also reproduces without any GPU.\n\n### GPU model and memory\n\nNVIDIA GeForce RTX 3080 Ti, 12288 MiB.\n\n### Current behavior?\n\nOn **XLA CPU**, complex magnitude loses NaN components:\n\n- `tf.math.abs(0 + NaN*i)` returns `0.0` instead of `NaN`.\n- `tf.math.sqrt(0 + NaN*i)` returns `0+0i` instead of `NaN+NaN*i`.\n\nEager and ordinary `tf.function` return the correct `NaN` / `NaN+NaN*i`, as do\nNumPy and `cmath`.\n\nOn **XLA GPU**, those two `0+NaN*i` cases are correct (`NaN` /\n`NaN+NaN*i`). However, a related case is wrong on **both CPU and GPU**:\n\n- `tf.math.abs(NaN + Inf*i)` returns `NaN` instead of `+Inf`.\n\nBackend scope (2.23.0-dev20261126):\n\n| Case | eager | CPU XLA | GPU XLA |\n|---|---|---|---|\n| `abs(0 + NaN*i)` | `NaN` | `0.0` \u2717 | `NaN` \u2713 |\n| `sqrt(0 + NaN*i)` | `NaN+NaN*i` | `0+0i` \u2717 | `NaN+NaN*i` \u2713 |\n| `abs(NaN + Inf*i)` | `+Inf` | `NaN` \u2717 | `NaN` \u2717 |\n\nExpected behavior (C99 Annex G / `cabs`):\n\n- if either component is \u00b1Inf \u2192 `+Inf` (even if the other is NaN);\n- else if either component is NaN \u2192 `NaN`.\n\nSo `abs(0+NaN*i) = NaN`, `abs(NaN+Inf*i) = +Inf`,\n`sqrt(0+NaN*i) = NaN+NaN*i`.\n\n### Likely root cause\n\nHLO keeps `abs`/`sqrt` on `c64`; XLA lowers them through MLIR\n`mlir/lib/Conversion/ComplexToStandard/ComplexToStandard.cpp`. `computeAbs()`\nends with:\n\n```cpp\nValue isNaN = arith::CmpFOp::create(b, arith::CmpFPredicate::UNO, result, result);\nreturn arith::SelectOp::create(",
+    "labels": [
+      "type:bug"
+    ],
+    "state": "open",
+    "created_at": "2026-11-30T07:33:29Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "tensorflow/tensorflow",
+    "html_url": "https://github.com/tensorflow/tensorflow/issues/130834",
+    "user_login": "passerbyooo"
+  },
+  {
+    "number": 130776,
+    "title": "https://app.notion.com/p/d6bcb339938c8216a1bb817d6ceeef42?v=75ecb339938c837abcf008547acbd592&source=copy_link",
+    "body": "**System information**\n- OS Platform and Distribution (e.g., Linux Ubuntu 16.04):\n- TensorFlow installed from (source or binary):\n- TensorFlow version (or github SHA if from source):\n\n\n**Provide the text output from tflite_convert**\n\n```\n# Copy and paste here\n```\n\n**Standalone code to reproduce the issue** \nProvide a reproducible test case that is the bare minimum necessary to generate\nthe problem. If possible, please share a link to Colab/Jupyter/any notebook.\n\nAlso, please include a link to a GraphDef or the model if possible.\n\n**Any other info / logs**\n\nInclude any logs or source code that would be helpful to diagnose the problem.\nIf including tracebacks, please include the full traceback. Large logs and files\nshould be attached.\n",
+    "labels": [
+      "comp:lite"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-28T04:43:51Z",
+    "closed_at": "2026-11-30T01:42:16Z",
+    "comments": 1,
+    "repo": "tensorflow/tensorflow",
+    "html_url": "https://github.com/tensorflow/tensorflow/issues/130776",
+    "user_login": "safwanhamoud1-sys"
+  },
+  {
+    "number": 130774,
+    "title": "tf.math.reduce_logsumexp overflows on finite float16 reductions, corrupting losses and gradients",
+    "body": "### Issue type\n\nBug\n\n### Have you reproduced the bug with TensorFlow Nightly?\n\nYes\n\n### Source\n\nbinary\n\n### TensorFlow version\n\n Stable: TensorFlow 2.21.0 Git version: v2.21.0-rc1-5-ga481b10260d  Nightly: TensorFlow 2.23.0-dev20261127 Git version: v1.12.1-150535-g1270835abaa\n\n### Custom code\n\nYes\n\n### Python version\n\n Python 3.13.16 (TensorFlow Nightly isolated environment).\n\n### Current behavior?\n\n\n`tf.math.reduce_logsumexp` overflows on finite `float16` inputs with large reduction dimensions, even when the mathematically correct result is representable in FP16. For `tf.zeros([65536], dtype=tf.float16)`, the operation returns `inf` instead of `log(65536) \u2248 11.090355`. The issue arises in `tensorflow/python/ops/math_ops.py`, where the max-shifted exponential sum is accumulated in FP16 without promotion to FP32. Since `65536` exceeds FP16's maximum finite value of `65504`, the intermediate reduction overflows despite the final logarithm being representable. This also corrupts custom negative-log-likelihood calculations such as `reduce_logsumexp(logits) - logits[0]`, producing infinite losses, invalid probability normalization, and silently missing gradient contributions.\n\n| Metric / Validation | Original FP16 | FP32 Reference / Patched |\n|---|---|---|\n| Log-sum-exp (65,536 zeros) | `inf` | `11.090355` (FP32) |\n| Custom NLL loss | `inf` | `11.090355` (FP32) |\n| Normalized probability mass | `0.0` | Approximately `1.0` |\n| Nonzero gradient elements | `1` | `65,536` |\n| Gradient sum (FP32 accumulation) | `-1.0` | `-1.5258789e-05` |\n| Stable 2.21.0 (324 configurations) | 48 incorrect outputs | 276 passed |\n| Nightly 2.23.0-dev20261127 (12 CPU configurations) | 9 failures | 3 passed |\n| Nightly source-level A/B (36 cases) | 27 passed, 9 failed | **36 passed, 0 failed** |\n| Extended patched compatibility validation | \u2014 | **69/69 passed** |\n\nThe defect is reproduced in TensorFlow **2.21.0** on CPU/GPU and **2.23.0-dev20261127 Nightly** on CPU, across eager execution, `tf.fu",
+    "labels": [
+      "type:bug",
+      "comp:ops",
+      "awaiting PR merge",
+      "2.21.0"
+    ],
+    "state": "open",
+    "created_at": "2026-11-28T03:27:45Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "tensorflow/tensorflow",
+    "html_url": "https://github.com/tensorflow/tensorflow/issues/130774",
+    "user_login": "BlazeSR10hawk"
+  },
+  {
+    "number": 130773,
+    "title": "tf.data: deleting an iterator can block for up to 60 s (lost wakeup in Model::OptimizeLoop cancellation)",
+    "body": "### Issue type\n\nBug\n\n### Have you reproduced the bug with TensorFlow Nightly?\n\nYes\n\n### Source\n\nbinary\n\n### TensorFlow version\n\ntf 2.20.0 (v2.20.0-rc0-4-g72fbba3d20f); also tf-nightly 2.23.0.dev20261127 (v1.12.1-150535-g1270835abaa)\n\n### Custom code\n\nYes\n\n### OS platform and distribution\n\nLinux Ubuntu 20.04.6, x86_64, kernel 5.15 (AMD Ryzen 9 3950X); first seen on Rocky Linux 8.9 VMs (4 vCPU)\n\n### Mobile device\n\n_No response_\n\n### Python version\n\n3.12\n\n### Bazel version\n\n_No response_\n\n### GCC/compiler version\n\n_No response_\n\n### CUDA/cuDNN version\n\nnone (CPU only)\n\n### GPU model and memory\n\nnone\n\n### Current behavior?\n\nWritten with assistance from Claude Opus 5.5, found while stress testing erasure coding on a Lustre filesystem.\n\nDestroying a tf.data iterator (`del it`, or the end of a `for batch in dataset:` epoch) sometimes blocks for the rest of the autotune optimization period. That period starts at 10 ms, doubles after every optimization and is capped at 60 s. So once an iterator has lived for more than about 80 s, its deletion can block the caller for anything up to 60 s. Expected: the deletion takes about a millisecond, as it usually does.\n\nWe found this in MLPerf Storage (DLIO benchmark, CosmoFlow workload, TF 2.20.0). There, a training rank occasionally stalled for 18-44 s at the end of an epoch, about 1 in 55-130 epoch ends. Native stacks of the stalled rank are the ones under \"Relevant log output\".\n\n**Cause: a lost wakeup between `RootDataset::Iterator::~Iterator` and the autotune thread (`Model::OptimizeLoop`).**\n\n1. [`root_dataset.cc` L194](https://github.com/tensorflow/tensorflow/blob/v2.20.0/tensorflow/core/data/root_dataset.cc#L194): `~Iterator()` calls `cancellation_manager_->StartCancel()`. The member destructors then destroy `model_thread_` ([L375-L379](https://github.com/tensorflow/tensorflow/blob/v2.20.0/tensorflow/core/data/root_dataset.cc#L375-L379)), which waits for the model thread to finish ([`unbounded_thread_pool.cc` L43-L49](https://git",
+    "labels": [
+      "type:bug",
+      "comp:data",
+      "2.20.0"
+    ],
+    "state": "open",
+    "created_at": "2026-11-27T23:36:46Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "tensorflow/tensorflow",
+    "html_url": "https://github.com/tensorflow/tensorflow/issues/130773",
+    "user_login": "ReallyMadMax"
+  },
+  {
+    "number": 130747,
+    "title": "TFLite converter: output bytes differ between runs with _experimental_use_buffer_offset=True",
+    "body": "### 1. System information\n\n- OS Platform and Distribution: Ubuntu 24.04.5 LTS, x86_64\n- TensorFlow installation: pip package (tf-nightly), also reproduced with a build from source\n- TensorFlow library: tf-nightly 2.23.0-dev20261125 (git `v1.12.1-150436-g037b7f59dea`); source build of `4a59c878a3a`\n\n### 2. Code\n\nOption B. The script converts one small model (8 MatMul weights and 8 `tfl_fusable_op` custom ops) 20 times, each in a new process, and counts the distinct output files.\n\n```python\nimport subprocess\nimport sys\n\nCHILD = r'''\nimport hashlib\nimport numpy as np\nimport tensorflow as tf\n\n\ndef custom_op(i):\n  impl = ('name: \"MyCustomOp%d\" '\n          'attr { key: \"tfl_fusable_op\" value { b: true } } '\n          'attr { key: \"level\" value { i: %d } }' % (i, i))\n\n  @tf.function(experimental_implements=impl)\n  def f(x):\n    return x + float(i + 1)\n\n  return f\n\n\nops = [custom_op(i) for i in range(8)]\nweights = [tf.constant(np.arange(16, dtype=np.float32).reshape(4, 4) + 100 * i)\n           for i in range(8)]\n\n\n@tf.function(input_signature=[tf.TensorSpec([1, 4], tf.float32)])\ndef model(x):\n  for w, op in zip(weights, ops):\n    x = op(tf.matmul(x, w))\n    x.set_shape([1, 4])\n  return x\n\n\nconverter = tf.lite.TFLiteConverter.from_concrete_functions(\n    [model.get_concrete_function()], tf.Module())\nconverter.allow_custom_ops = True\nconverter._experimental_use_buffer_offset = True\nprint(\"sha256\", hashlib.sha256(converter.convert()).hexdigest())\n'''\n\nhashes = []\nfor _ in range(20):\n  out = subprocess.run([sys.executable, \"-c\", CHILD], capture_output=True,\n                       text=True, check=True).stdout\n  hashes += [l.split()[1] for l in out.splitlines() if l.startswith(\"sha256 \")]\nprint(len(hashes), \"conversions,\", len(set(hashes)), \"distinct files\")\n```\n\nExpected: `20 conversions, 1 distinct files`.\n\nObserved, over several runs of the script:\n\n| Build | Distinct files per 20 conversions |\n|---|---|\n| tf-nightly 2.23.0-dev20261125 | 13 to 20 (6 runs) |\n| source build of ",
+    "labels": [
+      "comp:lite"
+    ],
+    "state": "open",
+    "created_at": "2026-11-26T16:39:52Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "tensorflow/tensorflow",
+    "html_url": "https://github.com/tensorflow/tensorflow/issues/130747",
+    "user_login": "teerthsharma"
+  },
+  {
+    "number": 130741,
+    "title": "tf.vectorized_map fails or silently corrupts output for BiasAdd and BiasAddGrad with NCW and NCDHW data formats",
+    "body": "## Issue type\n\nBug\n\n## Have you reproduced the bug with TensorFlow Nightly?\n\nYes\n\n## Source\n\nbinary\n\n## TensorFlow version\n\n2.23.0-dev20261109 (v1.12.1-149255-g8d95b424062)\n\n## Custom code\n\nNo\n\n## OS platform and distribution\n\nmacOS-15.7.2-arm64-arm-64bit\n\n## Mobile device\n\nN/A\n\n## Python version\n\n3.11.7\n\n## Bazel version\n\nN/A\n\n## GCC/compiler version\n\nN/A\n\n## CUDA/cuDNN version\n\nN/A\n\n## GPU model and memory\n\nN/A\n\n## Current behavior?\n\n`tf.vectorized_map` (and `tf.GradientTape.jacobian` / `batch_jacobian`) fails or silently returns wrong results for `tf.nn.bias_add` (`BiasAdd`) and its gradient (`BiasAddGrad`) when using `\"NCW\"` (3-D) or `\"NCDHW\"` (5-D) data formats.\n\n`tf.nn.bias_add` maps all `NC...` data formats (`\"NCW\"`, `\"NCHW\"`, `\"NCDHW\"`) to `data_format=\"NCHW\"` on the underlying `BiasAdd` and `BiasAddGrad` ops, where channel `C` is at dimension `1` of the unstacked tensor (axis `2` of the pfor-stacked tensor `[loop_len, N, C, *spatial]`). However, both pfor converters in `tensorflow/python/ops/parallel_for/pfor.py` hardcode 4-D `NCHW` (`[N, C, H, W]`) assumptions:\n\n1. `_convert_biasadd` (`bias_stacked=True`): reshapes the stacked bias using `b_shape[:-3], b_shape[-1:], b_shape[-3:-1]`. For `NCW` (`[loop_len, N, C, W]`), this places `C` on axis `1` (`N`) instead of axis `2` (`C`), raising `ValueError` when `N != C` and **silently corrupting the output** when `N == C`. For `NCDHW` (`[loop_len, N, C, D, H, W]`), it places `C` on axis `3` (`D`) instead of axis `2` (`C`), raising `ValueError` when `D != C` and silently corrupting when `D == C`.\n2. `_convert_biasaddgrad`: reduces `grad` with hardcoded `axis=[1, 3, 4]`. For `NCW` (`[loop_len, N, C, W]`, rank 4), `axis=4` is out of bounds (`Invalid reduction dimension 4 for input with 4 dimensions`). For `NCDHW` (`[loop_len, N, C, D, H, W]`, rank 6), `axis=5` (`W`) is not reduced, producing rank-3 `[loop_len, C, W]` instead of `[loop_len, C]` (`Shapes must be equal rank, but are 3 and 2`).\n\n## Standalone code to repr",
+    "labels": [
+      "type:bug",
+      "comp:ops",
+      "awaiting PR merge",
+      "2.21.0"
+    ],
+    "state": "open",
+    "created_at": "2026-11-26T10:04:11Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "tensorflow/tensorflow",
+    "html_url": "https://github.com/tensorflow/tensorflow/issues/130741",
+    "user_login": "bodapatisaikrishna"
+  },
+  {
+    "number": 130740,
+    "title": "[Documentation] Mel weight matrix does not enforce its documented zero-bin exception",
+    "body": "### Issue type\n\nDocumentation Bug\n\n### Have you reproduced the bug with TensorFlow Nightly?\n\nYes\n\n### Source\n\nbinary\n\n### TensorFlow version\n\n2.23.0-dev20261123 (also 2.21.0)\n\n### Custom code\n\nYes\n\n### OS platform and distribution\n\nUbuntu 24.04.4 LTS on WSL2; CPU eager\n\n### Mobile device\n\n_No response_\n\n### Python version\n\n3.12.13 (nightly); 3.10.20 (stable)\n\n### Bazel version\n\n_No response_\n\n### GCC/compiler version\n\n_No response_\n\n### CUDA/cuDNN version\n\n_No response_\n\n### GPU model and memory\n\n_No response_\n\n### Current behavior?\n\nAI-assisted documentation draft prepared with Codex.\n\nAffected API documentation: https://www.tensorflow.org/api_docs/python/tf/signal/linear_to_mel_weight_matrix\n\nRaises explicitly promises ValueError if num_spectrogram_bins is not positive. The executed num_spectrogram_bins=0 example instead returns a [1,24] tensor on both tested CPU builds, whereas Returns states[num_spectrogram_bins,num_mel_bins]. This is a discrepancy with an explicit error/shape contract; no valid-input numerical defect is claimed. The inspected historical PR#17404 removes an explicit check to permit tensor-valued bins and relies on linspace validation, but does not establish this exact zero case is covered.\n\nProposed documentation change:\nState and enforce the intended zero-bin behavior consistently in Raises and Returns, or reject nonpositive bins as documented. Do not silently describe the observed[1,24] output as correct for a zero-bin spectrogram.\n\nEvidence scope: the installed public docstrings and exact executed examples in TensorFlow2.21.0 and2.23.0-dev20261123. Upstream comparisons are bounded/partial; this draft makes no global absence, novelty or release-fix claim. Results outside a documented input domain are not presented as valid-input numerical errors.\n\n### Standalone code to reproduce the issue\n\n```shell\nimport tensorflow as tf\n\ntf.random.set_seed(0)\nwith tf.device(\"/CPU:0\"):\n    dtype_param = tf.float64\n    lower_edge_hertz = 1.175494351e-38\n    n",
+    "labels": [
+      "type:docs-bug",
+      "type:bug",
+      "awaiting PR merge",
+      "2.21.0"
+    ],
+    "state": "open",
+    "created_at": "2026-11-26T08:29:06Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "tensorflow/tensorflow",
+    "html_url": "https://github.com/tensorflow/tensorflow/issues/130740",
+    "user_login": "Lui-hhub"
+  },
+  {
+    "number": 130737,
+    "title": "[Documentation] Per-channel fake quantization lists an incomplete set of input shapes",
+    "body": "### Issue type\n\nDocumentation Bug\n\n### Have you reproduced the bug with TensorFlow Nightly?\n\nYes\n\n### Source\n\nbinary\n\n### TensorFlow version\n\n2.23.0-dev20261123 (also 2.21.0)\n\n### Custom code\n\nYes\n\n### OS platform and distribution\n\nUbuntu 24.04.4 LTS on WSL2; CPU eager\n\n### Mobile device\n\n_No response_\n\n### Python version\n\n3.12.13 (nightly); 3.10.20 (stable)\n\n### Bazel version\n\n_No response_\n\n### GCC/compiler version\n\n_No response_\n\n### CUDA/cuDNN version\n\n_No response_\n\n### GPU model and memory\n\n_No response_\n\n### Current behavior?\n\nAI-assisted documentation draft prepared with Codex.\n\nAffected API documentation: https://www.tensorflow.org/api_docs/python/tf/quantization/fake_quant_with_min_max_vars_per_channel\n\nThe public description enumerates input shapes[d],[b,d] and[b,h,w,d]. With valid ordered per-channel min/max, the same operation returns shape-preserving outputs for rank 1 through 5 on both tested CPU builds, including omitted ranks 3 and5. The request is to describe the trailing channel dimension rather than a restrictive enumeration. The inspected#117842 concerns a scalar native crash and minimum-rank validation; this draft concerns successful non-scalar layouts, and claims no scalar support.\n\nProposed documentation change:\nDescribe inputs using leading dimensions plus the final channel dimension[d], with explicit minimum-rank/channel constraints and any device limitations. The examples tested cover ranks 1..5 only.\n\nEvidence scope: the installed public docstrings and exact executed examples in TensorFlow2.21.0 and2.23.0-dev20261123. Upstream comparisons are bounded/partial; this draft makes no global absence, novelty or release-fix claim. Results outside a documented input domain are not presented as valid-input numerical errors.\n\n### Standalone code to reproduce the issue\n\n```shell\nimport os\nos.environ['CUDA_VISIBLE_DEVICES'] = '-1'\nimport tensorflow as tf\nwith tf.device('/CPU:0'):\n    for rank in (1, 2, 3, 4, 5):\n        result = tf.quantization.fake_",
+    "labels": [
+      "type:docs-bug",
+      "type:bug",
+      "2.21.0"
+    ],
+    "state": "open",
+    "created_at": "2026-11-26T08:07:28Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "tensorflow/tensorflow",
+    "html_url": "https://github.com/tensorflow/tensorflow/issues/130737",
+    "user_login": "Lui-hhub"
+  },
+  {
+    "number": 130736,
+    "title": "[Documentation] FakeQuant gradient documents 2-8 bits but validates 2-16",
+    "body": "### Issue type\n\nDocumentation Bug\n\n### Have you reproduced the bug with TensorFlow Nightly?\n\nYes\n\n### Source\n\nbinary\n\n### TensorFlow version\n\n2.23.0-dev20261123 (also 2.21.0)\n\n### Custom code\n\nYes\n\n### OS platform and distribution\n\nUbuntu 24.04.4 LTS on WSL2; CPU eager\n\n### Mobile device\n\n_No response_\n\n### Python version\n\n3.12.13 (nightly); 3.10.20 (stable)\n\n### Bazel version\n\n_No response_\n\n### GCC/compiler version\n\n_No response_\n\n### CUDA/cuDNN version\n\n_No response_\n\n### GPU model and memory\n\n_No response_\n\n### Current behavior?\n\nAI-assisted documentation draft prepared with Codex.\n\nAffected API documentation: https://www.tensorflow.org/api_docs/python/tf/quantization/fake_quant_with_min_max_vars_gradient\n\nThe installed gradient docstring says num_bits is between 2 and8 inclusive. With valid ordered min=-1/max=1 and ordinary nonempty input/gradient,8,9 and16 all complete, while17 raises InvalidArgumentError explicitly saying the permitted interval is 2 through 16, in both CPU builds. Valid bounds remove the inverted-min/max confound in the original representative. This is a stale documented range, not a request to accept arbitrary bitwidths.\n\nProposed documentation change:\nUpdate the gradient num_bits description to the validated2..16 interval, consistently with the implementation and relevant quantization documentation.\n\nEvidence scope: the installed public docstrings and exact executed examples in TensorFlow2.21.0 and2.23.0-dev20261123. Upstream comparisons are bounded/partial; this draft makes no global absence, novelty or release-fix claim. Results outside a documented input domain are not presented as valid-input numerical errors.\n\n### Standalone code to reproduce the issue\n\n```shell\nimport os\nos.environ['CUDA_VISIBLE_DEVICES'] = '-1'\nimport traceback\nimport tensorflow as tf\nwith tf.device('/CPU:0'):\n    for bits in (8, 9, 16, 17):\n        try:\n            result = tf.quantization.fake_quant_with_min_max_vars_gradient(tf.constant([1.]), tf.constant([0.]), t",
+    "labels": [
+      "type:docs-bug",
+      "type:bug",
+      "2.21.0"
+    ],
+    "state": "open",
+    "created_at": "2026-11-26T07:57:50Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "tensorflow/tensorflow",
+    "html_url": "https://github.com/tensorflow/tensorflow/issues/130736",
+    "user_login": "Lui-hhub"
+  },
+  {
+    "number": 130735,
+    "title": "[Documentation] nn.convolution omits its implicit grouped-filter layout",
+    "body": "### Issue type\n\nDocumentation Bug\n\n### Have you reproduced the bug with TensorFlow Nightly?\n\nYes\n\n### Source\n\nbinary\n\n### TensorFlow version\n\n2.23.0-dev20261123 (also 2.21.0)\n\n### Custom code\n\nYes\n\n### OS platform and distribution\n\nUbuntu 24.04.4 LTS on WSL2; CPU eager\n\n### Mobile device\n\n_No response_\n\n### Python version\n\n3.12.13 (nightly); 3.10.20 (stable)\n\n### Bazel version\n\n_No response_\n\n### GCC/compiler version\n\n_No response_\n\n### CUDA/cuDNN version\n\n_No response_\n\n### GPU model and memory\n\n_No response_\n\n### Current behavior?\n\nAI-assisted documentation draft prepared with Codex.\n\nAffected API documentation: https://www.tensorflow.org/api_docs/python/tf/nn/convolution\n\nThe public nn.convolution and conv1d filter layouts use in_channels as though it must equal the input channel count. Both APIs accept a two-input-channel, one-filter-input-channel, two-output-channel layout on both tested CPU builds. All-one data produces1 for this implicit2-group case versus2 for the ordinary full-channel control. Grouped conv3d is rejected on both CPU builds, so that original member is excluded. The request is to describe the supported implicit group interpretation and divisibility restrictions, not claim support for every operation/device or gradients. The inspected#50392 concerns older Keras runtime/gradient failures, a different request.\n\nProposed documentation change:\nDocument when groups are inferred from input_channels/filter_input_channels, the supported backend/operation scope and required output-channel divisibility. Keep the ungrouped formula qualified as that case.\n\nEvidence scope: the installed public docstrings and exact executed examples in TensorFlow2.21.0 and2.23.0-dev20261123. Upstream comparisons are bounded/partial; this draft makes no global absence, novelty or release-fix claim. Results outside a documented input domain are not presented as valid-input numerical errors.\n\n### Standalone code to reproduce the issue\n\n```shell\nimport os\nos.environ['CUDA_VISIBL",
+    "labels": [
+      "type:docs-bug",
+      "type:bug",
+      "2.21.0"
+    ],
+    "state": "open",
+    "created_at": "2026-11-26T07:54:00Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "tensorflow/tensorflow",
+    "html_url": "https://github.com/tensorflow/tensorflow/issues/130735",
+    "user_login": "Lui-hhub"
+  },
+  {
+    "number": 130734,
+    "title": "[Documentation] convolution and conv3d omit supported extended batch dimensions",
+    "body": "### Issue type\n\nDocumentation Bug\n\n### Have you reproduced the bug with TensorFlow Nightly?\n\nYes\n\n### Source\n\nbinary\n\n### TensorFlow version\n\n2.23.0-dev20261123 (also 2.21.0)\n\n### Custom code\n\nYes\n\n### OS platform and distribution\n\nUbuntu 24.04.4 LTS on WSL2; CPU eager\n\n### Mobile device\n\n_No response_\n\n### Python version\n\n3.12.13 (nightly); 3.10.20 (stable)\n\n### Bazel version\n\n_No response_\n\n### GCC/compiler version\n\n_No response_\n\n### CUDA/cuDNN version\n\n_No response_\n\n### GPU model and memory\n\n_No response_\n\n### Current behavior?\n\nAI-assisted documentation draft prepared with Codex.\n\nAffected API documentation: https://www.tensorflow.org/api_docs/python/tf/nn/convolution\n\nThe nn.convolution Args describes a single batch_size dimension, and conv3d describes the standard five-dimensional layout. Nonempty tests with two leading batch dimensions work for both APIs on both CPU builds: convolution returns shape [2,1,3,3,1] and conv3d returns[2,1,2,2,2,1]. The code also checks atrous_conv2d: stable2.21 accepts its rank 5 input, while nightly rejects it as the documented rank 4 requirement says. That historical atrous member is excluded from the current documentation request. The current conv1d documentation already describes batch_shape.\n\nProposed documentation change:\nDescribe the supported leading batch_shape for convolution and conv3d, with spatial/channel and backend restrictions. Do not generalize this to all convolution wrappers or claim that the current atrous_conv2d rank check is wrong.\n\nEvidence scope: the installed public docstrings and exact executed examples in TensorFlow2.21.0 and2.23.0-dev20261123. Upstream comparisons are bounded/partial; this draft makes no global absence, novelty or release-fix claim. Results outside a documented input domain are not presented as valid-input numerical errors.\n\n### Standalone code to reproduce the issue\n\n```shell\nimport os\nos.environ['CUDA_VISIBLE_DEVICES'] = '-1'\nimport traceback\nimport tensorflow as tf\ntf.config.set_so",
+    "labels": [
+      "type:docs-bug",
+      "type:bug",
+      "2.21.0"
+    ],
+    "state": "open",
+    "created_at": "2026-11-26T07:51:33Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "tensorflow/tensorflow",
+    "html_url": "https://github.com/tensorflow/tensorflow/issues/130734",
+    "user_login": "Lui-hhub"
+  },
+  {
+    "number": 130733,
+    "title": "[Documentation] confusion_matrix omits its removable trailing-singleton normalization",
+    "body": "### Issue type\n\nDocumentation Bug\n\n### Have you reproduced the bug with TensorFlow Nightly?\n\nYes\n\n### Source\n\nbinary\n\n### TensorFlow version\n\n2.23.0-dev20261123 (also 2.21.0)\n\n### Custom code\n\nYes\n\n### OS platform and distribution\n\nUbuntu 24.04.4 LTS on WSL2; CPU eager\n\n### Mobile device\n\n_No response_\n\n### Python version\n\n3.12.13 (nightly); 3.10.20 (stable)\n\n### Bazel version\n\n_No response_\n\n### GCC/compiler version\n\n_No response_\n\n### CUDA/cuDNN version\n\n_No response_\n\n### GPU model and memory\n\n_No response_\n\n### Current behavior?\n\nAI-assisted documentation draft prepared with Codex.\n\nAffected API documentation: https://www.tensorflow.org/api_docs/python/tf/math/confusion_matrix\n\nThe public description says predictions and labels must both be1-D arrays of the same shape for the function to work. With integer labels[0,1], predictions[0,1] and predictions[[0],[1]] both produce the same2x2 identity confusion matrix in both tested builds. The request is to document the specific removable trailing-singleton preprocessing; it is not general rank 2 support or a float-class coercion claim.\n\nProposed documentation change:\nDescribe the accepted removable trailing singleton dimension and the resulting requirement after normalization. Keep other rank/shape restrictions explicit.\n\nEvidence scope: the installed public docstrings and exact executed examples in TensorFlow2.21.0 and2.23.0-dev20261123. Upstream comparisons are bounded/partial; this draft makes no global absence, novelty or release-fix claim. Results outside a documented input domain are not presented as valid-input numerical errors.\n\n### Standalone code to reproduce the issue\n\n```shell\nimport os\nos.environ['CUDA_VISIBLE_DEVICES'] = '-1'\nimport tensorflow as tf\nwith tf.device('/CPU:0'):\n    labels = tf.constant([0, 1], tf.int32)\n    for predictions in (tf.constant([0, 1], tf.int32), tf.constant([[0], [1]], tf.int32)):\n        result = tf.math.confusion_matrix(labels, predictions, num_classes=2)\n        print('PREDIC",
+    "labels": [
+      "type:docs-bug",
+      "type:bug",
+      "2.21.0"
+    ],
+    "state": "open",
+    "created_at": "2026-11-26T07:45:50Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "tensorflow/tensorflow",
+    "html_url": "https://github.com/tensorflow/tensorflow/issues/130733",
+    "user_login": "Lui-hhub"
+  },
+  {
+    "number": 130732,
+    "title": "[Documentation] Clarify tridiagonal_matmul shape errors for extra compact rows",
+    "body": "### Issue type\n\nDocumentation Bug\n\n### Have you reproduced the bug with TensorFlow Nightly?\n\nYes\n\n### Source\n\nbinary\n\n### TensorFlow version\n\n2.23.0-dev20261123 (also 2.21.0)\n\n### Custom code\n\nYes\n\n### OS platform and distribution\n\nUbuntu 24.04.4 LTS on WSL2; CPU eager\n\n### Mobile device\n\n_No response_\n\n### Python version\n\n3.12.13 (nightly); 3.10.20 (stable)\n\n### Bazel version\n\n_No response_\n\n### GCC/compiler version\n\n_No response_\n\n### CUDA/cuDNN version\n\n_No response_\n\n### GPU model and memory\n\n_No response_\n\n### Current behavior?\n\nAI-assisted documentation draft prepared with Codex.\n\nAffected API documentation: https://www.tensorflow.org/api_docs/python/tf/linalg/tridiagonal_matmul\n\nThe public compact layout is [...,3,M], and Raises promises ValueError for input tensors with incorrect shapes. A compact[4,1] tensor nevertheless returns a result with rhs[1,1] on both tested CPU builds. This documents a mismatch with the explicit exception promise; it is not a claim that invalid-shape arithmetic is wrong or that every oversized layout is supported. The inspected#36097 is an old sequence-format model crash, a different trigger/request.\n\nProposed documentation change:\nClarify which shape errors are validated and whether extra compact rows are deliberately ignored, or align validation with the promised exception. Retain the recommended supported3-row representation.\n\nEvidence scope: the installed public docstrings and exact executed examples in TensorFlow2.21.0 and2.23.0-dev20261123. Upstream comparisons are bounded/partial; this draft makes no global absence, novelty or release-fix claim. Results outside a documented input domain are not presented as valid-input numerical errors.\n\n### Standalone code to reproduce the issue\n\n```shell\nimport tensorflow as tf\n\ntf.random.set_seed(0)\nwith tf.device(\"/CPU:0\"):\n    diagonals = tf.convert_to_tensor([[1.867558], [-0.9772779], [0.95008844], [-0.1513572]], dtype=tf.float32)\n    rhs = tf.convert_to_tensor([[2.2408931]], dtype=tf.",
+    "labels": [
+      "type:docs-bug",
+      "type:bug",
+      "2.21.0"
+    ],
+    "state": "open",
+    "created_at": "2026-11-26T07:43:58Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "tensorflow/tensorflow",
+    "html_url": "https://github.com/tensorflow/tensorflow/issues/130732",
+    "user_login": "Lui-hhub"
+  },
+  {
+    "number": 130731,
+    "title": "[Documentation] tensor_diag argument rank limit conflicts with its general-rank description",
+    "body": "### Issue type\n\nDocumentation Bug\n\n### Have you reproduced the bug with TensorFlow Nightly?\n\nYes\n\n### Source\n\nbinary\n\n### TensorFlow version\n\n2.23.0-dev20261123 (also 2.21.0)\n\n### Custom code\n\nYes\n\n### OS platform and distribution\n\nUbuntu 24.04.4 LTS on WSL2; CPU eager\n\n### Mobile device\n\n_No response_\n\n### Python version\n\n3.12.13 (nightly); 3.10.20 (stable)\n\n### Bazel version\n\n_No response_\n\n### GCC/compiler version\n\n_No response_\n\n### CUDA/cuDNN version\n\n_No response_\n\n### GPU model and memory\n\n_No response_\n\n### Current behavior?\n\nAI-assisted documentation draft prepared with Codex.\n\nAffected API documentation: https://www.tensorflow.org/api_docs/python/tf/linalg/tensor_diag\n\nThe main description defines a rank-k diagonal input producing a rank 2k output, while Args says k is at most 1. A rank 2[1,1] input returns a rank 4[1,1,1,1] tensor in both tested CPU builds, consistent with the general description. These two public statements are contradictory. The inspected old PR#38573 changes examples only, is closed/unmerged, and does not change this parameter-rank restriction.\n\nProposed documentation change:\nRemove or correct the at-most1 restriction and state the actual supported rank limits consistently with the general-rank definition. The tiny rank 2 example establishes that case, not every possible rank or backend.\n\nEvidence scope: the installed public docstrings and exact executed examples in TensorFlow2.21.0 and2.23.0-dev20261123. Upstream comparisons are bounded/partial; this draft makes no global absence, novelty or release-fix claim. Results outside a documented input domain are not presented as valid-input numerical errors.\n\n### Standalone code to reproduce the issue\n\n```shell\nimport tensorflow as tf\n\ntf.random.set_seed(0)\nwith tf.device(\"/CPU:0\"):\n    name = '0'\n    diagonal = tf.convert_to_tensor([[0.4001572]], dtype=tf.float32)\n    result = tf.linalg.tensor_diag(diagonal, name)\n    print('result:', result, flush=True)\n```\n\n### Relevant log output\n\n```she",
+    "labels": [
+      "type:docs-bug",
+      "type:bug",
+      "2.21.0"
+    ],
+    "state": "open",
+    "created_at": "2026-11-26T07:40:51Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "tensorflow/tensorflow",
+    "html_url": "https://github.com/tensorflow/tensorflow/issues/130731",
+    "user_login": "Lui-hhub"
+  },
+  {
+    "number": 130730,
+    "title": "[Documentation] ssim_multiscale same-rank requirement conflicts with its batch-broadcast description",
+    "body": "### Issue type\n\nDocumentation Bug\n\n### Have you reproduced the bug with TensorFlow Nightly?\n\nYes\n\n### Source\n\nbinary\n\n### TensorFlow version\n\n2.23.0-dev20261123 (also 2.21.0)\n\n### Custom code\n\nYes\n\n### OS platform and distribution\n\nUbuntu 24.04.4 LTS on WSL2; CPU graph/session\n\n### Mobile device\n\n_No response_\n\n### Python version\n\n3.12.13 (nightly); 3.10.20 (stable)\n\n### Bazel version\n\n_No response_\n\n### GCC/compiler version\n\n_No response_\n\n### CUDA/cuDNN version\n\n_No response_\n\n### GPU model and memory\n\n_No response_\n\n### Current behavior?\n\nAI-assisted documentation draft prepared with Codex.\n\nAffected API documentation: https://www.tensorflow.org/api_docs/python/tf/image/ssim_multiscale\n\nArgs says img2 must have the same rank as img1, but Returns explicitly defines the output using broadcast(img1.shape [:-3], img2.shape [:-3]). The executed positive-pixel rank 5/rank 4 singleton-leading example works on both CPU builds and returns shape [1,1]. The request is to reconcile the same-rank statement with the described compatible leading-batch broadcast, without relaxing required spatial/channel compatibility.\n\nProposed documentation change:\nExplain compatible leading batch dimensions and broadcasting, or state the intended restriction consistently in both Args and Returns. Do not promise support for arbitrary incompatible image ranks/shapes.\n\nEvidence scope: the installed public docstrings and exact executed examples in TensorFlow2.21.0 and2.23.0-dev20261123. Upstream comparisons are bounded/partial; this draft makes no global absence, novelty or release-fix claim. Results outside a documented input domain are not presented as valid-input numerical errors.\n\n### Standalone code to reproduce the issue\n\n```shell\nimport tensorflow as tf\n\ntf.random.set_seed(0)\nwith tf.device(\"/CPU:0\"):\n    max_val = 1.0\n    filter_size = 1\n    img2 = tf.convert_to_tensor([[[[0.4001572]]]], dtype=tf.float32)\n    img1 = tf.convert_to_tensor([[[[[0.978738]]]]], dtype=tf.float32)\n    result = t",
+    "labels": [
+      "type:docs-bug",
+      "type:bug",
+      "2.21.0"
+    ],
+    "state": "open",
+    "created_at": "2026-11-26T07:38:01Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "tensorflow/tensorflow",
+    "html_url": "https://github.com/tensorflow/tensorflow/issues/130730",
+    "user_login": "Lui-hhub"
+  },
+  {
+    "number": 130729,
+    "title": "[Documentation] Clarify supported input dtypes for reduce_logsumexp",
+    "body": "### Issue type\n\nDocumentation Bug\n\n### Have you reproduced the bug with TensorFlow Nightly?\n\nYes\n\n### Source\n\nbinary\n\n### TensorFlow version\n\n2.23.0-dev20261123 (also 2.21.0)\n\n### Custom code\n\nYes\n\n### OS platform and distribution\n\nUbuntu 24.04.4 LTS on WSL2; CPU eager\n\n### Mobile device\n\n_No response_\n\n### Python version\n\n3.12.13 (nightly); 3.10.20 (stable)\n\n### Bazel version\n\n_No response_\n\n### GCC/compiler version\n\n_No response_\n\n### CUDA/cuDNN version\n\n_No response_\n\n### GPU model and memory\n\n_No response_\n\n### Current behavior?\n\nAI-assisted documentation draft prepared with Codex.\n\nAffected API documentation: https://www.tensorflow.org/api_docs/python/tf/math/reduce_logsumexp\n\nThe installed public docstring describes input_tensor as having a numeric type. In both tested CPU builds, float32 [0,1] returns about 1.3132616, int32 is rejected by IsFinite, and complex64 is rejected by Max. Numeric is broader than the supported real floating implementation. This is a documentation-scope clarification, not a request to define complex ordering or implement integer/complex log-sum-exp.\n\nProposed documentation change:\nDescribe the supported real floating-point input dtypes, with any backend qualification. Explain that the current composed implementation does not support the demonstrated integer/complex inputs.\n\nEvidence scope: the installed public docstrings and exact executed examples in TensorFlow2.21.0 and2.23.0-dev20261123. Upstream comparisons are bounded/partial; this draft makes no global absence, novelty or release-fix claim. Results outside a documented input domain are not presented as valid-input numerical errors.\n\n### Standalone code to reproduce the issue\n\n```shell\nimport traceback\nimport tensorflow as tf\n\nwith tf.device(\"/CPU:0\"):\n    for dtype in (tf.float32, tf.int32, tf.complex64):\n        try:\n            print(dtype.name, tf.math.reduce_logsumexp(tf.constant([0, 1], dtype=dtype)).numpy())\n        except Exception as exc:\n            print(dtype.name, ty",
+    "labels": [
+      "type:docs-bug",
+      "type:bug",
+      "2.21.0"
+    ],
+    "state": "open",
+    "created_at": "2026-11-26T07:26:06Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "tensorflow/tensorflow",
+    "html_url": "https://github.com/tensorflow/tensorflow/issues/130729",
+    "user_login": "Lui-hhub"
+  },
+  {
+    "number": 130728,
+    "title": "[Documentation] Qualify comparable dtypes for is_non_decreasing",
+    "body": "### Issue type\n\nDocumentation Bug\n\n### Have you reproduced the bug with TensorFlow Nightly?\n\nYes\n\n### Source\n\nbinary\n\n### TensorFlow version\n\n2.23.0-dev20261123 (also 2.21.0)\n\n### Custom code\n\nYes\n\n### OS platform and distribution\n\nUbuntu 24.04.4 LTS on WSL2; CPU eager\n\n### Mobile device\n\n_No response_\n\n### Python version\n\n3.12.13 (nightly); 3.10.20 (stable)\n\n### Bazel version\n\n_No response_\n\n### GCC/compiler version\n\n_No response_\n\n### CUDA/cuDNN version\n\n_No response_\n\n### GPU model and memory\n\n_No response_\n\n### Current behavior?\n\nAI-assisted documentation draft prepared with Codex.\n\nAffected API documentation: https://www.tensorflow.org/api_docs/python/tf/math/is_non_decreasing\n\nThe installed public docstring calls x a Numeric Tensor without a comparability qualification. On CPU, float32 [0,1] and a one-element complex64 tensor return True, but complex64 [0,1] raises InvalidArgumentError at GreaterEqual in both tested builds. The short-input shortcut and the comparison path have different requirements. No ordering of complex numbers or valid-input arithmetic fix is requested.\n\nProposed documentation change:\nState that inputs with at least two elements require a dtype supporting ordered GreaterEqual comparison. Document that fewer than two elements return True without comparing elements.\n\nEvidence scope: the installed public docstrings and exact executed examples in TensorFlow2.21.0 and2.23.0-dev20261123. Upstream comparisons are bounded/partial; this draft makes no global absence, novelty or release-fix claim. Results outside a documented input domain are not presented as valid-input numerical errors.\n\n### Standalone code to reproduce the issue\n\n```shell\nimport traceback\nimport tensorflow as tf\n\nwith tf.device(\"/CPU:0\"):\n    for dtype, values in ((tf.float32, [0, 1]), (tf.complex64, [0]), (tf.complex64, [0, 1])):\n        try:\n            print(dtype.name, len(values), tf.math.is_non_decreasing(tf.constant(values, dtype=dtype)).numpy())\n        except Exception a",
+    "labels": [
+      "type:docs-bug",
+      "type:bug",
+      "2.21.0"
+    ],
+    "state": "open",
+    "created_at": "2026-11-26T07:22:40Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "tensorflow/tensorflow",
+    "html_url": "https://github.com/tensorflow/tensorflow/issues/130728",
+    "user_login": "Lui-hhub"
+  },
+  {
+    "number": 130708,
+    "title": "tf.nn.ctc_loss fails for float64 logits with dense labels",
+    "body": "### Issue type\n\nBug\n\n### Have you reproduced the bug with TensorFlow Nightly?\n\nYes\n\n### Source\n\nbinary\n\n### TensorFlow version\n\ntf-nightly 2.23.0-dev20261107 (git v1.12.1-149239-gf5f12445646)\n\n### Custom code\n\nNo\n\n### OS platform and distribution\n\nLinux x86_64\n\n### Mobile device\n\n_No response_\n\n### Python version\n\n3.13\n\n### Bazel version\n\n_No response_\n\n### GCC/compiler version\n\n_No response_\n\n### CUDA/cuDNN version\n\n_No response_\n\n### GPU model and memory\n\n_No response_\n\n### Current behavior?\n\n`tf.nn.ctc_loss` fails when the logits are float64 and the labels are a dense tensor:\n\n```\nInvalidArgumentError: cannot compute Mul as input #1(zero-based) was expected to be a double tensor but is a float tensor [Op:Mul]\n```\n\nThe same call works with float32, float16 and bfloat16 logits, and with float64 logits when the labels are a SparseTensor.\n\nCause: in `tensorflow/python/ops/ctc_ops.py`, `ctc_loss_dense` upcasts float16 and bfloat16 logits to float32, but passes float64 logits through unchanged. Several helpers of the dense implementation (`_ilabel_to_state`, `_ctc_state_trans`, `ctc_state_log_probs`, `_state_to_olabel`, `_state_to_olabel_unique`, `_sum_states`, `_forward_backward_log` and the gradient mask in `ctc_loss_and_grad`) build float32 tensors, which then meet the float64 log probabilities.\n\nExpected: float64 logits work with dense labels and return a float64 loss and gradient.\n\n### Standalone code to reproduce the issue\n\n```shell\nimport numpy as np\nimport tensorflow as tf\n\nlogits = np.random.rand(5, 2, 4)  # [frames, batch, classes]\nlabels = tf.constant([[1, 2], [3, 1]])\n\nfor dtype in [tf.float32, tf.float64]:\n  try:\n    loss = tf.nn.ctc_loss(labels, tf.constant(logits, dtype), label_length=[2, 2],\n                          logit_length=[5, 5], blank_index=0)\n    print(dtype.name, \"OK\", loss.dtype.name)\n  except tf.errors.InvalidArgumentError as e:\n    print(dtype.name, \"error:\", e.message.strip())\n```\n\n### Relevant log output\n\n```shell\nfloat32 OK float32\nfloa",
+    "labels": [
+      "type:bug",
+      "comp:ops",
+      "awaiting PR merge",
+      "2.21.0"
+    ],
+    "state": "open",
+    "created_at": "2026-11-25T11:16:26Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "tensorflow/tensorflow",
+    "html_url": "https://github.com/tensorflow/tensorflow/issues/130708",
+    "user_login": "Shizoqua"
+  },
+  {
+    "number": 130704,
+    "title": "tf.image.non_max_suppression_with_scores fails for float16 boxes and scores",
+    "body": "### Issue type\n\nBug\n\n### Have you reproduced the bug with TensorFlow Nightly?\n\nYes\n\n### Source\n\nbinary\n\n### TensorFlow version\n\ntf-nightly 2.23.0-dev20261107 (git v1.12.1-149239-gf5f12445646)\n\n### Custom code\n\nNo\n\n### OS platform and distribution\n\nLinux x86_64\n\n### Mobile device\n\n_No response_\n\n### Python version\n\n3.13\n\n### Bazel version\n\n_No response_\n\n### GCC/compiler version\n\n_No response_\n\n### CUDA/cuDNN version\n\n_No response_\n\n### GPU model and memory\n\n_No response_\n\n### Current behavior?\n\n`tf.image.non_max_suppression_with_scores` always fails when `boxes` and `scores` are float16, for both standard NMS and Soft-NMS:\n\n```\nInvalidArgumentError: cannot compute NonMaxSuppressionV5 as input #3(zero-based) was expected to be a half tensor but is a float tensor [Op:NonMaxSuppressionV5]\n```\n\n`tf.image.non_max_suppression` works with the same float16 inputs, and the `NonMaxSuppressionV5` kernel supports half (`T: {half, float}`).\n\nCause: in `tensorflow/python/ops/image_ops_impl.py`, `non_max_suppression_with_scores` converts `iou_threshold`, `score_threshold` and `soft_nms_sigma` to float32 tensors. `NonMaxSuppressionV5` takes these three inputs in the dtype of the boxes (`T`), so float16 boxes never match. `non_max_suppression` uses `NonMaxSuppressionV3`, whose thresholds are always float32, which is why it works.\n\nExpected: float16 boxes and scores work and give the same selection as float32.\n\n### Standalone code to reproduce the issue\n\n```shell\nimport tensorflow as tf\n\nboxes = tf.constant([[0, 0, 1, 1], [0, 0.1, 1, 1.1], [0, 10, 1, 11]], tf.float16)\nscores = tf.constant([0.9, 0.75, 0.95], tf.float16)\n\nprint(tf.image.non_max_suppression(boxes, scores, 3))  # works\ntf.image.non_max_suppression_with_scores(boxes, scores, 3)  # fails\n```\n\n### Relevant log output\n\n```shell\ntf.Tensor([2 0], shape=(2,), dtype=int32)\ntensorflow.python.framework.errors_impl.InvalidArgumentError: cannot compute NonMaxSuppressionV5 as input #3(zero-based) was expected to be a half tensor but ",
+    "labels": [
+      "type:bug",
+      "comp:ops",
+      "awaiting PR merge",
+      "2.21.0"
+    ],
+    "state": "open",
+    "created_at": "2026-11-25T10:53:06Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "tensorflow/tensorflow",
+    "html_url": "https://github.com/tensorflow/tensorflow/issues/130704",
+    "user_login": "Shizoqua"
+  },
+  {
+    "number": 130702,
+    "title": "UniqueV2 returns wrong values under XLA on GPU for axis != 0",
+    "body": "### Issue type\n\nBug\n\n### Have you reproduced the bug with TensorFlow Nightly?\n\nNo, reproduced on 2.21.0 (Colab, NVIDIA L4). The same wrong values show up on master in the CI of #130038 (T4, A100, H100).\n\n### TensorFlow version\n\n2.21.0\n\n### Custom code\n\nNo\n\n### Current behavior?\n\nWith `jit_compile=True` on GPU, `UniqueV2` with a non-leading axis (`axis=[1]` or `[-1]`) returns misordered values in `y`: the result looks like the expected buffer read in the pre-transpose order. CPU (with or without XLA) and `axis=[0]` on GPU are correct.\n\n### Standalone code to reproduce the issue\n\n```python\nimport numpy as np\nimport tensorflow as tf\n\nx = np.array([[1, 0, 0], [1, 0, 0], [2, 0, 0]], np.int32)\nf = tf.function(\n    lambda t: tf.raw_ops.UniqueV2(x=t, axis=tf.constant([1])), jit_compile=True\n)\nwith tf.device(\"/GPU:0\"):\n    print(f(tf.constant(x)).y.numpy())  # [[1 1] [2 0] [0 0]]  (wrong)\nwith tf.device(\"/CPU:0\"):\n    print(f(tf.constant(x)).y.numpy())  # [[1 0] [1 0] [2 0]]  (expected)\n```\n\nA random 4x6 input with `axis=[1]` / `[-1]` is wrong on GPU too.\n\n### Relevant log output\n\nThe tf2xla lowering (`tensorflow/compiler/tf2xla/kernels/unique_op.cc`, `CompileWithAxis`) moves the axis to the front, computes the unique slices, moves the axis back with a transpose, and then calls `SetDimensionSize` on the now non-leading axis. On GPU, the trimmed result comes back in the pre-transpose memory order.\n\nFound while adding XLA support for `UniqueWithCountsV2` in #130038, which reuses this path; that PR skips the GPU `axis != 0` cases and links here.\n",
+    "labels": [
+      "type:bug",
+      "comp:ops",
+      "comp:xla",
+      "awaiting PR merge",
+      "2.21.0"
+    ],
+    "state": "open",
+    "created_at": "2026-11-25T10:01:33Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "tensorflow/tensorflow",
+    "html_url": "https://github.com/tensorflow/tensorflow/issues/130702",
+    "user_login": "ahlag"
+  },
+  {
+    "number": 130699,
+    "title": "tf.sparse.sparse_dense_matmul returns complex conjugate when the second operand is a complex SparseTensor",
+    "body": "## Issue type\n\nBug\n\n## Have you reproduced the bug with TensorFlow Nightly?\n\nYes\n\n## Source\n\nbinary\n\n## TensorFlow version\n\n2.23.0-dev20261109 (v1.12.1-149255-g8d95b424062)\n\n## Custom code\n\nNo\n\n## OS platform and distribution\n\nmacOS-15.7.2-arm64-arm-64bit\n\n## Mobile device\n\nN/A\n\n## Python version\n\n3.11.7\n\n## Bazel version\n\nN/A\n\n## GCC/compiler version\n\nN/A\n\n## CUDA/cuDNN version\n\nN/A\n\n## GPU model and memory\n\nN/A\n\n## Current behavior?\n\nWhen `a` is a dense `complex64` or `complex128` tensor and `b` is a complex `SparseTensor` or `SparseTensorValue`, `tf.sparse.sparse_dense_matmul(a, b, adjoint_a=..., adjoint_b=...)` silently returns `tf.math.conj(expected)` for all four `(adjoint_a, adjoint_b)` combinations, not the true product. `tf.GradientTape` gradients w.r.t. both `a` and `b.values` are also wrong.\n\nRoot cause: `tensorflow/python/ops/sparse_ops.py` lines 2680\u20132686. When `b` is sparse, the function delegates to `sparse_tensor_dense_matmul(b, sp_a, ...)` with swapped adjoint flags (using the identity AB = (B^H A^H)^H), then wraps the result with `array_ops.transpose(...)`. That outer transpose is a plain transpose \u2014 it does **not** pass `conjugate=True` \u2014 so the final result is (B^H A^H)^T = conj(A B) instead of (B^H A^H)^H = A B.\n\nAdditionally, passing two sparse inputs (`SparseTensor` or `SparseTensorValue` for both `sp_a` and `b`) triggers infinite recursion (`RecursionError`) instead of raising a clear `TypeError`.\n\n## Standalone code to reproduce the issue\n\n```python\nimport numpy as np\nimport tensorflow as tf\n\na_np = np.array([[1+2j, 3-1j], [0+4j, 5+2j]], dtype=np.complex64)\nb_np = np.array([[2-1j, 0+0j], [1+3j, 4+1j]], dtype=np.complex64)\na_tf = tf.constant(a_np)\nb_sp = tf.sparse.from_dense(b_np)\n\nfor adj_a in (False, True):\n    for adj_b in (False, True):\n        a_mat = a_np.conj().T if adj_a else a_np\n        b_mat = b_np.conj().T if adj_b else b_np\n        expected = a_mat @ b_mat\n        got = tf.sparse.sparse_dense_matmul(\n            a_tf, b_sp, adjoi",
+    "labels": [
+      "type:bug",
+      "comp:ops",
+      "awaiting PR merge",
+      "2.21.0"
+    ],
+    "state": "open",
+    "created_at": "2026-11-25T08:37:33Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "tensorflow/tensorflow",
+    "html_url": "https://github.com/tensorflow/tensorflow/issues/130699",
+    "user_login": "bodapatisaikrishna"
+  },
+  {
+    "number": 130687,
+    "title": "fixed_unigram_candidate_sampler can abort after exhausting unique-sampling retries",
+    "body": "### Issue type\n\nBug\n\n### Have you reproduced the bug with TensorFlow Nightly?\n\nYes\n\n### Source\n\nbinary\n\n### TensorFlow version\n\n2.23.0-dev20261123 (also 2.21.0)\n\n### Custom code\n\nYes\n\n### OS platform and distribution\n\nUbuntu 24.04.4 LTS on WSL2; CPU eager\n\n### Mobile device\n\n_No response_\n\n### Python version\n\n3.12.13 (nightly); 3.10.20 (stable)\n\n### Bazel version\n\n_No response_\n\n### GCC/compiler version\n\n_No response_\n\n### CUDA/cuDNN version\n\n_No response_\n\n### GPU model and memory\n\n_No response_\n\n### Current behavior?\n\nAI-assisted draft prepared with Codex.\n\nfixed_unigram_candidate_sampler with the supplied negative/degenerate unigram weights, num_sampled=2 and unique=True enters a retry loop and aborts the process at range_sampler.cc:97: num_tries < std::numeric_limits<int32>::max() (2147483647 vs. 2147483647). The exact CPU example below independently reaches SIGABRT in TensorFlow 2.21.0 and 2.23.0-dev20261123 after about 28 seconds. This is the native assertion, not a harness timeout; no framework source or retry limit was changed.\n\nThese weights are invalid. Tiny values underflow to zero in float32, leaving the unique request infeasible. Expected behavior is a recoverable invalid-argument error for invalid weights or impossible support before the retry loop. A feasible positive-weight sampling control completes on both builds. This report concerns robustness for invalid inputs and executes explicitly on CPU, even though the environment also supports GPU. The inspected #58350 weights-length assertion and #46898 missing-file abort concern different validation paths. Bounded partial searches do not prove novelty.\n\n### Standalone code to reproduce the issue\n\n```shell\nimport os\nos.environ[\"CUDA_VISIBLE_DEVICES\"] = \"-1\"\nimport tensorflow as tf\n\ntf.random.set_seed(0)\nprint(\"Calling CPU unique sampling\", flush=True)\nwith tf.device(\"/CPU:0\"):\n    true_classes = tf.constant([[4], [0], [3], [3], [3]], dtype=tf.int64)\n    unigrams = [-20.72176741347439, -1.5876027443147793",
+    "labels": [
+      "type:bug",
+      "comp:ops",
+      "2.21.0"
+    ],
+    "state": "open",
+    "created_at": "2026-11-25T03:24:24Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "tensorflow/tensorflow",
+    "html_url": "https://github.com/tensorflow/tensorflow/issues/130687",
+    "user_login": "Lui-hhub"
+  },
+  {
+    "number": 130686,
+    "title": "Convolution exposes a backend error for incompatible implicit groups",
+    "body": "### Issue type\n\nBug\n\n### Have you reproduced the bug with TensorFlow Nightly?\n\nYes\n\n### Source\n\nbinary\n\n### TensorFlow version\n\n2.23.0-dev20261123 (also 2.21.0)\n\n### Custom code\n\nYes\n\n### OS platform and distribution\n\nUbuntu 24.04.4 LTS on WSL2; GPU eager\n\n### Mobile device\n\n_No response_\n\n### Python version\n\n3.12.13 (nightly); 3.10.20 (stable)\n\n### Bazel version\n\n_No response_\n\n### GCC/compiler version\n\n_No response_\n\n### CUDA/cuDNN version\n\nCUDA runtime 12.9.79; cuDNN 9.23.2.1\n\n### GPU model and memory\n\nNVIDIA GeForce RTX 5060 Ti; 8151 MiB\n\n### Current behavior?\n\nAI-assisted draft prepared with Codex.\n\nFor input channels 2, filter input channels 1 and output channels 1, the implied 2 groups cannot divide the output channels. tf.nn.convolution on GPU passes this invalid configuration to cuDNN and returns UnknownError containing CUDNN_STATUS_BAD_PARAM and a backend divisibility message. The same source on CPU gives a direct InvalidArgumentError describing output depth versus groups. This occurs in both TensorFlow 2.21.0 and 2.23.0-dev20261123.\n\nPlease reject the inconsistent groups before backend dispatch with a clear InvalidArgumentError. Equivalent conv1d, conv2d and conv3d cases were also executed on GPU and show the backend error; a valid 2-group/2-output-channel GPU control succeeds. This is a diagnostic/validation candidate on intentionally invalid inputs. The Python exception is recoverable; no native crash or valid-input numerical defect is claimed. Inspected upstream mixed-precision/XLA reports #55633 and #62089 have different triggers. Retrieval is partial and does not establish novelty.\n\n### Standalone code to reproduce the issue\n\n```shell\nimport os\nimport tensorflow as tf\n\nDEVICE = os.environ.get(\"ISSUE_DEVICE\", \"gpu\")\ntf.config.set_soft_device_placement(False)\nif DEVICE == \"gpu\":\n    for gpu in tf.config.list_physical_devices(\"GPU\"):\n        tf.config.experimental.set_memory_growth(gpu, True)\ntf.random.set_seed(0)\nprint(\"REQUESTED_DEVICE:\", DEVICE, flus",
+    "labels": [
+      "type:support",
+      "comp:ops",
+      "comp:gpu",
+      "2.21.0"
+    ],
+    "state": "open",
+    "created_at": "2026-11-25T03:19:49Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "tensorflow/tensorflow",
+    "html_url": "https://github.com/tensorflow/tensorflow/issues/130686",
+    "user_login": "Lui-hhub"
+  },
+  {
+    "number": 130684,
+    "title": "LU helper validation allows out-of-range permutation entries with validate_args=True",
+    "body": "### Issue type\n\nBug\n\n### Have you reproduced the bug with TensorFlow Nightly?\n\nYes\n\n### Source\n\nbinary\n\n### TensorFlow version\n\n2.23.0-dev20261123 (also 2.21.0)\n\n### Custom code\n\nYes\n\n### OS platform and distribution\n\nUbuntu 24.04.4 LTS on WSL2; GPU eager\n\n### Mobile device\n\n_No response_\n\n### Python version\n\n3.12.13 (nightly); 3.10.20 (stable)\n\n### Bazel version\n\n_No response_\n\n### GCC/compiler version\n\n_No response_\n\n### CUDA/cuDNN version\n\nCUDA runtime 12.9.79; cuDNN 9.23.2.1\n\n### GPU model and memory\n\nNVIDIA GeForce RTX 5060 Ti; 8151 MiB\n\n### Current behavior?\n\nAI-assisted draft prepared with Codex.\n\nlu_matrix_inverse([[2.]], perm=[3], validate_args=True) returns [[0.]] on GPU in both TensorFlow 2.21.0 and 2.23.0-dev20261123. The 1x1 LU factorization cannot have permutation index 3. The identical source, run with ISSUE_DEVICE=cpu, raises InvalidArgumentError for the out-of-range index. A valid GPU permutation [0] returns [[0.5]]. A separately executed lu_solve example shows the same invalid-permutation acceptance.\n\nThe LU helpers document validate_args as checking argument correctness, with an explicit exception for checking invertibility. Please validate permutation bounds consistently, or document the narrower validation and backend-dependent behavior. GPU gather may itself return zeros for invalid indices; the request here is specifically about the higher-level LU validation contract. This does not claim incorrect arithmetic for a valid permutation. Both GPU and CPU controls used strict device placement. Bounded searches for both LU helpers and validate_args yielded no returned records; that does not prove global absence or novelty.\n\n### Standalone code to reproduce the issue\n\n```shell\nimport os\nimport tensorflow as tf\n\nDEVICE = os.environ.get(\"ISSUE_DEVICE\", \"gpu\")\ntf.config.set_soft_device_placement(False)\nif DEVICE == \"gpu\":\n    for gpu in tf.config.list_physical_devices(\"GPU\"):\n        tf.config.experimental.set_memory_growth(gpu, True)\ntf.random.set_seed",
+    "labels": [
+      "type:bug",
+      "comp:ops",
+      "comp:gpu",
+      "2.21.0"
+    ],
+    "state": "open",
+    "created_at": "2026-11-25T03:02:27Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "tensorflow/tensorflow",
+    "html_url": "https://github.com/tensorflow/tensorflow/issues/130684",
+    "user_login": "Lui-hhub"
+  },
+  {
+    "number": 130683,
+    "title": "generate_bounding_box_proposals accepts inconsistent feature-map dimensions",
+    "body": "### Issue type\n\nBug\n\n### Have you reproduced the bug with TensorFlow Nightly?\n\nYes\n\n### Source\n\nbinary\n\n### TensorFlow version\n\n2.23.0-dev20261123 (also 2.21.0)\n\n### Custom code\n\nYes\n\n### OS platform and distribution\n\nUbuntu 24.04.4 LTS on WSL2; GPU eager\n\n### Mobile device\n\n_No response_\n\n### Python version\n\n3.12.13 (nightly); 3.10.20 (stable)\n\n### Bazel version\n\n_No response_\n\n### GCC/compiler version\n\n_No response_\n\n### CUDA/cuDNN version\n\nCUDA runtime 12.9.79; cuDNN 9.23.2.1\n\n### GPU model and memory\n\nNVIDIA GeForce RTX 5060 Ti; 8151 MiB\n\n### Current behavior?\n\nAI-assisted draft prepared with Codex.\n\nOn an actual GPU, generate_bounding_box_proposals accepts scores with batch size 2 while bbox_deltas and image_info have batch size 1. It returns synchronized GPU proposals with shape [2,1,4] and scores [2,1] in both TensorFlow 2.21.0 and 2.23.0-dev20261123. The inputs describe the same image batch, so inconsistent batch sizes should be rejected with a recoverable InvalidArgumentError before indexing.\n\nAnchors deliberately use the rank-3 layout required by the running GPU kernel. Otherwise identical supported-shape controls complete. A separate executed spatial-size mismatch also returns. This is an invalid-input validation candidate; these tests do not establish out-of-bounds memory access or an error for valid inputs. GPU placement is strict and returned arrays are synchronized. The inspected upstream #58349 concerns CPU kernel availability, a different request. Search coverage is bounded and partial; no novelty claim is made.\n\n### Standalone code to reproduce the issue\n\n```shell\nimport os\nimport tensorflow as tf\n\nDEVICE = os.environ.get(\"ISSUE_DEVICE\", \"gpu\")\ntf.config.set_soft_device_placement(False)\nif DEVICE == \"gpu\":\n    for gpu in tf.config.list_physical_devices(\"GPU\"):\n        tf.config.experimental.set_memory_growth(gpu, True)\ntf.random.set_seed(0)\nprint(\"REQUESTED_DEVICE:\", DEVICE, flush=True)\nwith tf.device(\"/GPU:0\" if DEVICE == \"gpu\" else \"/CPU:0\"):\n   ",
+    "labels": [
+      "type:bug",
+      "comp:ops",
+      "comp:gpu",
+      "awaiting PR merge",
+      "2.21.0"
+    ],
+    "state": "open",
+    "created_at": "2026-11-25T02:55:06Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "tensorflow/tensorflow",
+    "html_url": "https://github.com/tensorflow/tensorflow/issues/130683",
+    "user_login": "Lui-hhub"
+  },
+  {
+    "number": 130681,
+    "title": "fixed_unigram_candidate_sampler accepts negative unigram weights",
+    "body": "### Issue type\n\nBug\n\n### Have you reproduced the bug with TensorFlow Nightly?\n\nYes\n\n### Source\n\nbinary\n\n### TensorFlow version\n\n2.23.0-dev20261123 (also 2.21.0)\n\n### Custom code\n\nYes\n\n### OS platform and distribution\n\nUbuntu 24.04.4 LTS on WSL2; CPU eager\n\n### Mobile device\n\n_No response_\n\n### Python version\n\n3.12.13 (nightly); 3.10.20 (stable)\n\n### Bazel version\n\n_No response_\n\n### GCC/compiler version\n\n_No response_\n\n### CUDA/cuDNN version\n\n_No response_\n\n### GPU model and memory\n\n_No response_\n\n### Current behavior?\n\nAI-assisted draft prepared with Codex.\n\nfixed_unigram_candidate_sampler accepts the supplied matching-length list of all-negative unigram weights and returns sampled IDs in TensorFlow 2.21.0 and 2.23.0-dev20261123 CPU eager.\n\nThe public unigrams description calls these counts or probabilities. Please clarify or validate the intended sign domain. This does not establish biased sampling for valid nonnegative weights. Existing issue #58350 instead uses positive weights whose list length mismatches range_max and aborts; that differs from this normally returning sign-domain case.\n\nThe supplied RQ5 entry was a previously checked draft. Upstream searches and semantic comparisons are bounded/partial; no absence or novelty assertion is made. Only the TensorFlow representative was executed; no Keras wrapper or GPU path was tested.\n\n### Standalone code to reproduce the issue\n\n```shell\nimport tensorflow as tf\n\ntf.random.set_seed(0)\nwith tf.device(\"/CPU:0\"):\n    unigrams = [-20.72176741347439, -15.049845949273546, -1.5876027443147793e-68, -9.445334820179608e-278, -30.28045978131305]\n    unique = True\n    range_max = 5\n    num_sampled = 2\n    true_classes = tf.convert_to_tensor([[4], [0], [3], [3], [3]], dtype=tf.int64)\n    num_true = 1\n    result = tf.random.fixed_unigram_candidate_sampler(true_classes, num_true, num_sampled, unique, range_max, unigrams=unigrams)\n    print('result:', result, flush=True)\n```\n\n### Relevant log output\n\n```shell\nNightly complete stdo",
+    "labels": [
+      "type:bug",
+      "comp:ops",
+      "2.21.0"
+    ],
+    "state": "open",
+    "created_at": "2026-11-25T02:48:55Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "tensorflow/tensorflow",
+    "html_url": "https://github.com/tensorflow/tensorflow/issues/130681",
+    "user_login": "Lui-hhub"
+  },
+  {
+    "number": 130680,
+    "title": "Binomial sampling accepts probabilities outside zero to one",
+    "body": "### Issue type\n\nBug\n\n### Have you reproduced the bug with TensorFlow Nightly?\n\nYes\n\n### Source\n\nbinary\n\n### TensorFlow version\n\n2.23.0-dev20261123 (also 2.21.0)\n\n### Custom code\n\nYes\n\n### OS platform and distribution\n\nUbuntu 24.04.4 LTS on WSL2; CPU eager\n\n### Mobile device\n\n_No response_\n\n### Python version\n\n3.12.13 (nightly); 3.10.20 (stable)\n\n### Bazel version\n\n_No response_\n\n### GCC/compiler version\n\n_No response_\n\n### CUDA/cuDNN version\n\n_No response_\n\n### GPU model and memory\n\n_No response_\n\n### Current behavior?\n\nAI-assisted draft prepared with Codex.\n\nstateless_binomial accepts a negative probability and returns zeros in TensorFlow 2.21.0 and 2.23.0-dev20261123 CPU eager.\n\nThe original representative also supplies fractional floating counts, so it does not isolate the probability parameter from every other questionable domain choice. Preserve it as an invalid-domain validation/clarification candidate, not a valid-input sampling error. Please clarify or validate the supported parameter domain. Related issue #59160 concerns shape/dtype aborts with valid probabilities, not this exact request.\n\nThe supplied RQ5 entry was a previously checked draft. Upstream searches and semantic comparisons are bounded/partial; no absence or novelty assertion is made. Only the TensorFlow representative was executed; no Keras wrapper or GPU path was tested.\n\n### Standalone code to reproduce the issue\n\n```shell\nimport tensorflow as tf\n\ntf.random.set_seed(0)\nwith tf.device(\"/CPU:0\"):\n    shape_param = tf.convert_to_tensor([3, 3, 1], dtype=tf.int32)\n    seed = tf.convert_to_tensor([3, 3], dtype=tf.int32)\n    probs = tf.convert_to_tensor([-1.4223258], dtype=tf.float32)\n    counts = tf.convert_to_tensor(1.7640524, dtype=tf.float32)\n    result = tf.random.stateless_binomial(shape_param, seed, counts, probs)\n    print('result:', result, flush=True)\n```\n\n### Relevant log output\n\n```shell\nNightly complete stdout/stderr:\nresult: tf.Tensor(\n[[[0]\n  [0]\n  [0]]\n\n [[0]\n  [0]\n  [0]]\n\n [[0]\n  [0",
+    "labels": [
+      "type:bug",
+      "comp:ops",
+      "awaiting PR merge",
+      "2.21.0"
+    ],
+    "state": "open",
+    "created_at": "2026-11-25T02:43:33Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "tensorflow/tensorflow",
+    "html_url": "https://github.com/tensorflow/tensorflow/issues/130680",
+    "user_login": "Lui-hhub"
+  },
+  {
+    "number": 130679,
+    "title": "Binomial sampling accepts negative counts and returns a normal tensor",
+    "body": "### Issue type\n\nBug\n\n### Have you reproduced the bug with TensorFlow Nightly?\n\nYes\n\n### Source\n\nbinary\n\n### TensorFlow version\n\n2.23.0-dev20261123 (also 2.21.0)\n\n### Custom code\n\nYes\n\n### OS platform and distribution\n\nUbuntu 24.04.4 LTS on WSL2; CPU eager\n\n### Mobile device\n\n_No response_\n\n### Python version\n\n3.12.13 (nightly); 3.10.20 (stable)\n\n### Bazel version\n\n_No response_\n\n### GCC/compiler version\n\n_No response_\n\n### CUDA/cuDNN version\n\n_No response_\n\n### GPU model and memory\n\n_No response_\n\n### Current behavior?\n\nAI-assisted draft prepared with Codex.\n\nstateless_binomial accepts negative floating counts and returns zeros for the small nonempty output shape in TensorFlow 2.21.0 and 2.23.0-dev20261123 CPU eager.\n\nThis requests clarification or validation of an invalid trial-count domain. It does not establish an incorrect sampling distribution for valid parameters, nor promise that the API currently guarantees an exception. Related issue #59160 concerns malformed/huge shape and dtype fatal checks, rather than this normally returned result.\n\nThe supplied RQ5 entry was a previously checked draft. Upstream searches and semantic comparisons are bounded/partial; no absence or novelty assertion is made. Only the TensorFlow representative was executed; no Keras wrapper or GPU path was tested.\n\n### Standalone code to reproduce the issue\n\n```shell\nimport tensorflow as tf\n\ntf.random.set_seed(0)\nwith tf.device(\"/CPU:0\"):\n    shape_param = tf.convert_to_tensor([3, 3, 1, 3, 1], dtype=tf.int32)\n    seed = tf.convert_to_tensor([3, 3], dtype=tf.int32)\n    probs = tf.convert_to_tensor(0.4001572, dtype=tf.float32)\n    counts = tf.convert_to_tensor([-1.5169828], dtype=tf.float32)\n    result = tf.random.stateless_binomial(shape_param, seed, counts, probs)\n    print('result:', result, flush=True)\n```\n\n### Relevant log output\n\n```shell\nNightly complete stdout/stderr:\nresult: tf.Tensor(\n[[[[[0]\n    [0]\n    [0]]]\n\n\n  [[[0]\n    [0]\n    [0]]]\n\n\n  [[[0]\n    [0]\n    [0]]]]\n\n\n\n [[[[0]\n    ",
+    "labels": [
+      "type:bug",
+      "comp:ops",
+      "awaiting PR merge",
+      "2.21.0"
+    ],
+    "state": "open",
+    "created_at": "2026-11-25T02:35:49Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "tensorflow/tensorflow",
+    "html_url": "https://github.com/tensorflow/tensorflow/issues/130679",
+    "user_login": "Lui-hhub"
+  },
+  {
+    "number": 130675,
+    "title": "tf.image.non_max_suppression_padded does not suppress boxes whose corners are in a different order than the first box",
+    "body": "### Issue type\n\nBug\n\n### Have you reproduced the bug with TensorFlow Nightly?\n\nNo. Reproduced on 2.20.0; the code path is unchanged on master (3e6eb3c6fde), see the source lines below.\n\n### Source\n\nbinary\n\n### TensorFlow version\n\n2.20.0\n\n### Custom code\n\nNo\n\n### OS platform and distribution\n\nWindows 11\n\n### Python version\n\n3.11.9\n\n### Current behavior?\n\n`tf.image.non_max_suppression_padded` does not suppress an overlapping box when the boxes give their corners in different orders. The docstring says the coordinates of each box \"can be given in any order\", and `tf.image.non_max_suppression` handles this: in the example below it keeps `[0, 2]`, while `non_max_suppression_padded` keeps `[0, 1, 2]` although box 1 overlaps box 0 with an IoU of 0.82. When every box has its corners swapped, both agree.\n\nRoot cause: in `tensorflow/python/ops/image_ops_impl.py`, `non_max_suppression_padded_v2` canonicalizes the coordinates (with the default `canonicalized_coordinates=False`) by checking only the first box of the batch:\n\n```python\ny_1_is_min = math_ops.reduce_all(\n    math_ops.less_equal(y_1[0, 0, 0], y_2[0, 0, 0]))\ny_min, y_max = tf_cond.cond(\n    y_1_is_min, lambda: (y_1, y_2), lambda: (y_2, y_1))\n```\n\nand applies that one decision to every box, so a box whose corners are in a different order than the first box keeps `y_min > y_max` (or `x_min > x_max`), its area is negative and its IoU with the other boxes is wrong.\n\nExpected: each box is canonicalized on its own (`minimum` / `maximum` of each coordinate pair), and the selection matches `tf.image.non_max_suppression`.\n\n### Standalone code to reproduce the issue\n\n```python\nimport tensorflow as tf\n\n# Box 1 is [0, 0.1, 1, 1.1] with its corners swapped. It overlaps box 0\n# with an IoU of 0.82, so it should be suppressed at iou_threshold=0.5.\nboxes = [[0., 0., 1., 1.], [1., 1.1, 0., 0.1], [0., 10., 1., 11.]]\nscores = [0.9, 0.8, 0.7]\n\nprint(tf.image.non_max_suppression(boxes, scores, 3, 0.5).numpy())\nidx, num_valid = tf.image.no",
+    "labels": [
+      "type:bug",
+      "comp:ops",
+      "awaiting PR merge",
+      "2.20.0"
+    ],
+    "state": "open",
+    "created_at": "2026-11-25T00:24:07Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "tensorflow/tensorflow",
+    "html_url": "https://github.com/tensorflow/tensorflow/issues/130675",
+    "user_login": "twelfthlabor"
+  },
+  {
+    "number": 130659,
+    "title": "max_pool_with_argmax accepts a zero channel stride",
+    "body": "### Issue type\n\nBug\n\n### Have you reproduced the bug with TensorFlow Nightly?\n\nYes\n\n### Source\n\nbinary\n\n### TensorFlow version\n\n2.23.0-dev20261123 (also 2.21.0)\n\n### Custom code\n\nYes\n\n### OS platform and distribution\n\nUbuntu 24.04.4 LTS on WSL2; CPU eager\n\n### Mobile device\n\n_No response_\n\n### Python version\n\n_No response_\n\n### Bazel version\n\n_No response_\n\n### GCC/compiler version\n\n_No response_\n\n### CUDA/cuDNN version\n\n_No response_\n\n### GPU model and memory\n\n_No response_\n\n### Current behavior?\n\nAI-assisted draft prepared with Codex.\n\nmax_pool_with_argmax accepts strides=(1,1,1,0) and returns output/argmax in TensorFlow 2.21.0 and 2.23.0-dev20261123 CPU eager.\n\nThe tested zero is the channel-stride entry, not a spatial stride. Please clarify whether that entry is deliberately ignored or enforce its intended constraint consistently. This is a parameter-validation candidate; no valid-input numeric error, divide-by-zero or crash is demonstrated. PR #129497 describes static shape inference for empty spatial outputs; its exact patch coverage was not independently reviewed here.\n\nThe supplied RQ5 entry was a previously checked draft. Upstream searches and semantic comparisons are bounded/partial; no absence or novelty assertion is made. Only the TensorFlow representative was executed; no Keras wrapper or GPU path was tested.\n\n### Standalone code to reproduce the issue\n\n```shell\nimport tensorflow as tf\n\ntf.random.set_seed(0)\nwith tf.device(\"/CPU:0\"):\n    padding = 'SAME'\n    input = tf.convert_to_tensor([[[[1.7640524]]]], dtype=tf.float32)\n    ksize = [1, 1, 1, 1]\n    strides = (1, 1, 1, 0)\n    result = tf.nn.max_pool_with_argmax(input, ksize, strides, padding)\n    print('result:', result, flush=True)\n```\n\n### Relevant log output\n\n```shell\nNightly complete stdout/stderr:\nresult: MaxPoolWithArgmax(output=<tf.Tensor: shape=(1, 1, 1, 1), dtype=float32, numpy=array([[[[1.7640524]]]], dtype=float32)>, argmax=<tf.Tensor: shape=(1, 1, 1, 1), dtype=int64, numpy=array([[[[0]]]])",
+    "labels": [
+      "type:bug",
+      "comp:ops",
+      "2.21.0"
+    ],
+    "state": "open",
+    "created_at": "2026-11-24T13:48:50Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "tensorflow/tensorflow",
+    "html_url": "https://github.com/tensorflow/tensorflow/issues/130659",
+    "user_login": "Lui-hhub"
+  },
+  {
+    "number": 130658,
+    "title": "ssim_multiscale returns NaN with max_val=0",
+    "body": "### Issue type\n\nBug\n\n### Have you reproduced the bug with TensorFlow Nightly?\n\nYes\n\n### Source\n\nbinary\n\n### TensorFlow version\n\n2.23.0-dev20261123 (also 2.21.0)\n\n### Custom code\n\nYes\n\n### OS platform and distribution\n\nUbuntu 24.04.4 LTS on WSL2; CPU eager\n\n### Mobile device\n\n_No response_\n\n### Python version\n\n3.12.13 (nightly); 3.10.20 (stable)\n\n### Bazel version\n\n_No response_\n\n### GCC/compiler version\n\n_No response_\n\n### CUDA/cuDNN version\n\n_No response_\n\n### GPU model and memory\n\n_No response_\n\n### Current behavior?\n\nAI-assisted draft prepared with Codex.\n\nssim_multiscale returns NaN when max_val=0 in TensorFlow 2.21.0 and 2.23.0-dev20261123 CPU eager. A zero dynamic-range parameter does not define a meaningful positive image range.\n\nThis is an invalid-domain validation/clarification candidate, not evidence of incorrect SSIM for valid inputs. Please clarify/enforce the supported max_val domain. Related issue #50400 concerns gradients with max_val=1 and is not the same tested forward/zero-range condition.\n\nThe supplied RQ5 entry was a previously checked draft. Upstream searches and semantic comparisons are bounded/partial; no absence or novelty assertion is made. Only the TensorFlow representative was executed; no Keras wrapper or GPU path was tested.\n\n### Standalone code to reproduce the issue\n\n```shell\nimport tensorflow as tf\n\ntf.random.set_seed(0)\nwith tf.device(\"/CPU:0\"):\n    max_val = 0\n    filter_size = 1\n    img2 = tf.convert_to_tensor([[[[0.4001572]]]], dtype=tf.float32)\n    img1 = tf.convert_to_tensor([[[[1.7640524]]]], dtype=tf.float32)\n    result = tf.image.ssim_multiscale(img1, img2, max_val, filter_size=filter_size)\n    print('result:', result, flush=True)\n```\n\n### Relevant log output\n\n```shell\nNightly complete stdout/stderr:\nresult: tf.Tensor([nan], shape=(1,), dtype=float32)\nWARNING: All log messages before absl::InitializeLog() is called are written to STDERR\nI0000 00:00:1795522627.141025   30355 port.cc:153] oneDNN custom operations are on. You ma",
+    "labels": [
+      "type:bug",
+      "comp:ops",
+      "2.21.0"
+    ],
+    "state": "open",
+    "created_at": "2026-11-24T13:43:05Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "tensorflow/tensorflow",
+    "html_url": "https://github.com/tensorflow/tensorflow/issues/130658",
+    "user_login": "Lui-hhub"
+  },
+  {
+    "number": 130651,
+    "title": "tf.gather silently ignores batch_dims=1 for axis=0 while GatherV2 rejects it",
+    "body": "### Issue type\n\nBug\n\n### Have you reproduced the bug with TensorFlow Nightly?\n\nYes\n\n### Source\n\nbinary\n\n### TensorFlow version\n\n2.23.0-dev20261123 (also reproduced on 2.21.0)\n\n### Custom code\n\nYes\n\n### OS platform and distribution\n\nUbuntu 24.04.4 LTS on WSL2; CPU eager\n\n### Mobile device\n\n_No response_\n\n### Python version\n\n3.12.13 (nightly); 3.10.20 (2.21.0)\n\n### Bazel version\n\n_No response_\n\n### GCC/compiler version\n\n_No response_\n\n### CUDA/cuDNN version\n\n_No response_\n\n### GPU model and memory\n\n_No response_\n\n### Current behavior?\n\nAI-assisted analysis and reproduction prepared with Codex.\n\nIn TensorFlow 2.23.0-dev20261123 CPU eager, tf.gather(params, indices, axis=0, batch_dims=1) silently accepts a combination that violates the public requirement axis >= batch_dims. The direct GatherV2 operation rejects the same nonempty tensors and arguments with InvalidArgumentError. The exact same program also reproduces on 2.21.0.\n\nExpected: enforce the documented restriction consistently, or clarify the intentional wrapper behavior. Actual: the wrapper returns [[[10, 11]], [[20, 21]]], as if batch_dims were zero, whereas GatherV2 rejects batch_dims (1) greater than axis (0).\n\nThis is a validation-consistency candidate with intentionally invalid arguments, not a demonstrated wrong value for valid inputs. In the current installed array_ops.gather implementation, the static axis=0 Tensor fallback omits batch_dims; the nonzero-axis branch forwards it. The current public docstring explicitly requires axis>=batch_dims.\n\nNightly git version: v1.12.1-150282-g17716c6f98b. The full installed source, docstring and executed outputs were captured locally. The nightly environment uses Python3.12 because its current Linux wheel has no Python3.10 build; stable used Python3.10.\n\nRelated issue #62088 concerns MLIR/XLA bridge shape inference with axis=1/batch_dims=1; PR #130060 describes pfor conversion. Their inspected descriptions do not establish the same ordinary eager axis=0 validation r",
+    "labels": [
+      "type:bug",
+      "comp:ops",
+      "awaiting PR merge",
+      "2.21.0"
+    ],
+    "state": "open",
+    "created_at": "2026-11-24T10:36:37Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "tensorflow/tensorflow",
+    "html_url": "https://github.com/tensorflow/tensorflow/issues/130651",
+    "user_login": "Lui-hhub"
+  },
+  {
+    "number": 130615,
+    "title": "TFLite 16x8 quantization: weight-shared CONV_2D ops with different input scales share one int64 bias, quantized for the first op's input scale (wrong output for the others)",
+    "body": "### Issue type\n\nBug\n\n### Have you reproduced the bug with TensorFlow Nightly?\n\nNo (reproduced with TensorFlow 2.18.1)\n\n### Source\n\nbinary\n\n### TensorFlow version\n\n2.18.1\n\n### Custom code\n\nYes (minimal script below, stock Keras + stock TFLite converter + stock `tf.lite.Interpreter`)\n\n### OS platform and distribution\n\nLinux x86_64 (Ubuntu 24.04)\n\n### Python version\n\n3.12.3\n\n### Current behavior?\n\nWhen one weight tensor is shared by two `CONV_2D` ops whose **inputs have different scales** (here: one Keras `Conv2D` layer applied to two inputs, x in [-1, 1] and y in [-8, 8]) and the model is converted in **16x8 mode** (`EXPERIMENTAL_TFLITE_BUILTINS_ACTIVATIONS_INT16_WEIGHTS_INT8`), the converter emits **one int64 bias tensor shared by both ops**, quantized for the **first** op's input scale (`s_in_x * s_w`).\n\nThe second op reads the same integers at its own accumulator scale `s_in_y * s_w`, so it adds `s_in_y / s_in_x` times its bias (8x here). Its per-channel output error is exactly 7 x bias, and its SQNR drops to ~3 dB while the first op is fine.\n\nThe int8 conversion of the same model is correct: it emits two int32 bias tensors, one per op, each at its own input's scale.\n\n| conversion | bias tensors of the 2 convs | bias scale / (s_in * s_w) | SQNR conv(x) | SQNR conv(y) |\n|---|---|---|---|---|\n| int8 (`TFLITE_BUILTINS_INT8`) | 2 (int32, one per op) | 1.000 / 1.000 | 40.0 dB | 39.1 dB |\n| 16x8 (`EXPERIMENTAL_TFLITE_BUILTINS_ACTIVATIONS_INT16_WEIGHTS_INT8`) | **1 shared int64 tensor** | 1.000 / **0.125** | 50.3 dB | **3.3 dB** |\n\n### Expected behavior\n\nEach op should get a bias tensor quantized for its own input scale (as the int8 path does), or the shared bias should be duplicated per op when the input scales differ.\n\n### Standalone code to reproduce the issue\n\n```python\n\"\"\"Minimal reproduction of a TFLite converter defect in 16x8 mode (activations int16, weights int8), stock TensorFlow only.\n\nOne Keras Conv2D layer (weights + bias) is applied to two inputs with differ",
+    "labels": [
+      "type:bug",
+      "comp:lite"
+    ],
+    "state": "open",
+    "created_at": "2026-11-23T11:57:45Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "tensorflow/tensorflow",
+    "html_url": "https://github.com/tensorflow/tensorflow/issues/130615",
+    "user_login": "nschieli"
+  },
+  {
+    "number": 130576,
+    "title": "tf_upgrade_v2: bool literals ignored on Python 3.14, fractional pool crash",
+    "body": "### Issue type\n\nBug\n\n### Have you reproduced the bug with TensorFlow Nightly?\n\nYes\n\n### Source\n\nbinary\n\n### TensorFlow version\n\ntf-nightly 2.23.0.dev20261120\n\n### Custom code\n\nNo\n\n### OS platform and distribution\n\nmacOS 27.0.1 arm64\n\n### Python version\n\n3.12.13 and 3.14.7\n\n### Current behavior?\n\n`tf_upgrade_v2` has two bugs in `tensorflow/tools/compatibility/tf_upgrade_v2.py`.\n\n**1. On Python 3.14, `True` and `False` arguments are not recognized.**\n\n`_is_ast_true` and `_is_ast_false` only check for `ast.Constant` when `ast.NameConstant` exists:\n\n```python\ndef _is_ast_true(node):\n  if hasattr(ast, \"NameConstant\"):\n    return isinstance(node, ast.Constant) and node.value is True\n  else:\n    return isinstance(node, ast.Name) and node.id == \"True\"\n```\n\nPython 3.14 removed `ast.NameConstant`, so the `else` branch runs. Since Python 3.8, `True` and `False` parse as `ast.Constant`, never as `ast.Name`, so both functions always return `False`. As a result, on 3.14:\n\n- `tf.zeros_like(x, optimize=True)`, `tf.ones_like(x, optimize=True)` and `tf.while_loop(..., return_same_structure=True)` are converted to `tf.compat.v1` instead of dropping the argument. The log says \"This call site specifies something other than optimize=True\", which is false.\n- `tf.nn.ctc_beam_search_decoder(..., merge_repeated=False)` is converted to `tf.compat.v1` in the same way.\n- `tf.nn.fractional_max_pool(..., deterministic=False)` is treated as `deterministic=True` and reaches bug 2.\n\nCommit 5f418d3fa (\"Remove checks for deprecated AST node types\") replaced `ast.NameConstant` with `ast.Constant` in the first branch but kept the `hasattr` guard and the `ast.Name` fallback.\n\n**2. `fractional_max_pool` / `fractional_avg_pool` with `deterministic` crash on every Python version.**\n\n`_pool_seed_transformer` calls `logs.add(...)`, but `logs` is a list:\n\n```\nAttributeError: 'list' object has no attribute 'add'\n```\n\nThe exception aborts the whole file conversion. The warning in the `else` branch also has a `%s",
+    "labels": [
+      "type:bug",
+      "comp:apis",
+      "2.21.0"
+    ],
+    "state": "open",
+    "created_at": "2026-11-22T05:16:32Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "tensorflow/tensorflow",
+    "html_url": "https://github.com/tensorflow/tensorflow/issues/130576",
+    "user_login": "Nas01010101"
+  },
+  {
+    "number": 130510,
+    "title": "tensorflow",
+    "body": "### Issue type\n\nBuild/Install\n\n### Have you reproduced the bug with TensorFlow Nightly?\n\nYes\n\n### Source\n\nsource\n\n### TensorFlow version\n\n2\n\n### Custom code\n\nYes\n\n### OS platform and distribution\n\n_No response_\n\n### Mobile device\n\n_No response_\n\n### Python version\n\n_No response_\n\n### Bazel version\n\n_No response_\n\n### GCC/compiler version\n\n_No response_\n\n### CUDA/cuDNN version\n\n_No response_\n\n### GPU model and memory\n\n_No response_\n\n### Current behavior?\n\n[TensorFlow DLL Diagnostic] Analyzing: C:\\ProgramData\\anaconda3\\Lib\\site-packages\\tensorflow\\python\\_pywrap_tensorflow_internal.pyd\n[Error] Failed to load _pywrap_tensorflow_common.dll: INITIALIZATION FAILED (0x45A) - The DLL's DllMain returned false.\n    Hint: This often happens if your CPU lacks required instructions (like AVX/AVX2)\n    or if the Microsoft Visual C++ Redistributable is outdated/missing.\n---------------------------------------------------------------------------\nImportError                               Traceback (most recent call last)\nFile C:\\ProgramData\\anaconda3\\Lib\\site-packages\\tensorflow\\python\\pywrap_tensorflow.py:74\n     73 try:\n---> 74   from tensorflow.python._pywrap_tensorflow_internal import *\n     75 # This try catch logic is because there is no bazel equivalent for py_extension.\n     76 # Externally in opensource we must enable exceptions to load the shared object\n     77 # by exposing the PyInit symbols with pybind. This error will only be\n     78 # caught internally or if someone changes the name of the target _pywrap_tensorflow_internal.\n     79 \n     80 # This logic is used in other internal projects using py_extension.\n\nImportError: DLL load failed while importing _pywrap_tensorflow_internal: A dynamic link library (DLL) initialization routine failed.\n\nThe above exception was the direct cause of the following exception:\n\nImportError                               Traceback (most recent call last)\nCell In[1], line 1\n----> 1 import tensorflow as tf\n\nFile C:\\ProgramData\\anaconda3\\Li",
+    "labels": [
+      "stat:awaiting response",
+      "type:build/install",
+      "comp:runtime"
+    ],
+    "state": "open",
+    "created_at": "2026-11-19T08:27:49Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "tensorflow/tensorflow",
+    "html_url": "https://github.com/tensorflow/tensorflow/issues/130510",
+    "user_login": "pratibhajiit"
+  },
+  {
+    "number": 130492,
+    "title": "tf.image.image_gradients raises ValueError when tracing tf.function with unknown input rank",
+    "body": "### Environment\n- TensorFlow version: 2.23.0-dev20261116\n- Python version: 3.12.16\n- OS: Linux (Ubuntu 24.04 on WSL2)\n\n### Description\nWhen `tf.image.image_gradients` is used inside a `tf.function` with an input tensor whose rank is unknown at trace time (e.g. `tf.TensorSpec(shape=None, dtype=tf.float32)`), tracing fails immediately with a `ValueError`:\n\n`ValueError: image_gradients expects a 4D tensor [batch_size, h, w, d], not <unknown>.`\n\nIn `tensorflow/python/ops/image_ops_impl.py`:\n```python\nif image.get_shape().ndims != 4:\n  raise ValueError('image_gradients expects a 4D tensor '\n                   '[batch_size, h, w, d], not {}.'.format(image.get_shape()))\n```\nWhen `image.get_shape().ndims` is `None` (unranked tensor), `image.get_shape().ndims != 4` evaluates to `True`, prematurely raising `ValueError` at graph construction time even if the runtime tensor passed to the function is a valid 4D image tensor.\n\n### Repro\n```python\nimport tensorflow as tf\n\n@tf.function(input_signature=[tf.TensorSpec(shape=None, dtype=tf.float32)])\ndef compute_grad(x):\n  return tf.image.image_gradients(x)\n\nimg = tf.ones([1, 4, 4, 1], dtype=tf.float32)\ndy, dx = compute_grad(img)\n```\n\n### Traceback\n```\nTraceback (most recent call last):\n  File \"repro.py\", line 4, in <module>\n    @tf.function(input_signature=[tf.TensorSpec(shape=None, dtype=tf.float32)])\n  ...\n  File \"tensorflow/python/ops/image_ops_impl.py\", line 4853, in image_gradients\n    raise ValueError('image_gradients expects a 4D tensor '\nValueError: in user code:\n\n    repro.py:6 compute_grad  *\n        return tf.image.image_gradients(x)\n    ...\n    ValueError: image_gradients expects a 4D tensor [batch_size, h, w, d], not <unknown>.\n```\n",
+    "labels": [
+      "type:bug",
+      "comp:ops",
+      "2.21.0"
+    ],
+    "state": "open",
+    "created_at": "2026-11-18T19:45:50Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "tensorflow/tensorflow",
+    "html_url": "https://github.com/tensorflow/tensorflow/issues/130492",
+    "user_login": "PraneetNS"
+  },
+  {
+    "number": 130480,
+    "title": "`tf.experimental.numpy.ravel` ignores `order` and `reshape` rejects NumPy's `shape` keyword",
+    "body": "### Issue type\n\nBug\n\n### Have you reproduced the bug with TensorFlow Nightly?\n\nYes\n\n### Source\n\nbinary\n\n### TensorFlow version\n\n2.21.0 (stable) and 2.22.0-dev20260905 (nightly)\n\n### Custom code\n\nYes\n\n### OS platform and distribution\n\nLinux (openKylin 3.0)\n\n### Python version\n\n3.12.2\n\n### Bazel version\n\nNot applicable (installed from binary wheels).\n\n### GCC/compiler version\n\nNot applicable (installed from binary wheels).\n\n### CUDA/cuDNN version\n\n_No response_\n\n### GPU model and memory\n\n_No response_\n\n### Current behavior?\n\nTwo `tf.experimental.numpy` functions do not accept the parameter names that NumPy documents, so the documented NumPy calls raise `TypeError`.\n\n1. **`ravel` does not accept `order`.** `np.ravel` declares `order='C'`, so `np.ravel(a, order='F')` reads the elements in Fortran order. `tf.experimental.numpy.ravel` is declared as `def ravel(a)`, so passing `order` raises `TypeError: ravel() got an unexpected keyword argument 'order'`.\n\n2. **`reshape` names its second parameter `newshape`, not `shape`.** `np.reshape` declares `shape` and documents `np.reshape(a, shape=(2, 3))`, while `tf.experimental.numpy.reshape` is declared as `def reshape(a, newshape, order='C')`. The documented keyword form raises `TypeError: reshape() got an unexpected keyword argument 'shape'`.\n\nBoth are a parameter-name mismatch rather than an unsupported capability: `reshape` already implements the `'C'` and `'F'` orders that a forwarded `order` would need.\n\n### Standalone code to reproduce the issue\n\n```python\nimport numpy as np\nimport tensorflow as tf\n\ntnp = tf.experimental.numpy\na = np.arange(6).reshape(2, 3)\n\nprint(np.ravel(a, order='F'))    # [0 3 1 4 2 5]\nprint(tnp.ravel(a, order='F'))   # TypeError: unexpected keyword 'order'\n\nprint(np.reshape(a, shape=(3, 2)))\nprint(tnp.reshape(a, shape=(3, 2)))   # TypeError: unexpected keyword 'shape'\n\n# Positional form works today, which is what makes this a naming mismatch.\nprint(tnp.reshape(a, (3, 2)))\n```\n\n### Relevant log output\n",
+    "labels": [
+      "type:bug",
+      "comp:apis",
+      "comp:ops",
+      "2.21.0"
+    ],
+    "state": "open",
+    "created_at": "2026-11-18T07:38:09Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "tensorflow/tensorflow",
+    "html_url": "https://github.com/tensorflow/tensorflow/issues/130480",
+    "user_login": "Phoebus-Liu"
+  },
+  {
+    "number": 130479,
+    "title": "`tf.experimental.numpy.pad` and `take_along_axis` require arguments that NumPy defaults",
+    "body": "### Issue type\n\nBug\n\n### Have you reproduced the bug with TensorFlow Nightly?\n\nYes\n\n### Source\n\nbinary\n\n### TensorFlow version\n\n2.21.0 (stable) and 2.22.0-dev20260905 (nightly)\n\n### Custom code\n\nYes\n\n### OS platform and distribution\n\nLinux (openKylin 3.0)\n\n### Python version\n\n3.12.2\n\n### Bazel version\n\nNot applicable (installed from binary wheels).\n\n### GCC/compiler version\n\nNot applicable (installed from binary wheels).\n\n### CUDA/cuDNN version\n\n_No response_\n\n### GPU model and memory\n\n_No response_\n\n### Current behavior?\n\nTwo `tf.experimental.numpy` functions declare as required an argument that NumPy gives a default value, so the documented NumPy call raises `TypeError` instead of running.\n\n1. **`pad` requires `mode`.** `np.pad` declares `mode='constant'`, so `np.pad(a, 1)` pads with zeros. `tf.experimental.numpy.pad(a, 1)` raises `TypeError: pad() missing 1 required positional argument: 'mode'`.\n\n2. **`take_along_axis` requires `axis`.** `np.take_along_axis` declares `axis=-1`, so the argument may be omitted. `tf.experimental.numpy.take_along_axis(arr, indices)` raises `TypeError: take_along_axis() missing 1 required positional argument: 'axis'`.\n\n`take_along_axis` additionally has a non-functional `axis=None` branch. It calls `arr.ravel()`, but `asarray` returns a `Tensor`, which has no `ravel` method, so the branch raises `AttributeError` for every input rather than flattening as NumPy does.\n\n### Standalone code to reproduce the issue\n\n```python\nimport numpy as np\nimport tensorflow as tf\n\ntnp = tf.experimental.numpy\na = np.arange(6).reshape(2, 3)\nind = np.array([[2, 1, 0], [0, 2, 1]])\n\nprint(np.pad(a, 1))                 # works, pads with zeros\nprint(tnp.pad(a, 1))                # TypeError: missing 'mode'\n\nprint(np.take_along_axis(a, ind))   # works, takes along axis -1\nprint(tnp.take_along_axis(a, ind))  # TypeError: missing 'axis'\n\nprint(np.take_along_axis(a, np.array([0, 5]), axis=None))   # [0 5]\nprint(tnp.take_along_axis(a, np.array([0, 5]), axis=None))",
+    "labels": [
+      "type:bug",
+      "comp:ops",
+      "2.21.0"
+    ],
+    "state": "open",
+    "created_at": "2026-11-18T07:37:59Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "tensorflow/tensorflow",
+    "html_url": "https://github.com/tensorflow/tensorflow/issues/130479",
+    "user_login": "Phoebus-Liu"
+  },
+  {
+    "number": 130478,
+    "title": "`tf.experimental.numpy.roll` rejects a sequence of shifts and any non-int scalar shift",
+    "body": "### Issue type\n\nBug\n\n### Have you reproduced the bug with TensorFlow Nightly?\n\nYes\n\n### Source\n\nbinary\n\n### TensorFlow version\n\n2.21.0 (stable) and 2.22.0-dev20260905 (nightly)\n\n### Custom code\n\nYes\n\n### OS platform and distribution\n\nLinux (openKylin 3.0)\n\n### Python version\n\n3.12.2\n\n### Bazel version\n\nNot applicable (installed from binary wheels).\n\n### GCC/compiler version\n\nNot applicable (installed from binary wheels).\n\n### CUDA/cuDNN version\n\n_No response_\n\n### GPU model and memory\n\n_No response_\n\n### Current behavior?\n\n`tf.experimental.numpy.roll` forwards `shift` and `axis` unchanged to `manip_ops.roll`, which requires a scalar `shift` and an `axis` whose length matches it. NumPy instead broadcasts the two arguments against each other, so any call in which `shift` is not already a plain `int` paired with `axis` fails in the op kernel.\n\nThree distinct failures result:\n\n1. **`axis=None` with a sequence of shifts.** NumPy sums the shifts on this path (`np.roll(a, (1, 2))` is `np.roll(a, 3)`), but the call raises `InvalidArgumentError: shift and axis must have the same size`.\n2. **A scalar `shift` over several axes, or a sequence of shifts over one axis.** NumPy broadcasts either side, so `roll(a, 1, axis=(0, 1))` and `roll(a, (1, 2), axis=0)` are both valid there. Both raise the same `InvalidArgumentError` here.\n3. **Scalar shift types that NumPy coerces to integers.** `True`, `2.0`, `np.int64(2)` and `np.array([])` are rejected by the `Tshift` dtype attribute, which only allows `int32` and `int64`.\n\n`np.roll` additionally accepts `range` objects as shift sequences and rejects non-1-D inputs with `'shift' and 'axis' should be scalars or 1D sequences`; the current implementation reports neither consistently.\n\n### Standalone code to reproduce the issue\n\n```python\nimport numpy as np\nimport tensorflow as tf\n\na = np.arange(6).reshape(2, 3)\n\n# 1. axis=None with a sequence of shifts.\nprint(np.roll(a, (1, 2)))                      # [[3 4 5] [0 1 2]]\nprint(tf.experimental",
+    "labels": [
+      "type:bug",
+      "comp:ops",
+      "2.21.0"
+    ],
+    "state": "open",
+    "created_at": "2026-11-18T07:37:47Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "tensorflow/tensorflow",
+    "html_url": "https://github.com/tensorflow/tensorflow/issues/130478",
+    "user_login": "Phoebus-Liu"
+  },
+  {
+    "number": 130446,
+    "title": "Gradient of SparseTensor * scalar (SparseDenseCwiseMul/Div) fails with GatherNd error",
+    "body": "### Description\n\nComputing the reverse-mode gradient of `SparseDenseCwiseMul` or `SparseDenseCwiseDiv` (`tf.sparse.to_dense(st * s)` or `tf.sparse.to_dense(st / s)`) with respect to a scalar (rank-0) dense tensor `s` fails during gradient backpropagation with `InvalidArgumentError: params must be at least a vector [Op:GatherNd]`.\n\n### Standalone Repro\n\n```python\nimport tensorflow as tf\n\nst = tf.sparse.SparseTensor(indices=[[0, 0], [1, 2]], values=[2.0, 3.0], dense_shape=[2, 3])\ns = tf.constant(4.0)\nwith tf.GradientTape() as tape:\n  tape.watch(s)\n  out = tf.sparse.to_dense(st * s)\ngrad = tape.gradient(out, s)\nprint(grad)\n```\n\n### Traceback\n\n```text\nTraceback (most recent call last):\n  File \"repro.py\", line 8, in <module>\n    grad = tape.gradient(out, s)\n  File \"tensorflow/python/eager/backprop.py\", line 1077, in gradient\n    flat_grad = imperative_grad.imperative_grad(...)\n  File \"tensorflow/python/ops/sparse_grad.py\", line 276, in _SparseDenseCwiseMulGrad\n    return _SparseDenseCwiseMulOrDivGrad(op, grad, True)\n  File \"tensorflow/python/ops/sparse_grad.py\", line 256, in _SparseDenseCwiseMulOrDivGrad\n    dense_vals = array_ops.gather_nd(y, scaled_indices)\ntensorflow.python.framework.errors_impl.InvalidArgumentError: {{function_node __wrapped__GatherNd_device_/job:localhost/replica:0/task:0/device:CPU:0}} params must be at least a vector [Op:GatherNd] name: \n```\n\n### Environment\n\n- TensorFlow version: `tf-nightly==2.23.0.dev20261116`\n- OS: Ubuntu 24.04 (Linux 6.6, x86_64, CPU)\n- Python version: 3.12.16\n\n### Suspected Root Cause\n\nIn `_SparseDenseCwiseMulOrDivGrad` (`tensorflow/python/ops/sparse_grad.py`), rank-0 tensors result in an empty shape `y_shape` causing `scaled_indices` to have shape `[N, 0]`, which fails in `array_ops.gather_nd(y, scaled_indices)` because `GatherNd` requires `params` to have rank >= 1.\n",
+    "labels": [
+      "type:bug",
+      "comp:ops",
+      "awaiting PR merge",
+      "2.21.0"
+    ],
+    "state": "open",
+    "created_at": "2026-11-17T16:14:18Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "tensorflow/tensorflow",
+    "html_url": "https://github.com/tensorflow/tensorflow/issues/130446",
+    "user_login": "PraneetNS"
+  },
+  {
+    "number": 130401,
+    "title": "Doesn't build on GCC 16.2.1",
+    "body": "### Issue type\n\nBuild/Install\n\n### Have you reproduced the bug with TensorFlow Nightly?\n\nNo\n\n### Source\n\nsource\n\n### TensorFlow version\n\n2.18\n\n### Custom code\n\nNo\n\n### OS platform and distribution\n\nFedora Linux 44 (KDE Plasma Desktop Edition)\n\n### Mobile device\n\n_No response_\n\n### Python version\n\n_No response_\n\n### Bazel version\n\n_No response_\n\n### GCC/compiler version\n\ngcc (GCC) 16.2.1 20260819 (Red Hat 16.2.1-2)\n\n### CUDA/cuDNN version\n\n_No response_\n\n### GPU model and memory\n\n_No response_\n\n### Current behavior?\n\nThe code doesn't build with newer compilers it seems. I added v2.18 of this repo as a submodule and the build error I get is:\n\n``` \nbuild/abseil-cpp/absl/container/internal/container_memory.h:66:27: error: \u2018uintptr_t\u2019 does not name a type [-Wtemplate-body]\n   66 |   assert(reinterpret_cast<uintptr_t>(p) % Alignment == 0 && .....\n```\n\nWith this note:\n```\nnote: \u2018uintptr_t\u2019 is defined in header \u2018<cstdint>\u2019; this is probably fixable by adding \u2018#include <cstdint>\u2019\n   30 | #include \"absl/utility/utility.h\"\n  +++ |+#include <cstdint>\n   31 | \n```\n\nMy current workaround is adding the following to my cmakelist:\n```\n    # --- Fix GCC 16 strictness by directly patching the broken Abseil header ---\n    set(ABSEIL_CONTAINER_MEMORY_HEADER \"${CMAKE_BINARY_DIR}/abseil-cpp/absl/container/internal/container_memory.h\")\n    \n    # Check if the file exists (was downloaded by the submodule)\n    if(EXISTS \"${ABSEIL_CONTAINER_MEMORY_HEADER}\")\n        file(READ \"${ABSEIL_CONTAINER_MEMORY_HEADER}\" FILE_CONTENT)\n        \n        # Check if we already patched it so we don't duplicate it on re-configures\n        if(NOT FILE_CONTENT MATCHES \"#include <cstdint>\")\n            message(STATUS \"Patching Abseil container_memory.h for GCC 16 compatibility\")\n            # Write the include directly to the top of the file\n            file(WRITE \"${ABSEIL_CONTAINER_MEMORY_HEADER}\" \"#include <cstdint>\\n${FILE_CONTENT}\")\n        endif()\n    endif()\n```\n\n\n### Standalone code to reproduce the issu",
+    "labels": [
+      "type:build/install",
+      "comp:gpu",
+      "TF 2.18"
+    ],
+    "state": "open",
+    "created_at": "2026-11-16T15:59:38Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "tensorflow/tensorflow",
+    "html_url": "https://github.com/tensorflow/tensorflow/issues/130401",
+    "user_login": "MuhamedAgic"
+  },
+  {
+    "number": 130399,
+    "title": "tf.image.grayscale_to_rgb raises AttributeError for NumPy array and list input",
+    "body": "### Issue type\n\nBug\n\n### Have you reproduced the bug with TensorFlow Nightly?\n\nNo. Reproduced on 2.21.0; the code path is unchanged on master (6491bb7fdc8), see the source lines below.\n\n### Source\n\nbinary\n\n### TensorFlow version\n\n2.21.0\n\n### Custom code\n\nNo\n\n### OS platform and distribution\n\nmacOS 26.5\n\n### Python version\n\n3.13.5\n\n### Current behavior?\n\n`tf.image.grayscale_to_rgb` raises an `AttributeError` when `images` is a NumPy array or a nested list instead of a `tf.Tensor`:\n\n```\nAttributeError: 'numpy.ndarray' object has no attribute 'get_shape'\n```\n\nThe other `tf.image` color conversions (`rgb_to_grayscale`, `rgb_to_hsv`, `rgb_to_yiq`, ...) and adjustments accept the same kinds of input and convert them. Inside a `tf.function` the call also works, because the array is converted before the function body runs.\n\nRoot cause: `tensorflow/python/ops/image_ops_impl.py`, `grayscale_to_rgb`, calls `_AssertGrayscaleImage(images)`, which reads `image.get_shape()`, one line before `images = ops.convert_to_tensor(images, name='images')`. `rgb_to_grayscale` converts first.\n\nExpected: array-like input is converted to a tensor, as in `rgb_to_grayscale`, and the shape checks (\"Last dimension of a grayscale image should be size 1\", \"must be at least two-dimensional\") still apply to it.\n\n### Standalone code to reproduce the issue\n\n```python\nimport numpy as np\nimport tensorflow as tf\n\ngray = np.array([[[1.0], [2.0], [3.0]]], dtype=np.float32)   # [1, 3, 1]\nprint(tf.image.grayscale_to_rgb(tf.constant(gray)).shape)    # (1, 3, 3)\nprint(tf.image.rgb_to_grayscale(np.ones([1, 3, 3], np.float32)).shape)  # (1, 3, 1)\nfor images in (gray, gray.tolist()):\n  try:\n    print(tf.image.grayscale_to_rgb(images).shape)\n  except AttributeError as e:\n    print(\"AttributeError:\", e)\n```\n\n### Relevant log output\n\n```shell\n(1, 3, 3)\n(1, 3, 1)\nAttributeError: 'numpy.ndarray' object has no attribute 'get_shape'\nAttributeError: 'list' object has no attribute 'get_shape'\n```\n",
+    "labels": [
+      "type:bug",
+      "comp:ops",
+      "2.21.0"
+    ],
+    "state": "open",
+    "created_at": "2026-11-16T14:16:14Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "tensorflow/tensorflow",
+    "html_url": "https://github.com/tensorflow/tensorflow/issues/130399",
+    "user_login": "twelfthlabor"
+  },
+  {
+    "number": 130356,
+    "title": "tf.float16 gradient clipping overflows on finite inputs, silently zeroing gradients or producing NaNs",
+    "body": "### Issue type\n\nBug\n\n### Have you reproduced the bug with TensorFlow Nightly?\n\nYes\n\n### Source\n\nbinary\n\n### TensorFlow version\n\nTensorFlow 2.21.0 (stable) TensorFlow 2.23.0-dev20261114 (Nightly) Nightly Git version: v1.12.1-149809-gff39a90d22a\n\n### Custom code\n\nYes\n\n### OS platform and distribution\n\nLinux\n\n### Mobile device\n\nNot applicable.\n\n### Python version\n\n3.13.16\n\n### Bazel version\n\nNot applicable \n\n### GCC/compiler version\n\nNot applicable (installed from binary wheels).\n\n### CUDA/cuDNN version\n\n_No response_\n\n### GPU model and memory\n\n_No response_\n\n### Current behavior?\n\n\n## Summary\n\nThree core TensorFlow APIs produce incorrect results for entirely finite `float16` gradients:\n\n- **`tf.linalg.global_norm`:** Returns `Inf` for a finite, representable norm.\n- **`tf.clip_by_norm`:** Silently zeros valid nonzero gradients.\n- **`tf.clip_by_global_norm`:** Produces `NaN` from finite inputs.\n\n**Reproduced on TensorFlow 2.21.0 and Nightly `2.23.0-dev20261114`, across eager execution, `tf.function`, and XLA.**\n\n## Minimal Counterexample\n\nFor a `float16` gradient vector containing 4,096 elements, each equal to `4.0`:\n\n**True L2 norm:** `sqrt(4096 \u00d7 4\u00b2) = 256`\n\n**Expected clipped value:** `4 / 256 = 0.015625`\n\nBoth `256.0` and `0.015625` are exactly representable in `float16`.\n\nWith `clip_norm=1.0`, each clipped element should equal `4/256=0.015625`.\n\n**Both expected values are exactly representable in float16.**\n\n| API | Expected | Actual FP16 | FP32 control |\n|---|---:|---:|---:|\n| `tf.linalg.global_norm` | 256 | `Inf` | 256 |\n| `tf.clip_by_norm` | 0.015625 | `0` | 0.015625 |\n| `tf.clip_by_global_norm` | 0.015625 | `NaN` | 0.015625 |\n\nAll input gradients were generated using `tf.GradientTape` and verified finite.\n\n## Reproduction Results\n\n| Configuration | Stable 2.21.0 | Nightly 2.23.0-dev20261114 |\n|---|---|---|\n| Git version | `v2.21.0-rc1-5-ga481b10260d` | `v1.12.1-149809-gff39a90d22a` |\n| Devices | CPU + GPU | CPU |\n| Execution | Eager, graph, XLA | Eager, graph,",
+    "labels": [
+      "type:bug",
+      "comp:ops",
+      "awaiting PR merge",
+      "2.21.0"
+    ],
+    "state": "open",
+    "created_at": "2026-11-14T18:26:04Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "tensorflow/tensorflow",
+    "html_url": "https://github.com/tensorflow/tensorflow/issues/130356",
+    "user_login": "BlazeSR10hawk"
+  }
+]

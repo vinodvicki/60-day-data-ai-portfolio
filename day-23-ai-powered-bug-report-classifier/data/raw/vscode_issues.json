@@ -1,0 +1,1060 @@
+[
+  {
+    "number": 351229,
+    "title": "Enable built-in /record-video skill by default",
+    "body": "Enable the built-in `/record-video` skill for Copilot CLI sessions by default by changing `github.copilot.chat.recordVideoSkill.enabled` from `false` to `true`.\n\nThe skill was added behind `github.copilot.chat.recordVideoSkill.enabled` in #344782. After running an experiment on Insiders and Stable, the decision is to roll it out to all users.\n\nExperiment conclusion (internal): https://github.com/microsoft/vscode-internalbacklog/issues/11001",
+    "labels": [
+      "feature-request"
+    ],
+    "state": "open",
+    "created_at": "2026-11-30T15:16:22Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/351229",
+    "user_login": "hediet"
+  },
+  {
+    "number": 351197,
+    "title": "Features",
+    "body": "<!-- \u26a0\ufe0f\u26a0\ufe0f Do Not Delete This! feature_request_template \u26a0\ufe0f\u26a0\ufe0f -->\n<!-- Please read our Rules of Conduct: https://opensource.microsoft.com/codeofconduct/ -->\n<!-- Please search existing issues to avoid creating duplicates. -->\n\n<!-- Describe the feature you'd like. -->\n",
+    "labels": [
+      "~spam"
+    ],
+    "state": "open",
+    "created_at": "2026-11-30T12:35:20Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/351197",
+    "user_login": "nowdead37-lab"
+  },
+  {
+    "number": 351187,
+    "title": "Changes editor reads large binary files in full and crashes the Agent Host",
+    "body": "<!-- \u26a0\ufe0f\u26a0\ufe0f Do Not Delete This! bug_report_template \u26a0\ufe0f\u26a0\ufe0f -->\nDoes this issue occur when all extensions are disabled?: Not tested; the code involved is in core.\n\n- VS Code Version: 1.149.0-insider (`d7885d3da4a36d9ce6e51a1ee2d4710883450396`)\n- OS Version: macOS 26.7.3 (arm64), with the Agent Host in a Dev Container (linux-arm64)\n\nSteps to Reproduce:\n\n1. In a Git repository, stage a large binary file, for example a 64 MiB `.tar.gz`.\n2. Open the repository in a Dev Container and start a Copilot CLI session on it in the Agents window.\n3. Keep the Changes editor visible with Branch Changes selected (the default).\n\nThe Agent Host in the container crashes with `FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory` (SIGABRT) about every 15 seconds. The server restarts it, the window reconnects, the Changes editor requests the file again, and the host crashes again. Here it crashed 10 times in a row and only stopped when I switched to another session.\n\n## Cause\n\n- `SessionChangesEditor` shows the session's changeset in a multi-diff editor, and `MultiDiffEditorInput._createModel` resolves text models for both sides of every file, including files that aren't visible.\n- `AgentHostFileSystemProvider` only supports whole-file reads, so each model sends a single `resourceRead` for the entire file as base64.\n- The multi-diff editor only learns a file is binary (`FILE_IS_BINARY`) after reading it in full. By then the host has run out of memory encoding it.\n- When the connection drops, the unfinished model is discarded, and after the reconnect the editor resolves it again.\n\nThe client could tell beforehand: the changeset reports `diff: { added: 0, removed: 0 }` for the file, and `resourceResolve` returns its size (`67448832`).\n\nOn the host, `encodeBase64` falls back to building the string one character at a time, because the server's Node (v24.22.3) has no `Uint8Array.prototype.toBase64`. Measured with the server's Node: 16 MiB used a",
+    "labels": [
+      "bug",
+      "freeze-slow-crash-leak",
+      "agents-changes"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-30T12:03:51Z",
+    "closed_at": "2026-11-30T12:08:30Z",
+    "comments": 1,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/351187",
+    "user_login": "chrmarti"
+  },
+  {
+    "number": 351173,
+    "title": "Markdown editor undo grouping tests depend on focus and are skipped",
+    "body": "The three Markdown editor undo grouping tests in [`markdownEditorBridge.test.ts`](https://github.com/microsoft/vscode/blob/main/extensions/markdown-language-features/src/test/markdownEditorBridge.test.ts) (added in https://github.com/microsoft/vscode/pull/350198) failed intermittently in `Linux / Remote (integration)` and are now skipped on every platform (https://github.com/microsoft/vscode/pull/351086).\n\nCause: the tests check undo grouping by running the `undo` command. That command acts on the focused code editor, or else on any focused `input`/`textarea` ([`EditorOrNativeTextInputCommand`](https://github.com/microsoft/vscode/blob/main/src/vs/editor/browser/coreCommands.ts#L305)). When a Chat widget is created in the background and takes the focus, the undo goes to the chat input, the document stays unchanged, and the test times out. Re-focusing the editor before the command only narrows the race.\n\nExpected: the tests run again, on all platforms, without depending on focus.\r\n",
+    "labels": [
+      "bug"
+    ],
+    "state": "open",
+    "created_at": "2026-11-30T11:37:31Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/351173",
+    "user_login": "hediet"
+  },
+  {
+    "number": 351160,
+    "title": "Mermaid: legacy webview output folders become untracked after #349698",
+    "body": "## Description\n\nPulling, merging, or rebasing an existing checkout or worktree across #349698 (`ded5178913e`) exposes hundreds of stale Mermaid build files as untracked files in Git. In the Agents window, those files inflate the **Changes** pill with generated bundles and tens of thousands of added lines that are not part of the branch.\n\nIn one worktree whose committed branch diff against `origin/main` was 20 files (`+1,626 -9`), merging `origin/main` exposed 346 untracked files (`+32,471` lines) across the four pre-#349698 output folders under `extensions/mermaid-markdown-features/`. The Agents window **Changes** pill reported `366 Files +34097 -9`. A second worktree that rebased across #349698 exposed 683 untracked files across those same four folders.\n\nThe stale folders also remain eligible for local extension packaging through `vsce` and for explicit-path linting because neither `.vscodeignore` nor `.eslint-ignore` excludes them.\n\n## Steps to reproduce\n\n1. Create a worktree from the commit before #349698 (`cd4667c8fe1`):\n\n   ```sh\n   git worktree add ../vscode-repro-mermaid cd4667c8fe1\n   cd ../vscode-repro-mermaid\n   ```\n\n2. Build the Mermaid extension webviews under the pre-#349698 layout (or run `pnpm run build-fast`):\n\n   ```sh\n   pnpm --dir extensions/mermaid-markdown-features run build-webview\n   ```\n\n   Verify that `git status --short` is clean. At `cd4667c8fe1`, `extensions/mermaid-markdown-features/.gitignore` ignores `chat-webview-out`, `markdown-preview-out`, `notebook-out`, and `markdown-editor-out`.\n\n3. Update the checkout across #349698 by merging `origin/main` (or by rebasing a topic branch created from `cd4667c8fe1` onto `origin/main`):\n\n   ```sh\n   git merge origin/main\n   ```\n\n4. Run `git status --short --untracked-files=all`, or open the worktree in the Agents window and inspect the **Changes** pill.\n\n**Actual result.** Hundreds of pre-existing generated files under `extensions/mermaid-markdown-features/chat-webview-out/`, `markdown-editor-out",
+    "labels": [
+      "bug"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-30T10:40:03Z",
+    "closed_at": "2026-11-30T12:10:49Z",
+    "comments": 0,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/351160",
+    "user_login": "ulugbekna"
+  },
+  {
+    "number": 351147,
+    "title": "1.149.0 Endgame",
+    "body": "<!--\n!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n!!                                WARNING                                     !!\n!!                                                                            !!\n!! DO NOT COPY/PASTE THIS TEMPLATE TO CREATE AN ENDGAME PLAN MANUALLY.        !!\n!! Instead, use https://tools.code.visualstudio.com/duties/endgame to create  !!\n!! the endgame plan automatically.                                            !!\n!! For more information check                                                 !!\n!! https://github.com/microsoft/vscode/wiki/Running-the-Endgame               !!\n!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n-->\n[Endgame guide](https://github.com/microsoft/vscode-internalbacklog/blob/main/guidelines/endgame-guide.md)\n\n# Before Monday 6AM Zurich time\n\n`@team`:\n- Update endgame availability \n- Test plan items created \n- Milestone only has TPIs. All other issues need to be closed\n- All closed issues in milestone labeled `on-testplan`, `bug`, or `verification-needed`\n- Verification steps added to `bug` and `verification-needed` issues\n\n# Monday morning  (Zurich)\n\n`@endgame-champ`:\n- [x] Unpin the previous endgame plan from the [VS Code issue tracker](https://github.com/microsoft/vscode/issues)\n- [x] Pin this endgame plan in the [VS Code issue tracker](https://github.com/microsoft/vscode/issues)\n- [x] Assign TPIs\n  - [ ] Create TPI's for all verification needed bugs. Visit `Testing and Verification` on tools site, and generate groupings, then create TPIs. The TPI section below  will update with all of the generated items. \n- [x] Pause automatic releases (this also ensures chat-pre-release isn't released) after 10am. ([Pipeline Link](https://dev.azure.com/monacotools/Monaco/_build?definitionId=383))\n- [x] Run the [Start Endgame](https://dev.azure.com/monacotools/Monaco/_build?definitionId=730) pipeline. It replaces the workflow below, which can no longer sig",
+    "labels": [
+      "endgame-plan"
+    ],
+    "state": "open",
+    "created_at": "2026-11-30T09:15:48Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/351147",
+    "user_login": "ulugbekna"
+  },
+  {
+    "number": 351137,
+    "title": "Opening Process Explorer from Agents window should respect remote context",
+    "body": "Open Agents Window\nOpen session on remote host\nWhile in the session chat invoke `Open Process Explorer` command from command palette\n\nExpected: Process Explorer to show remote processes (for the host that session is running on), just like Terminal opens to remote host\nActual: It shows local version\n",
+    "labels": [
+      "feature-request",
+      "workbench-diagnostics",
+      "agents-window"
+    ],
+    "state": "open",
+    "created_at": "2026-11-30T08:10:27Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/351137",
+    "user_login": "dmitrivMS"
+  },
+  {
+    "number": 351136,
+    "title": "Comments navigation toolbar is displayed in Process Explorer",
+    "body": "Open Agents Window, run some sessions with review comments\nOpen Process Explorer from command palette\n\nActual: you will see up/down comments navigation on top of Process Explorer window\nExpected: it's out of place there...\n\n<img width=\"1301\" height=\"865\" alt=\"{77FA6B2E-189C-4F68-8ECD-35203D429702}\" src=\"https://github.com/user-attachments/assets/00f5c869-d866-4ff5-8f4e-e229e5b27ee6\" />",
+    "labels": [
+      "bug",
+      "workbench-diagnostics",
+      "comments",
+      "agents-window"
+    ],
+    "state": "open",
+    "created_at": "2026-11-30T08:07:32Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/351136",
+    "user_login": "dmitrivMS"
+  },
+  {
+    "number": 351127,
+    "title": "Dj se dos es",
+    "body": " 9 8<!-- Please search existing issues to avoid creating duplicates -->\n<!-- Please attach logs to help us diagnose your issue -->\n\n- Copilot Chat Extension Version:\n- VS Code Version:\n- OS Version:\n- Feature (e.g. agent/edit/ask mode):\n- Selected model (e.g. GPT 4.1, Claude 3.7 Sonnet):\n- Logs:\n\nSteps to Reproduce:\n\n1.$result = _ProcessListItems($list, $marker_any);\n\t\t\t\t$result = \"<$list_type>\\n\" . $result . \"</$list_type>\\n\";\n\t\t\t\t$result;\n\t\t\t}egmx;\n2.\n",
+    "labels": [
+      "~spam"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-30T07:01:31Z",
+    "closed_at": "2026-11-30T10:09:59Z",
+    "comments": 1,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/351127",
+    "user_login": "arbelaezjuanjo767-commits"
+  },
+  {
+    "number": 351114,
+    "title": "This whole form is the problem. I have to fill it out manually? You have all the information you need from the failure of VS Code.",
+    "body": "### Description\n\nCopilot is so bad. It was impossible to set up Ollama. I want agents in a chat pane which should be dead ass easy these days but for some reason it was impossible for Copilot to set up. I started using Ollama in VS Code's terminal and it was embarrasingly bad. Claude Code in its own chat is the vastly superior experience. Frightening because the VS Code chrome around that experience is so easy to replicate now.\n\n### Issue Details\n\nItem|Value\n---|---\nIssue Category|Performance Issue\nTarget|Visual Studio Code\nRepository|Microsoft/vscode\nVS Code Version|Code 1.148.0 (Universal) (661626d0e72f97806550790a98fb87116c9db825, 2026-11-24T11:26:34+01:00)\nOS Version|Darwin x64 24.6.0\n\n### Additional Issue Data\n\n[issue-data.md](https://github.com/user-attachments/files/35593752/issue-data.md)\n\n<!-- generated by issue reporter -->",
+    "labels": [
+      "~info-needed"
+    ],
+    "state": "open",
+    "created_at": "2026-11-30T05:20:25Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/351114",
+    "user_login": "jason-le-christie"
+  },
+  {
+    "number": 351111,
+    "title": "`serve-web`: the built-in TypeScript extension runs in the browser's web worker, not on the server, and never activates",
+    "body": "<!-- \u26a0\ufe0f\u26a0\ufe0f Do Not Delete This! bug_report_template \u26a0\ufe0f\u26a0\ufe0f -->\n\n> [!NOTE]\n> Drafted with help from Claude (Opus 5.5); tested, reviewed and posted by me.\n\nDoes this issue occur when all extensions are disabled?: Yes (only built-in extensions are involved)\n\n- VS Code Version: 1.148.0 (commit 661626d0e72f97806550790a98fb87116c9db825), `code serve-web`\n- OS Version: macOS 27.2.1 (arm64)\n- Browser: Chrome 158.0.8127.37 (Official Build) (arm64)\n\nSteps to Reproduce:\n\n1. Run `code serve-web --port 8000 --default-folder <a TypeScript project>`.\n2. Open the printed URL in the browser and open any `.ts` file.\n3. Hover over a symbol. No hover appears, and there are no completions.\n4. Run **Developer: Show Running Extensions**. \"JavaScript and TypeScript Language Features\" shows **web worker** and stays at \"Activating\u2026\".\n\n**Expected:** the extension runs in the server's extension host, which has `dist/extension.js`, and activates there. Other built-in extensions (git, json, npm) do run on the server in the same session.\n\n**Actual:** the client places it in the web worker and requests `extensions/typescript-language-features/dist/browser/extension.js`. The server logs `File not found: \u2026/serve-web/661626d\u2026/extensions/typescript-language-features/dist/browser/extension.js`, because the server ships no browser build. The extension never activates. Third-party extensions that can run in both places behave the same way; `vscodevim.vim` was also placed in the web worker.\n\n**Workaround:** `\"remote.extensionKind\": { \"vscode.typescript-language-features\": [\"workspace\"] }`, either in User Settings or in the server's machine settings (`~/.vscode-server/data/Machine/settings.json`). After a reload, the extension shows the server address and activates normally.\n\nNot tested on Insiders.\n",
+    "labels": [
+      "info-needed"
+    ],
+    "state": "open",
+    "created_at": "2026-11-30T04:42:51Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/351111",
+    "user_login": "flesheatinggames"
+  },
+  {
+    "number": 351109,
+    "title": "Gg",
+    "body": "<!-- \u26a0\ufe0f\u26a0\ufe0f Do Not Delete This! bug_report_template \u26a0\ufe0f\u26a0\ufe0f -->\n<!-- Please read our Rules of Conduct: https://opensource.microsoft.com/codeofconduct/ -->\n<!-- \ud83d\udd6e Read our guide about submitting   #@issues: https://github.com/microsoft/vscode/wiki/Submitting-Bugs-and-Suggestions -->\n<!-- \ud83d\udd0e Search existing issues to avoid creating duplicates. -->\n<!-- \ud83e\uddea Test using the latest Insiders build to see if your issue has alrea/dy been fixed: https://code.visualstudio.com/insiders/ -->\n<!-- \ud83d\udca1 Instead of creating your report here, use 'Report Issue' from the 'Help' menu in VS Code to pre-fill useful information. -->\n<!-- \ud83d\udd27 Launch with `code --disable-extensions` to check. -->\nDoes this issue occur when all extensions are disabled?: Yes/No\n\n<!-- \ud83e\ude93 If you answered No above, use 'Help: Start Extension Bisect' from Command Palette to try to identify the cause. -->\n<!-- \ud83d\udce3 Issues caused by an extension need to be reported directly to the extension publisher. The 'Help > Report Issue' dialog can assist with this. -->\n- VS Code Version: \n- OS Version: \n\nSteps to Reproduce:\n\n1. \n2.\n",
+    "labels": [
+      "~spam"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-30T03:54:11Z",
+    "closed_at": "2026-11-30T06:18:55Z",
+    "comments": 0,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/351109",
+    "user_login": "kkhyr981-boop"
+  },
+  {
+    "number": 351106,
+    "title": "Extension Signature Verification Failed: vscode-pdf",
+    "body": "### Description\n\nPlease include following log `F1 > Open View... > Shared` below.\n\n### Issue Details\n\nItem|Value\n---|---\nIssue Category|Bug\nTarget|Visual Studio Code\nRepository|Microsoft/vscode\nVS Code Version|Code 1.148.0 (661626d0e72f97806550790a98fb87116c9db825, 2026-11-24T11:26:34+01:00)\nOS Version|Linux x64 7.3.6-300.fc45.x86_64\n\n<details>\n<summary>System Info</summary>\n\nItem|Value\n---|---\nVS Code Version|Code 1.148.0 (661626d0e72f97806550790a98fb87116c9db825, 2026-11-24T11:26:34+01:00)\nOS Version|Linux x64 7.3.6-300.fc45.x86_64\nCPUs|Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz (8 x 3039)\nGPU Status|2d_canvas: enabled<br>GPU0: VENDOR= 0x8086 [Google Inc. (Intel)], DEVICE=0x5917 [ANGLE (Intel, Mesa Intel(R) UHD Graphics 620 (KBL GT2), OpenGL ES 3.2 Mesa 26.2.7)], DRIVER_VENDOR=Mesa, DRIVER_VERSION=26.2.7 *ACTIVE*<br>Machine model name: <br>Machine model version: <br>direct_rendering_display_compositor: disabled_off_ok<br>gpu_compositing: enabled<br>multiple_raster_threads: enabled_on<br>opengl: enabled_on<br>rasterization: enabled<br>raw_draw: disabled_off_ok<br>skia_graphite: disabled_off<br>trees_in_viz: disabled_off<br>video_decode: enabled<br>video_encode: disabled_software<br>vulkan: disabled_off<br>webgl: enabled<br>webgpu: enabled<br>webgpu_on_vk_via_gl_interop: disabled_off<br>webnn: disabled_off\nLoad (avg)|1, 1, 1\nMemory (System)|7.65GB (3.15GB free)\nProcess Argv|--crash-reporter-id 90111cda-744c-442e-a8d8-83ed7920f40c\nScreen Reader|no\nVM|0%\nDESKTOP_SESSION|gnome\nXDG_CURRENT_DESKTOP|GNOME\nXDG_SESSION_DESKTOP|gnome\nXDG_SESSION_TYPE|wayland\nUser Agent|Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.148.0 Chrome/150.0.7871.250 Electron/43.8.10 Safari/537.36\nInstallation pure|true\n\n</details>\n\n<details>\n<summary>Extensions (18)</summary>\n\nName|Identifier|Author|Version\n---|---|---|---\nGitLens \u2014 Git supercharged|eamodio.gitlens|eamodio|19.7.0\nPrettier - Code formatter|esbenp.prettier-vscode|esbenp|12.4.0\nGoogle Antigravity|google.go",
+    "labels": [
+      "~info-needed"
+    ],
+    "state": "open",
+    "created_at": "2026-11-30T02:18:45Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/351106",
+    "user_login": "iNSRawat"
+  },
+  {
+    "number": 351098,
+    "title": "Test keyboard layout detection on Wayland",
+    "body": "Refs: #127932\n\n- [x] linux @chrmarti (KDE Plasma)\n- [ ] linux @hawkticehurst (sway or Hyprland)\n- [ ] linux @rzhao271 (GNOME)\n\nComplexity: 4\n\n\n[Create Issue](https://github.com/microsoft/vscode/issues/new?template=blank&body=Testing+%23351098%0A%0A&assignees=alexdima)\n\n---\n\nOn Wayland, VS Code could only learn your keyboard layout from XWayland, which often reports `us` or a layout you used earlier. With other layouts, shortcuts then ran the wrong command: on French AZERTY, Ctrl+Z closed the editor instead of undoing, and on Programmer Dvorak, the Toggle Terminal shortcut zoomed in (#127932). Insiders now uses native-keymap 3.4.0, which asks the Wayland compositor when your keymap has a single layout (#351016, microsoft/node-native-keymap#76).\n\nPlease use Insiders with a layout other than US for a while, the way you normally work, and look for shortcuts that don't do what they say.\n\n### Setup\n\n- A Wayland session, and an Insiders build in which Settings finds `keyboard.waylandKeymap`. Keep Stable at hand to compare.\n- A single layout other than US. If you normally type on US, French AZERTY and German QWERTZ are easy to get around in: AZERTY swaps A with Q and Z with W, and QWERTZ swaps Y and Z.\n- No KDE or sway at hand? On Ubuntu, `sudo apt install sway foot` adds Sway to the login screen. There, Super+Enter opens a terminal, and `swaymsg input type:keyboard xkb_layout fr` sets the layout.\n- GNOME adds the layout of your UI language to the keymap (with a US English UI, `fr` becomes `fr,us`), and keymaps with two layouts are still read from XWayland. So on GNOME, the new code runs when your one layout is that of your UI language, such as German with a German UI. With other layouts, check that nothing got worse.\n\n### Test\n\nVS Code places shortcuts by the characters your layout types: on AZERTY, Undo is Ctrl with the key that types `z`, and menus and the Keyboard Shortcuts editor show shortcuts in your layout's characters. Try the shortcuts you use every day, and those",
+    "labels": [
+      "testplan-item",
+      "keyboard-layout"
+    ],
+    "state": "open",
+    "created_at": "2026-11-29T23:36:04Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/351098",
+    "user_login": "alexdima"
+  },
+  {
+    "number": 351084,
+    "title": "editorView: find-in-selection scope with a background and a border tints the text inside it and dims the match borders",
+    "body": "This is part of the `\"editor.experimentalGpuAcceleration\": \"editorView\"` stress test (round 1 is #351018). It is related to finding 4 of #351051, where a translucent background is drawn over glyphs, but it has a different trigger.\n\n- VS Code Insiders 1.149.0-insider, commit 3559324635beb4b6f039d0f8dbc3dcacea9c0519 (arm64 `VSCode-darwin.zip`)\n- macOS 26 (darwin 25.6) arm64, device pixel ratio 2\n- Method: each case is screenshotted with the DOM renderer. Then `editorView` is turned on live in the same window, the same state is screenshotted again, and the two shots are pixel-diffed. Each image below shows, from top to bottom: DOM, editorView, and the diff (changed pixels in magenta).\n\n## Steps\n\n1. Use these settings (Dark Modern):\n\n   ```json\n   \"editor.find.autoFindInSelection\": \"multiline\",\n   \"workbench.colorCustomizations\": {\n     \"editor.findRangeHighlightBackground\": \"#0000ff40\",\n     \"editor.findRangeHighlightBorder\": \"#ff00ff\"\n   }\n   ```\n\n2. Open a TypeScript file, put the cursor at the start of a line, and press Shift+Down 12 times to select 12 lines.\n3. Press Cmd+F and type `this`. The selection becomes the find scope.\n\n## What happens\n\n- DOM: the scope's blue background sits behind the text. Every token keeps its color.\n- editorView: all of the text inside the scope is washed blue and dull. Text outside the scope is unchanged, and the line background is the same in both renderers, (13,14,76).\n\n| Pixel inside the scope | DOM | editorView |\n|---|---|---|\n| teal token (`Number`, `Vector`) | (114,199,177) | (85,149,194) |\n| orange token (template string) | (243,170,102) | (182,127,137) |\n| yellow token (`{`, `(`) | (249,217,73) | (187,163,116) |\n| line background | (13,14,76) | (13,14,76) |\n\n![editorview-find-scope-tints-text.png](https://github.com/user-attachments/assets/90062671-b578-45df-9ec8-f6abe0485632)\n\nThese variations match the DOM, apart from anti-aliasing:\n\n- only `findRangeHighlightBackground`, with no border\n- only `findRangeHighlightBorder`, wit",
+    "labels": [
+      "bug",
+      "editor-gpu"
+    ],
+    "state": "open",
+    "created_at": "2026-11-29T22:38:12Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/351084",
+    "user_login": "alexdima"
+  },
+  {
+    "number": 351083,
+    "title": "editorView GPU: selectionHighlight loses its border and half its background; relative current line number is right-aligned",
+    "body": "Found while stress-testing `\"editor.experimentalGpuAcceleration\": \"editorView\"` (follow-up to #351018).\n\n- VS Code Insiders 1.149.0-insider, commit 3559324635beb4b6f039d0f8dbc3dcacea9c0519\n- macOS 26 arm64, DPR 2\n- Method: the same window is screenshotted with the DOM renderer, switched live to `editorView`, screenshotted again, and the two are pixel-diffed.\n\n## 1. selectionHighlight: no border, and the background is drawn at half its alpha\n\nSettings:\n\n```json\n\"editor.selectionHighlight\": true,\n\"workbench.colorCustomizations\": {\n  \"editor.selectionBackground\": \"#ff000060\",\n  \"editor.selectionHighlightBackground\": \"#00ff0060\",\n  \"editor.selectionHighlightBorder\": \"#0000ff\"\n}\n```\n\nSteps: open a TypeScript file, select a word that occurs several times (here `Vector`), and look at the other occurrences while the editor has focus.\n\n| | DOM renderer | editorView |\n|---|---|---|\n| Background of the other occurrences | rgb(56,107,41) | rgb(30,62,23), about half the alpha |\n| 1px `selectionHighlightBorder` | drawn (1392 blue pixels in the crop) | missing (0 blue pixels) |\n\n![selectionHighlight-dom-vs-editorView.png](https://github.com/user-attachments/assets/e5880ad0-c01d-408a-bef1-f64d81786fe6)\n\nLikely cause:\n- `highlightDecorations.css` puts the full rule under `.monaco-editor .focused .selectionHighlight`: the background variable, `box-sizing: border-box` and the 1px solid border (dotted in high contrast).\n- The only other rule is the theme rule in `highlightDecorations.ts`, `.monaco-editor .selectionHighlight { background-color: selectionHighlight.transparent(0.5) }`. It is meant for an unfocused editor.\n- editorView resolves decoration paint with `getComputedStyle` on a probe `div.view-overlays` that `editorViewDecorations.ts` builds. That probe never gets the `focused` class. The DOM view overlays toggle it in `viewOverlays.ts`.\n- So the probe always matches the unfocused rule: half the background and no border, even when the editor is focused.\n\nA possible fix is to to",
+    "labels": [
+      "bug",
+      "editor-gpu"
+    ],
+    "state": "open",
+    "created_at": "2026-11-29T22:37:30Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/351083",
+    "user_login": "alexdima"
+  },
+  {
+    "number": 351077,
+    "title": "editorView: variable line heights and token fontSize/fontFamily (markdown headings, tokenColorCustomizations) are ignored, so text drifts away from the cursor",
+    "body": "Found while stress-testing `\"editor.experimentalGpuAcceleration\": \"editorView\"`. The method is the same as in #351018: render each case with the DOM renderer, switch the setting live to `editorView`, and pixel-diff the two screenshots.\n\n- VS Code 1.149.0-insider, commit 3559324635beb4b6f039d0f8dbc3dcacea9c0519, macOS arm64\n- Default Dark Modern, fresh profile, no extensions\n\n`editor.allowVariableLineHeights` and `editor.allowVariableFonts` are on by default, so the DOM renderer honours `fontSize`, `lineHeight` and `fontFamily` set by TextMate rules. editorView ignores all three. It draws every token at the editor font and size, on uniform lines, and it does so silently, without falling back to the DOM renderer.\n\nThe cursor, mouse hit-testing and the status bar still use the variable-height layout, which the DOM-side view still computes. So below the first tall line, the drawn text drifts away from where the editor thinks each line is.\n\n## Steps to reproduce\n\n1. Add these settings:\n\n   ```json\n   \"editor.experimentalGpuAcceleration\": \"editorView\",\n   \"editor.tokenColorCustomizations\": {\n       \"textMateRules\": [\n           { \"scope\": \"markup.heading\", \"settings\": { \"fontSize\": 2, \"foreground\": \"#ffcc00\" } }\n       ]\n   }\n   ```\n\n2. Open a markdown file with `#`, `##` and `###` headings, a few paragraph lines between them, and some lines after them.\n3. Put the cursor on a line below the third heading (here line 13, column 3).\n4. Compare with `\"editor.experimentalGpuAcceleration\": \"off\"`.\n\n## What happens\n\n### Markdown headings at token fontSize 2\n\n- **DOM:** the headings are drawn at double size on 36px lines. The line-number probe reads `1@87 2@123 3@141 \u2026 6@195 7@231 \u2026`, with line heights `{\"36px\":3,\"18px\":13}`.\n- **editorView:** the headings are drawn at normal size, and every line is 18px.\n- **The cursor:** it is still placed by the variable-height layout. It is drawn at the DOM y of line 13, with the same cursor rectangle `[432,357,2,18]` in both modes, which in ",
+    "labels": [
+      "bug",
+      "editor-gpu"
+    ],
+    "state": "open",
+    "created_at": "2026-11-29T21:47:06Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/351077",
+    "user_login": "alexdima"
+  },
+  {
+    "number": 351076,
+    "title": "editorView: inline-suggestion ghost text drawn as real code (short, bordered, HC, custom font), mid-line suffix shown twice; decoration types lose color",
+    "body": "Follow-up to #351018 (the editorView stress test), with a separate root cause from #351051.\n\n- VS Code Insiders 1.149.0-insider, commit 3559324635beb4b6f039d0f8dbc3dcacea9c0519 (darwin arm64 zip)\n- macOS 26 (darwin 25.6.0), arm64, device pixel ratio 2\n- `\"editor.experimentalGpuAcceleration\": \"editorView\"`\n\n**Method:** the same window and state were screenshotted with the setting off (DOM), then switched live to `editorView`, screenshotted again, and pixel-diffed. A small test extension registers an inline completion provider (`registerInlineCompletionItemProvider`) and eight `TextEditorDecorationType`s. Settings: `editor.inlineSuggest.enabled: true`, `editor.inlineSuggest.showToolbar: \"never\"`. The suggestion is triggered with `editor.action.inlineSuggest.trigger`.\n\nFixture `ghost.ts`:\n\n```ts\n// ghost text and decoration fixture\nconst SHORT = \nconst LONG = \ncall(MID)rest;\n\nconst decoUnderline = 1; // DECO-U\nconst decoBold600 = 2; // DECO-B\nconst decoColor = 3; // DECO-C\nconst decoItalic = 4; // DECO-I\nconst decoFontSize = 5; // DECO-FS\nconst decoAfter = 6; // DECO-A\nconst decoAfterBorder = 7; // DECO-AB\nconst decoAfterMargin = 8; // DECO-AM\nconst plain = 9;\n```\n\nThe completions are `ab` after `const SHORT = `, `'a long completion string here';` after `const LONG = `, and `x,\\n\\ty, ` with the cursor at `call(MID|)rest;`.\n\n## 1. Short ghost text (under 5 characters) looks like typed code\n\nThe DOM draws `ab` grey, italic, with a dotted underline (`ghost-text-decoration short-text`). editorView draws it at the full editor foreground, upright, with no underline, so you can't tell it from text that is already in the file. This happens with `inlineSuggest.syntaxHighlightingEnabled` both on and off.\n\n![ghost-short-dom-vs-editorview.png](https://github.com/user-attachments/assets/491db390-7963-48c7-ac8f-026ff564e20c)\n\n## 2. A mid-line multi-line suggestion shows the hidden rest of the line twice\n\nWith the cursor in `call(MID|)rest;` and the multi-line suggestion `x,\\n\\ty, `,",
+    "labels": [
+      "bug",
+      "editor-gpu"
+    ],
+    "state": "open",
+    "created_at": "2026-11-29T21:46:48Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/351076",
+    "user_login": "alexdima"
+  },
+  {
+    "number": 351071,
+    "title": "cannot look at simple httml code layout",
+    "body": "<!-- Please search existing issues to avoid creating duplicates -->\n<!-- Please attach logs to help us diagnose your issue -->\n\n- Copilot Chat Extension Version:\n- VS Code Version:\n- OS Version:\n- Feature (e.g. agent/edit/ask mode):\n- Selected model (e.g. GPT 4.1, Claude 3.7 Sonnet):\n- Logs:\n\nSteps to Reproduce:\n\n1.\n2.\n",
+    "labels": [
+      "~spam"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-29T21:11:39Z",
+    "closed_at": "2026-11-30T06:18:58Z",
+    "comments": 0,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/351071",
+    "user_login": "ginaherrera103"
+  },
+  {
+    "number": 351051,
+    "title": "editorView: strikethrough/link underline, ::after labels and fold \"\u22ef\" missing; error background tints text; renderFinalNewline ignored",
+    "body": "This is round 4 of the `\"editor.experimentalGpuAcceleration\": \"editorView\"` stress test. It covers editor decorations. Round 1 is #351018, and these findings are not in it.\n\n- VS Code Insiders 1.149.0-insider, commit 3559324635beb4b6f039d0f8dbc3dcacea9c0519 (arm64 `VSCode-darwin.zip`)\n- macOS 26 (darwin 25.6) arm64, device pixel ratio 2\n- Method: each case is screenshotted with the DOM renderer. Then `editorView` is turned on live in the same window, the same state is screenshotted again, and the two shots are pixel-diffed. Each image below shows, from top to bottom: DOM, editorView, and the diff (changed pixels in magenta).\n\n## 1. Deprecated strikethrough and link underline are missing\n\nThe file is `deco.ts`:\n\n```ts\n/** @deprecated use newFn */\nexport function oldFn(): void { }\nexport function newFn(): void { const unusedLocal = 1; oldFn(); }\noldFn();\n// see https://example.com/docs for details and https://code.visualstudio.com\nexport const greeting = 'hello world';\n```\n\n- DOM: the calls to `oldFn` are struck through (the deprecated tag), and both URLs in the comment are underlined (detected links).\n- editorView: neither the strikethrough nor the underlines are drawn. The text is drawn without them.\n\nThis is a different problem from the strikethrough offset in #351018. That one is about a TextMate `strikethrough` font style, which is drawn 2 px too high. Here, strikethroughs and underlines that come from decorations aren't drawn at all.\n\n![editorview-strikethrough-link-dropped.png](https://github.com/user-attachments/assets/719a0cd8-76df-4688-915d-76061242a3d2)\n\n## 2. Merge-conflict \"(Current Change)\" / \"(Incoming Change)\" labels are missing\n\nThe file has a standard `<<<<<<< HEAD` / `=======` / `>>>>>>> feature-branch` block.\n\n- DOM: the `<<<<<<< HEAD` line ends with the \"(Current Change)\" label, and the `>>>>>>> feature-branch` line ends with \"(Incoming Change)\". Both labels come from `::after` content.\n- editorView: both labels are missing. The CodeLens line (\"Ac",
+    "labels": [
+      "bug",
+      "verified",
+      "editor-gpu"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-29T19:01:55Z",
+    "closed_at": "2026-11-30T14:24:48Z",
+    "comments": 1,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/351051",
+    "user_login": "alexdima"
+  },
+  {
+    "number": 351050,
+    "title": "editorView GPU renderer ignores editor.renderControlCharacters: bidi overrides (Trojan Source) are applied instead of shown, control chars invisible",
+    "body": "Found while stress-testing `\"editor.experimentalGpuAcceleration\": \"editorView\"`. This follows up #351018.\n\n**Build:** VS Code Insiders 1.149.0-insider, commit 3559324635beb4b6f039d0f8dbc3dcacea9c0519, VSCode-darwin.zip (arm64), on macOS 26 (Darwin 25.6.0, arm64).\n\n`editor.renderControlCharacters` defaults to **true**. With it on, the DOM renderer replaces control characters and bidi formatting characters with visible badges. editorView draws the raw characters, so the bidi overrides take effect. This removes the editor's mitigation for Trojan Source (CVE-2021-42574) in default settings.\n\n### Steps\n\n1. Create `trojan.js` with these lines (escapes shown):\n   ```\n   var accessLevel = \"user\";\n   if (accessLevel != \"user\\u202E \\u2066// Check if admin\\u2069 \\u2066\") {\n   \tconsole.log(\"You are an admin.\");\n   }\n   const ctrl = \"bell\\u0007 esc\\u001B del\\u007F nul end\";\n   const marks = \"lrm\\u200E rlm\\u200F alm\\u061C\";\n   ```\n2. Open it with default settings.\n3. Set `\"editor.experimentalGpuAcceleration\": \"editorView\"`.\n\n### What happens\n\nIn each composite, the top panel is the DOM renderer, the middle is editorView, and the bottom is a pixel diff.\n\n![trojan-source-default.png](https://github.com/user-attachments/assets/e6b13ab1-fa1c-4766-845f-371689e65e69)\n\n| | DOM (off) | editorView |\n|---|---|---|\n| Line 2 (U+202E, U+2066, U+2069) | `\"user[U+202E] [U+2066]// Check if admin[U+2069] [U+2066]\") {` (10 `.mtkcontrol` badges in the file) | Overrides are applied. The line reads `\"user\" // Check if admin ) {`, which is the deceptive rendering. |\n| BEL / ESC / DEL | Red `BEL` / `ESC` / `DEL` badges | BEL and ESC: nothing visible. DEL: an empty yellow box. |\n| LRM / RLM / ALM | `[U+200E]` `[U+200F]` `[U+061C]` badges | Only the unicode-highlight boxes (a DOM decoration) remain. |\n\nWith `\"editor.renderControlCharacters\": false`, the editorView screenshot is **pixel-identical** to the default one. The DOM renderer changes as expected, and still shows the unicode-highlight boxes.\n\n![tr",
+    "labels": [
+      "bug",
+      "verified",
+      "editor-gpu"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-29T19:01:34Z",
+    "closed_at": "2026-11-30T14:24:00Z",
+    "comments": 1,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/351050",
+    "user_login": "alexdima"
+  },
+  {
+    "number": 351049,
+    "title": "editorView GPU renderer: Peek Definition / Peek References editor body is blank",
+    "body": "Found while stress-testing the new renderer (see #351018).\n\n**Version:** VS Code Insiders 1.149.0-insider, commit 3559324635beb4b6f039d0f8dbc3dcacea9c0519 (VSCode-darwin.zip, arm64), macOS 26 (Darwin 25.6), DPR 2.\n\n**Settings:** `\"editor.experimentalGpuAcceleration\": \"editorView\"`\n\n### Steps\n1. Open a TypeScript file, e.g. one with `class Vector { ... }` and a later line `const v = new Vector(3, 4)`.\n2. Put the cursor on `Vector` in the later line and run **Peek Definition** (Alt+F12). Or put the cursor on the class name and run **Peek References** (Shift+F12).\n\n### Expected\nThe peek's embedded editor shows the code around the definition, as it does with DOM rendering.\n\n### Actual\nThe peek widget's header (`sample.ts \u2026 - Definitions (2)`) and the references tree render, but the embedded editor area is empty background. The host editor above it renders normally.\n\n![peek-definition-blank.png](https://github.com/user-attachments/assets/daaae473-1757-4ce9-b37d-e267b1380cdb)\n\n(top: DOM rendering; middle: editorView, toggled on live in the same window; bottom: pixel diff)\n\n### What I checked\n- The embedded editor gets a GPU canvas, correctly placed and sized: rect `[353,364,1000,435]`, backing store 2000\u00d7870, `translate3d(0,-71px)` for its scroll position. With overscan off it is `[353,435,1000,289]`, 2000\u00d7578. Nothing is painted into it.\n- Its scrollbar slider is 22px, the same as with DOM rendering, so the view model/layout side is fine.\n- There are no errors in the console and no \"using DOM rendering instead\" notification.\n- It is still blank with `editor.experimental.editorViewOverscan: false` and with `editor.experimental.editorViewIncrementalRendering: false`.\n- Peek Definition and Peek References both reproduce.\n\n### Possible cause\n`editorViewGpu.ts` shares one `EditorViewGroup` (WebGPU device + glyph atlas) between all editors of a window (`editorViewGroup()`, \"the editors of a window share one WebGPU device and glyph atlas through its group\"). The peek's editor i",
+    "labels": [
+      "bug",
+      "verified",
+      "editor-gpu"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-29T19:00:47Z",
+    "closed_at": "2026-11-30T14:24:37Z",
+    "comments": 1,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/351049",
+    "user_login": "alexdima"
+  },
+  {
+    "number": 351048,
+    "title": "editorView: editor.letterSpacing is ignored on every line when editor.fontLigatures is on",
+    "body": "Follow-up to #351018, from the same stress test of the new GPU renderer. It is related to the non-ASCII letterSpacing problem in the same area but hits plain ASCII text too.\n\n- VS Code 1.149.0-insider, commit 3559324635beb4b6f039d0f8dbc3dcacea9c0519, macOS 26 arm64, devicePixelRatio 2\n- Font: default (SF Mono)\n\n## Steps to reproduce\n\n1. Set these in your settings:\n   ```json\n   \"editor.fontLigatures\": true,\n   \"editor.letterSpacing\": 1,\n   \"editor.experimentalGpuAcceleration\": \"off\"\n   ```\n2. Open a TypeScript file and put the caret at the end of an indented line, for example Ln 14, Col 20 of a line that holds `\\t\\tpublic x: number,`.\n3. Change `editor.experimentalGpuAcceleration` to `\"editorView\"` without moving the caret.\n\n## What happens\n\n- With editorView, the text on every line is drawn without the extra letter spacing. It is visibly narrower than with the DOM renderer.\n- The caret at Ln 14, Col 20 moves from x=577 CSS px (DOM) to x=558 (editorView). That is 19 px over 19 characters, so exactly the 1 px of letterSpacing per character is lost.\n- With `\"editor.fontLigatures\": false` and the same letterSpacing, ASCII lines match the DOM renderer.\n\nDOM (top), editorView (middle), pixel diff (bottom):\n\n![editorview-ligatures-letterspacing-n03.png](https://github.com/user-attachments/assets/75d16273-8226-4494-b15a-4c6cfc9f89fb)\n\n## Clicks on non-ASCII text land on later columns (ligatures off)\n\nWith ligatures off, `editor.letterSpacing: 2` still applies to ASCII lines. CJK, emoji and fullwidth lines lose it, as in the related report. Clicks show the effect.\n\nI clicked at fixed offsets to the right of column 1 on three lines and read the column from the status bar. Offsets were +10, +30, +50, +70, +90, +110, +130, +150, +170, +190, +210, +230, +250, +290 and +330 CSS px.\n\n| Line | DOM | editorView |\n|---|---|---|\n| `ASCII baseline line \u2026` | 2,4,6,9,11,13,15,17,19,22,24,26,28,32,37 | identical |\n| `CJK: \u4f60\u597d\u4e16\u754c\uff0c\u2026` | 2,4,6,8,9,11,12,13,15,16,18,19,20,23,26 | 2,5,7,9,10,12,",
+    "labels": [
+      "bug",
+      "verified",
+      "editor-gpu"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-29T18:59:14Z",
+    "closed_at": "2026-11-30T14:24:25Z",
+    "comments": 1,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/351048",
+    "user_login": "alexdima"
+  },
+  {
+    "number": 351047,
+    "title": "editorView: editor.letterSpacing is ignored on lines that contain non-ASCII text, so caret and selection drift off the glyphs",
+    "body": "Found while stress-testing the new renderer (follow-up to #351018).\n\n**Version:** VS Code Insiders 1.149.0-insider, commit 3559324635beb4b6f039d0f8dbc3dcacea9c0519 (VSCode-darwin.zip, arm64), macOS 26 arm64, device pixel ratio 2, default font (Menlo), fontSize 14.\n\n### Steps\n\n1. Settings:\n   ```json\n   \"editor.letterSpacing\": 2,\n   \"editor.experimentalGpuAcceleration\": \"editorView\"\n   ```\n2. Open a file with these lines:\n   ```\n   ASCII baseline line for alignment: abcdefghij0123456789\n   CJK: \u4f60\u597d\u4e16\u754c\uff0c\u8fd9\u662f\u4e00\u4e2a\u6d4b\u8bd5\u3002\u65e5\u672c\u8a9e\u306e\u30c6\u30ad\u30b9\u30c8\u3002\ud55c\uad6d\uc5b4 \ud14d\uc2a4\ud2b8.\n   Emoji: \ud83d\ude00 \ud83c\udf89 \ud83d\udc4d\ud83c\udffd \ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67 \ud83c\udff3\ufe0f\u200d\ud83c\udf08 \u2764\ufe0f end\n   Combining: \u00e9 (e+U+0301) \u00f1 (n+U+0303) \u00e5\u0302 \u00f4 z\u0327\u0303 end\n   Fullwidth: \uff21\uff22\uff23\uff11\uff12\uff13 and halfwidth \uff71\uff72\uff73 end\n   Tabs:\ta\tbb\tccc\tend\n   ```\n3. Put the cursor at line 2, column 6 (just after `CJK: `). Compare with `\"editor.experimentalGpuAcceleration\": \"off\"`.\n\n### What happens\n\n- Line 1 (pure ASCII) and line 6 (ASCII and tabs) get the 2px spacing, just like the DOM renderer.\n- Lines 2\u20135 each contain at least one non-ASCII character, and they lose **all** spacing, including on their ASCII characters (`CJK:`, `Emoji:`, `Combining:`, `Fullwidth:`).\n- The caret, selection and hit-testing still use the DOM's spaced geometry, so on those lines they don't line up with the drawn text. In the zoomed crop, the caret at Ln 2 Col 6 sits a few pixels inside the first CJK glyph instead of before it. The status bar reads `Ln 2, Col 6` in both modes, and the DOM caret element is at x=470 CSS px in both modes. In editorView the first CJK glyph is drawn at about x=460, while the DOM renderer draws it after the caret. The further along the line, the larger the error.\n\nRight ink extent of each line, in device pixels, from screenshots of the same editor in both modes:\n\n| Line | DOM | editorView |\n|---|---|---|\n| 1 ASCII | 2965 | 2965 |\n| 2 CJK / Japanese / Korean | 1006 | 872 |\n| 3 Emoji | 600 | 516 |\n| 4 Combining marks | 986 | 806 |\n| 5 Fullwidth / halfwidth | 910 | 757 |\n| 6 Tabs | 562 | 562 |\n\nDOM (top), editorView (middle), pixel diff (bottom)",
+    "labels": [
+      "bug",
+      "verified",
+      "editor-gpu"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-29T18:58:52Z",
+    "closed_at": "2026-11-30T14:24:12Z",
+    "comments": 1,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/351047",
+    "user_login": "alexdima"
+  },
+  {
+    "number": 351045,
+    "title": "Test: Model router decisions in chat",
+    "body": "Refs: #349730, #350931\n\n- [ ] anyOS @digitarald\n- [x] anyOS @benibenj\n- [x] anyOS @alexr00\n\nComplexity: 3\n\nAuthors: @bhavyaus\n\n\n[Create Issue](https://github.com/microsoft/vscode/issues/new?template=blank&body=Testing+%23351045%0A%0A&assignees=bhavyaus)\n\n---\n\nA model router picks a route for a chat by asking a small decision model (see #349730). The routing line above an answer is now a pill, which opens a read-only chat that shows what the router sent that model and what came back.\n\n### Setup\n\nSet `chat.copilot.modelRouter.enabled` to `true`.\n\nSave this router as `~/.agents/model-routers/daily.model-router.yaml` (`%USERPROFILE%\\.agents\\model-routers\\` on Windows), or add `switching: auto` to a router you have:\n\n```yaml\nversion: 1\ndisplay-name: Daily Driver\ndescription: Small questions on a small model, hard problems on a large one.\nswitching: auto\nroutes:\n  - name: quick\n    model: haiku\n    effort: low\n    when: Quick answers and small chores.\n  - name: deep\n    model: opus\n    effort: high\n    when: Hard problems that need careful thought.\n```\n\nOr create your own with `/model-router` in chat, and ask it for `switching: auto`.\n\n### Test\n\nStart a new chat and pick the router in the model picker.\n\n1. Send a message that fits one route. A pill above the answer names the route, such as \"Daily Driver picked its quick route on *model* \u00b7 Low effort\".\n2. Select the pill. A read-only chat titled \"Daily Driver routing decisions\" opens. It shows your message, a **Sent with the message** table, **Routes offered** and **Instructions** rows that unfold, and a score for each route. The route marked **This turn** is the one the pill names.\n3. In the first chat, send a second message that fits the same route. Its pill says \"Daily Driver stayed on its *name* route on *model*\". The decisions chat gains a turn, which also shows **Chat is on** and **Earlier turns**.\n4. Send a message that clearly fits the other route. The pill says \"Daily Driver switched from *model* to its *name* rou",
+    "labels": [
+      "testplan-item"
+    ],
+    "state": "open",
+    "created_at": "2026-11-29T18:43:02Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/351045",
+    "user_login": "bhavyaus"
+  },
+  {
+    "number": 351044,
+    "title": "Test: Model Routers editor",
+    "body": "Refs: #349730, #350461\n\n- [ ] anyOS @lramos15\n- [x] anyOS @benibenj\n- [ ] anyOS @rzhao271\n\nComplexity: 3\n\nAuthors: @bhavyaus\n\n\n[Create Issue](https://github.com/microsoft/vscode/issues/new?template=blank&body=Testing+%23351044%0A%0A&assignees=bhavyaus)\n\n---\n\nA model router is a YAML file in `~/.agents/model-routers/` that picks a model for each chat (see #349730). The new **Model Routers** editor creates and changes routers, so you no longer write the file by hand.\n\n### Setup\n\nSet `chat.copilot.modelRouter.enabled` to `true`.\n\n### Test\n\n1. Run **Chat: Manage Language Models**. A modal editor opens with two tabs in its header: **Language Models** and **Model Routers**.\n2. On **Model Routers**, select **Add Router**. Fill in **Name** and **Description**, give two or more routes a **Model** and a **When to use it**, and select **Create**. A `<name>.model-router.yaml` file is written to `~/.agents/model-routers/` (`%USERPROFILE%\\.agents\\model-routers\\` on Windows). Without a reload, the router shows in the list with its routes and on the model picker's **Routers** tab.\n3. Select **Add Router** and try to create a router with the same name. The form says that name already exists, and no file is written.\n4. Turn on **Route switching** on the router's row. Its file gets `switching: auto`.\n5. Open the router's **More Actions** menu and select **Edit...**. Change a route's **When to use it** and select **Save**. The list and the file show the change.\n6. Select **Edit with AI...** on the menu. A chat starts with `/model-router In <file>, ` in its input for you to finish.\n7. Type a route's name or model in the search box. Only matching routers stay in the list.\n8. In the model picker, go to the **Routers** tab and choose **New Router...**. The editor opens with **Model Routers** showing.\n\n### Also try\n\n- Remove a route's `when` in a router's file. The router shows a warning, and its menu offers **Fix with AI**.\n- Use the editor with the keyboard only, and with a screen reader.",
+    "labels": [
+      "testplan-item"
+    ],
+    "state": "open",
+    "created_at": "2026-11-29T18:42:59Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/351044",
+    "user_login": "bhavyaus"
+  },
+  {
+    "number": 351038,
+    "title": "missing ending DIV tag is not flagged as a problem",
+    "body": "### Description\n\nmissing ending DIV tag is not flagged\n```\n   <nav class=\"navbar navbar-default\" id=\"navbar\">\n        <div class=\"container-fluid\">\n            <!-- Brand and toggle get grouped for better mobile display -->\n            <div class=\"navbar-header\">\n            </div>\n            <!-- Collect the nav links, forms, and other content for toggling -->\n            <div class=\"collapse navbar-collapse\" id=\"bs-example-navbar-collapse-1\">\n            </div>\n            <!-- /.container-fluid -->\n    </nav>\n\n```\n### Issue Details\n\nItem|Value\n---|---\nIssue Category|Bug\nTarget|Visual Studio Code\nRepository|Microsoft/vscode\nVS Code Version|Code 1.147.0 (8a14f0cc1b08d531eb83255ea3764ae22aa932b5, 2026-11-17T02:46:11Z)\nOS Version|Windows_NT x64 10.0.19045\n\n<details>\n<summary>System Info</summary>\n\nItem|Value\n---|---\nVS Code Version|Code 1.147.0 (8a14f0cc1b08d531eb83255ea3764ae22aa932b5, 2026-11-17T02:46:11Z)\nOS Version|Windows_NT x64 10.0.19045\nCPUs|AMD Ryzen 7 3700X 8-Core Processor              (16 x 3593)\nGPU Status|2d_canvas: enabled<br>GPU0: VENDOR= 0x10de, DEVICE=0x1cb3 [NVIDIA Quadro P400], DRIVER_VENDOR=NVIDIA, DRIVER_VERSION=32.0.15.8278 *ACTIVE*<br>GPU1: VENDOR= 0x1414, DEVICE=0x008c [Microsoft Basic Render Driver], DRIVER_VERSION=10.0.19041.5794<br>Machine model name: <br>Machine model version: <br>direct_rendering_display_compositor: disabled_off_ok<br>gpu_compositing: enabled<br>multiple_raster_threads: enabled_on<br>opengl: enabled_on<br>rasterization: enabled<br>raw_draw: disabled_off_ok<br>skia_graphite: disabled_off<br>trees_in_viz: disabled_off<br>video_decode: enabled<br>video_encode: enabled<br>webgl: enabled<br>webgpu: enabled<br>webnn: disabled_off\nLoad (avg)|\nMemory (System)|63.91GB (53.16GB free)\nProcess Argv|--crash-reporter-id f522bbb2-c2e4-4047-9c7e-4d6d9097f3d7\nScreen Reader|no\nVM|0%\nUser Agent|Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.147.0 Chrome/150.0.7871.250 Electron/43.8.9 Safari/537.36\n",
+    "labels": [
+      "html",
+      "*extension-candidate"
+    ],
+    "state": "open",
+    "created_at": "2026-11-29T17:45:05Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/351038",
+    "user_login": "JustinWebDev"
+  },
+  {
+    "number": 351018,
+    "title": "editorView GPU renderer: stress-test findings (font fallback, stopRenderingLineAfter, long-line drift, color swatches, minimap fill, HC borders, decorations)",
+    "body": "Build: VS Code Insiders 1.149.0-insider, commit `3559324635beb4b6f039d0f8dbc3dcacea9c0519`, macOS 26 (darwin 25.6) arm64, 2x DPR. I used the darwin-arm64 zip of that commit, because the darwin zip is x64 only and this machine has no Rosetta.\n\nSetting under test: `\"editor.experimentalGpuAcceleration\": \"editorView\"`\n\n## Method\n\nFor each case I opened a file and applied the case's settings with the GPU setting `off`, then took a screenshot of `.monaco-editor`. I then switched to `editorView` live in the same window and session, waited for `.editor-view-gpu` and its canvas, took a second screenshot, and diffed the two at the pixel level (2x DPR, threshold 24/255). Antialiasing differences between the two renderers alone come to about 0.05% of pixels. I ran about 70 cases in 5 batches. There were no renderer fallback notifications and no console errors from editorView in any case.\n\n### Matches the DOM renderer (within noise)\n\n- Themes: Dark Modern, Light Modern, Solarized, HC Light\n- Token color customizations: TextMate rules and semantic token rules\n- Rulers, including multi-color\n- `renderWhitespace`: all, boundary and trailing\n- `renderControlCharacters`\n- Indent guides, including highlight and active\n- Cursor styles: line, block, underline and their thin variants; `cursorWidth`\n- `lineNumbers`: on, relative, interval and off\n- `lineHeight`, `fontSize` and `fontWeight`\n- `letterSpacing`\n- `fontLigatures`\n- Folding and folding highlight\n- Find match and range highlights\n- `renderLineHighlight`: line, gutter, all and none\n- `roundedSelection`\n- `wordWrap`, including long lines and wrapped long lines\n- `wrappingIndent`\n- `padding.top`\n- Sticky scroll\n- CodeLens\n- Unicode highlight: ambiguous and invisible characters\n- Bracket-pair colorization\n- Glyph margin\n- `smoothScrolling`\n- Scrolled positions\n- Minimap on the right with its default settings, and with `side: left` or `renderCharacters: false` on their own\n\n## Findings\n\n### 1. A missing `editor.fontFamily` falls back",
+    "labels": [
+      "bug",
+      "editor-gpu"
+    ],
+    "state": "open",
+    "created_at": "2026-11-29T13:30:45Z",
+    "closed_at": null,
+    "comments": 4,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/351018",
+    "user_login": "alexdima"
+  },
+  {
+    "number": 351012,
+    "title": "Automations run without tool deferral, loading all tools eagerly and overflowing smaller-context models",
+    "body": "### Summary\n\nSessions started by an automation (`vscode.automation`) launch with tool search/deferral **disabled**, causing every server, MCP, and connector tool definition to be sent eagerly on every turn.\n\nWith several MCP servers/connectors configured, this adds **~113k\u2013125k tokens** of static tool definitions\u2014enough to immediately exceed smaller-context models (e.g., `claude-haiku-4.5` with a 136k prompt budget) before the first model request is even sent.\n\n### Observed behavior\n\nIn a local automation run (`#codereview`):\n\n1. **Parent chat (`gpt-6.1-sol-fast`, `long_context`):** launched with `toolSearch` off (`surface: responses:capi:none:agent=`, `207` tools, `0` deferred, **`112,602` tool tokens**). It only succeeded because `long_context` gave it a `922,000`-token budget.\n2. **Delegated subchat (`claude-haiku-4.5`, `136,000` `maxPromptTokens`):** launched while `vscode.automation` was still the active client, again with no tool deferral:\n   - `toolDefinitionsTokens`: **125,488**\n   - `systemTokens`: **15,393**\n   - `conversationTokens`: **1,301**\n   - Total static prompt: **142,185 tokens** (> 136,000 limit)\n   - Failed 65 ms into turn 0 with `compaction_static_context_blocked`:\n     > `Static system messages and tool definitions exceed the model's usable context budget. Reduce static context or switch to a larger-context model.`\n   - Turn ended after 83 ms with `totalApiDurationMs: 0`. When later opened in VS Code, the empty turn surfaced as `executionInterrupted` (*\"The agent was interrupted before this request finished.\"*).\n3. **After an interactive VS Code window attached and resumed the same subchat:** tool search turned on (`surface: anthropic:capi:search:agent=`, **225 of 255 tools deferred**, only 30 eager). Tool definitions dropped from **125,488 \u2192 14,429 tokens** (total input 36,423 tokens), and the run succeeded immediately.\n\nThe host log also showed another session hitting the same `compaction_static_context_blocked` warning earlier the same morn",
+    "labels": [
+      "bug",
+      "automations"
+    ],
+    "state": "open",
+    "created_at": "2026-11-29T11:03:12Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/351012",
+    "user_login": "ulugbekna"
+  },
+  {
+    "number": 350998,
+    "title": "Extension Signature Verification Failed: Claude Code for VS Code",
+    "body": "### Description\n\nPlease include following log `F1 > Open View... > Shared` below.\n\n### Issue Details\n\nItem|Value\n---|---\nIssue Category|Bug\nTarget|Visual Studio Code\nRepository|Microsoft/vscode\nVS Code Version|Code 1.148.0 (661626d0e72f97806550790a98fb87116c9db825, 2026-11-24T11:26:34+01:00)\nOS Version|Linux x64 7.3.6-300.fc45.x86_64\n\n<details>\n<summary>System Info</summary>\n\nItem|Value\n---|---\nVS Code Version|Code 1.148.0 (661626d0e72f97806550790a98fb87116c9db825, 2026-11-24T11:26:34+01:00)\nOS Version|Linux x64 7.3.6-300.fc45.x86_64\nCPUs|AMD Ryzen 7 8845HS w/ Radeon 780M Graphics (16 x 4102)\nGPU Status|2d_canvas: enabled<br>GPU0: VENDOR= 0x1002 [Google Inc. (AMD)], DEVICE=0x1900 [ANGLE (AMD, AMD Radeon 780M Graphics (radeonsi phoenix ACO), OpenGL ES 3.2 Mesa 26.2.7)], DRIVER_VENDOR=Mesa, DRIVER_VERSION=26.2.7 *ACTIVE*<br>Machine model name: <br>Machine model version: <br>direct_rendering_display_compositor: disabled_off_ok<br>gpu_compositing: enabled<br>multiple_raster_threads: enabled_on<br>opengl: enabled_on<br>rasterization: enabled<br>raw_draw: disabled_off_ok<br>skia_graphite: disabled_off<br>trees_in_viz: disabled_off<br>video_decode: enabled<br>video_encode: disabled_software<br>vulkan: disabled_off<br>webgl: enabled<br>webgpu: enabled<br>webgpu_on_vk_via_gl_interop: disabled_off<br>webnn: disabled_off\nLoad (avg)|1, 1, 1\nMemory (System)|60.63GB (55.38GB free)\nProcess Argv|\nScreen Reader|no\nVM|0%\nDESKTOP_SESSION|gnome\nXDG_CURRENT_DESKTOP|GNOME\nXDG_SESSION_DESKTOP|gnome\nXDG_SESSION_TYPE|wayland\nUser Agent|Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.148.0 Chrome/150.0.7871.250 Electron/43.8.10 Safari/537.36\nInstallation pure|true\n\n</details>\n\n<details>\n<summary>Extensions (0)</summary>\n\nTheme extensions: 9\n\n</details>\n\n<details>\n<summary>A/B Experiments</summary>\n\n```\nvsliv368:30146709\nbinariesv615:30325510\nnativeloc1:31344060\ndwcopilot:31170013\ndwoutputs:31242946\ncopilot_t_ci:31333650\ne5gg6876:31282496\npythonrdcb7:31342333\n651",
+    "labels": [
+      "info-needed"
+    ],
+    "state": "open",
+    "created_at": "2026-11-29T07:32:50Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/350998",
+    "user_login": "TeodoroJMartinez"
+  },
+  {
+    "number": 350997,
+    "title": "Automation import has no clear drag-and-drop feedback",
+    "body": "<!-- \u26a0\ufe0f\u26a0\ufe0f Do Not Delete This! bug_report_template \u26a0\ufe0f\u26a0\ufe0f -->\n\nDoes this issue occur when all extensions are disabled?: Not checked.\n\n- VS Code Version: Code OSS development build, before the fix in #350690\n- OS Version: macOS\n\n### Steps to Reproduce\n\n1. Open Automations in the Agents window.\n2. Drag an `.automation.md` file from the operating system onto the page, without releasing it.\n\n### Actual Behavior\n\nThere is no visible feedback identifying the drop target or explaining what releasing the file will do. Import can succeed after dropping, but the user has to guess where to drop.\n\n### Expected Behavior\n\n- Highlight the available drop area using the existing Agents-window drop styling and a readable \u201cImport Automation File\u201d label.\n- Explain rejected file drags, such as multiple files or an unsupported file type, rather than relying solely on a \u201cnot allowed\u201d cursor.\n- Keep the feedback visible when the page is scrolled.\n- Offer the same drag-to-import behavior in the Automations modal.\n\nFix: #350690\n\ncc @benvillalobos\n",
+    "labels": [
+      "automations"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-29T07:19:33Z",
+    "closed_at": "2026-11-29T07:31:13Z",
+    "comments": 0,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/350997",
+    "user_login": "ulugbekna"
+  },
+  {
+    "number": 350995,
+    "title": "Prints",
+    "body": "<!-- \u26a0\ufe0f\u26a0\ufe0f Do Not Delete This! feature_request_template \u26a0\ufe0f\u26a0\ufe0f -->\n<!-- Please read our Rules of Conduct: https://opensource.microsoft.com/codeofconduct/ -->\n<!-- Please search existing issues to avoid creating duplicates. -->\n\n<!-- Describe the feature you'd like. -->\n",
+    "labels": [
+      "~spam"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-29T07:00:57Z",
+    "closed_at": "2026-11-29T08:52:38Z",
+    "comments": 0,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/350995",
+    "user_login": "anninha-code"
+  },
+  {
+    "number": 350932,
+    "title": "aa",
+    "body": "<!-- \u26a0\ufe0f\u26a0\ufe0f Do Not Delete This! bug_report_template \u26a0\ufe0f\u26a0\ufe0f -->\n<!-- Please read our Rules of Conduct: https://opensource.microsoft.com/codeofconduct/ -->\n<!-- \ud83d\udd6e Read our guide about submitting issues: https://github.com/microsoft/vscode/wiki/Submitting-Bugs-and-Suggestions -->\n<!-- \ud83d\udd0e Search existing issues to avoid creating duplicates. -->\n<!-- \ud83e\uddea Test using the latest Insiders build to see if your issue has already been fixed: https://code.visualstudio.com/insiders/ -->\n<!-- \ud83d\udca1 Instead of creating your report here, use 'Report Issue' from the 'Help' menu in VS Code to pre-fill useful information. -->\n<!-- \ud83d\udd27 Launch with `code --disable-extensions` to check. -->\nDoes this issue occur when all extensions are disabled?: Yes/No\n\n<!-- \ud83e\ude93 If you answered No above, use 'Help: Start Extension Bisect' from Command Palette to try to identify the cause. -->\n<!-- \ud83d\udce3 Issues caused by an extension need to be reported directly to the extension publisher. The 'Help > Report Issue' dialog can assist with this. -->\n- VS Code Version: \n- OS Version: \n\nSteps to Reproduce:\n\n1. \n2.\n",
+    "labels": [
+      "~spam"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-28T22:41:20Z",
+    "closed_at": "2026-11-29T08:52:45Z",
+    "comments": 1,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/350932",
+    "user_login": "alslmanayham388-art"
+  },
+  {
+    "number": 350930,
+    "title": "Test: Keep Dev Container state per container user",
+    "body": "Refs: #345833, #350661, microsoft/vscode-remote-containers#1326\n\n- [ ] anyOS @vritant24 (local Docker)\n- [x] wsl @hediet\n\nComplexity: 4\n\n[Create Issue](https://github.com/microsoft/vscode/issues/new?template=blank&body=Testing+%23350930%0A%0A&assignees=chrmarti)\n\n---\n\nWith the state volume, the Dev Containers extension keeps chat sessions and other user state across rebuilds. Each container user now has their own state folder on the volume, so switching the container user, e.g., to root and back, keeps each user's state.\n\n## Setup\n\n- Use the latest Insiders with the Dev Containers pre-release 0.484.0 or later.\n- Set:\n\n  ```json\n  \"dev.containers.stateVolume.enabled\": true\n  ```\n\n## Test\n\n- In an editor window, open a clone of https://github.com/microsoft/vscode-remote-try-node in a new container. It runs as the `node` user. Start a few chat sessions, including a **Copilot CLI** session.\n- Uncomment `\"remoteUser\": \"root\"` in `.devcontainer/devcontainer.json` and run **Dev Containers: Rebuild Container**. Verify that the `node` user's sessions aren't listed, and start a few sessions as root.\n- Comment out `\"remoteUser\"` again and rebuild. Verify that the `node` user's sessions are back and you can continue them.\n- In a terminal as `node`, verify that `ls /vscode-state/0` (root's state) fails with \"Permission denied\".\n- Switch to root again and rebuild. Verify that root's sessions are back.\n\nIf you still have a container with state on its volume from #348203, rebuild it with this version and verify that its sessions are kept.\n\n## Diagnostics\n\nIf sessions are lost, include the log from **Dev Containers: Show Container Log** and the output of this command, run in the container:\n\n```sh\nfind ~ -maxdepth 4 -type l -exec ls -l {} + | grep /vscode-state\n```\n\nIt should list links into `/vscode-state/<uid>/`.\n",
+    "labels": [
+      "testplan-item",
+      "containers"
+    ],
+    "state": "open",
+    "created_at": "2026-11-28T21:27:39Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/350930",
+    "user_login": "chrmarti"
+  },
+  {
+    "number": 350929,
+    "title": "Test: Dev Containers with WSL containers in the Agents window",
+    "body": "Refs: #350655, microsoft/vscode-remote-release#11982\n\n- [ ] windows @aeschli (WSLc and Docker Desktop)\n- [ ] windows @dmitrivMS (WSLc only)\n\nComplexity: 4\n\n[Create Issue](https://github.com/microsoft/vscode/issues/new?template=blank&body=Testing+%23350929%0A%0A&assignees=chrmarti)\n\n---\n\nDev Containers in the Agents window can now run with [WSL containers](https://learn.microsoft.com/windows/wsl/wsl-container) (`wslc`) next to Docker.\n\n## Setup\n\n- Use WSL 2.9.3 or later, where `wslc ps` works in a terminal.\n- Set:\n\n  ```json\n  \"chat.agentHost.devContainer.containerEngine\": \"ask\"\n  ```\n\n## Test\n\n- Start a session for a local folder with an image-based dev container configuration, e.g., a clone of https://github.com/microsoft/vscode-remote-try-node, choosing **Use Dev Container** in the workspace picker. If Docker is installed too, pick **WSLc** when asked.\n- Verify that the session works and that `wslc ps` lists its container.\n- Reload the window and continue the session. It reconnects to the same container without asking.\n- Set `\"chat.agentHost.devContainer.environments.enabled\": true`, create a Dev Container in **Manage Remote Environments...**, and start a session in it.\n- Without Docker installed, set `\"chat.agentHost.devContainer.containerEngine\": \"docker\"` and verify that a new Dev Container still starts, with WSLc.\n",
+    "labels": [
+      "testplan-item",
+      "containers",
+      "agents-window",
+      "agent-host"
+    ],
+    "state": "open",
+    "created_at": "2026-11-28T21:27:31Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/350929",
+    "user_login": "chrmarti"
+  },
+  {
+    "number": 350928,
+    "title": "Test: Chats of Dev Containers opened in an editor window",
+    "body": "Refs: #350000, #350650\n\n- [x] anyOS @sandy081 (local Docker)\n- [ ] ssh @bryanchen-d\n\nComplexity: 4\n\n[Create Issue](https://github.com/microsoft/vscode/issues/new?template=blank&body=Testing+%23350928%0A%0A&assignees=chrmarti)\n\n---\n\nThe Agents window now finds the running Dev Containers of folders opened in editor windows with **Dev Containers: Reopen in Container**, connects to them and lists their chats. **Open in Agents Window** in such an editor window opens its chat in the Agents window.\n\n## Setup\n\n```json\n\"chat.agentHost.devContainer.discovery.enabled\": true\n```\n\n## Test\n\n- In an editor window, open a folder with a dev container configuration in its container, e.g., a clone of https://github.com/microsoft/vscode-remote-try-node. Start a chat with the Copilot harness in the Chat view.\n  - For ssh, open a folder on your SSH host in its container, and connect to that host in **Manage Remote Environments...** in the Agents window.\n- In the Agents window, verify that the container is listed in the **Dev Containers** group of **Manage Remote Environments...** and connects, and that the editor window's chat appears in the Sessions list. Continue the chat there.\n- Disconnect the container. It stays disconnected when you refresh Remote Environments, and Connect connects it again.\n- In the editor window, run **Open in Agents Window** from the Chat view's **...** menu. The Agents window opens that chat.\n- Close the editor window and stop the container, e.g., with `docker stop`. Verify that the Agents window doesn't start it again.\n\nKnown limitation: containers of folders in a WSL distribution aren't listed yet. #350765 fixes this.",
+    "labels": [
+      "testplan-item",
+      "containers",
+      "agents-window",
+      "agent-host"
+    ],
+    "state": "open",
+    "created_at": "2026-11-28T21:27:23Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/350928",
+    "user_login": "chrmarti"
+  },
+  {
+    "number": 350927,
+    "title": "Test: Keep the model when continuing in a Dev Container, and use your Git credentials there",
+    "body": "Refs: #348799, #350577, #350728, #350751\n\n- [ ] windows @amunger (local Docker)\n- [x] macOS @ulugbekna (local Docker)\n\nComplexity: 4\n\n[Create Issue](https://github.com/microsoft/vscode/issues/new?template=blank&body=Testing+%23350927%0A%0A&assignees=chrmarti)\n\n---\n\nWhen an agent continues a task in a new Dev Container, the new session now keeps the chat's model, reasoning effort, permissions and mode. Dev Container sessions in the Agents window also get your Git configuration, Git credentials, SSH agent and GPG agent, as the Dev Containers extension provides them.\n\n## Setup\n\n- Docker must be running.\n- Set:\n\n  ```json\n  \"chat.agentHost.devContainer.environments.enabled\": true,\n  \"chat.agentHost.devContainer.handoff.enabled\": true\n  ```\n\n## Test: Model\n\n- In a session on This Computer, pick a model other than Auto and change its reasoning effort, e.g., Claude Opus with High.\n- Ask: \"Set up a container where I can try the latest Python and continue there.\"\n- Verify that the **Create Remote Session?** approval names the model \"from this chat\", and that the new session in the container uses the same model, reasoning effort and permissions.\n\n## Test: Credentials\n\nIn a Dev Container session, e.g., the one from above, run these in the session's terminal or ask the agent to run them:\n\n- `git config --global --list` shows your name, email and Git settings from this computer.\n- `git ls-remote` of a private repository over HTTPS, or `git push` to a repository you can push to, works without asking for credentials.\n- If you use an SSH agent, `ssh-add -l` lists your keys and `ssh -T git@github.com` greets you.\n- If you sign commits with GPG, a commit in the container is signed (`git log --show-signature -1`).\n\nThen set `\"chat.agentHost.devContainer.credentialForwarding.enabled\": false` and verify that your credentials and SSH keys are no longer available in the container.\n",
+    "labels": [
+      "testplan-item",
+      "containers",
+      "agents-window",
+      "agent-host"
+    ],
+    "state": "open",
+    "created_at": "2026-11-28T21:27:16Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/350927",
+    "user_login": "chrmarti"
+  },
+  {
+    "number": 350897,
+    "title": "Replace all json.schemastore.org references with www.schemastore.org",
+    "body": "Schemastore.org has moved all schemas from json.schemastore.org to www.schemastore.org to provide a faster and more reliable service. There are still hardcoded places in the VS Code code base that uses the old sub domain.",
+    "labels": [
+      "json",
+      "debt"
+    ],
+    "state": "open",
+    "created_at": "2026-11-28T18:52:48Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/350897",
+    "user_login": "madskristensen"
+  },
+  {
+    "number": 350862,
+    "title": "Test leaving PR comments in the agents window",
+    "body": "Refs: #347314\n\n- [x] anyOS @Giuspepe\n- [ ] anyOS @benvillalobos\n\nComplexity: 3\n\n\n[Create Issue](https://github.com/microsoft/vscode/issues/new?template=blank&body=Testing+%23350862%0A%0A&assignees=alexr00)\n\n---\n\nSetup\n- Open a session in the agents window which has a PR (or create one)\n- Set `\"chat.experimental.agentsWindowPRComments\": true` and `\"chat.experimental.agentsWindowEditorComments\": true`\n- Disable the GitHub Pull Request extension in the agents window\n- Reload\n\nTesting\n- Verify that on lines that are part of the PR, you can figure out how to leave a PR comment and that the comment posts successfully to the PR. \n- Verify that on lines that are not part of the PR you cannot leave a PR comment and can only leave Agent Feedback. \n",
+    "labels": [
+      "testplan-item"
+    ],
+    "state": "open",
+    "created_at": "2026-11-28T16:36:57Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/350862",
+    "user_login": "alexr00"
+  },
+  {
+    "number": 350855,
+    "title": "Creating a new terminal with a shortcut is broken when I added multiple folders in VS Code.",
+    "body": "### Description\n\nWhen I try to create a terminal with the Control+Shift+Backtick shortcut and I have multiple folders added, it gives me this error. Illegal state: service accessor is only valid during the invocation of its target method\n\n### Issue Details\n\nItem|Value\n---|---\nIssue Category|Bug\nTarget|Visual Studio Code - Insiders\nRepository|Microsoft/vscode\nVS Code Version|Code - Insiders 1.149.0-insider (71455ead7e42b27ba0498d3c1c40c7ca4aea9398, 2026-11-26T09:02:22Z)\nOS Version|Windows_NT x64 10.0.19045\n\n### Additional Issue Data\n\n[issue-data.md](https://github.com/user-attachments/files/35550876/issue-data.md)\n\n<!-- generated by issue reporter -->\n\n### Attachments\n\nhttps://github.com/user-attachments/assets/a4108c7e-cbc0-4ad6-a4dc-506dbb142f8b",
+    "labels": [
+      "bug",
+      "terminal"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-28T15:14:49Z",
+    "closed_at": "2026-11-29T21:32:34Z",
+    "comments": 1,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/350855",
+    "user_login": "drago1520"
+  },
+  {
+    "number": 350849,
+    "title": "Extension Signature Verification Failed: EditorConfig",
+    "body": "\nType: <b>Bug</b>\n\nPlease include following log `F1 > Open View... > Shared` below.\n\n\n\nVS Code version: Code 1.103.2 (6f17636121051a53c88d3e605c491d22af2ba755, 2025-08-20T16:45:34.255Z)\nOS version: Darwin x64 20.6.0\nModes:\n\n<details>\n<summary>System Info</summary>\n\n|Item|Value|\n|---|---|\n|CPUs|Intel(R) Core(TM) i5-4260U CPU @ 1.40GHz (4 x 1400)|\n|GPU Status|2d_canvas: enabled<br>direct_rendering_display_compositor: disabled_off_ok<br>gpu_compositing: enabled<br>multiple_raster_threads: enabled_on<br>opengl: enabled_on<br>rasterization: enabled<br>raw_draw: disabled_off_ok<br>skia_graphite: disabled_off<br>trees_in_viz: disabled_off<br>video_decode: enabled<br>video_encode: enabled<br>webgl: enabled<br>webgl2: enabled<br>webgpu: enabled<br>webnn: disabled_off|\n|Load (avg)|4, 4, 4|\n|Memory (System)|8.00GB (0.20GB free)|\n|Process Argv|--crash-reporter-id 6c5f9edb-7869-48d1-86e2-ba3e22823804|\n|Screen Reader|no|\n|VM|0%|\n</details><details><summary>Extensions (1)</summary>\n\nExtension|Author (truncated)|Version\n---|---|---\nvscode-jest|Ort|6.4.4\n\n\n</details><details>\n<summary>A/B Experiments</summary>\n\n```\nvsliv368:30146709\nbinariesv615:30325510\nnativeloc1:31344060\ndwcopilot:31170013\ndwoutputs:31242946\ncopilot_t_ci:31333650\ne5gg6876:31282496\npythonrdcb7:31342333\n6518g693:31463988\naj953862:31281341\nenvsactivate1:31551504\ncloudbuttont:31379625\n3efgi100_wstrepl:31403338\nec5jj548:31422691\ncp_cls_t_966_ss:31526232\ncp_cls_t_1081:31454832\nconptydll_true:31498968\nnes-set-to-on:31463705\ne9c30283:31461165\nchat:31457767\nec1eg703:31520046\ncp_cls_t_1082:31535311\njb_cp_cls_t_632:31543129\nha629193:31508444\njbcp_cls_pctr_t:31531130\ncp_intellij_t_nes:31548657\nihg5j128:31534457\n1h923230:31564177\ntreatment-23-1:31555779\nunuse_dynamic_mcp:31555281\nmangle-name-control:31572633\natk_rai_validation_enable:31616613\nintellij_nes_preview_t:31580086\nusage_tips_endabled_0911:31587631\n9b7i0944:31600022\nensemble_enabled:31617485\ntreatment-browser-use-plugin-enabled:31622651\n\n```\n\n</details>\n\n<!-- generat",
+    "labels": [
+      "info-needed"
+    ],
+    "state": "open",
+    "created_at": "2026-11-28T14:09:55Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/350849",
+    "user_login": "EdwinCoder369"
+  },
+  {
+    "number": 350842,
+    "title": "GitHub Copilot issue",
+    "body": "\nType: <b>Performance Issue</b>\n\nWhenever I've tried asking copilot for anything, I get the same error message\n\"Sorry, your request failed. Please try again. Request id: bd4cd12d-dae6-4d1a-afa2-67a763457ebe\n\nReason: Request Failed: 400 {\"error\":{\"message\":\"model \"gpt-5.3-codex\" is not accessible via the /chat/completions endpoint\",\"code\":\"unsupported_api_for_model\"}}\"\n\nI've tried changing the model, restarting vsc to check for updates and so on.\n\nVS Code version: Code 1.100.2 (Universal) (848b80aeb52026648a8ff9f7c45a9b0a80641e2e, 2025-05-14T21:47:40.416Z)\nOS version: Darwin x64 24.6.0\nModes:\n\n<details>\n<summary>System Info</summary>\n\n|Item|Value|\n|---|---|\n|CPUs|Intel(R) Core(TM) i3-1000NG4 CPU @ 1.10GHz (4 x 1100)|\n|GPU Status|2d_canvas: enabled<br>canvas_oop_rasterization: enabled_on<br>direct_rendering_display_compositor: disabled_off_ok<br>gpu_compositing: enabled<br>multiple_raster_threads: enabled_on<br>opengl: enabled_on<br>rasterization: enabled<br>raw_draw: disabled_off_ok<br>skia_graphite: disabled_off<br>video_decode: enabled<br>video_encode: enabled<br>webgl: enabled<br>webgl2: enabled<br>webgpu: enabled<br>webnn: disabled_off|\n|Load (avg)|48, 88, 52|\n|Memory (System)|8.00GB (0.26GB free)|\n|Process Argv|--crash-reporter-id 4ec90672-0709-4995-bcb9-86bb0e543781|\n|Screen Reader|no|\n|VM|0%|\n</details><details>\n<summary>Process Info</summary>\n\n```\nCPU %\tMem MB\t   PID\tProcess\n   15\t   131\t   811\tcode main\n    3\t    41\t   818\t   gpu-process\n    0\t    16\t   819\t   utility-network-service\n    4\t   254\t   821\twindow [1] (## GitHub Copilot Chat \u2022 Untitled-1 \u2014 1400_eksamensprep)\n    1\t   319\t   825\textensionHost [1]\n    0\t    49\t   873\t     /Users/hildegaska/.vscode/extensions/redhat.java-1.58.0-darwin-x64/jre/25.0.4.1-macosx-x86_64/bin/java -Djdk.xml.maxGeneralEntitySizeLimit=0 -Djdk.xml.totalEntitySizeLimit=0 --add-modules=ALL-SYSTEM --add-opens java.base/java.util=ALL-UNNAMED --add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/sun.nio.fs=ALL-UNNAMED",
+    "labels": [
+      "~chat-request-failed"
+    ],
+    "state": "open",
+    "created_at": "2026-11-28T10:38:50Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/350842",
+    "user_login": "gaskahil"
+  },
+  {
+    "number": 350828,
+    "title": "1640300066000",
+    "body": "\nType: <b>Performance Issue</b>\n\nToeySuKhothai_Pull\n\nVS Code version: Code - Insiders 1.149.0-insider (d7885d3da4a36d9ce6e51a1ee2d4710883450396, 2026-11-27T16:34:53Z)\nOS version:   \nModes: Restricted\n\n<details>\n<summary>Process Info</summary>\n\n```\nundefined\n```\n\n</details>\n<details>\n<summary>Workspace Info</summary>\n\n```\nundefined;\n```\n\n</details>\n<details><summary>Extensions (50)</summary>\n\nName|Identifier|Author|Version\n---|---|---|---\nanycode|ms-vscode.anycode|ms-vscode|0.0.75\nanycode-kotlin|ms-vscode.anycode-kotlin|ms-vscode|0.0.8\nanycode-cpp|ms-vscode.anycode-cpp|ms-vscode|0.0.7\nanycode-python|ms-vscode.anycode-python|ms-vscode|0.0.7\nanycode-c-sharp|ms-vscode.anycode-c-sharp|ms-vscode|0.0.8\nanycode-java|ms-vscode.anycode-java|ms-vscode|0.0.8\nanycode-php|ms-vscode.anycode-php|ms-vscode|0.0.8\nanycode-rust|ms-vscode.anycode-rust|ms-vscode|0.0.8\nanycode-typescript|ms-vscode.anycode-typescript|ms-vscode|0.0.7\nanycode-go|ms-vscode.anycode-go|ms-vscode|0.0.8\nGitHub Codespaces|github.codespaces|GitHub|1.18.17\nGitHub Pull Requests|github.vscode-pull-request-github|GitHub|0.183.2026112715\nAzure Repos|ms-vscode.azure-repos|ms-vscode|0.40.0\nGitHub Repositories|github.remotehub|GitHub|0.66.0\nRemote - Tunnels|ms-vscode.remote-server|ms-vscode|1.6.2026092109\nRemote Explorer|ms-vscode.remote-explorer|ms-vscode|0.6.2026100809\nRemote Repositories|ms-vscode.remote-repositories|ms-vscode|0.44.0\nTypeScript + Webpack Problem Matchers|amodio.tsl-problem-matcher|amodio|0.6.2\nMustache Template Renderer|catdarick.mustache-template-renderer|catdarick|1.10.3\nPath Intellisense|christian-kohler.path-intellisense|christian-kohler|2.10.0\nmarkdownlint|davidanson.vscode-markdownlint|DavidAnson|0.63.1\nPHP|devsense.phptools-vscode|DEVSENSE|1.70.18851\nES7+ React/Redux/React-Native snippets|dsznajder.es7-react-js-snippets|dsznajder|4.4.3\nRust Syntax|dustypomerleau.rust-syntax|dustypomerleau|0.6.1\nGitLens \u2014 Git supercharged|eamodio.gitlens|eamodio|2026.11.260409\nPrettier - Code formatter|esbenp.pret",
+    "labels": [
+      "~spam"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-28T08:16:52Z",
+    "closed_at": "2026-11-29T08:52:49Z",
+    "comments": 0,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/350828",
+    "user_login": "phiphat2535"
+  },
+  {
+    "number": 350827,
+    "title": "1640300066000/ToeySuKhothai_Pull",
+    "body": "\nType: <b>Performance Issue</b>\n\nToeySuKhothai_Pull\n\nVS Code version: Code - Insiders 1.149.0-insider (d7885d3da4a36d9ce6e51a1ee2d4710883450396, 2026-11-27T16:34:53Z)\nOS version:   \nModes: Restricted\n\n<details>\n<summary>Process Info</summary>\n\n```\nundefined\n```\n\n</details>\n<details>\n<summary>Workspace Info</summary>\n\n```\nundefined;\n```\n\n</details>\n<details><summary>Extensions (50)</summary>\n\nName|Identifier|Author|Version\n---|---|---|---\nanycode|ms-vscode.anycode|ms-vscode|0.0.75\nanycode-kotlin|ms-vscode.anycode-kotlin|ms-vscode|0.0.8\nanycode-cpp|ms-vscode.anycode-cpp|ms-vscode|0.0.7\nanycode-python|ms-vscode.anycode-python|ms-vscode|0.0.7\nanycode-c-sharp|ms-vscode.anycode-c-sharp|ms-vscode|0.0.8\nanycode-java|ms-vscode.anycode-java|ms-vscode|0.0.8\nanycode-php|ms-vscode.anycode-php|ms-vscode|0.0.8\nanycode-rust|ms-vscode.anycode-rust|ms-vscode|0.0.8\nanycode-typescript|ms-vscode.anycode-typescript|ms-vscode|0.0.7\nanycode-go|ms-vscode.anycode-go|ms-vscode|0.0.8\nGitHub Codespaces|github.codespaces|GitHub|1.18.17\nGitHub Pull Requests|github.vscode-pull-request-github|GitHub|0.183.2026112715\nAzure Repos|ms-vscode.azure-repos|ms-vscode|0.40.0\nGitHub Repositories|github.remotehub|GitHub|0.66.0\nRemote - Tunnels|ms-vscode.remote-server|ms-vscode|1.6.2026092109\nRemote Explorer|ms-vscode.remote-explorer|ms-vscode|0.6.2026100809\nRemote Repositories|ms-vscode.remote-repositories|ms-vscode|0.44.0\nTypeScript + Webpack Problem Matchers|amodio.tsl-problem-matcher|amodio|0.6.2\nMustache Template Renderer|catdarick.mustache-template-renderer|catdarick|1.10.3\nPath Intellisense|christian-kohler.path-intellisense|christian-kohler|2.10.0\nmarkdownlint|davidanson.vscode-markdownlint|DavidAnson|0.63.1\nPHP|devsense.phptools-vscode|DEVSENSE|1.70.18851\nES7+ React/Redux/React-Native snippets|dsznajder.es7-react-js-snippets|dsznajder|4.4.3\nRust Syntax|dustypomerleau.rust-syntax|dustypomerleau|0.6.1\nGitLens \u2014 Git supercharged|eamodio.gitlens|eamodio|2026.11.260409\nPrettier - Code formatter|esbenp.pret",
+    "labels": [
+      "~spam"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-28T08:16:22Z",
+    "closed_at": "2026-11-29T08:52:52Z",
+    "comments": 0,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/350827",
+    "user_login": "phiphat2535"
+  },
+  {
+    "number": 350819,
+    "title": "Extensions not Loading",
+    "body": "### Description\n\nExtensions are not loading when opening VS Code on Ubuntu Linux. Need to restart VS code many times.\n\nVersion: 1.148.0\nCommit: 661626d0e72f97806550790a98fb87116c9db825\nDate: 2026-11-24T11:26:34+01:00\nElectron: 43.8.10\nElectronBuildId: 16052126\nChromium: 150.0.7871.250\nNode.js: 24.22.1\nV8: 15.0.245.31-electron.0\n@github/copilot: 1.0.114.r45286541461.g05667ac\n@microsoft/copilot-sdk: 2.0.2.45286541461.g05667ac\nOS: Linux x64 6.8.0-149-generic\n\n### Issue Details\n\nItem|Value\n---|---\nIssue Category|Bug\nTarget|Visual Studio Code\nRepository|Microsoft/vscode\nVS Code Version|Code 1.148.0 (661626d0e72f97806550790a98fb87116c9db825, 2026-11-24T11:26:34+01:00)\nOS Version|Linux x64 6.8.0-149-generic\n\n<details>\n<summary>System Info</summary>\n\nItem|Value\n---|---\nVS Code Version|Code 1.148.0 (661626d0e72f97806550790a98fb87116c9db825, 2026-11-24T11:26:34+01:00)\nOS Version|Linux x64 6.8.0-149-generic\nCPUs|12th Gen Intel(R) Core(TM) i3-1215U (8 x 3297)\nGPU Status|2d_canvas: enabled<br>GPU0: VENDOR= 0x8086 [Google Inc. (Intel)], DEVICE=0x46b3 [ANGLE (Intel, Mesa Intel(R) Graphics (ADL GT2), OpenGL 4.6 (Core Profile) Mesa 23.2.1-1ubuntu3.1~22.04.4)], DRIVER_VENDOR=Mesa, DRIVER_VERSION=23.2.1 *ACTIVE*<br>Machine model name: <br>Machine model version: <br>direct_rendering_display_compositor: disabled_off_ok<br>gpu_compositing: enabled<br>multiple_raster_threads: enabled_on<br>opengl: enabled_on<br>rasterization: enabled<br>raw_draw: disabled_off_ok<br>skia_graphite: disabled_off<br>trees_in_viz: disabled_off<br>video_decode: enabled<br>video_encode: disabled_software<br>vulkan: disabled_off<br>webgl: enabled<br>webgpu: enabled<br>webgpu_on_vk_via_gl_interop: enabled<br>webnn: disabled_off\nLoad (avg)|1, 1, 1\nMemory (System)|15.25GB (10.34GB free)\nProcess Argv|--crash-reporter-id d8015ae2-91f7-4667-ba1c-b857bc292389\nScreen Reader|no\nVM|0%\nDESKTOP_SESSION|ubuntu-xorg\nXDG_CURRENT_DESKTOP|ubuntu:GNOME\nXDG_SESSION_DESKTOP|ubuntu-xorg\nXDG_SESSION_TYPE|x11\nUser Agent|Mozilla/5.0 (X1",
+    "labels": [
+      "info-needed"
+    ],
+    "state": "open",
+    "created_at": "2026-11-28T04:38:06Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/350819",
+    "user_login": "aniruddh-purohit"
+  },
+  {
+    "number": 350791,
+    "title": "Code Block Folding / Collapsing Arrows Dont Listen After Collapse",
+    "body": "\n- VS Code Version:  1.148.0\n- OS Version: Windows 10.0.19045\n\nSteps to Reproduce:\n\n1.  Collapse a code block with the arrow left to the function definition so it shows \">\" or alternatively collapse everything using `CTRL+k` and `CTRL+0`.\n2. Try to expand it again by clicking so it shows \"v\" - it does not work\n\nRemains even with extensions disabled - like \"better folding\".\nWhen folded hovering over the arrow causes highlight of arrow container and line number, but no selection cursor which would indicate action options. Clicking the \">\" arrow does not do anything.\nI was not able to find related issues here.\n",
+    "labels": [
+      "info-needed",
+      "editor-folding"
+    ],
+    "state": "open",
+    "created_at": "2026-11-27T20:44:29Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/350791",
+    "user_login": "B0-B"
+  },
+  {
+    "number": 350786,
+    "title": "Agents window: pinned groups and folders follow-up bugs in Sessions list",
+    "body": "Follow-up issues after #350669:\n\n### 1. Asking Chat to organize the Sessions list fails when moving a group or folder next to a pinned one\n\n**Steps to reproduce:**\n1. Open the Agents window Sessions list (grouped by Workspace, Repository, Environment, or Date \u2014 not Inbox) with at least two custom groups, e.g. **Release** and **Triage**.\n2. Right-click **Release** and select **Pin** so it appears inside the **Pinned** section.\n3. Ask Chat to move **Triage** before or after **Release** in the Sessions list.\n\n**Actual:** The list organization action fails with `\"pinned\" is not a custom group that can hold groups and sections.` and stops any remaining changes in that request.\n**Expected:** Moving a group or folder relative to a pinned group or folder succeeds.\n\n---\n\n### 2. Pinned header count, collapsed status indicator, and Archive All / Mark All as Done are out of sync when comparisons are attached\n\n**Steps to reproduce (comparison attached into Pinned):**\n1. Pin a session (or put a session inside a pinned custom group or pinned folder).\n2. From that session, start a comparison so the comparison appears nested beneath that session inside **Pinned** (including when **Show less** is active on the comparison).\n3. Look at the **Pinned** header's session count, collapse **Pinned** while a comparison session is unread or needs input, or run **Archive All** / **Mark All as Done** on **Pinned**.\n\n**Actual:** The **Pinned** header omits the attached comparison's sessions from its count and collapsed status indicator, and **Archive All** / **Mark All as Done** on **Pinned** skips them.\n\n**Steps to reproduce (comparison attached out of Pinned):**\n1. Place a folder that contains a comparison inside a custom group, and **Pin** that custom group.\n2. Have the comparison's originating session in a different, unpinned folder so the comparison displays beneath that unpinned session outside **Pinned**.\n3. Look at the **Pinned** header's session count, collapse **Pinned**, or run **Archi",
+    "labels": [
+      "bug",
+      "agents-window",
+      "sessions-list"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-27T19:37:26Z",
+    "closed_at": "2026-11-27T19:40:12Z",
+    "comments": 0,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/350786",
+    "user_login": "bhavyaus"
+  },
+  {
+    "number": 350778,
+    "title": "Markdown preview: after adding raw HTML at the end of a large file, every keystroke freezes the preview for many seconds",
+    "body": "With the Markdown preview open next to a large file, adding a raw HTML block at the end of the file (for example a `<details>` section or `<p align=\"center\">`) makes every later keystroke slow. The preview keeps showing old content for many seconds after each character while its process runs at full CPU. In a 66,000-line file, a keystroke took about 1 s to show up in the preview before the HTML block was added, and 13\u201317 s after it. I expected the preview to keep updating as quickly as before.\n\n1. Create a large Markdown file, for example with the command from #350708 (66,000 lines with 6,000 code blocks).\n2. Open it and run **Markdown: Open Preview to the Side**.\n3. Add a raw HTML block at the end of the file, for example `<p align=\"center\">end</p>`.\n4. Type one character anywhere, for example at the end of line 201.\n\nhttps://github.com/user-attachments/assets/a55a5a72-a83e-458a-976a-3956c3b6e45e\n\n<details>\n<summary>Details</summary>\n\n**Measurements** (Code OSS from sources, with #350769, which fixes the slow parsing from #350708; keystroke until the preview shows it):\n\n| | Time |\n|---|---|\n| Type one character, before the HTML block is added | 1.1 s |\n| Add the HTML block at the end | 6.9 s |\n| Type one character afterwards | 13.2\u201316.9 s |\n\nOn a busier machine the last step took 36\u201338 s with #350769, and 52\u201370 s without it. It stays this slow until the preview is reloaded, for example by closing and reopening it.\n\n**Root cause:** two things combine.\n\n1. **Every update removes and re-adds all code block copy buttons.** The preview adds a copy button to each code block after rendering, so the HTML of an update never contains them. morphdom, which merges the new HTML into the page, removes each button while it reconciles its code block, and `addCodeBlockCopyButtons` then creates them all again: 6,000 removals and 6,000 new buttons (about 30,000 DOM insertions with their icons) on every keystroke in this file. That's normally cheap. It also resets the \"copied\" check m",
+    "labels": [
+      "markdown-ext",
+      "perf"
+    ],
+    "state": "open",
+    "created_at": "2026-11-27T17:23:15Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/350778",
+    "user_login": "benibenj"
+  },
+  {
+    "number": 350772,
+    "title": "[Snap] VS Code does not start when Xwayland is unavailable (no fallback to Wayland)",
+    "body": "<!-- \u26a0\ufe0f\u26a0\ufe0f Do Not Delete This! bug_report_template \u26a0\ufe0f\u26a0\ufe0f -->\n<!-- Please read our Rules of Conduct: https://opensource.microsoft.com/codeofconduct/ -->\n<!-- \ud83d\udd6e Read our guide about submitting issues: https://github.com/microsoft/vscode/wiki/Submitting-Bugs-and-Suggestions -->\n<!-- \ud83d\udd0e Search existing issues to avoid creating duplicates. -->\n<!-- \ud83e\uddea Test using the latest Insiders build to see if your issue has already been fixed: https://code.visualstudio.com/insiders/ -->\n<!-- \ud83d\udca1 Instead of creating your report here, use 'Report Issue' from the 'Help' menu in VS Code to pre-fill useful information. -->\n<!-- \ud83d\udd27 Launch with `code --disable-extensions` to check. -->\nDoes this issue occur when all extensions are disabled?: Yes\n\n<!-- \ud83e\ude93 If you answered No above, use 'Help: Start Extension Bisect' from Command Palette to try to identify the cause. -->\n<!-- \ud83d\udce3 Issues caused by an extension need to be reported directly to the extension publisher. The 'Help > Report Issue' dialog can assist with this. -->\n- VS Code Version: 1.147.0 (snap)\n- OS Version: Ubuntu 26.10 Stonking Stingray\n\nSteps to Reproduce:\n\n1. Open a desktop session with Wayland, without XWayland\n2. Run the VSCode snap with `DISPLAY=\"\" WAYLAND_DISPLAY=wayland-1 snap run code --verbose`\n3. You get the following error instead of having VSCode fall back to wayland\n```\n[...:ERROR:ui/ozone/platform/x11/ozone_platform_x11.cc:257] Missing X server or $DISPLAY\n[...:ERROR:ui/aura/env.cc:246] The platform failed to initialize.  Exiting.\n```\n\nThis is related to #207033: fixing this would make VSCode default to Wayland **when that is the only possibility**, not **when possible**. Which is a good first step :)",
+    "labels": [
+      "bug",
+      "linux",
+      "verification-needed"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-27T17:03:31Z",
+    "closed_at": "2026-11-29T04:52:02Z",
+    "comments": 2,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/350772",
+    "user_login": "vhaudiquet"
+  },
+  {
+    "number": 350767,
+    "title": "Notebook Markdown cell fails to render: TypeError \"Cannot read properties of null (reading 'length')\" in renderInline",
+    "body": "When this extension is enabled, some Markdown cells in a Jupyter notebook\n(.ipynb) do not render in VS Code. The same notebook renders correctly in\nGoogle Colab. Disabling this extension (identified with Extension Bisect)\nfixes the problem.\n\nError in Developer Tools console:\nTypeError: Cannot read properties of null (reading 'length')\n    at Xu.renderInline (index.js:15:90)\n    at Xu.render (index.js:16:155)\n    at Yi.e.renderer.render (index.js:3398:14)\n    ...\n\nThe affected cell contains bold text, inline code and several Markdown\ntables, some with empty cells (e.g. an empty first header cell \"| | A | B |\").\nThe cell content is attached below.\n\n\n**Respuesta Ejercicio 1: diferencias entre FrozenLake y CartPole.**\n\nLos dos scripts implementan **el mismo algoritmo**: DQN con *experience replay*, red objetivo, exploraci\u00f3n \u03b5-greedy con decaimiento lineal, p\u00e9rdida de Huber (`SmoothL1Loss`), Adam y recorte del gradiente. Los dos entrenan la red cada 4 pasos y guardan en el buffer solo `terminated` (no `truncated`) como fin del episodio, lo que es correcto: cuando el episodio se corta por tiempo, el estado no es terminal y hay que seguir estimando el valor futuro. Esto importa sobre todo en CartPole, donde llegar a 500 pasos no significa que el poste se cay\u00f3. Las diferencias vienen de los entornos.\n\n**Los entornos**\n\n| | FrozenLake 4\u00d74 (`is_slippery=False`) | CartPole-v1 |\n|---|---|---|\n| Observaci\u00f3n | `Discrete(16)`: un entero de 0 a 15, el n\u00famero de la casilla (4 \u00b7 fila + columna) | `Box(4,)`: 4 n\u00fameros reales, que son la posici\u00f3n y la velocidad del carro, y el \u00e1ngulo y la velocidad angular del poste |\n| Cantidad de estados | 16 (finita, cabe en una tabla) | infinita (continua): no cabe en una tabla sin discretizar |\n| Acciones | 4: izquierda, abajo, derecha, arriba | 2: empujar el carro a la izquierda o a la derecha |\n| Recompensa | escasa: 1 solo al llegar a la meta, 0 en todo lo dem\u00e1s | densa: +1 por cada paso con el poste en pie |\n| Fin del episodio (`terminated`) |",
+    "labels": [
+      "info-needed",
+      "notebook-markdown",
+      "ai-translated"
+    ],
+    "state": "open",
+    "created_at": "2026-11-27T16:32:54Z",
+    "closed_at": null,
+    "comments": 2,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/350767",
+    "user_login": "fzambran"
+  },
+  {
+    "number": 350750,
+    "title": "Test: Preview PDF files",
+    "body": "Refs: #346100\n\n- [x] macOS @ulugbekna\n- [ ] windows @haileyvictory\n- [ ] linux @TylerLeonhardt\n\nComplexity: 3\n\nAuthors: @federicobrancasi, @alexdima \n\n[Create Issue](https://github.com/microsoft/vscode/issues/new?template=blank&body=Testing+%23350750%0A%0A&assignees=federicobrancasi)\n\n---\n\n### Don't lose time reading below, check the video!\n\nhttps://github.com/user-attachments/assets/cd252c9b-fef7-4bb9-affb-fc4a425aaba0\n\nThe video walks through every step below in 60 seconds.\n\nPDF files now open in a read-only **PDF Preview** instead of the \"binary file\" message. On Windows and Linux, use Ctrl instead of \u2318.\n\n### Setup\n\nUse an Insiders build that includes #346100. In a terminal, make a Git repository with a sample PDF (on Windows, type `curl.exe`):\n\n```sh\nmkdir pdf-test\ncd pdf-test\ngit init\ncurl -L -o attention.pdf https://arxiv.org/pdf/1706.03762v7\ngit add .\ngit commit -m \"PDF\"\n```\n\nOpen the `pdf-test` folder.\n\n### Test\n\n1. Open `attention.pdf` (or another pdf). It opens in **PDF Preview**, and the status bar shows **Page 1 of 15** and the zoom level.\n2. Use **Zoom In** and **Zoom Out** in the editor title, then \u2318 and the mouse wheel. The zoom level in the status bar follows.\n3. Click the page number in the status bar and type `99`. It shows \"This document has no page 99.\" Type `5` instead: the preview moves to page 5.\n4. Click **Go to Section** in the editor title and pick **Why Self-Attention**. The preview moves to that section.\n5. Press \u2318F and type `attention`. The matches are highlighted, and the input shows which match you're on and the total. Enter moves to the next match.\n6. Close the find input. Press \u2318G and \u21e7\u2318G (F3 and Shift+F3 on Windows and Linux). They move to the next and previous match.\n7. On page 2, click a citation number, such as **[13]**. The preview moves to that reference.\n8. On pages 10 to 12, click an `arxiv.org` link. The website opens in your browser.\n9. Zoom in, then press Ctrl+G (also on macOS) and go to page 5. In the terminal, replace th",
+    "labels": [
+      "testplan-item"
+    ],
+    "state": "open",
+    "created_at": "2026-11-27T15:13:16Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/350750",
+    "user_login": "federicobrancasi"
+  },
+  {
+    "number": 350746,
+    "title": "P2 Extension host: every file event is glob-matched against every FileSystemWatcher (hundreds of per-file TypeScript watchers \u2192 ~42k\u201354k isEqualOrParent calls / ~600 ms per 1.5k changes)",
+    "body": "**Version:** VS Code Insiders 1.149.0-insider (commit e8b6d8b546735371b1d04237b0a7c40558ad82a6), not signed in, no extra extensions (built-in TypeScript and Git only)\n**OS:** Linux x64, 8 CPUs, 31 GB RAM, software rendering (no GPU)\n**Workspace:** a clone of the vscode repository (about 21.6k tracked files, 172k commits) plus about 112 MB of generated files. TypeScript files from `src/vs/...` are open in editors, so tsserver has the `src` project loaded.\n\n## Problem\n\nIn the extension host, every `FileSystemWatcher` subscribes to the same file-event dispatcher. On each `$onFileEvent` batch, each watcher loops over *all* created, changed and deleted events and runs its parsed glob on each one (`src/vs/workbench/api/common/extHostFileSystemEventService.ts`, the `dispatcher(events => { ... })` block around lines 98\u2013131). For a `RelativePattern`, the glob first calls `isEqualOrParent(path, base)` (`src/vs/base/common/glob.ts`, `wrapRelativePattern` around lines 393\u2013413). Nothing indexes the watchers by base path, so the cost is **events \u00d7 watchers**.\n\nThe built-in TypeScript extension creates a very large number of watchers. tsserver runs with VS Code watch events (`typescript.tsserver.experimental.useVsCodeWatcher`), and every `createFileWatcher` event becomes its own `vscode.workspace.createFileSystemWatcher(new RelativePattern(Uri.file(<file path>), '*'))`. These are per-*file* watchers whose base is a single file (`extensions/typescript-language-features/src/typescriptServiceClient.ts` around lines 1073\u20131086 and 1161\u20131186). Almost all of them can match only one path, yet every one of them is evaluated for every event in the workspace.\n\n## Measured (breakpoint counters and CPU profile on the extension host over CDP)\n\nWatcher census, grouping `new FileSystemWatcher` by base and pattern after opening a few TS files from `src/vs`:\n- **531 watchers in total; 521 are `RelativePattern(<single .ts/.json file>, '*')` from the TypeScript extension**. The rest are 2\u00d7 `.git`, 2\u00d7",
+    "labels": [
+      "bug",
+      "typescript",
+      "perf",
+      "file-watcher"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-27T14:53:36Z",
+    "closed_at": "2026-11-28T08:43:01Z",
+    "comments": 0,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/350746",
+    "user_login": "benibenj"
+  },
+  {
+    "number": 350744,
+    "title": "P2 Git: every changed file costs ~3 workspace.getConfiguration('git') calls per refresh (Resource.command, Repository.onFileChange) \u2013 up to ~850 ms extension host CPU for 2k changes",
+    "body": "**Version:** VS Code Insiders 1.149.0-insider (commit e8b6d8b546735371b1d04237b0a7c40558ad82a6), not signed in, no extra extensions\n**OS:** Linux x64, 8 CPUs, 31 GB RAM, software rendering (no GPU)\n**Workspace:** a clone of microsoft/vscode (21.6k tracked files, 172k commits) with ~112 MB of extra generated files; default settings (`git.autorefresh` on).\n\n### Problem\nOn each SCM refresh, the git extension reads `workspace.getConfiguration('git')` about **three times for every changed file**. Each `getConfiguration` call in the extension host builds a configuration object and deep-clones it (`ExtHostConfiguration.getConfiguration` \u2192 `_toReadonlyValue` / `objects.ts` `mixin`/`deepClone`). With thousands of changed or untracked files (a build output folder, a generator, a branch switch, a bulk find/replace), this costs a few hundred ms of extension host main-thread CPU per refresh, plus GC. During that time other extensions' requests (completions, hovers) wait.\n\n### Steps to reproduce\n1. Open a large git repository folder.\n2. In a terminal outside VS Code, run: `mkdir churnA && for i in $(seq 1 1000); do echo x > churnA/f$i.txt; done`\n3. Wait for the Source Control view to show the 1,000 untracked files.\n4. Count calls of `getConfiguration` in the extension host (for example with a conditional breakpoint/logpoint on `ExtHostConfiguration.getConfiguration` that groups `new Error().stack`), or record an extension host CPU profile while doing step 2.\n\n### Measured\n**Call counts for creating 1,000 untracked files** (one refresh, conditional breakpoint grouped by stack, 40 s window):\n\n| calls | stack (bundled git `main.js` \u2192 source) |\n|---:|---|\n| 1,013 | `getConfiguration('git', Uri.file(root))` \u2190 `ResourceCommandResolver.resolveDefaultCommand` \u2190 `Resource.command` getter \u2190 `ExtHostSCM._takeResourceStateSnapshot` |\n| 1,013 | `getConfiguration('git')` \u2190 `resolveChangeCommand` (reads `mergeEditor`, untracked files) \u2190 `resolveDefaultCommand` \u2190 `Resource.command` |\n| 1,002 | `",
+    "labels": [
+      "git",
+      "perf"
+    ],
+    "state": "open",
+    "created_at": "2026-11-27T14:53:31Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/350744",
+    "user_login": "benibenj"
+  },
+  {
+    "number": 350743,
+    "title": "P1 Outline re-applies markers in O(symbols \u00d7 markers) on every diagnostics update, so multi-cursor typing in a large file freezes (1k cursors \u2248 2 s per key, 10k hung > 9 min)",
+    "body": "**Version:** VS Code Insiders 1.149.0-insider (commit e8b6d8b5), Linux x64 (8 CPUs, 31 GB RAM, software rendering), signed out, no extra extensions. Built-in TypeScript.\n\n### Summary\n\nIn a large TypeScript file with many symbols, every diagnostics update for the file makes each `DocumentSymbolsOutline` (breadcrumbs and the Outline view) re-apply all error/warning markers to the outline model. `OutlineGroup._updateMarker` (`src/vs/editor/contrib/documentSymbols/browser/outlineModel.ts`) calls `coalesceInPlace(markers)` on the **whole shared marker array once per outline element**, even for elements that took no markers. That is O(elements \u00d7 markers) per update, and a single keypress causes many updates.\n\nMulti-cursor editing is the easiest way to hit it, because typing at N cursors creates up to N errors. Any large file with many symbols and many errors pays the same cost on each diagnostics update.\n\n### Steps to reproduce\n\n1. Generate a 100,000-line TypeScript file with 20,000 small classes:\n   ```js\n   // node gen.js > huge.ts\n   for (let i = 0; i < 20000; i++) {\n     console.log(`export class Widget${i} {\\n\\tprivate value${i}: number = ${i};\\n\\tcompute(x: number): number { return x * this.value${i} + ${i}; }\\n\\tget label(): string { return \\`widget-${i}-\\${this.value${i}}\\`; }\\n}`);\n   }\n   ```\n2. Open it in a folder and wait for TypeScript to finish loading the project. Keep the breadcrumbs visible (the default).\n3. Set `\"editor.multiCursorLimit\": 1000`.\n4. Put the cursor on `private` on line 2 and press Ctrl+Shift+L (Select All Occurrences). This gives 1,000 cursors.\n5. Type `x`.\n\n**Expected:** the edit renders quickly, and diagnostics updates cost far less than typing.\n**Actual:** the renderer is busy for about 2 s after one keypress. The first frame takes about 1.3 s and long tasks total about 2 s. The status bar then shows `Errors: 1000`.\n\nMeasured on the setup above:\n\n| Cursors | Selecting | One `x` keypress |\n|---|---|---|\n| 1,000 | 162 ms | ~1.3 s to the n",
+    "labels": [
+      "perf",
+      "outline"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-27T14:53:27Z",
+    "closed_at": "2026-11-27T21:44:59Z",
+    "comments": 0,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/350743",
+    "user_login": "benibenj"
+  },
+  {
+    "number": 350742,
+    "title": "P2 Typing with many cursors: status bar does O(cursors\u00b2) range checks per keystroke (4k cursors: ~300 ms task), plus a full render per token batch",
+    "body": "**Version:** VS Code Insiders 1.149.0-insider (e8b6d8b5), Linux x64, 8 CPUs, software rendering, signed out. Source references are at main cb7b13b136c.\n\n## Steps to reproduce\n\n1. Open a large TypeScript file. I used a generated `huge.ts` with 100,000 lines of classes, where `private` appears about every 25 lines.\n2. Set `\"editor.multiCursorLimit\": 4000`.\n3. Double-click the word `private`, then press Ctrl+Shift+L. This gives 4,000 cursors, spread through the whole file.\n4. Type `x` twice. The first keystroke replaces the selected words, the second inserts at 4,000 collapsed cursors.\n\n## What happens\n\nEach keystroke blocks the renderer for more than a second, in several long tasks.\n\n| Long tasks after one keystroke (7 s window) | count | total | longest |\n|---|---|---|---|\n| run 1 (replace) | 9 | 1,262 ms | 313 ms |\n| run 2 (insert) | 7 | 1,136 ms | 320 ms |\n\nRenderer CPU profile, 10 s at 1 ms sampling, for one keystroke each:\n\n| | insert (2nd key) | replace (1st key) |\n|---|---|---|\n| renderer busy | 1,900 ms | 2,180 ms |\n| **status bar `onDidChangeModelContent` listener** | **301 ms** (a single 333 ms task) | 4 ms |\n| editor renders | 473 ms in 36 renders | 808 ms in 57 renders |\n| Outline rebuild and markers (covered elsewhere, see below) | 214 ms | 294 ms |\n| extension host document-symbols reply (see #350683) | 181 ms | 225 ms |\n\n## Cause 1: the status bar's quadratic range check\n\n`src/vs/workbench/browser/parts/editor/editorStatus.ts:727-742`:\n\n```ts\nthis.activeEditorListeners.add(Event.accumulate(activeCodeEditor.onDidChangeModelContent)(events => {\n\t...\n\tconst selections = activeCodeEditor.getSelections();\n\tif (selections) {\n\t\tfor (const inner of events) {\n\t\t\tfor (const change of inner.changes) {\n\t\t\t\tif (selections.some(selection => Range.areIntersecting(selection, change.range))) {\n\t\t\t\t\tthis.onSelectionChange(activeCodeEditor);\n\t\t\t\t\tbreak;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n}));\n```\n\nFor each of the N changes it scans all N selections. When typing inserts a character at coll",
+    "labels": [
+      "editor-multicursor",
+      "perf",
+      "workbench-status"
+    ],
+    "state": "open",
+    "created_at": "2026-11-27T14:53:20Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/350742",
+    "user_login": "benibenj"
+  },
+  {
+    "number": 350741,
+    "title": "P2 Every keystroke recomputes glyph margin lanes by walking all decorations of the model (~7 ms per call, 2 calls per key on a 100k-line CSS file with 0 margin decorations)",
+    "body": "## Environment\n- VS Code Insiders 1.149.0-insider, commit e8b6d8b546735371b1d04237b0a7c40558ad82a6\n- Linux x64, 8 CPUs, 31 GB RAM, software rendering (no GPU)\n- Not signed in, no extensions installed (built-in CSS language features only)\n- Workspace: a clone of the vscode repository (21k files) with a generated `huge.css` of 100,003 lines (20,000 rules like `.cls-N { color: #xxxxxx; margin: \u2026; display: flex; }`)\n\n## Steps to reproduce\n1. Generate the file:\n   `python3 -c \"open('huge.css','w').write(''.join(f'.cls-{i} {{\\n  color: #{i%0xffffff:06x};\\n  margin: {i%50}px {i%30}px;\\n  display: flex;\\n}}\\n' for i in range(20000)))\"`\n2. Open `huge.css` and wait until the color decorators appear.\n3. Go to line 60000 and type 10 characters, about 150 ms apart.\n4. Profile the renderer while typing (Developer: Toggle Developer Tools \u2192 Performance), or wrap `View.prototype._computeGlyphMarginLanes` as shown below.\n\n## What happens\nEach edit makes the view recompute the glyph margin lanes, which collects **all** margin decorations of the model by walking every node of the model's decoration trees. This happens even though the file has **no** glyph margin decorations at all.\n\nThe chain, from the code at main:\n1. `TextModel._doApplyEdits` calls `this._onDidChangeDecorations.fire()` for every content change (`src/vs/editor/common/model/textModel.ts`, about line 1530). Decoration-provider and font-token changes call it too (lines 388\u2013403).\n2. `DidChangeDecorationsEmitter.fire()` with no arguments sets `_affectsGlyphMargin = true` unconditionally, along with minimap and overview ruler (textModel.ts, about lines 2668\u20132672). `checkAffectedAndFire(options)` only sets it when `options.glyphMarginClassName` is set.\n3. `View.onDecorationsChanged` sets `_shouldRecomputeGlyphMarginLanes = true` when `e.affectsGlyphMargin` is true (`src/vs/editor/browser/view.ts`, about line 482).\n4. `View.prepareRenderText` then calls `_computeGlyphMarginLanes()` (view.ts, about line 598). That calls `model",
+    "labels": [
+      "perf",
+      "editor-rendering"
+    ],
+    "state": "open",
+    "created_at": "2026-11-27T14:53:13Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/350741",
+    "user_login": "benibenj"
+  },
+  {
+    "number": 350740,
+    "title": "P2 Overview ruler re-queries, converts and sorts every overview-ruler decoration on each cursor move before deciding nothing changed (\u224817 ms/move in a 100k-line file; 3 s while opening a 2,000-hunk diff)",
+    "body": "## Environment\n- VS Code Insiders 1.149.0-insider (e8b6d8b5), Linux x64, 8 CPUs, 31 GB, not signed in, no extra extensions\n- Measured with CPU profiles from the renderer (dbgjs attached over CDP) while driving the editor with Playwright. The VM renders in software and is shared, so the absolute times are noisy. The call structure is the point.\n\n## What happens\n`DecorationsOverviewRuler._render()` (`src/vs/editor/browser/viewParts/overviewRuler/decorationsOverviewRuler.ts` around line 359) runs on every cursor move, because `onCursorStateChanged` marks rendering as `Maybe`. Decoration changes with `affectsOverviewRuler`, such as word highlights, do the same (lines 313\u2013330). Before it can tell that nothing changed, it does all of this work:\n\n1. `viewModel.getAllOverviewRulerDecorations(theme)` (`viewModelImpl.ts:941`):\n   - It calls `model.getOverviewRulerDecorations()` (`textModel.ts:1835`), which goes to `DecorationsTrees._search(overviewRulerOnly)` and then to `IntervalTree.search()` (`intervalTree.ts:260`). That search is a full in-order walk of the overview-ruler tree with no range pruning, and it calls `setCachedOffsets` and `getNodeIsVisited` on every node.\n   - For every decoration it calls `getColor(theme)`, then `coordinatesConverter.getViewLineNumberOfModelPosition` twice, then `OverviewRulerDecorations.accept`.\n2. `decorations.sort(OverviewRulerDecorationsGroup.compareByRenderingProps)`.\n3. Only after that does it run `OverviewRulerDecorationsGroup.equalsArr(this._renderedDecorations, decorations)` and compare cursor lines. When both are unchanged it returns without painting.\n\nSo a plain cursor move costs O(number of overview-ruler decorations), even when the decorations haven't changed since the last render. Moving the cursor within a line doesn't change the ruler's cursor marker either, and the same cost is still paid. In a large file with many word-highlight matches, this is a steady per-keystroke tax. While a diff with many hunks opens, decorations cha",
+    "labels": [
+      "perf",
+      "editor-rendering"
+    ],
+    "state": "open",
+    "created_at": "2026-11-27T14:53:05Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/350740",
+    "user_login": "benibenj"
+  },
+  {
+    "number": 350739,
+    "title": "P2 Replace All in a large file freezes the renderer ~2s after the edit: TextMate setTokensAndStates recounts EOLs of all pending changes twice per worker reply",
+    "body": "## Summary\n\nReplace All in a large TypeScript file blocks the renderer for about 2 s **after** the edit is applied. The time goes to `TextMateWorkerTokenizerController.setTokensAndStates`. Every queued worker reply that arrives while the Replace All change is still pending recomputes `linesLengthEditFromModelContentChange(...)` for all pending changes, and it does so twice. Each computation runs `countEOL` over the full replacement text, which here is the whole 3.9 MB file. In this run, 51 such replies cost about 33 ms each, roughly 1.7 s of main-thread time, for work whose result is the same each time.\n\n## Environment\n\n- VS Code Insiders 1.149.0-insider (commit e8b6d8b5), Linux x64, 8 CPUs, 31 GB. Software rendering on a shared VM, so absolute timings are noisy; the call structure is not.\n- Signed out, default settings, no extensions besides the built-ins.\n- Code pointers are from main at cb7b13b136c (2026-11-25).\n\n## Steps to reproduce\n\n1. Generate the test file (100,000 lines, 3.89 MB, 60,000 occurrences of `value`):\n   ```python\n   open('huge.ts', 'w').write(''.join(f\"export class Widget{i} {{\\n\\tprivate value{i}: number = {i};\\n\\tcompute(x: number): number {{ return x * this.value{i} + {i}; }}\\n\\tget label(): string {{ return `widget-{i}-${{this.value{i}}}`; }}\\n}}\\n\" for i in range(20000)))\n   ```\n2. Open `huge.ts` and wait for tokenization to finish.\n3. Press Ctrl+H, find `value`, replace with `vAl`. The match count shows `19999+`.\n4. Click **Replace All**.\n\nThe editor stays unresponsive for 2.7\u20134.8 s across runs. The DevTools Performance panel shows one long task of 1.8\u20132.1 s for the replace itself, followed by a second burst of about 2 s of `$setTokensAndStates` handlers.\n\n## Measurements (CPU profile of one Replace All)\n\n| Function | Time |\n|---|---|\n| `FindModelBoundToEditorModel.replaceAll` (whole command) | 1,317 ms |\n| `_largeReplaceAll` (`getValue` + regex replace + `_executeEditorCommand`) | 490 ms |\n| `pushEditOperations` | 315 ms |\n| `TextMateWorke",
+    "labels": [
+      "tokenization",
+      "perf"
+    ],
+    "state": "open",
+    "created_at": "2026-11-27T14:53:01Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/350739",
+    "user_login": "benibenj"
+  },
+  {
+    "number": 350738,
+    "title": "Bug P1 Typing on a long single line freezes the window per keystroke (2 s at 100 KB, 10\u201315 s at 1 MB): SnippetCompletionProvider calls getWordAtPosition for every column before the cursor",
+    "body": "Build: VS Code Insiders 1.149.0-insider (e8b6d8b5), Linux x64, 8 CPUs, 31 GB, not signed in, default settings, no extensions installed. Source references are main at cb7b13b136c.\n\n## Repro\n\n1. Create a file with one long line and no trailing newline, for example a minified bundle:\n   `node -e \"let s='var data=[';for(let i=0;i<2822;i++)s+=JSON.stringify({id:i,name:'item'+i,v:i*7%13})+',';s+='];';require('fs').writeFileSync('bundle.min.js',s)\"` (100,035 characters, one line, no trailing newline).\n2. Open it, press Ctrl+End so the cursor is at the end of the line.\n3. Type a letter, for example `a`.\n4. The window freezes. The time grows with the column of the cursor (see the table).\n5. Add `\"editor.snippetSuggestions\": \"none\"` to the user settings and type again: the freeze is gone.\n\n## Measurements\n\nEach keystroke typed at the end of the line; long tasks from a `PerformanceObserver({ entryTypes: ['longtask'] })` in the renderer, driven with dbgjs/Playwright.\n\n| Single line | Per keystroke (default settings) | With `editor.snippetSuggestions: \"none\"` |\n|---|---|---|\n| 20 KB JS | 380\u2013591 ms | \u2264 51 ms |\n| 50 KB JS | 1066\u20131182 ms | \u2013 |\n| 100 KB JS (video) | 1.7\u20132.3 s long task per key (`a` 1729, `b` 1920, `c` 1946, `d` 2325 ms) | no long task (one of 62 ms) |\n| 200 KB plaintext | 3116 ms (profile: 4.66 s + 0.87 s long tasks) | no long task |\n| 1 MB plaintext | 10\u201315 s | ~50 ms |\n| 1 MB JSON | 10.9\u201311.9 s | \u2013 |\n| 8 MB JSON (`minified.json`) | one 114 s freeze after 2 keystrokes | \u2013 |\n\nRecording of the 100 KB case: first with default settings (each key freezes the window for about 2 s), then with `editor.snippetSuggestions: \"none\"` (no freeze):\n\nhttps://github.com/user-attachments/assets/33883f15-a500-4f21-a0de-e309d23b1393\n\nThe cost is the same with plaintext and JavaScript, i.e. it does not depend on a language extension: the built-in snippet provider runs for every language.\n\n## Profile (dbgjs CPU profile of one keystroke on the 200 KB line)\n\nSelf time:\n\n- 4.05 s `_findRe",
+    "labels": [
+      "bug",
+      "freeze-slow-crash-leak",
+      "snippets",
+      "perf"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-27T14:52:55Z",
+    "closed_at": "2026-11-30T10:12:51Z",
+    "comments": 1,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/350738",
+    "user_login": "benibenj"
+  },
+  {
+    "number": 350737,
+    "title": "P2 FsLinkProvider scans the whole document in the extension host on every link request (~260 ms per call on a 25 MB JSON) because git registers a FileSystemProvider",
+    "body": "**Version:** VS Code Insiders 1.149.0-insider (commit e8b6d8b546735371b1d04237b0a7c40558ad82a6)\n**OS:** Linux x64, 8 CPUs, 31 GB RAM, software rendering (no GPU)\n**Extensions:** built-in only (Copilot Chat disabled), not signed in\n\n### What happens\n\n`FsLinkProvider` in `src/vs/workbench/api/common/extHostFileSystem.ts` is registered as a document link provider for the selector `'*'` as soon as *any* extension calls `vscode.workspace.registerFileSystemProvider`. The built-in **git** extension registers the `git` scheme at startup (and js-debug registers one too), so in a normal window this provider runs for every document.\n\nIts `provideDocumentLinks` runs `LinkComputer.computeLinks` over **every line** of the document (via `document.lineAt(i).text`), looking for `<scheme>:/` links of the registered schemes (`git:/\u2026`). It runs synchronously on the extension host thread, ignores the cancellation token and has no size limit. On a large file each request blocks the extension host for hundreds of milliseconds. The renderer's `LinkDetector` re-requests links after each pause in typing, with a 1\u20134 s debounce. It only skips models above `isTooLargeForSyncing`, and a 25 MB file is below that.\n\n### Steps to reproduce\n\n1. Create a large JSON file, e.g. with Python: `json.dump([{\"id\": i, \"name\": f\"item-{i}\", \"tags\": [\"a\", \"b\", str(i)], \"nested\": {\"v\": i * 1.5, \"ok\": i % 2 == 0}} for i in range(150000)], f, indent=2)`. This gives about 25 MB and 1.95 M lines.\n2. Open a folder containing it, so the git extension activates, and open the file.\n3. Start a CPU profile of the extension host (`--inspect-extensions`, or *Developer: Start Extension Host Profile*).\n4. Go to line 1,000,000 and type 20 characters, about 150 ms apart; then wait 5 s.\n5. Stop the profile and look at `provideDocumentLinks` / `LinkComputer.computeLinks`.\n\n### Measured\n\n- Typing 20 characters produced **2 `$provideDocumentLinks` requests** (counted at the RPC protocol).\n- They took **290 ms and 236 ms** of extensi",
+    "labels": [
+      "extension-host",
+      "perf"
+    ],
+    "state": "open",
+    "created_at": "2026-11-27T14:52:47Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/350737",
+    "user_login": "benibenj"
+  },
+  {
+    "number": 350736,
+    "title": "P2 Emmet re-parses the entire HTML document on every completion request while typing (~2\u20132.5 s extension host CPU per 15 keystrokes, +0.2\u20130.8 s completion latency on a 30k-line HTML file)",
+    "body": "## Environment\n- VS Code Insiders 1.149.0-insider (commit e8b6d8b546735371b1d04237b0a7c40558ad82a6)\n- Linux x64, 8 CPUs, 31 GB RAM, software rendering (no GPU)\n- Not signed in, only built-in extensions. Default settings.\n\n## Workspace\n`huge.html`: 30,002 lines, 2.88 MB. Generate it with:\n\n```\npython3 -c \"open('huge.html','w').write('<!DOCTYPE html><html><body>\\n'+''.join(f'<div class=\\\"row-{i}\\\" id=\\\"r{i}\\\"><span>Item {i}</span><a href=\\\"/x/{i}\\\">link {i}</a></div>\\n' for i in range(30000))+'</body></html>\\n')\"\n```\n\n## Steps to reproduce\n1. Open `huge.html` and put the cursor on an empty line in the middle of the file.\n2. Type 15 characters at about 150 ms per key, for example `ul.menu>li*3`.\n3. Profile the extension host, or watch its CPU.\n4. Repeat with `\"emmet.showExpandedAbbreviation\": \"never\"` (A/B).\n\n## What happens\nEmmet's completion provider is asked for completions on almost every keystroke. Each request calls `getRootNode(document, true)` (`extensions/emmet/src/defaultCompletionProvider.ts` ~line 92, HTML `validateLocation`). `getRootNode` (`extensions/emmet/src/parseDocument.ts` lines 20\u201336) caches by `document.version`. Every keystroke creates a new version, so the cache never hits while typing, and every request runs `parse(document.getText())` over the whole 2.9 MB document with `@emmetio/html-matcher`. The parse only serves to find the node at the cursor.\n\nFor stylesheets, partial parsing exists (`emmet.optimizeStylesheetParsing` with `lineCount > 1000`, ~line 139). HTML has no equivalent.\n\nExtension host CPU profile, 15 keystrokes, same steps:\n\n| | Emmet on (default) | Emmet off (`showExpandedAbbreviation: never`) |\n|---|---|---|\n| Emmet completion requests | 12\u201314 | 0 |\n| Time per request | 60\u2013460 ms (up to 650 ms) | \u2014 |\n| `provideCompletionItemsInternal` total | **2467 ms** (2.0\u20132.5 s over runs) | 0 |\n| Renderer JS heap after the typing run | 339 MB | 231 MB |\n\nTop self time inside `emmetNodeMain.js` (minified `@emmetio/html-matcher` parse and tree",
+    "labels": [
+      "perf",
+      "emmet"
+    ],
+    "state": "open",
+    "created_at": "2026-11-27T14:52:42Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/350736",
+    "user_login": "benibenj"
+  },
+  {
+    "number": 350735,
+    "title": "P2 HTML language server returns an uncapped ~25 MB document symbol tree for a 30k-line HTML file on every edit pause (~1 s extension host + ~2 s renderer CPU, 0.7 s UI freezes)",
+    "body": "## Environment\n- VS Code Insiders 1.149.0-insider (commit e8b6d8b546735371b1d04237b0a7c40558ad82a6)\n- Linux x64, 8 CPUs, 31 GB RAM, software rendering (no GPU)\n- Not signed in, no extensions installed, only built-ins. Default settings except `editor.stickyScroll.enabled: false`, so that only Outline and breadcrumbs ask for symbols.\n\n## Workspace\nA folder of generated large files. The file under test is `huge.html`: 30,002 lines, 2.88 MB, 30k `<div>` rows, each with a `<span>` and an `<a href>`.\n\nGenerate it with:\n\n```\npython3 -c \"open('huge.html','w').write('<!DOCTYPE html><html><body>\\n'+''.join(f'<div class=\\\"row-{i}\\\" id=\\\"r{i}\\\"><span>Item {i}</span><a href=\\\"/x/{i}\\\">link {i}</a></div>\\n' for i in range(30000))+'</body></html>\\n')\"\n```\n\n## Steps to reproduce\n1. Open the folder and open `huge.html`, with breadcrumbs shown (the default).\n2. Put the cursor in the middle of the file, type a few characters, then stop typing.\n3. Watch CPU of the renderer, the extension host and the HTML language server, and the UI. Optionally run Ctrl+Shift+O (Go to Symbol in Editor).\n\n## What happens\nOn each edit pause, `vscode.html-language-features` answers `textDocument/documentSymbol` with every element of the document (about 120k symbols, 30k nested levels of rows). There is no result limit.\n\nThe renderer receives a **25,273,544-byte** `$provideDocumentSymbols` reply each time. I counted it by wrapping the renderer's RPC protocol message handler.\n\nCPU per edit pause, from `/proc/<pid>/stat` ticks with no profiler attached:\n\n| Process | CPU per edit pause |\n|---|---|\n| HTML language server | ~0.7 s |\n| Extension host (receive, convert, serialize the 25 MB reply) | ~1.0 s |\n| Renderer | ~2.2 s, plus ~0.9 s about 8 s later |\n\n- **Renderer long tasks** of **695\u2013775 ms** come right after the reply arrives, so the UI freezes visibly while typing pauses.\n- **Ctrl+Shift+O**: 1425 ms to open the first time, 962 ms the second time.\n\nRenderer CPU profile in the 500 ms window where the rep",
+    "labels": [
+      "bug",
+      "html",
+      "perf"
+    ],
+    "state": "open",
+    "created_at": "2026-11-27T14:52:38Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/350735",
+    "user_login": "benibenj"
+  },
+  {
+    "number": 350734,
+    "title": "Bug P1 JS/TS language service OOM crash loop on large projects is silent and never stops when Copilot Chat is the only TS plugin",
+    "body": "On a large JavaScript or TypeScript project, the JS/TS language service (which powers IntelliSense, errors and Go to Definition) can run out of memory, crash and restart over and over, and VS Code never tells you.\n\n**With Copilot Chat enabled** (it is built in and on by default), there is no notification at all. The status bar shows \"Initializing 'src/tsconfig.json'\" forever, the Problems view shows no errors and IntelliSense never starts working. Each restart keeps about 2 CPU cores busy and grows to about 3.5 GB of memory for a few minutes, crashes, and starts again. This never stops.\n\n![The status bar shows \"Initializing 'src/tsconfig.json'\" and no errors](https://github.com/user-attachments/assets/e4608cf6-96ee-4a56-a454-d78bbe2fc2bf)\n\n**With Copilot Chat disabled**, the same loop happens. The only sign is one \"The JS/TS language service crashed.\" warning in the notification center. It says nothing about the cause or how to fix it.\n\n![The notification center shows \"The JS/TS language service crashed.\" with a Report Issue button](https://github.com/user-attachments/assets/8bfda85b-1830-4a6a-a1c2-112580b114ea)\n\nI expected VS Code to tell me that the language service keeps crashing, to stop restarting it after a few crashes, and to suggest raising the `js/ts.tsserver.maxMemory` setting. With that setting at 8192, the same project loads fine.\n\nSteps to reproduce:\n\n1. Open a clone of microsoft/vscode, without running `npm install`, in VS Code Insiders with a fresh profile.\n2. Open `src/vs/workbench/browser/workbench.ts`.\n3. Wait about 10 minutes and watch the status bar, the notifications and **Output > TypeScript**.\n\nTo see it within a minute, set `js/ts.tsserver.maxMemory` to 384 first.\n\n<details>\n<summary>Details</summary>\n\n### Environment\n\n- VS Code Insiders 1.149.0-insider, commit e8b6d8b546735371b1d04237b0a7c40558ad82a6, x64\n- Linux x64, 8 CPUs, 31 GB RAM, software rendering (no GPU)\n- Not signed in. Built-in TypeScript 6.0.3, default `js/ts.tsserver.maxMemory`",
+    "labels": [
+      "bug",
+      "important",
+      "typescript"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-27T14:52:32Z",
+    "closed_at": "2026-11-30T14:07:05Z",
+    "comments": 1,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/350734",
+    "user_login": "benibenj"
+  },
+  {
+    "number": 350733,
+    "title": "Bug P2 Entering fullscreen/Zen mode logs unhandled \"InvalidStateError: lock() request could not be registered.\" (keyboard.lock promise not handled)",
+    "body": "Every time the desktop window enters fullscreen (F11, **View: Toggle Full Screen**, or **Zen mode**, which goes fullscreen by default), the renderer logs an unhandled error:\n\n```\nERR InvalidStateError: lock() request could not be registered.\n```\n\nThe workbench reports it as an unexpected error. It goes through the `unhandledrejection` path, so it has no stack trace. In a long session it piles up in the console and the renderer log; my session logged it 38 times. That noise hides real errors, and every occurrence also goes through the error-telemetry path. The Escape key lock it tries to set up never takes effect on desktop.\n\n### Version\n- VS Code Insiders 1.149.0-insider, commit e8b6d8b546735371b1d04237b0a7c40558ad82a6, x64\n- Linux x64, 8 CPUs, software rendering (no GPU)\n- Not signed in; a large workspace folder (a TypeScript monorepo)\n\n### Steps to reproduce\n1. Open VS Code Insiders on the desktop, in any folder.\n2. Open **Help > Toggle Developer Tools > Console**.\n3. Press **F11**, or **Ctrl+K Z** for Zen mode. Wait a second, then press it again to leave.\n4. Repeat a few times.\n\nEach time the window enters fullscreen, one `ERR InvalidStateError: lock() request could not be registered.` appears.\n\nTo check the API directly, run this in the console: `await navigator.keyboard.lock(['Escape'])`. It rejects with the same `InvalidStateError` in the desktop window.\n\n### What I measured (dbgjs, wrapping `navigator.keyboard.lock` / `unlock` and listening for `unhandledrejection`)\n- 4 F11 toggles gave 2 `lock(['Escape'])` calls, one per fullscreen enter, and 2 `unlock()` calls.\n- They produced exactly 2 `unhandledrejection` events, each `InvalidStateError: lock() request could not be registered.`, 45\u2013330 ms after the call.\n- One Zen-mode pair (Ctrl+K Z twice) gave 1 `lock` call and 1 unhandled rejection.\n- Call stack of the `lock` call (minified build):\n  ```\n  at SQe.value (workbench.desktop.main.js)        <- keybindingService onDidChangeFullscreen listener\n  at N._delive",
+    "labels": [
+      "bug",
+      "keybindings"
+    ],
+    "state": "open",
+    "created_at": "2026-11-27T14:52:24Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/350733",
+    "user_login": "benibenj"
+  },
+  {
+    "number": 350732,
+    "title": "P2 Toggling the sidebar or Zen mode relayouts the unchanged Chat view and re-measures its input pickers on every part-visibility event",
+    "body": "## Summary\n\nWhen the Chat view is visible, toggling the primary sidebar (Ctrl+B) or Zen mode (Ctrl+K Z) makes the Chat view run full layouts of itself at the same size. Each layout also re-runs the input picker measurement (`ChatInputPickerResponsiveLayout._layout`), which forces synchronous layouts. In this setup the Chat view's size doesn't change: the secondary sidebar stays 292 px wide and the chat input 265 px. So the work is wasted, and it is the largest part of each toggle.\n\nThe trigger is the layout listener in `ChatViewPane.registerListeners` (`src/vs/workbench/contrib/chat/browser/widgetHosts/viewPane/chatViewPane.ts`, around lines 361\u2013369). It listens to `Event.any(\u2026, layoutService.onDidChangePartVisibility, \u2026)` and calls `updateViewPaneClasses(true)` \u2192 `relayout()`. `relayout()` calls `layoutBody(lastDimensions)` \u2192 `layoutChatAndSessions(h, w, layoutInput = true)` \u2192 `ChatWidget.layout` \u2192 `ChatInputPart.layout` \u2192 `_inputPickerResponsiveLayout.layout()` / `_secondaryPickerResponsiveLayout.layout()`. Those are explicit `layout()` calls, and they always run a full pass.\n\n`onDidChangePartVisibility` fires for every part (sidebar, panel, status bar, activity bar, secondary sidebar; `layout.ts` around line 1819), and Zen mode hides or shows several parts per toggle. Nothing checks whether the chat view's position or location classes, or its dimensions, actually changed. The listener only needs to relayout when they do.\n\nRelated, not the same:\n- #339863 (open): slow resize in the Agents window.\n- #340155: caches picker measurements on resize.\n- #340156: suspends hidden pickers.\n- #343650 (merged): skips redundant observer-triggered picker passes, but deliberately keeps explicit `layout()` unconditional, which is the path used here.\n\nThese change the cost of a pass, but not how often the Chat view is asked to lay out again because an *unrelated* part's visibility changed. The relayout on `onDidChangePartVisibility` was added on purpose in #330097, to fix a wrong ",
+    "labels": [
+      "perf",
+      "chat"
+    ],
+    "state": "open",
+    "created_at": "2026-11-27T14:52:17Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/350732",
+    "user_login": "benibenj"
+  },
+  {
+    "number": 350731,
+    "title": "Bug P2 Copilot: terminalCommands map is never cleared on terminal close, so closed terminals and up to 40 command outputs each stay in extension host memory",
+    "body": "**Version:** VS Code Insiders 1.149.0-insider (commit e8b6d8b546735371b1d04237b0a7c40558ad82a6), built-in Copilot extension, not signed in\n**OS:** Linux x64, 8 CPU, 31 GB RAM, software rendering\n**Workspace:** a clone of microsoft/vscode (21.6k tracked files)\n\n### Problem\n\n`extensions/copilot/src/platform/terminal/vscode/terminalBufferListener.ts` keeps two module-level maps keyed by `Terminal`:\n\n```ts\nconst terminalBuffers: Map<Terminal, string[]> = new Map();\nconst terminalCommands: Map<Terminal, TerminalExecutedCommand[]> = new Map();\n```\n\n`installTerminalBufferListeners()` (run at activation from `terminalServiceImpl.ts`, also when not signed in) fills `terminalCommands` from `window.onDidExecuteTerminalCommand`, keeping the last 40 `TerminalExecutedCommand` events per terminal. Each event carries the command's full `output` string (`mainThreadTerminalService.ts` `$startSendingCommandEvents` \u2192 `e.data.getOutput()`, bounded only by scrollback).\n\nThe `onDidCloseTerminal` handler only removes the terminal from `terminalBuffers`:\n\n```ts\nwindow.onDidCloseTerminal(e => {\n\tterminalBuffers.delete(e);\n})\n```\n\nSo every terminal that ran a command while shell integration was active stays in `terminalCommands` forever, together with its `Terminal` object and up to 40 command outputs. The only readers (`getLastCommandForTerminal`, `getActiveTerminalLastCommand`) are only useful for open terminals.\n\n### Steps to reproduce\n\n1. Open VS Code Insiders with shell integration enabled (default), not signed in.\n2. Open a terminal and run a few commands with large output, e.g. `head -c 150000 /dev/zero | tr \"\\0\" x | fold -w 150` 10 times.\n3. Type `exit` to close the terminal. Repeat steps 2\u20133 a few times.\n4. Attach a debugger to the extension host. Set a breakpoint in the `onDidExecuteTerminalCommand` handler in `extensions/copilot/dist/extension.js` and keep a reference to `terminalCommands` (minified name differs by build), then inspect it.\n\n### Measured\n\nI grabbed both maps from th",
+    "labels": [
+      "bug",
+      "perf",
+      "chat-terminal"
+    ],
+    "state": "open",
+    "created_at": "2026-11-27T14:52:11Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "microsoft/vscode",
+    "html_url": "https://github.com/microsoft/vscode/issues/350731",
+    "user_login": "benibenj"
+  }
+]

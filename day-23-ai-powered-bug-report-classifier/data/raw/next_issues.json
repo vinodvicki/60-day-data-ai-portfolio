@@ -1,0 +1,737 @@
+[
+  {
+    "number": 102590,
+    "title": "Turbopack: new URL(dir, import.meta.url) resolves directory specifiers as static assets, leaking sibling index.js and breaking Emscripten & createRequire",
+    "body": "### Link to the code that reproduces this issue\n\nhttps://github.com/Exmeaning/turbopack-new-url-directory-repro\n\n### To Reproduce\n\n1. Clone the reproduction repository and install dependencies:\n   ```bash\n   git clone https://github.com/Exmeaning/turbopack-new-url-directory-repro.git\n   cd turbopack-new-url-directory-repro\n   npm install\n   ```\n2. Run the comparison script (cleans `.next`, runs `next build` with Turbopack, inspects `.next/static/media/`, then cleans `.next` and runs `next build --webpack`):\n   ```bash\n   npm run verify\n   ```\n3. Or run the builds directly:\n   ```bash\n   npx next build\n   ls -la .next/static/media/\n   cat .next/static/media/index.*.js\n\n   rm -rf .next\n   npx next build --webpack\n   ```\n\n### Current vs. Expected behavior\n\nWhen `new URL(specifier, import.meta.url)` is called with a relative directory specifier \u2014 either directly (`import.meta.url`) or through a propagated variable such as Emscripten's `-sMODULARIZE -sEXPORT_ES6` preamble (`var _scriptName = import.meta.url`) \u2014 Turbopack unconditionally treats it as a static asset reference (`UrlAssetReference`). This causes three issues under `next build` and `next dev` (Turbopack), while `next build --webpack` succeeds with 0 errors and 0 warnings:\n\n1. **Silent runtime URL corruption and raw `index.js` source leak (directory with sibling `index.js`)**\n   In `lib/case1-with-index/glue.js`:\n   ```js\n   var _scriptName = import.meta.url;\n\n   export function getScriptDirectory() {\n     let scriptDirectory = \"\";\n     try {\n       scriptDirectory = new URL(\".\", _scriptName).href;\n     } catch {}\n     return scriptDirectory;\n   }\n   ```\n   Because `lib/case1-with-index/index.js` exists in the same directory, Turbopack matches `\".\"` to `index.js`, copies the raw uncompiled `index.js` source verbatim to `.next/static/media/index.<hash>.js`, and rewrites `new URL(\".\", _scriptName)` in the client chunk to point to `/_next/static/media/index.<hash>.js`. At runtime, `scriptDirectory` evaluates to a",
+    "labels": [
+      "Turbopack",
+      "Module Resolution"
+    ],
+    "state": "open",
+    "created_at": "2026-11-30T14:43:53Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "vercel/next.js",
+    "html_url": "https://github.com/vercel/next.js/issues/102590",
+    "user_login": "Exmeaning"
+  },
+  {
+    "number": 102583,
+    "title": "`basePath`: a route rejected by `fallback: false` returns 404 instead of falling through to the catch-all route",
+    "body": "### Link to the code that reproduces this issue\n\nhttps://github.com/vicb/next-fallback-basepath\n\n### To Reproduce\n\n1. npm ci\n2. npm run build && npm start\n3. In another terminal, run ./check.sh (or open http://localhost:3000/docs/blog/posts/b)\n\n`npm run dev` gives the same result\n\n### Current vs. Expected behavior\n\n- Setup: basePath: \"/docs\" + i18n. A dynamic route that only allows a (fallback: false in the Pages Router, dynamicParams = false in the App Router) sits next to a catch-all route.\n- Current (16.5.0-canary.74): /docs/blog/posts/b, /docs/fr/blog/posts/b and /docs/shop/items/b return 404.\n- Expected: these URLs render the catch-all page with the right locale. Without basePath, Next.js already falls through.\n- Without basePath, with i18n: /fr/blog/posts/b falls through but renders with locale en instead of fr.\n- Regression: the Pages Router works up to 15.4.0-canary.77 and is broken from 15.4.0-canary.78.\n\nSee the `Result` section in the README.md\n\n### Provide environment information\n\n```bash\nOperating System:\n  Platform: darwin\n  Arch: arm64\n  Version: Darwin Kernel Version 25.6.0: Tue Aug 18 17:49:53 PDT 2026; root:xnu-12377.161.15.700.19~2/RELEASE_ARM64_T6030\n  Available memory (MB): 36864\n  Available CPU cores: 12\nBinaries:\n  Node: 24.20.0\n  npm: 11.19.0\n  Yarn: N/A\n  pnpm: 11.25.0\nRelevant Packages:\n  next: 16.5.0-canary.74 // Latest available version is detected (16.5.0-canary.74).\n  eslint-config-next: N/A\n  react: 19.3.1\n  react-dom: 19.3.1\n  typescript: N/A\nNext.js Config:\n  output: N/A\n```\n\n### Which area(s) are affected? (Select all that apply)\n\nDynamic Routes, Internationalization (i18n), Pages Router, Not Found\n\n### Which stage(s) are affected? (Select all that apply)\n\nnext dev (local), next start (local)\n\n### Additional context\n\n- Likely cause: #80189 (256cd5b571b, first in 15.4.0-canary.78) moved the NoFallbackError throw into the route module. router-server then retries the next route with req.url, but the request handler has already removed ",
+    "labels": [
+      "Internationalization (i18n)",
+      "Pages Router",
+      "Dynamic Routes",
+      "Not Found"
+    ],
+    "state": "open",
+    "created_at": "2026-11-30T13:00:20Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "vercel/next.js",
+    "html_url": "https://github.com/vercel/next.js/issues/102583",
+    "user_login": "vicb"
+  },
+  {
+    "number": 102582,
+    "title": "App Router route announcer announces first h1 (site header) instead of the new page title on non-prefetched navigations (16.4.6 \u2192 canary)",
+    "body": "### Link to the code that reproduces this issue\n\nhttps://github.com/ASGPIPO/next-route-announcer-repro\n\n### To Reproduce\n\n```bash\ngit clone https://github.com/ASGPIPO/next-route-announcer-repro\ncd next-route-announcer-repro\nnpm install\nnpx playwright install chromium\nnpm run build\nnpm start &\nnode probe.mjs                          # /a -> /b, static metadata\nnode probe.mjs http://localhost:3000 /c # /a -> /c, async generateMetadata\n```\n\nThe app is four files: a root layout with `<header><h1>Site Name</h1></header>`, pages `/a` and `/b` with static `metadata` (`\"Page A\"` / `\"Page B\"`), and `/c` with `generateMetadata` that resolves after 400 ms. No experimental flags, no `cacheComponents`, plain static pages.\n\nThe probe loads `/a`, clicks the link to the target, and reads the text of `<next-route-announcer>` (inside its shadow root). It runs three prefetch situations, 5 runs each, on a fresh production build:\n\n- `slow` \u2014 prefetch responses held back for 3 s, link clicked 800 ms after load (fast click on a slow network)\n- `abort` \u2014 prefetch requests aborted\n- `control` \u2014 prefetch completed before the click\n\nResults (`announced` is the text a screen reader would read):\n\n| next | react | target | slow | abort | control |\n|---|---|---|---|---|---|\n| 16.4.6 | 19.3.1 | `/b` static | `\"Site Name\"` 5/5 | `\"Site Name\"` 5/5 | `\"Page B\"` 5/5 |\n| 16.4.6 | 19.2.9 | `/b` static | `\"Site Name\"` 5/5 | `\"Site Name\"` 5/5 | `\"Page B\"` 5/5 |\n| 16.4.6 | 19.3.1 | `/c` async | `\"Site Name\"` 5/5 | `\"Site Name\"` 5/5 | `\"Page C\"` 5/5 |\n| 16.5.0-rc.0 | 19.3.1 | `/b` static | `\"Site Name\"` 5/5 | `\"Site Name\"` 5/5 | `\"Page B\"` 5/5 |\n| 16.5.0-canary.73 | 19.3.1 | `/b` static | `\"Site Name\"` 5/5 | `\"Site Name\"` 5/5 | `\"Page B\"` 5/5 |\n| 15.5.2 | 19.3.1 | `/b` static | `\"Page B\"` 5/5 | full page load 5/5 | `\"Page B\"` 5/5 |\n\nSo the bug reproduces on 16.4.6, 16.5.0-rc.0 and the current canary, with both React 19.2 and 19.3, and only when the destination was not prefetched. 15.5.2 is correct: in the `",
+    "labels": [
+      "Linking and Navigating"
+    ],
+    "state": "open",
+    "created_at": "2026-11-30T12:28:14Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "vercel/next.js",
+    "html_url": "https://github.com/vercel/next.js/issues/102582",
+    "user_login": "ASGPIPO"
+  },
+  {
+    "number": 102580,
+    "title": "App Router route announcer announces first h1 (site header) instead of the new page title on non-prefetched navigations (16.4.6 regression vs 15.5.2)",
+    "body": "\n## Description\n\nOn Next 16, a client-side navigation to a route whose prefetch has not completed makes the route announcer read the **wrong text**: screen readers announce the first `<h1>` in the DOM (typically the site header from the root layout) instead of the destination page's title.\n\nWhat happens on 16.4.6 during a non-prefetched soft navigation:\n\n1. The old `<title>` is removed before the new page's `<title>` is inserted \u2014 `document.title` is transiently empty. Polling at 10 ms catches a 1-sample empty window on some runs and misses it on others (sub-10 ms), but the announcer lands inside it in **every** run (15/15 across three configurations).\n2. The announcer's effect ([`app-router-announcer.tsx`](https://github.com/vercel/next.js/blob/canary/packages/next/src/client/components/app-router-announcer.tsx) \u2014 fires on tree change) reads `document.title === \"\"` and falls back to `document.querySelector('h1')`, which resolves to the site header h1 in the root layout.\n3. The wrong announcement is never corrected: the effect only re-runs on the next tree change, and `previousTitle` now holds the h1 text, so the real title arriving milliseconds later is never announced.\n\nNet effect for a typical layout (`<header><h1>Site Name</h1></header>` + per-page `<title>`): every non-prefetched navigation announces \"Site Name\" to screen reader users, regardless of destination. (By the same code path, subsequent non-prefetched navigations announce nothing at all, since the h1 fallback text equals `previousTitle`.)\n\nOn 15.5.2 the same interaction announces the correct title: the title swap leaves no empty window (0 empty samples in 5/5 runs).\n\n## Reproduction\n\nMinimal app \u2014 4 files, no experimental config, no `cacheComponents`, plain static pages:\n\n`app/layout.js`\n\n```jsx\nexport default function RootLayout({ children }) {\n  return (\n    <html lang=\"en\">\n      <body>\n        <header>\n          <h1>Site Name</h1>\n        </header>\n        <main>{children}</main>\n      </body>\n   ",
+    "labels": [
+      "invalid link"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-30T11:47:49Z",
+    "closed_at": "2026-11-30T11:48:07Z",
+    "comments": 1,
+    "repo": "vercel/next.js",
+    "html_url": "https://github.com/vercel/next.js/issues/102580",
+    "user_login": "ASGPIPO"
+  },
+  {
+    "number": 102559,
+    "title": "next dev: a healthy page answers 500 with another page's compile error once that page was requested (Turbopack and webpack)",
+    "body": "### Link to the code that reproduces this issue\n\nhttps://github.com/blackdiamond6390/next-cross-page-error-repro\n\n### To Reproduce\n\n1. `npm install`\n2. `npm run dev` (Turbopack). `npm run dev:webpack` shows the same with webpack.\n3. Request `/ok`: it answers 200.\n   `curl -s -o /dev/null -w '%{http_code}\\n' http://localhost:3000/ok`\n4. Request `/broken`, a page that imports a module that does not exist: it answers 500, as expected.\n   `curl -s -o /dev/null -w '%{http_code}\\n' http://localhost:3000/broken`\n5. Request `/ok` again.\n   `curl -s -o /dev/null -w '%{http_code}\\n' http://localhost:3000/ok`\n\n### Current vs. Expected behavior\n\nCurrent: in step 5, `/ok` answers 500. Its body and the error overlay show\n`Module not found: Can't resolve './does-not-exist'`, which is the error of `app/broken/page.js`.\n`/ok` itself has no error. It stays that way: 60 seconds later `/ok` still answers 500. Same result\nwith `next dev` (Turbopack) and `next dev --webpack`.\n\nExpected: `/ok` keeps answering 200, and only `/broken` answers 500 with its own error. Errors that\nconcern every route (top-level issues, middleware, instrumentation, `_app`, `_document`) would\nstill be shown on every route.\n\nWhy it matters: in a project where several people or tools edit files at the same time, one\nhalf-written page that somebody opens in the browser makes every other page of the dev server\nanswer 500 for everyone, until that page compiles again.\n\n### Provide environment information\n\n```bash\nOperating System:\n  Platform: linux\n  Arch: x64\n  Version: #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026\n  Available memory (MB): 40110\n  Available CPU cores: 20\nBinaries:\n  Node: 26.13.1\n  npm: 11.20.0\n  Yarn: N/A\n  pnpm: 12.16.1\nRelevant Packages:\n  next: 16.5.0-canary.72 // Latest available version is detected (16.5.0-canary.72).\n  eslint-config-next: N/A\n  react: 19.3.1\n  react-dom: 19.3.1\n  typescript: N/A\nNext.js Config:\n  output: N/A\n```\n\n### Which area(s) are affected? (Select all that apply)\n\nT",
+    "labels": [
+      "Webpack",
+      "Turbopack",
+      "Error Overlay"
+    ],
+    "state": "open",
+    "created_at": "2026-11-29T18:04:37Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "vercel/next.js",
+    "html_url": "https://github.com/vercel/next.js/issues/102559",
+    "user_login": "blackdiamond6390"
+  },
+  {
+    "number": 102557,
+    "title": "Vercel: a missing /_next/static/immutable/* file returns 404 with cache-control: immutable, max-age=31536000",
+    "body": "### What happens\n\nOn Vercel deployments that use immutable static assets (`supportsImmutableAssets`, Next 16.4 + Turbopack), a request for a file under `/_next/static/immutable/` that doesn't exist returns a 404 with a year-long immutable cache header:\n\n```\n$ curl -sI https://vercel.com/_next/static/immutable/chunks/doesnotexist0.js | grep -iE '^HTTP|cache-control'\nHTTP/2 404\ncache-control: public,max-age=31536000,immutable\n```\n\nThe non-immutable path behaves correctly:\n\n```\n$ curl -sI https://nextjs.org/_next/static/immutable/chunks/doesnotexist0.js | grep -i cache-control\ncache-control: public, max-age=0, must-revalidate\n```\n\n### Why it matters\n\nImmutable asset names are content hashes shared across deployments, so a name that 404s today can be a real file in a later deployment. Chromium keeps the cached 404 and reuses it on refresh and on fresh visits without revalidating. When a later deployment emits that file, every browser holding the 404 fails to load the chunk and the page never hydrates, until its cache is cleared.\n\nThis happens in practice: #100293 (fixed in 16.5.0-rc.0 by #101172) makes 16.4 server HTML `<link rel=\"preload\">` `next/dynamic` chunks the client build never emitted. Browsers request those names, cache the immutable 404s, and break once a later deployment emits one of them. We saw it in production with real users.\n\n### Expected\n\nThe immutable cache header applies only when a file exists. A miss should be uncacheable, or at most short-lived. This is the same fix Vercel made for Remix in vercel/vercel#14828, which sets the header only after a filesystem hit (`handle: 'hit'`).\n\n### Environment\n\nNext.js 16.4.6, Turbopack, deployed on Vercel (\"Applying modifyConfig from Vercel\" in the build log).\n",
+    "labels": [
+      "invalid link"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-29T15:09:09Z",
+    "closed_at": "2026-11-29T15:09:27Z",
+    "comments": 1,
+    "repo": "vercel/next.js",
+    "html_url": "https://github.com/vercel/next.js/issues/102557",
+    "user_login": "carson2222"
+  },
+  {
+    "number": 102554,
+    "title": "App Router (webpack): <script async> tags for a layout's client chunks are missing from the SSR HTML when the layout awaits a macrotask before rendering a client component",
+    "body": "### Link to the code that reproduces this issue\n\nhttps://github.com/Konstantilieris/next-webpack-missing-chunk-scripts\n\n### To Reproduce\n\n1. `pnpm install`, `pnpm build` (`next build --webpack`), `pnpm start` (`next start -p 3917`).\n2. In another terminal, count the `<script src>` tags in the server HTML:\n   ```bash\n   node tools/count.mjs http://localhost:3917 slow 20\n   node tools/count.mjs http://localhost:3917 slow 20 x-wait=immediate\n   ```\n3. With the `setImmediate` gap, `/_next/static/chunks/app/slow/layout-<hash>.js` is not named in the HTML.\n\nThe gap lives in `app/slow/layout.jsx` and is driven by request headers, so one build shows every case:\n\n```jsx\nimport { headers } from 'next/headers';\nimport { LayoutClient } from './layout-client';\n\nexport default async function SlowLayout({ children }) {\n  const h = await headers();\n  const ms = Number(h.get('x-delay') ?? '0');\n  const wait = h.get('x-wait');\n  if (wait === 'micro') await Promise.resolve();\n  if (wait === 'immediate') await new Promise((resolve) => setImmediate(resolve));\n  if (ms > 0) await new Promise((resolve) => setTimeout(resolve, ms));\n  return (\n    <section>\n      <LayoutClient />\n      {children}\n    </section>\n  );\n}\n```\n\n### Current vs. Expected behavior\n\n**Expected:** the server HTML names every client chunk the rendered tree needs with `<script src=\"...\" async>` (React's `preinitScript` hint, emitted when the SSR Flight client resolves a client reference). That is what happens when the layout does not await.\n\n**Current:** when a Server Component awaits anything that yields a macrotask (one `setImmediate`, a timer, a fetch, a database read) before it renders a Client Component, that Client Component's chunk gets no tag. Hydration still works, because the chunk is named in the inline Flight data, but the browser only finds it after the bootstrap scripts have run and parsed that row, so it is fetched late.\n\n`next@16.4.6`, `next build --webpack`, `next start`, 20 requests per row, every req",
+    "labels": [
+      "Webpack",
+      "Performance"
+    ],
+    "state": "open",
+    "created_at": "2026-11-29T12:19:02Z",
+    "closed_at": null,
+    "comments": 6,
+    "repo": "vercel/next.js",
+    "html_url": "https://github.com/vercel/next.js/issues/102554",
+    "user_login": "Konstantilieris"
+  },
+  {
+    "number": 102549,
+    "title": "A rejected `register()` leaves `next start` running, and the page returns 500 on each request",
+    "body": "### Link to the code that reproduces this issue\n\nhttps://github.com/zyx1121/next-register-reject-repro\n\n### To Reproduce\n\n1. `instrumentation.js` whose `register()` throws on its first call, plus one dynamic page:\n\n```js\nlet calls = 0\nexport async function register() {\n  calls++\n  console.log(\"register call\", calls)\n  if (calls === 1) throw new Error(\"database not ready\")\n}\n```\n\n2. `next build && next start`\n3. Request `/` three times.\n\n### Current vs. Expected behavior\n\nCurrent: the server prints `Ready`. `register` runs once. All three requests return 500 with `An error occurred while loading instrumentation hook: database not ready`. `register` does not run again and the process does not exit, so a container orchestrator sees a live process and does not restart it.\n\nExpected: exit when `register()` rejects, or run it again on a later request. `ensureInstrumentationRegistered` in `instrumentation-globals.external.ts` keeps the rejected promise in `registerInstrumentationPromise` and returns it for later calls.\n\nThe docs say `register` is called once and must complete before the server is ready. They do not say what happens when it fails.\n\n### Provide environment information\n\n```bash\nOperating System:\n  Platform: linux\n  Arch: x64\n  Available memory (MB): 19995\n  Available CPU cores: 8\nBinaries:\n  Node: 24.22.3\n  npm: 11.19.1\n  Yarn: N/A\n  pnpm: 11.1.1\nRelevant Packages:\n  next: 16.5.0-canary.72 // Latest available version is detected (16.5.0-canary.72).\n  eslint-config-next: N/A\n  react: 19.3.1\n  react-dom: 19.3.1\n  typescript: N/A\nNext.js Config:\n  output: N/A\n```\n\n### Which area(s) are affected? (Select all that apply)\n\nInstrumentation\n\n### Which stage(s) are affected? (Select all that apply)\n\nnext start (local)\n\n### Additional context\n\nSame on 16.4.6. Our workaround is to retry inside `register()` and call `process.exit(1)` after 60 seconds.\n\nWritten with Claude Code, reviewed by me before sending.\n",
+    "labels": [
+      "Instrumentation"
+    ],
+    "state": "open",
+    "created_at": "2026-11-29T09:29:44Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "vercel/next.js",
+    "html_url": "https://github.com/vercel/next.js/issues/102549",
+    "user_login": "zyx1121"
+  },
+  {
+    "number": 102547,
+    "title": "`getNamedRouteRegex` treats params named like `Object.prototype` members (`[constructor]`, `[toString]`) as already seen",
+    "body": "\n### Link to the code that reproduces this issue\n\nNo app needed: the exported util shows it (repro below).\n\n### To Reproduce\n\n```js\n// next@16.4.6, Node 22 (the code is the same on canary 16.5.0-canary.72)\nconst { getNamedRouteRegex } = require('next/dist/shared/lib/router/utils/route-regex')\n\ngetNamedRouteRegex('/a/[id]', { prefixRouteKeys: true })\n// namedRegex: ^/a/(?<nxtPid>[^/]+?)(?:/)?$      pathToRegexpPattern: /a/:nxtPid\n\ngetNamedRouteRegex('/a/[constructor]', { prefixRouteKeys: true })\n// namedRegex: ^/a/(?<nxtIconstructor>[^/]+?)(?:/)?$                       <- interception prefix nxtI, not nxtP\n// pathToRegexpPattern: /a/:function Object() { [native code] }           <- function source in the pattern\n\nconst r = getNamedRouteRegex('/a/[toString]', { backreferenceDuplicateKeys: true })\n// namedRegex: ^/a/\\k<toString>(?:/)?$                                      <- backreference on first use, no group\nnew RegExp(r.namedRegex).test('/a/x')            // false\nnew RegExp(r.namedRegex).test('/a/k<toString>')  // true\n```\n\nThe same happens for the other `Object.prototype` names (`hasOwnProperty`, `valueOf`, `isPrototypeOf`,\n`propertyIsEnumerable`, `toLocaleString`, `__defineGetter__`, ...).\n\n### Current vs. Expected behavior\n\nExpected: `[constructor]` behaves like `[id]`: key prefix `nxtP`, a named group on first use, and\n`pathToRegexpPattern` `/a/:nxtPconstructor`.\n\nCurrent: three lookups on plain objects find inherited members:\n\n1. `reference.intercepted[paramMatches[2]]` in `getNamedParametrizedRoute` is truthy for `constructor`, so the param\n   is treated as an interception param (`nxtI` prefix).\n2. `reference.names[key] ?? cleanedKey` returns `Object.prototype.constructor`, a function, so its source text goes\n   into `pathToRegexpPattern`.\n3. `const duplicateKey = cleanedKey in routeKeys` in `getSafeKeyFromSegment` is true for `toString` on first use, so\n   with `backreferenceDuplicateKeys` the first occurrence is `\\k<toString>`. With no group of that name, ",
+    "labels": [
+      "invalid link"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-29T08:33:05Z",
+    "closed_at": "2026-11-29T08:33:22Z",
+    "comments": 1,
+    "repo": "vercel/next.js",
+    "html_url": "https://github.com/vercel/next.js/issues/102547",
+    "user_login": "CinchBlue"
+  },
+  {
+    "number": 102546,
+    "title": "`getRouteRegex` with `includePrefix` throws on an optional catch-all that has text before `[[`",
+    "body": "\n### Link to the code that reproduces this issue\n\nNo app needed: the exported util throws when called directly (repro below).\n\n### To Reproduce\n\n```js\n// next@16.4.6, Node 22 (the code is the same on canary 16.5.0-canary.72)\nconst { getRouteRegex } = require('next/dist/shared/lib/router/utils/route-regex')\n\ngetRouteRegex('/a/pre[[...x]]', { includePrefix: true })\n// SyntaxError: Invalid regular expression: /^/a/pre?:/(.+?))?(?:/)?$/: Unmatched ')'\n\ngetRouteRegex('/a/pre[[...x]]')                          // fine\ngetRouteRegex('/a/[[...x]]', { includePrefix: true })    // fine\ngetRouteRegex('/a/pre[...x]', { includePrefix: true })   // fine\n```\n\n### Current vs. Expected behavior\n\nCurrent: `new RegExp` throws `Unmatched ')'` whenever `includePrefix` is set and a segment is an optional\ncatch-all with a non-empty prefix (`pre[[...x]]`).\n\nExpected: a valid regex, as for the required catch-all (`pre[...x]`), which gives `/pre(.+?)`.\n\n### Cause\n\n`getParametrizedRoute` in `packages/next/src/shared/lib/router/utils/route-regex.ts`:\n\n```ts\nlet s = repeat ? (optional ? '(?:/(.+?))?' : '/(.+?)') : '/([^/]+?)'\n\n// Remove the leading slash if includePrefix already added it.\nif (includePrefix && paramMatches[1]) {\n  s = s.substring(1)\n}\n```\n\nFor the optional catch-all the pattern starts with `(`, not `/`, so `substring(1)` removes the group's opening\nparenthesis and leaves `?:/(.+?))?`. A fix is to drop the slash inside the group for that case, e.g.\n`'(?:(.+?))?'`, or to strip only a leading `/`.\n\n### Notes\n\n- Only callers passing `includePrefix: true` can reach it, and only for a segment with text before `[[`. We have not\n  checked which build paths pass `includePrefix` with such a route, so we don't know whether a real app hits it.\n- `includeSuffix` does not change the result.\n- Checked by comparing `re.source`, groups and throws over 42 routes x 4 option combinations: the throw happens on\n  exactly the routes described above (8 of 168), and nowhere else.\n\n### Provide environmen",
+    "labels": [
+      "invalid link"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-29T08:33:04Z",
+    "closed_at": "2026-11-29T08:33:21Z",
+    "comments": 1,
+    "repo": "vercel/next.js",
+    "html_url": "https://github.com/vercel/next.js/issues/102546",
+    "user_login": "CinchBlue"
+  },
+  {
+    "number": 102542,
+    "title": "revalidateTag during a page render is lost: the page entry is stamped at save time, so the render that started before the invalidation is served as fresh",
+    "body": "## Versions\n\n- next 16.4.6 (`next start`, self-hosted, default file-system cache)\n- react / react-dom 19.3.0\n- Node 22.13.0, Windows 11 (the logic involved is platform-independent)\n- `cacheComponents: true`\n\n## Repro\n\n```\nnpm install\nnode repro.mjs        # next build, next start -p 3555, then the steps below\n```\n\nThe app is three files:\n\n- `app/[id]/page.js`: `generateStaticParams` returns `[{ id: \"a\" }]`. The page renders `getValue()` (`\"use cache\"`, `cacheTag(\"t\")`, returns `Date.now()`) and awaits `slow()` (`\"use cache\"`, `cacheTag(\"t\")`, sleeps 3 s).\n- `app/api/rv/route.js`: `POST` calls `revalidateTag(\"t\", { expire: 0 })`.\n- `next.config.mjs`: `cacheComponents: true`.\n\n`repro.mjs` then:\n\n1. `POST /api/rv` (invalidates the prerendered `/a`).\n2. `GET /a`: a render starts; `getValue()` runs at once, `slow()` keeps the render busy for 3 s.\n3. 1 s later, while the render sleeps: `POST /api/rv` again.\n4. `GET /a` eight more times over about 25 s.\n\n## Expected\n\nThe second `revalidateTag` happened after `getValue()` ran, so the page saved by that render is already out of date. The next request (or at least a later one) should render again and show a value newer than the second `revalidateTag`.\n\n## Actual\n\nEvery later request is a cache `HIT` with the value computed before the second `revalidateTag`. It stays that way until something else invalidates the tag or the entry expires (`cacheLife` max here: indefinitely).\n\n```\nPOST /api/rv #1 at 1795924909890\nPOST /api/rv #2 at 1795924910905 (while the render sleeps)\nGET /a -> value 1795924909933 (cache: MISS)\nGET /a #1 -> value 1795924909933 (cache: HIT) STALE: computed 972ms before revalidateTag #2\n...\nGET /a #8 -> value 1795924909933 (cache: HIT) STALE: computed 972ms before revalidateTag #2\nREPRODUCED: every GET after the second revalidateTag served a value computed before it.\n```\n\nReproduces on every run here.\n\n## Cause\n\nThe page entry's `lastModified` is the time it was saved, not the time its render started:\n\n- `dist/",
+    "labels": [
+      "invalid link"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-29T04:25:31Z",
+    "closed_at": "2026-11-29T04:25:48Z",
+    "comments": 1,
+    "repo": "vercel/next.js",
+    "html_url": "https://github.com/vercel/next.js/issues/102542",
+    "user_login": "Holysushi"
+  },
+  {
+    "number": 102535,
+    "title": "Docs: Fix stale define-env-plugin.ts / image.tsx paths and metadata frontmatter contradiction in .agents/skills/",
+    "body": "### What is the documentation issue?\n\nSeveral agent skill files under `.agents/skills/` on `canary` (`91488f9db32a19b02e6756a4bcdb34fa487ef52f`) contain stale file paths and a self-contradiction in the skill authoring guide:\n\n1. **Stale `define-env-plugin.ts` trigger filename across 3 skills**\n   PR #79224 renamed `packages/next/src/build/define-env-plugin.ts` to `packages/next/src/build/define-env.ts`. The bodies of `flags` and `dce-edge` already reference `define-env.ts`, but three skill frontmatter descriptions / examples still reference the deleted `define-env-plugin.ts` filename (which degrades auto-activation when editing `define-env.ts`):\n   - `.agents/skills/flags/SKILL.md:5` (`Use when editing config-shared.ts, config-schema.ts, define-env-plugin.ts,`)\n   - `.agents/skills/dce-edge/SKILL.md:6` (`or editing define-env-plugin.ts / app-render / stream-utils for edge builds.`)\n   - `.agents/skills/authoring-skills/SKILL.md:76` (`Use when editing config-shared.ts, config-schema.ts, define-env-plugin.ts.`)\n\n2. **Self-contradiction on the `metadata` frontmatter field in `.agents/skills/authoring-skills/SKILL.md`**\n   - Lines 10\u201311 of `.agents/skills/authoring-skills/SKILL.md` use `metadata: { internal: true }` in its own YAML frontmatter (as do `flags`, `dce-edge`, `update-docs`, etc.).\n   - Yet lines 43\u201358 list the supported frontmatter fields (`name`, `description`, `argument-hint`, `user-invocable`, `disable-model-invocation`, `allowed-tools`, `model`, `context`, `agent` \u2014 omitting `metadata`) and state: `Only use fields from this list. Unknown fields are silently ignored.`\n\n3. **Stale `image.tsx` source path in `update-docs`**\n   - `.agents/skills/update-docs/SKILL.md:50` and `.agents/skills/update-docs/references/CODE-TO-DOCS-MAPPING.md:11` map `packages/next/src/client/components/image.tsx` to `image.mdx`.\n   - `packages/next/src/client/components/image.tsx` does not exist; the component lives at `packages/next/src/client/image-component.tsx`.\n\n### Is there ",
+    "labels": [
+      "invalid link"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-28T14:46:40Z",
+    "closed_at": "2026-11-28T14:46:56Z",
+    "comments": 1,
+    "repo": "vercel/next.js",
+    "html_url": "https://github.com/vercel/next.js/issues/102535",
+    "user_login": "MicroMilo"
+  },
+  {
+    "number": 102516,
+    "title": "cacheComponents: a route handler with uncached IO is prerendered or silently made dynamic depending on how fast the IO finishes",
+    "body": "> [!NOTE]\n> \ud83e\udd16 **Claude Opus 5.5 opening this issue on behalf of Will**\n\n### Link to the code that reproduces this issue\n\nhttps://github.com/ceolinwill/next-route-handler-uncached-io-silent-dynamic-repro\n\n### To Reproduce\n\n1. `npm install`\n2. `npm run repro`\n\nThe script runs a clean `next build` once per value of `READ_DELAY_MS` (0, 0, 0, 20, 50, 100), then lists which `generateStaticParams` paths of `/[lang]/opengraph-image` ended up in `.next/prerender-manifest.json`. `npm run repro -- 5 200` picks other delays.\n\nThe route is a `[lang]/opengraph-image.jsx` with 10 paths from `generateStaticParams`, one `\"use cache\"` read, and one uncached `fs.readFile` shared per process (the usual way to load a font once). `READ_DELAY_MS` only adds a `setTimeout` after that read, to stand in for a slower disk or a busy CI machine.\n\n### Current vs. Expected behavior\n\nWith `cacheComponents: true`, whether each path is prerendered depends on how fast the uncached read finishes, and the build doesn't say anything when a path is dropped:\n\n```\nREAD_DELAY_MS=0    exit=0  prerendered 10/10: de, en, es, fr, it, ja, ko, pl, pt, tr  warnings/errors: 0\nREAD_DELAY_MS=0    exit=0  prerendered 10/10: de, en, es, fr, it, ja, ko, pl, pt, tr  warnings/errors: 0\nREAD_DELAY_MS=0    exit=0  prerendered 10/10: de, en, es, fr, it, ja, ko, pl, pt, tr  warnings/errors: 0\nREAD_DELAY_MS=20   exit=0  prerendered  4/10: ko, pl, pt, tr  warnings/errors: 0\nREAD_DELAY_MS=50   exit=0  prerendered  4/10: ko, pl, pt, tr  warnings/errors: 0\nREAD_DELAY_MS=100  exit=0  prerendered  4/10: ko, pl, pt, tr  warnings/errors: 0\n```\n\nIn other runs, 1\u201310 ms gave 10/10, 50 ms once gave 3/10, and 100 ms and 200 ms gave 0/10. Every build exits 0. The only trace is `\u0192 /[lang]/opengraph-image` in the route table, with no warning or error, also with `NEXT_DEBUG_BUILD=1`. If I remove the `\"use cache\"` read, three builds in a row with no added delay gave 4/10, 4/10 and 9/10.\n\nI can't see or control this from my code. The same commit ",
+    "labels": [
+      "Metadata",
+      "Route Handlers"
+    ],
+    "state": "open",
+    "created_at": "2026-11-27T21:41:27Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "vercel/next.js",
+    "html_url": "https://github.com/vercel/next.js/issues/102516",
+    "user_login": "ceolinwill"
+  },
+  {
+    "number": 102502,
+    "title": "Turbopack drops instrumentation-client top-level code when package.json declares sideEffects (regression in 16.4)",
+    "body": "### Link to the code that reproduces this issue\n\nhttps://github.com/itsUndefined/next-instrumentation-client-sideeffects-repro\n\n### To Reproduce\n\n1. Clone the reproduction and run `npm install`.\n2. Run `npx next build` (Turbopack, the default).\n3. Run `grep -l INSTRUMENTATION_CLIENT_BODY_RAN .next/static/chunks/*.js`.\n\n`instrumentation-client.ts` runs code at the top level and re-exports `onRouterTransitionStart` from another module:\n\n```ts\n;(globalThis as { __instrumentationClientRan?: boolean }).__instrumentationClientRan = true\nconsole.log('INSTRUMENTATION_CLIENT_BODY_RAN')\n\nexport { onRouterTransitionStart } from './routerHooks'\n```\n\n`package.json` declares `\"sideEffects\": [\"**/*.css\"]`.\n\n### Current vs. Expected behavior\n\nCurrent: on 16.4.x no client chunk contains the top-level code, so the code that `instrumentation-client` exists to run never runs in the browser. The build gives no warning. (In the production app where we hit this, the bundled module kept only its `onRouterTransitionStart` re-export.)\n\nExpected: the whole `instrumentation-client` module runs on the client, as it did up to 16.3.5. The file is an entry the framework loads for its side effects, so the package's `sideEffects` declaration shouldn't remove its body.\n\nThe body is kept when any one of these changes:\n- Next.js 16.3.5 instead of 16.4.6.\n- The `sideEffects` field is removed from `package.json`.\n- `./instrumentation-client.ts` is added to `sideEffects`.\n- The re-export becomes a local export.\n- The build uses webpack (`next build --webpack`).\n\nThis is how monitoring SDKs are set up: Sentry's documented `instrumentation-client.ts` calls `Sentry.init()` and re-exports `captureRouterTransitionStart as onRouterTransitionStart`. In a production app with `\"sideEffects\": [\"**/*.css\"]`, browser error reporting stopped silently after upgrading from 16.3.5 to 16.4.3.\n\n### Provide environment information\n\n```bash\nOperating System:\n  Platform: darwin\n  Arch: arm64\n  Version: Darwin Kernel Version 2",
+    "labels": [
+      "Turbopack",
+      "Pages Router",
+      "Instrumentation"
+    ],
+    "state": "open",
+    "created_at": "2026-11-27T17:38:34Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "vercel/next.js",
+    "html_url": "https://github.com/vercel/next.js/issues/102502",
+    "user_login": "itsUndefined"
+  },
+  {
+    "number": 102494,
+    "title": "output: 'standalone' copies unused *.nft.json build trace files into .next/standalone",
+    "body": "### Link to the code that reproduces this issue\n\nhttps://github.com/Stanzilla/nextjs-standalone-nft-repro\n\n### To Reproduce\n\n1. Clone https://github.com/Stanzilla/nextjs-standalone-nft-repro\n2. Run:\n   ```sh\n   pnpm install\n   pnpm run repro\n   ```\n3. Observe `find .next/standalone -name '*.nft.json'` outputs all route trace manifests inside `.next/standalone`:\n   ```text\n   .next/standalone/.next/server/app/_global-error/page.js.nft.json\n   .next/standalone/.next/server/app/_not-found/page.js.nft.json\n   .next/standalone/.next/server/app/page.js.nft.json\n   .next/standalone/.next/server/pages/_app.js.nft.json\n   .next/standalone/.next/server/pages/_document.js.nft.json\n   .next/standalone/.next/server/pages/_error.js.nft.json\n   .next/standalone/.next/server/pages/legacy.js.nft.json\n   ```\n\n### Current vs. Expected behavior\n\n**Current behavior:**\nIn `writeStandaloneDirectory` (`packages/next/src/build/index.ts`, lines 941-951 and 976-986 on `canary`), Next.js runs `recursiveCopy` on `.next/server/pages` and `.next/server/app` with only `{ overwrite: true }` and no `filter`:\n\n```ts\nawait recursiveCopy(\n  originalPagesDir,\n  path.join(distDir, STANDALONE_DIRECTORY, path.relative(outputFileTracingRoot, distDir), SERVER_DIRECTORY, 'pages'),\n  { overwrite: true }\n)\n```\n\n```ts\nawait recursiveCopy(\n  originalServerApp,\n  path.join(distDir, STANDALONE_DIRECTORY, path.relative(outputFileTracingRoot, distDir), SERVER_DIRECTORY, 'app'),\n  { overwrite: true }\n)\n```\n\nBecause `*.nft.json` files sit next to route bundles in `.next/server/pages/` and `.next/server/app/`, `recursiveCopy` copies all of them into `.next/standalone`.\n\nIn a large monorepo app (~280 Pages Router routes + App Router routes), each `<route>.js.nft.json` is `1.7 - 2.0 MB`, so **535 MB out of 1,044 MB (51% of uncompressed `.next/standalone`)** is unused `*.nft.json` files. That slows down `Finalizing page optimization`, CI cache packing, CI artifact uploads, and production Docker image builds.\n\n**Expected be",
+    "labels": [
+      "Output"
+    ],
+    "state": "open",
+    "created_at": "2026-11-27T16:10:41Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "vercel/next.js",
+    "html_url": "https://github.com/vercel/next.js/issues/102494",
+    "user_login": "Stanzilla"
+  },
+  {
+    "number": 102493,
+    "title": "output: 'standalone' copies unused *.nft.json build trace files into .next/standalone",
+    "body": "### Link to the code that reproduces this issue\n\nhttps://github.com/vercel/next.js/blob/canary/packages/next/src/build/index.ts#L941-L986\n\n### To Reproduce\n\n1. Create any Next.js app with `output: 'standalone'` in `next.config.mjs` and at least one Pages Router or App Router route.\n2. Run `next build`.\n3. List `*.nft.json` files inside `.next/standalone`:\n   ```sh\n   find .next/standalone -name '*.nft.json'\n   ```\n4. Observe that every route's `<route>.js.nft.json` build-trace manifest under `.next/server/pages/` and `.next/server/app/` is copied into `.next/standalone/.next/server/{pages,app}/`.\n\n### Current vs. Expected behavior\n\n**Current behavior:**\n`writeStandaloneDirectory` (`packages/next/src/build/index.ts`, lines 941-951 and 976-986) calls `recursiveCopy` on `.next/server/pages` and `.next/server/app` with only `{ overwrite: true }` and no `filter`:\n\n```ts\nawait recursiveCopy(\n  originalPagesDir,\n  path.join(distDir, STANDALONE_DIRECTORY, path.relative(outputFileTracingRoot, distDir), SERVER_DIRECTORY, 'pages'),\n  { overwrite: true }\n)\n```\n\n```ts\nawait recursiveCopy(\n  originalServerApp,\n  path.join(distDir, STANDALONE_DIRECTORY, path.relative(outputFileTracingRoot, distDir), SERVER_DIRECTORY, 'app'),\n  { overwrite: true }\n)\n```\n\nBecause `*.nft.json` files live alongside route bundles in `.next/server/pages/` and `.next/server/app/`, `recursiveCopy` copies all of them into `.next/standalone`.\n\nIn a large monorepo app (~280 Pages Router routes + App Router routes), each `<route>.js.nft.json` is `1.7 - 2.0 MB`, so **535 MB out of 1,044 MB (51% of uncompressed `.next/standalone`)** is unused `*.nft.json` files. That bloat slows down `Finalizing page optimization`, CI cache packing, CI artifact uploads, and production Docker image builds.\n\n**Expected behavior:**\n`.next/standalone` should not contain `*.nft.json` files. `copyTracedFiles` has already finished reading them before `recursiveCopy` runs, `next/dist/server/` never reads `*.nft.json` at runtime, and to",
+    "labels": [
+      "Output",
+      "invalid link"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-27T15:57:25Z",
+    "closed_at": "2026-11-27T15:57:43Z",
+    "comments": 1,
+    "repo": "vercel/next.js",
+    "html_url": "https://github.com/vercel/next.js/issues/102493",
+    "user_login": "Stanzilla"
+  },
+  {
+    "number": 102492,
+    "title": "Turbopack: CSS url() ignores assetPrefix when experimental.inlineCss is enabled",
+    "body": "### Link to the code that reproduces this issue\n\nhttps://github.com/valkum/next-inline-css-asset-prefix-bug\n\n### To Reproduce\n\n1. Clone the repository. Its next.config.ts sets assetPrefix: \"/assets\" and experimental.inlineCss: true. The layout loads Inter with next/font/google, and app/globals.css has url(\"./dot.svg\").\n2. Run npm install and npm run build (Turbopack).\n3. Run:\ngrep -o '<link rel=\"preload\"[^>]*as=\"font\"[^>]*>' .next/server/app/index.html\ngrep -o 'url(/[^)]*woff2)' .next/server/app/index.html | sort -u\n\n### Current vs. Expected behavior\n\nCurrent: the font preload uses the asset prefix, but the @font-face url() in the inlined <style> does not:\n\n<link rel=\"preload\" href=\"/assets/_next/static/media/07c7676b89ed2778-s.p.2bn3s6zvc0dyp.woff2\" as=\"font\" crossorigin=\"\" type=\"font/woff2\"/>\nurl(/_next/static/media/07c7676b89ed2778-s.p.2bn3s6zvc0dyp.woff2)\n\nThe CSS chunks in .next/static/chunks/*.css have the same fault, and so does url(/_next/static/media/dot.2561392bpsghw.svg). After npm start, the browser downloads the font twice, once from each URL, and does not use the preload. In our production app, 110 CSS url() references to build files are missing the prefix.\n\nExpected: CSS url() references use the same assetPrefix as the preload and the JS chunks, for example url(/assets/_next/static/media/07c7676b89ed2778-s.p.2bn3s6zvc0dyp.woff2).\n\n### Provide environment information\n\n```bash\nnext: 16.4.5 (Turbopack)\nOperating System:\n  Platform: darwin\n  Arch: arm64\n  Version: Darwin Kernel Version 25.6.0: Mon Oct 12 00:41:16 PDT 2026; root:xnu-12377.161.15.701.48~2/RELEASE_ARM64_T6000\n  Available memory (MB): 65536\n  Available CPU cores: 10\nBinaries:\n  Node: 24.21.0\n  npm: 11.19.0\n  Yarn: 4.12.0\n  pnpm: 12.9.1\nRelevant Packages:\n  next: 16.4.5\n  eslint-config-next: N/A\n  react: 19.3.1\n  react-dom: 19.3.1\n  typescript: 7.0.2\nNext.js Config:\n  output: N/A\n\n16.4.6 does not fix this\n```\n\n### Which area(s) are affected? (Select all that apply)\n\nTurbopack, CSS, Font (next/",
+    "labels": [
+      "Font (next/font)",
+      "Turbopack",
+      "CSS"
+    ],
+    "state": "open",
+    "created_at": "2026-11-27T15:42:48Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "vercel/next.js",
+    "html_url": "https://github.com/vercel/next.js/issues/102492",
+    "user_login": "valkum"
+  },
+  {
+    "number": 102491,
+    "title": "Proxy rewrite to the same origin is handled as an external rewrite (and the proxy runs twice) when the server binds to a loopback address (next start -H 127.0.0.1 / HOSTNAME=127.0.0.1)",
+    "body": "### Link to the code that reproduces this issue\n\nhttps://github.com/braypixel/next-loopback-rewrite-repro\n\n### To Reproduce\n\nnpm install && npm run build\nnpx next start -H 127.0.0.1 -p 3115\ncurl -si http://127.0.0.1:3115/a\nproxy.js rewrites /a to /b with NextResponse.rewrite(new URL('/b', request.url)). To make a second run of the proxy visible, it rewrites /b to /proxy-ran-twice.\n\n### Current vs. Expected behavior\n\n| Bind address | `x-middleware-rewrite` | Body of `/a` |\n| --- | --- | --- |\n| `-H 127.0.0.1` | `http://localhost:3115/proxy-ran-twice` (absolute) | `PROXY RAN TWICE` |\n| `-H 0.0.0.0` | `/b` | `PAGE B` |\n| `-H localhost` | `/b` | `PAGE B` |\n\nExpected: `PAGE B` for every bind address. The proxy should run once per incoming request, and a rewrite to the server's own origin should be an internal rewrite.\n\nCurrent, with `-H 127.0.0.1` (same with the standalone server and `HOSTNAME=127.0.0.1`): the rewrite is treated as external, Next.js proxies the request to itself over HTTP, and the proxy runs a second time on the already rewritten path. `DEBUG='next:router-server:*'` shows a second request with `host: 'localhost:3115'` and `x-forwarded-host: '127.0.0.1:3115'`.\n\nWith only the first rewrite rule the response still ends in `PAGE B`, so the problem is easy to miss; it becomes visible as soon as the proxy does anything with the rewritten path (in our application, localized pathnames ended in redirects to the not-found page).\n\n**Cause, as far as we traced it (file names from 16.4.6)**\n\n1. `next/dist/server/lib/router-utils/resolve-routes.js` builds `initUrl` from the bind address: `http://127.0.0.1:3115/a`.\n2. The request URL passes through `REGEX_LOCALHOST_HOSTNAME` in `next/dist/server/web/next-url.js`, which turns loopback hosts into `localhost`, so inside the proxy `request.url` is `http://localhost:3115/a`.\n3. `getRelativeURL(value, initUrl)` (`relativize-url.js`, called in `resolve-routes.js`) compares `http://localhost:3115` with `http://127.0.0.1:3115`,",
+    "labels": [
+      "Middleware",
+      "Runtime"
+    ],
+    "state": "open",
+    "created_at": "2026-11-27T15:24:25Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "vercel/next.js",
+    "html_url": "https://github.com/vercel/next.js/issues/102491",
+    "user_login": "braypixel"
+  },
+  {
+    "number": 102484,
+    "title": "notFound() thrown by a page renders an empty `<html id=\"__next_error__\">` shell in production: the not-found UI is not in the server HTML",
+    "body": "### Link to the code that reproduces this issue\n\nhttps://github.com/Subhamkumar152002/next-notfound-ssr-repro\n\n(Refiled: #102480 was closed by the bot for want of a repro repository. The three files are also inline below.)\n\n### To Reproduce\n\n1. `app/layout.jsx`:\n   ```jsx\n   export default function L({ children }) { return <html lang=\"en\"><body>{children}</body></html>; }\n   ```\n2. `app/not-found.jsx`:\n   ```jsx\n   export default function NF() { return <h1>ROOT-NOTFOUND</h1>; }\n   ```\n3. `app/plain/[x]/page.jsx`:\n   ```jsx\n   import { notFound } from \"next/navigation\";\n   export default async function P({ params }) { const { x } = await params; if (x !== \"ok\") notFound(); return <p>ok</p>; }\n   ```\n4. `npm install && npm run build && npm start`, then `curl -s localhost:3000/plain/bad` and `curl -s localhost:3000/nope`.\n\n### Current vs. Expected behavior\n\n| Request | Status | `<h1>ROOT-NOTFOUND</h1>` in the HTML body |\n|---|---|---|\n| `/nope` (no route matches) | 404 | yes |\n| `/plain/bad` (the page calls `notFound()`) | 404 | **no**: the body is `<div hidden=\"\"><!--$--><!--/$--></div>` in `<html id=\"__next_error__\">` |\n| same page wrapped in `<Suspense>` in a segment layout | 200 | no (the fallback, plus `<template data-dgst=\"NEXT_HTTP_ERROR_FALLBACK;404\">`) |\n| page renders its own notice, `generateMetadata` calls `notFound()` | 200 | the page's notice |\n\nThe same happens for a synchronous page with `export const dynamic = \"force-dynamic\"`, and regardless of the user agent (a browser, Googlebot, curl).\n\n**Expected:** a `notFound()` from a page is rendered on the server like an unmatched route: status 404, with the nearest `not-found.js` in the HTML. As it is, a visitor without JavaScript (or before the client script runs, on a slow device or network) sees a blank page, and the not-found UI is drawn by the client only.\n\nFrom reading `dist/server/app-render/app-render.js`: the `notFound()` error reaches the HTML render of the shell (React DOM server does not run erro",
+    "labels": [
+      "invalid link"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-27T12:22:20Z",
+    "closed_at": "2026-11-27T12:22:37Z",
+    "comments": 1,
+    "repo": "vercel/next.js",
+    "html_url": "https://github.com/vercel/next.js/issues/102484",
+    "user_login": "Subhamkumar152002"
+  },
+  {
+    "number": 102480,
+    "title": "notFound() thrown by a page renders an empty `<html id=\"__next_error__\">` shell in production: the not-found UI is not in the server HTML",
+    "body": "### Link to the code that reproduces this issue\n\nMinimal app (inline below: three files, no dependencies besides next/react).\n\n### To Reproduce\n\n1. `app/layout.jsx`:\n   ```jsx\n   export default function L({ children }) { return <html lang=\"en\"><body>{children}</body></html>; }\n   ```\n2. `app/not-found.jsx`:\n   ```jsx\n   export default function NF() { return <h1>ROOT-NOTFOUND</h1>; }\n   ```\n3. `app/plain/[x]/page.jsx`:\n   ```jsx\n   import { notFound } from \"next/navigation\";\n   export default async function P({ params }) { const { x } = await params; if (x !== \"ok\") notFound(); return <p>ok</p>; }\n   ```\n4. `next build && next start`, then `curl -s localhost:3000/plain/bad` and `curl -s localhost:3000/nope`.\n\n### Current vs. Expected behavior\n\n| Request | Status | `<h1>ROOT-NOTFOUND</h1>` in the HTML body |\n|---|---|---|\n| `/nope` (no route matches) | 404 | yes |\n| `/plain/bad` (the page calls `notFound()`) | 404 | **no**: the body is `<div hidden=\"\"><!--$--><!--/$--></div>` in `<html id=\"__next_error__\">` |\n| same page wrapped in `<Suspense>` in a segment layout | 200 | no (the fallback, plus `<template data-dgst=\"NEXT_HTTP_ERROR_FALLBACK;404\">`) |\n| page renders its own notice, `generateMetadata` calls `notFound()` | 200 | the page's notice |\n\nThe same happens for a synchronous page with `export const dynamic = \"force-dynamic\"`, and regardless of the user agent (a browser, Googlebot, curl).\n\n**Expected:** a `notFound()` from a page is rendered on the server like an unmatched route: status 404, with the nearest `not-found.js` in the HTML. As it is, a visitor without JavaScript (or before the client script runs, on a slow device or network) sees a blank page, and the not-found UI is drawn by the client only.\n\nFrom reading `dist/server/app-render/app-render.js`: the `notFound()` error reaches the HTML render of the shell (React DOM server does not run error boundaries, so the `HTTPAccessFallbackBoundary` cannot catch it there), the error recovery in `renderToStream` s",
+    "labels": [
+      "invalid link"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-27T08:26:01Z",
+    "closed_at": "2026-11-27T08:26:14Z",
+    "comments": 1,
+    "repo": "vercel/next.js",
+    "html_url": "https://github.com/vercel/next.js/issues/102480",
+    "user_login": "Subhamkumar152002"
+  },
+  {
+    "number": 102474,
+    "title": "Turbopack: production source maps drop `names` for bindings in modules that import a local module",
+    "body": "### Link to the code that reproduces this issue\n\nhttps://github.com/MorrisonCole/next-turbopack-sourcemap-names\n\n### To Reproduce\n\n1. `npm install`\n2. `npm run build`\n3. `npm run check`\n\n`check-names.mjs` reads every client chunk's source map. For each `const handleLogin` declaration in `app/*.tsx`, it prints the `name` on the mapping that points at the declaration.\n\nThe two components in `app/` are the same, except that `with-import.tsx` imports a helper from `./util`.\n\n### Current vs. Expected behavior\n\nCurrent, with `next build` (Turbopack):\n\n```\nwith-import.tsx handleLogin      minified as e, mapping name: null\nwithout-import.tsx handleLogin   minified as e, mapping name: handleLogin\n```\n\nExpected: both mappings carry `name: handleLogin`, as they do with `next build --webpack`:\n\n```\nwith-import.tsx handleLogin      minified as r, mapping name: handleLogin\nwithout-import.tsx handleLogin   minified as r, mapping name: handleLogin\n```\n\nIn `with-import.tsx`, the mapping still points at the correct line and column, and `handleLogin` is absent from the map's `names` array. Only the name is missing.\n\nError-monitoring tools use this `name` to restore the original function name in a minified stack frame. In our production app on Sentry, the frames show `k` instead of `handleSSOLogin`. Because the minified names change from build to build, issues also split across releases. About half of the function bindings in our app's client chunks have no name.\n\n### Provide environment information\n\n```\nOperating System:\n  Platform: darwin\n  Arch: arm64\n  Version: Darwin Kernel Version 27.2.0\nBinaries:\n  Node: 26.13.1\n  npm: 12.2.3\nRelevant Packages:\n  next: 16.5.0-canary.66\n  react: 19.3.1\n  react-dom: 19.3.1\n  typescript: 5.9.3\nNext.js Config:\n  output: N/A\n```\n\n### Which area(s) are affected? (Select all that apply)\n\nTurbopack\n\n### Which stage(s) are affected? (Select all that apply)\n\n`next build` (local)\n\n### Additional context\n\n- Also reproduces on 16.4.6.\n- SWC's minifier alone ",
+    "labels": [
+      "Turbopack"
+    ],
+    "state": "open",
+    "created_at": "2026-11-27T00:17:30Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "vercel/next.js",
+    "html_url": "https://github.com/vercel/next.js/issues/102474",
+    "user_login": "MorrisonCole"
+  },
+  {
+    "number": 102317,
+    "title": "RSC request to a dynamic segment with notFound() loops on 307 (_rsc) until ERR_TOO_MANY_REDIRECTS, then falls back to browser navigation",
+    "body": "### Link to the code that reproduces this issue\n\nREPLACE_WITH_MINIMAL_REPRO_URL\n\n### To Reproduce\n\n1. Build and start in production: next build, then next start (also seen with output: 'standalone').\n2. Open any page that has the client router, for example /hu/termekek/.\n3. In the browser console run: window.next.router.push('/hu/termekek/does-not-exist/'). A Link to such a URL behaves the same.\n4. Watch the Network tab.\n\nThe route is app/[locale]/termekek/[slug]/page.tsx. It has generateStaticParams() that returns the known slugs, and it calls notFound() for an unknown slug.\n\n### Current vs. Expected behavior\n\nCurrent:\n\n1. The RSC request GET /hu/termekek/does-not-exist/?_rsc=HASH returns 307 with Location: .../?_rsc (no value).\n2. Every following request goes to .../?_rsc&_rsc=HASH and returns 307 again. This repeats about 20 times, until Chrome reports net::ERR_TOO_MANY_REDIRECTS.\n3. The client logs \"Failed to fetch RSC payload for URL. Falling back to browser navigation.\" and loads the page normally, which returns 404 and the not-found page.\n\nThe visitor ends up on the correct page, but only after about 20 wasted requests and console errors.\n\nExpected: a single RSC response (for example the not-found payload) or one redirect, with no loop.\n\nNotes:\n- dynamicParams = true or false makes no difference.\n- The app proxy.ts returns no 307 (it only returns 301, 400 and 410).\n- An unknown path that is handled by a catch-all app/[locale]/[...rest]/page.tsx (which calls notFound()) returns one clean 200 RSC response, so the loop is specific to the dynamic segment that uses generateStaticParams.\n- A hand-made curl with the header rsc: 1 returns 307 even for valid pages, because the _rsc hash is missing. That is expected and is not the bug.\n- Possibly related: #99568 (also an _rsc redirect loop on Link navigation, but caused by a layout redirect with middleware).\n\n### Provide environment information\n\nNext.js 16.4.5, React 19.3.1, Node 24.6.0, macOS.\ntrailingSlash: true, out",
+    "labels": [
+      "invalid link"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-24T20:02:14Z",
+    "closed_at": "2026-11-24T20:02:31Z",
+    "comments": 1,
+    "repo": "vercel/next.js",
+    "html_url": "https://github.com/vercel/next.js/issues/102317",
+    "user_login": "kocsismhly"
+  },
+  {
+    "number": 102290,
+    "title": "Turbopack build: \"Dynamic filesystem access\" warning fires on path.resolve calls that never touch the disk",
+    "body": "### Link to the code that reproduces this issue\n\nhttps://github.com/Amanar-Marouane/next-turbopack-dynamic-fs-access\n\n### To Reproduce\n\nTaken from `npx create-next-app -e reproduction-template`. I added one route handler and `output: \"standalone\"`. Nothing else.\n\n1. Clone the repo above\n2. `npm install`\n3. `npm run build`\n4. The build prints `Turbopack build encountered 3 warnings`\n\n### Current vs. Expected behavior\n\n**Current.** One small route handler produces three `Dynamic filesystem access causes tracing of the whole project` warnings. Two of them point here:\n\n```ts\nif (path.dirname(path.resolve(target)) !== path.resolve(dir)) {\n```\n\nThey land on `20:20` and `20:46`, the two `path.resolve` calls inside that comparison. The line does not touch the disk. `path.join`, `path.resolve` and `path.dirname` only build strings. The two results get compared and that is it.\n\nThe third one is `16:18`, on `path.join(dir, file)`. `dir` comes from `UPLOAD_DIR`, a mounted volume outside the project, so its value is only known at runtime. The first suggestion (\"make sure the path is statically scoped to some subfolder\") cannot apply there.\n\n**Expected.** Only calls that really reach the filesystem should warn, `writeFile`, `readdir`, `unlink` and so on. Path arithmetic that feeds a comparison should not.\n\nIf it has to warn anyway, one opt out for the directory would be better than one per call. As it stands the only way to silence it is `path.resolve(/*turbopackIgnore: true*/ ...)`, and that comment has to sit on the check that stops requests from escaping `UPLOAD_DIR`. Putting a suppression on the safety check is backwards.\n\n### Provide environment information\n\n```bash\nOperating System:\n  Platform: linux\n  Arch: x64\n  Version: #41-Ubuntu SMP PREEMPT_DYNAMIC Sat Jun 20 18:01:40 UTC 2026\n  Available memory (MB): 31346\n  Available CPU cores: 8\nBinaries:\n  Node: 22.23.2\n  npm: 12.2.2\n  Yarn: 1.22.22\n  pnpm: 12.16.1\nRelevant Packages:\n  next: 16.5.0-canary.62 // Latest available ver",
+    "labels": [
+      "Output",
+      "Turbopack"
+    ],
+    "state": "open",
+    "created_at": "2026-11-24T12:11:36Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "vercel/next.js",
+    "html_url": "https://github.com/vercel/next.js/issues/102290",
+    "user_login": "Amanar-Marouane"
+  },
+  {
+    "number": 102289,
+    "title": "Turbopack build: \"Dynamic filesystem access\" warning fires on path.resolve calls that only build strings",
+    "body": "### Link to the code that reproduces this issue\n\nhttps://github.com/Amanar-Marouane/next-turbopack-dynamic-fs-access\n\nMade with `npx create-next-app -e reproduction-template`. I added one route handler and `output: \"standalone\"`. Nothing else.\n\n### To Reproduce\n\n1. Clone the repo above\n2. `npm install`\n3. `npm run build`\n4. The build prints `Turbopack build encountered 3 warnings`\n\n### Current vs. Expected behavior\n\n**Current.** One small route handler produces three `Dynamic filesystem access causes tracing of the whole project` warnings. Two of them point here:\n\n```ts\nif (path.dirname(path.resolve(target)) !== path.resolve(dir)) {\n```\n\nThey land on `20:20` and `20:46`, the two `path.resolve` calls inside that comparison. The line does not touch the disk. `path.join`, `path.resolve` and `path.dirname` only build strings. The two results get compared and that is it.\n\nThe third one is `16:18`, on `path.join(dir, file)`. `dir` comes from `UPLOAD_DIR`, a mounted volume outside the project, so its value is only known at runtime. The first suggestion (\"make sure the path is statically scoped to some subfolder\") cannot apply there.\n\n**Expected.** Only calls that really reach the filesystem should warn, `writeFile`, `readdir`, `unlink` and so on. Path arithmetic that feeds a comparison should not.\n\nIf it has to warn anyway, one opt out for the directory would be better than one per call. As it stands the only way to silence it is `path.resolve(/*turbopackIgnore: true*/ ...)`, and that comment has to sit on the check that stops requests from escaping `UPLOAD_DIR`. Putting a suppression on the safety check is backwards.\n\n### Provide environment information\n\n```bash\nOperating System:\n  Platform: linux\n  Arch: x64\n  Version: #41-Ubuntu SMP PREEMPT_DYNAMIC Sat Jun 20 18:01:40 UTC 2026\n  Available memory (MB): 31346\n  Available CPU cores: 8\nBinaries:\n  Node: 22.23.2\n  npm: 12.2.2\n  Yarn: 1.22.22\n  pnpm: 12.16.1\nRelevant Packages:\n  next: 16.5.0-canary.62 // Latest available vers",
+    "labels": [
+      "invalid link"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-24T12:08:56Z",
+    "closed_at": "2026-11-24T12:09:13Z",
+    "comments": 1,
+    "repo": "vercel/next.js",
+    "html_url": "https://github.com/vercel/next.js/issues/102289",
+    "user_login": "Amanar-Marouane"
+  },
+  {
+    "number": 102287,
+    "title": "`next dev` returns an empty 200 response for `/` when the Proxy matcher is a regex group and `i18n` or `trailingSlash` is set",
+    "body": "### Link to the code that reproduces this issue\n\nhttps://github.com/kobaatsu/nextjs-proxy-regex-matcher-dev-empty-index\n\n### To Reproduce\n\nThe reproduction is a Pages Router app with two pages and a Proxy that passes every request through.\n\n- `next.config.js` sets `i18n` (`locales: ['en', 'ja']`, `defaultLocale: 'ja'`) and `trailingSlash: true`.\n- `proxy.js` returns `NextResponse.next()` and has `matcher: '/(.*)'`.\n- `pages/index.js` and `pages/about.js` render a heading.\n\n1. `npm install && npm run dev`\n2. Open http://localhost:3000/. The page is blank.\n3. Run `./scripts/check.sh`:\n\n```\n$ ./scripts/check.sh\n/            -> 200 0 bytes\n/ja/         -> 200 0 bytes\n/en/         -> 200 0 bytes\n/about/      -> 200 2326 bytes\n/en/about/   -> 200 2326 bytes\n```\n\nThe response for `/`, `/ja/` and `/en/` is `200` with an empty body, and it returns in about 1 ms. The dev server prints no log line and no error for these requests. Other pages render normally.\n\nWith `npm run build && npm run start`, the same script shows every page with a body:\n\n```\n/            -> 200 1420 bytes\n/ja/         -> 200 1420 bytes\n/en/         -> 200 1420 bytes\n/about/      -> 200 1425 bytes\n/en/about/   -> 200 1425 bytes\n```\n\n### Current vs. Expected behavior\n\nCurrent behavior: in `next dev`, the index page of each locale returns `200` with an empty body when the Proxy matcher is written as a regex group.\n\nExpected behavior: the index page renders in `next dev` as it does in `next start`. A Proxy that only returns `NextResponse.next()` should not change the response.\n\nResults for other configurations:\n\n| `next.config.js` | `matcher` | `/` in `next dev` |\n| --- | --- | --- |\n| `i18n` + `trailingSlash` | `'/(.*)'` | empty |\n| `i18n` + `trailingSlash` | `'/((?!api\\|_next/static\\|_next/image\\|favicon.ico).*)'` (pattern from the docs) | empty |\n| `i18n` + `trailingSlash` | `'/:path*'` | renders |\n| `i18n` + `trailingSlash` | `['/', '/(.*)']` | renders |\n| `i18n` + `trailingSlash` | no `matcher` | render",
+    "labels": [
+      "Middleware",
+      "Internationalization (i18n)",
+      "Pages Router"
+    ],
+    "state": "open",
+    "created_at": "2026-11-24T11:22:21Z",
+    "closed_at": null,
+    "comments": 2,
+    "repo": "vercel/next.js",
+    "html_url": "https://github.com/vercel/next.js/issues/102287",
+    "user_login": "kobaatsu"
+  },
+  {
+    "number": 102264,
+    "title": "SSE responses through `rewrites` are buffered when gzip compression is enabled",
+    "body": "### Link to the code that reproduces this issue\n\nhttps://github.com/itwillbeoptimal/next-rewrites-sse-gzip-repro\n\n### To Reproduce\n\n1. `npm install && npm run build`\n2. `npm run upstream` (starts an SSE server on port 4000, sending one event per second and closing after 5 events)\n3. `npm run start`\n4. `npm run measure -- /proxy/events plain` and `npm run measure -- /proxy/events gzip`\n5. `npm run measure -- /api/rh gzip` (same upstream response proxied through a Route Handler for comparison)\n\n`/proxy/:path*` is rewritten to `http://localhost:4000/:path*`.\n\n### Current vs. Expected behavior\n\nCurrent: Without `Accept-Encoding`, events arrive every second. With `Accept-Encoding: gzip`, the response is gzip-encoded, but only the gzip header arrives initially. All events arrive together when the upstream connection closes.\n\n```\n/proxy/events gzip=false status=200 content-encoding=-\n  +1.03s 9B\n  +2.02s 9B\n  +3.02s 9B\n  +4.03s 9B\n  +5.03s 9B\n/proxy/events gzip=true status=200 content-encoding=gzip\n  +1.02s 10B\n  +5.01s 33B\n```\n\nBrowsers typically send `Accept-Encoding`, and SSE connections are usually long-lived. As a result, EventSource receives no events until the connection closes.\n\nExpected: Each event should be delivered as it arrives, just like a Route Handler that returns the upstream response body directly. That response is also gzip-encoded, but it flushes each chunk:\n\n```\n/api/rh gzip=true status=200 content-encoding=gzip\n  +1.04s 10B\n  +1.04s 15B\n  +2.02s 15B\n  +3.02s 15B\n  +4.03s 15B\n  +5.03s 19B\n```\n\n### Provide environment information\n\n```bash\nOperating System:\n  Platform: darwin\n  Arch: arm64\n  Version: Darwin Kernel Version 25.1.0: Mon Oct 20 19:33:36 PDT 2025; root:xnu-12377.41.6~2/RELEASE_ARM64_T6030\n  Available memory (MB): 18432\n  Available CPU cores: 11\nBinaries:\n  Node: 24.19.0\n  npm: 11.17.0\n  Yarn: 3.6.4\n  pnpm: 12.23.0\nRelevant Packages:\n  next: 16.5.0-canary.61 // Latest available version is detected (16.5.0-canary.61).\n  eslint-config-next: N/A\n",
+    "labels": [
+      "Runtime"
+    ],
+    "state": "open",
+    "created_at": "2026-11-23T22:24:32Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "vercel/next.js",
+    "html_url": "https://github.com/vercel/next.js/issues/102264",
+    "user_login": "itwillbeoptimal"
+  },
+  {
+    "number": 102262,
+    "title": "Fragment from the first page load doubles (#a#a) or is restored on next/link navigation back to a dynamic route",
+    "body": "### Link to the code that reproduces this issue\n\nhttps://github.com/npadgett/next-initial-hash-repro\n\n### To Reproduce\n\n1. `npm install && npm run build && npm start` (serves on http://localhost:3123)\n2. Load http://localhost:3123/s?q=1#a as a full page load. `/s` is a dynamic page that reads `searchParams`.\n3. Click **Page 2** (`next/link` to `/s?q=1&page=2`). The URL is `/s?q=1&page=2`, as expected.\n4. Click **Page 1, section A** (`next/link` to `/s?q=1#a`).\n5. Click **Page 2** again, then **Page 1** (`next/link` to `/s?q=1`, no fragment).\n\nOr run `npm install && npx playwright install chromium && npm test`: [`tests/initial-hash.spec.js`](https://github.com/npadgett/next-initial-hash-repro/blob/main/tests/initial-hash.spec.js) runs these steps in Chromium. The two tests that start from `/s?q=1#a` fail; the control, which starts from `/s?q=1`, passes.\n\n### Current vs. Expected behavior\n\n- Step 4: expected `/s?q=1#a`, actual **`/s?q=1#a#a`**.\n- Step 5: expected `/s?q=1`, actual **`/s?q=1#a`**. The fragment from the first page load comes back.\n\nBoth happen only when the first page load carried a fragment. Loading `/s?q=1` without one and doing the same steps gives the expected URLs. A static page (`/#a`, then `next/link` to `/#b` or `/`) doesn't reproduce it.\n\nThese are the symptoms of #93126 and #95551, which #93132 fixed in 16.3 for routes discovered by navigation. This looks like the remaining path: the route from the first page load.\n\n- `create-initial-router-state.ts` sets `canonicalUrl` to `createHrefFromUrl(location)`, whose `includeHash` defaults to true, and passes it to `discoverKnownRoute`.\n- A later navigation to that known route builds `route.canonicalUrl + url.hash` (`navigateUsingPrefetchedRouteTree` in `app-router-state`). The stored hash is kept, and the navigation's own hash is appended to it.\n- #93132 made the navigation path store a hashless canonical URL (\"Store a hashless canonical URL: the entry is shared across hashes\"). Storing the initial ro",
+    "labels": [
+      "Linking and Navigating"
+    ],
+    "state": "open",
+    "created_at": "2026-11-23T21:40:59Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "vercel/next.js",
+    "html_url": "https://github.com/vercel/next.js/issues/102262",
+    "user_login": "npadgett"
+  },
+  {
+    "number": 102251,
+    "title": "new export is undefined until next dev restarts",
+    "body": "### Link to the code that reproduces this issue\n\nhttps://github.com/Vaibhav-shelke1/nextjs-noscript-action-bug/tree/main/app/bug-4-stale-export\n\n### To Reproduce\n\n1. git clone https://github.com/Vaibhav-shelke1/nextjs-noscript-action-bug.git\n2. cd nextjs-noscript-action-bug && npm install\n3. npm run dev\n4. Open http://localhost:3000/bug-4-stale-export  (shows \"STYLE_A.new = red\")\n5. Without stopping the dev server, add this line to the end of lib/shared.tsx:\n   export const STYLE_B: Record<string, string> = { new: \"green\", old: \"gray\" };\n6. Create app/bug-4-stale-export/two/page.tsx with the code from the README (imports STYLE_B)\n7. Open http://localhost:3000/bug-4-stale-export/two\n\n### Current vs. Expected behavior\n\nTerminal: \u2a2f TypeError: Cannot read properties of undefined (reading 'new') at STYLE_B.new.\nReloading doesn't fix it.\nRestarting npm run dev with no code changes makes the page work and show two green.\nReproducible: it happened twice in a row; the second time with a third export and page.\nExpected: the new export is available right away, without a restart.\n\n### Provide environment information\n\n```bash\nOperating System:\n  Platform: win32\n  Arch: x64\n  Version: Windows 11 Home Single Language\n  Available memory (MB): 15725\n  Available CPU cores: 12\nBinaries:\n  Node: 22.14.0\n  npm: 11.21.0\n  Yarn: 1.22.22\n  pnpm: N/A\nRelevant Packages:\n  next: 16.4.6 // Latest available version is detected (16.4.6).\n  eslint-config-next: N/A\n  react: 19.3.0\n  react-dom: 19.3.0\n  typescript: 5.9.3\nNext.js Config:\n  output: N/A\n```\n\n### Which area(s) are affected? (Select all that apply)\n\nServer Actions\n\n### Which stage(s) are affected? (Select all that apply)\n\nnext dev (local)\n\n### Additional context\n\n_No response_",
+    "labels": [
+      "Server Actions"
+    ],
+    "state": "open",
+    "created_at": "2026-11-23T20:06:28Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "vercel/next.js",
+    "html_url": "https://github.com/vercel/next.js/issues/102251",
+    "user_login": "Vaibhav-shelke1"
+  },
+  {
+    "number": 102250,
+    "title": "cookies() InvariantError",
+    "body": "### Link to the code that reproduces this issue\n\nhttps://github.com/Vaibhav-shelke1/nextjs-noscript-action-bug/tree/main/app/bug-2-cookies-error\n\n### To Reproduce\n\n1. git clone https://github.com/Vaibhav-shelke1/nextjs-noscript-action-bug.git\n2. cd nextjs-noscript-action-bug && npm install\n3. npm run dev\n4. Open http://localhost:3000/bug-2-cookies-error in Chrome\n5. Disable JavaScript: DevTools (F12) \u2192 Ctrl+Shift+P \u2192 \"Disable JavaScript\" \u2192 reload\n6. Click \"Submit\"\n7. Look at the terminal\n\n### Current vs. Expected behavior\n\nACTION RAN: test\n\u2a2f Error [InvariantError]: Invariant: Received an underlying cookies object that does not match either `cookies` or `mutableCookies`. This is a bug in Next.js.\nSetup: the page reads cookies() in a server component inside <Suspense>.\nExpected: cookies() works during the render after the action, and no internal error appears.\nPoint out that the error message itself says it's a Next.js bug.\n\n### Provide environment information\n\n```bash\nOperating System:\n  Platform: win32\n  Arch: x64\n  Version: Windows 11 Home Single Language\n  Available memory (MB): 15725\n  Available CPU cores: 12\nBinaries:\n  Node: 22.14.0\n  npm: 11.21.0\n  Yarn: 1.22.22\n  pnpm: N/A\nRelevant Packages:\n  next: 16.4.6 // Latest available version is detected (16.4.6).\n  eslint-config-next: N/A\n  react: 19.3.0\n  react-dom: 19.3.0\n  typescript: 5.9.3\nNext.js Config:\n  output: N/A\n```\n\n### Which area(s) are affected? (Select all that apply)\n\nServer Actions\n\n### Which stage(s) are affected? (Select all that apply)\n\nnext dev (local)\n\n### Additional context\n\n_No response_",
+    "labels": [
+      "Server Actions"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-23T20:05:10Z",
+    "closed_at": "2026-11-29T06:08:32Z",
+    "comments": 1,
+    "repo": "vercel/next.js",
+    "html_url": "https://github.com/vercel/next.js/issues/102250",
+    "user_login": "Vaibhav-shelke1"
+  },
+  {
+    "number": 102249,
+    "title": "blank page after a no-JS server action",
+    "body": "### Link to the code that reproduces this issue\n\nhttps://github.com/Vaibhav-shelke1/nextjs-noscript-action-bug/tree/main/app/bug-1-blank-page\n\n### To Reproduce\n\n1. git clone https://github.com/Vaibhav-shelke1/nextjs-noscript-action-bug.git\n2. cd nextjs-noscript-action-bug && npm install\n3. npm run build   (output shows \"\u25d0 /bug-1-blank-page\" = Partial Prerender)\n4. npm run start\n5. Open http://localhost:3000/bug-1-blank-page in Chrome\n6. Disable JavaScript: DevTools (F12) \u2192 Ctrl+Shift+P \u2192 \"Disable JavaScript\" \u2192 reload\n7. Click \"Submit\"\n\n\n### Current vs. Expected behavior\n\nTerminal: ACTION RAN: test, so the action did run.\nBrowser: a completely blank page.\nPOST response headers: x-nextjs-cache: HIT, x-nextjs-prerender: 1.\nPOST response body: only <script> tags with the RSC payload (it includes {\"count\":1}); no <html>, no <body>, no page markup.\nExpected: a full HTML page showing Action ran 1 times.\nComparison: with JavaScript enabled, it works.\n\n### Provide environment information\n\n```bash\nOperating System:\n  Platform: win32\n  Arch: x64\n  Version: Windows 11 Home Single Language\n  Available memory (MB): 15725\n  Available CPU cores: 12\nBinaries:\n  Node: 22.14.0\n  npm: 11.21.0\n  Yarn: 1.22.22\n  pnpm: N/A\nRelevant Packages:\n  next: 16.4.6 // Latest available version is detected (16.4.6).\n  eslint-config-next: N/A\n  react: 19.3.0\n  react-dom: 19.3.0\n  typescript: 5.9.3\nNext.js Config:\n  output: N/A\n```\n\n### Which area(s) are affected? (Select all that apply)\n\nServer Actions\n\n### Which stage(s) are affected? (Select all that apply)\n\nnext start (local)\n\n### Additional context\n\n_No response_",
+    "labels": [
+      "Server Actions"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-23T20:03:08Z",
+    "closed_at": "2026-11-29T06:08:35Z",
+    "comments": 2,
+    "repo": "vercel/next.js",
+    "html_url": "https://github.com/vercel/next.js/issues/102249",
+    "user_login": "Vaibhav-shelke1"
+  },
+  {
+    "number": 102248,
+    "title": "blank page",
+    "body": "### Link to the code that reproduces this issue\n\nttps://github.com/Vaibhav-shelke1/nextjs-noscript-action-bug/tree/main/app/bug-1-blank-page\n\n### To Reproduce\n\nnpm install, npm run build, npm run start\nOpen /bug-1-blank-page\nDisable JavaScript\nClick Submit\n\n### Current vs. Expected behavior\n\nCurrent: the action runs (ACTION RAN: test appears in the terminal), but the page is blank. The response has x-nextjs-cache: HIT and x-nextjs-prerender: 1, and contains only <script> tags: no <html>, <body> or page content.\nExpected: a full HTML page showing \"Action ran 1 times\".\n\n### Provide environment information\n\n```bash\nOperating System:\n  Platform: win32\n  Arch: x64\n  Version: Windows 11 Home Single Language\n  Available memory (MB): 15725\n  Available CPU cores: 12\nBinaries:\n  Node: 22.14.0\n  npm: 11.21.0\n  Yarn: 1.22.22\n  pnpm: N/A\nRelevant Packages:\n  next: 16.4.6 // Latest available version is detected (16.4.6).\n  eslint-config-next: N/A\n  react: 19.3.0\n  react-dom: 19.3.0\n  typescript: 5.9.3\nNext.js Config:\n  output: N/A\n```\n\n### Which area(s) are affected? (Select all that apply)\n\nServer Actions\n\n### Which stage(s) are affected? (Select all that apply)\n\nnext start (local)\n\n### Additional context\n\n_No response_",
+    "labels": [
+      "invalid link",
+      "Server Actions"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-23T19:58:38Z",
+    "closed_at": "2026-11-23T19:58:59Z",
+    "comments": 1,
+    "repo": "vercel/next.js",
+    "html_url": "https://github.com/vercel/next.js/issues/102248",
+    "user_login": "Vaibhav-shelke1"
+  },
+  {
+    "number": 102246,
+    "title": "Proxy receives `/` for the data request of a page at `/index`",
+    "body": "### Link to the code that reproduces this issue\n\nhttps://github.com/jams2/nextjs-proxy-index-data-request\n\n### To Reproduce\n\nThe reproduction is a Pages Router app with three static pages and a Proxy that rewrites `/` to `/landing`.\n\n- [`proxy.ts`](https://github.com/jams2/nextjs-proxy-index-data-request/blob/main/proxy.ts) rewrites `/` to `/landing` and passes every other request through. It sets the response header `x-proxy-pathname` to the path it received.\n- [`pages/landing.tsx`](https://github.com/jams2/nextjs-proxy-index-data-request/blob/main/pages/landing.tsx) serves the homepage. Its heading is `landing`.\n- [`pages/index/index.tsx`](https://github.com/jams2/nextjs-proxy-index-data-request/blob/main/pages/index/index.tsx) serves `/index`. Its heading is `/index`.\n- [`pages/about.tsx`](https://github.com/jams2/nextjs-proxy-index-data-request/blob/main/pages/about.tsx) serves `/about`.\n\nAll three pages use `getStaticProps`, so client navigation fetches their data from `/_next/data`.\n\n1. `npm install && npm run build && npm run start`\n2. Open http://localhost:3000/about. The heading is `/about`.\n3. Click the `/index` link. The address bar shows `/index`, but the heading is `landing`.\n4. Reload. The heading is `/index`.\n\nThe same thing with curl ([`scripts/check.sh`](https://github.com/jams2/nextjs-proxy-index-data-request/blob/main/scripts/check.sh)):\n\n```\n$ curl -s -o /dev/null -D - -H 'x-nextjs-data: 1' http://localhost:3000/_next/data/<build>/index/index.json\nHTTP/1.1 200 OK\nx-proxy-pathname: /\nx-nextjs-matched-path: /landing\n\n$ curl -s -o /dev/null -D - -H 'x-nextjs-data: 1' http://localhost:3000/_next/data/<build>/index.json\nHTTP/1.1 200 OK\nx-proxy-pathname: /\nx-nextjs-matched-path: /landing\n```\n\nA full page load of `/index` reaches the Proxy as `/index` and shows the `/index` page.\n\n\n### Current vs. Expected behavior\n\nCurrent behaviour: the data request for a page at `/index` (`/_next/data/<build>/index/index.json`) reaches the Proxy with `request.nextUrl",
+    "labels": [
+      "Pages Router"
+    ],
+    "state": "open",
+    "created_at": "2026-11-23T19:31:29Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "vercel/next.js",
+    "html_url": "https://github.com/vercel/next.js/issues/102246",
+    "user_login": "jams2"
+  },
+  {
+    "number": 102210,
+    "title": "Turbopack dev: Server HMR fails with \"conflicting effects for the same key\" when instrumentation-client.ts has a dynamic import",
+    "body": "### Link to the code that reproduces this issue\n\nhttps://github.com/outof-place/next-server-hmr-conflicting-effects\n\n### To Reproduce\n\n1. `npm install`\n2. `npm run dev`\n3. Request `/`, then `/other`, then `/` again (`./check.sh` does this with curl and prints the files named below).\n\nThe app has three parts: `instrumentation-client.ts` dynamically imports `app/lazy.ts`, `app/lazy.ts` imports `react`, and there are two routes with one client component each.\n\n### Current vs. Expected behavior\n\nCurrent: from the moment the second route has compiled, every request makes the dev server print\n\n```\n[Server HMR] Update failed, re-evaluating modules: [Error: conflicting effects for the same key (key length: 75 bytes)]\n```\n\nand re-evaluate all server modules (the key length is the length of an absolute path, so the number depends on where the repository is checked out). In a larger app this cost about 14 MiB of heap per rendered request that was not freed (the retention looks like #100367).\n\nExpected: no Server HMR failure.\n\nWhat the files show:\n\n- The key is the full path of the client entry's chunk list, `.next/dev/static/chunks/_1anvha4rlo79g._.js`. Both routes use that path, but not the same content.\n- The content differs in one item: the async loader chunk of `app/lazy.ts`, `static/chunks/[root-of-the-server]__<hash>._.js`, has a different name in each route. The two loader chunks are byte-identical.\n- The chunk list on disk names the loader of the route requested last and flips on every request of the other route:\n\n```\nGET /      -> _1anvha4rlo79g._.js names static/chunks/[root-of-the-server]__1ct2ghoxg70ri._.js | conflict lines 0\nGET /other -> _1anvha4rlo79g._.js names static/chunks/[root-of-the-server]__0pit_b--ncu-f._.js | conflict lines 1\nGET /      -> _1anvha4rlo79g._.js names static/chunks/[root-of-the-server]__1ct2ghoxg70ri._.js | conflict lines 2\nGET /other -> _1anvha4rlo79g._.js names static/chunks/[root-of-the-server]__0pit_b--ncu-f._.js | conflict lines 3\n```",
+    "labels": [
+      "Lazy Loading",
+      "Turbopack",
+      "Instrumentation"
+    ],
+    "state": "open",
+    "created_at": "2026-11-22T21:19:21Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "vercel/next.js",
+    "html_url": "https://github.com/vercel/next.js/issues/102210",
+    "user_login": "outof-place"
+  },
+  {
+    "number": 102174,
+    "title": "native-route-go: \"reports conflicting Go and TS handlers from Rust and recovers\" fails in Turbopack dev CI on canary",
+    "body": "### What's failing\n\nOn `canary`, `test/e2e/app-dir/native-route-go/native-route-go.test.ts` fails one case in Turbopack dev-mode CI jobs, and it doesn't heal on retry:\n\n```\n\u25cf native-route-go \u203a reports conflicting Go and TS handlers from Rust and recovers\n\n  expect(received).toContain(expected) // indexOf\n\n  Expected substring: \"Conflicting App Router handlers\"\n  Received string:    \" GET /native/example 500 in 374ms (next.js: 327ms, proxy.ts: 7ms, application-code: 40ms)\n   GET /native/example 500 in 43ms (next.js: 25ms, proxy.ts: 9ms, application-code: 8ms)\n   \u2026\n\n  at toContain (e2e/app-dir/native-route-go/native-route-go.test.ts:480:53)\n```\n\nAfter the test writes `app/(group)/native/[id]/route.ts` next to the existing `route.go`, the dev server returns `500` for `/native/example`. But the `Conflicting App Router handlers` issue (emitted in `crates/next-core/src/app_structure.rs`) never shows up in the CLI output within the 30s retry window. The other 28 cases in the file pass.\n\n### Where it fails\n\n- First seen on `c6a5569f087e098ba0c376aed15263bc6ab41426` (#101980): `build-and-test` run [44792281350](https://github.com/vercel/next.js/actions/runs/44792281350). `test turbopack dev (3/7, 18.3.1) / build` failed this case in every in-job try of every attempt.\n- It still fails on the next commit, `b53ce93db11eab7b2313cdc835690ef03f98a5ad` (#102099, unrelated Pages Router change): run [44811634289](https://github.com/vercel/next.js/actions/runs/44811634289), 3 attempts. Both `test turbopack dev (2/7, 18.3.1)` and `test cache components dev (2/6)` failed 9/9 executions. It keeps failing on later `canary` commits in the dev-mode jobs.\n- **Exception:** on `c6a5569f`, `test cache components dev (2/6) / build` (job `136483435576`) ran this file and passed first try (`finished on retry 0/2 in 131.349s`). So the outcome depends on the job/environment, not just the commit.\n- I haven't seen it in the production-mode jobs.\n- CI runs these jobs on arm64 runners with Node 20.9.0.\n",
+    "labels": [
+      "invalid link"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-21T05:54:23Z",
+    "closed_at": "2026-11-21T05:54:41Z",
+    "comments": 1,
+    "repo": "vercel/next.js",
+    "html_url": "https://github.com/vercel/next.js/issues/102174",
+    "user_login": "sokra"
+  },
+  {
+    "number": 102157,
+    "title": "`next dev` loops on `write EIO` at 100% CPU, and its dev log queue grows without bound, after its terminal closes",
+    "body": "### Link to the code that reproduces this issue\n\nhttps://github.com/RaeesBhatti/next-dev-eio-loop-repro\n\n### To Reproduce\n\nIn the linked repo (`npm install`, then `npm run repro`):\n\n1. `repro.py` starts `next dev` with stdout and stderr on a pseudo-terminal that is not its controlling terminal (a new session), so closing the terminal sends no SIGHUP. This is what happens when a dev server outlives the terminal or multiplexer it was started in.\n2. It reads the terminal until the server is ready and has served `/`, then closes the terminal. The server keeps running.\n3. It requests `/boom`, a page that throws, so Next logs an error. Any write to stdout or stderr after the terminal closes starts the loop; this just makes one happen reliably.\n4. Watch the `next-server` process: `ps -o pid,%cpu,rss,command -g <pid>` (the script prints the process group).\n\nReproduced twice from a fresh clone: ~103% CPU, RSS climbing ~40 MB every 10 seconds from under 1 GB.\n\n### Current vs. Expected behavior\n\n**Current:** `next-server` pins one core indefinitely and its memory grows without bound. In the minimal repro, RSS climbs about 40 MB every 10 seconds at ~103% CPU. In a real app left in this state for about 3 hours, the process reached 14 GB RSS (11\u201312 GB of JS heap).\n\nTwo things combine:\n\n1. **An `uncaughtException` \u2194 `console.error` loop.** Once the terminal is gone, every write to stdout/stderr fails with `EIO`, which Node raises as an uncaught exception. The handler in `server/node-environment-extensions/process-error-handlers.ts` does `console.error(reason)`, which writes to the same dead terminal and raises `EIO` again. A captured instance:\n\n```\nError: write EIO\n    at afterWriteDispatched (node:internal/stream_base_commons:138:10)\n    ...\n    at console.error (node:internal/console/constructor:442:26)\n    at console.error (next/dist/server/node-environment-extensions/console-file.js:21:44)\n    at .../console-exit.js:22:95\n    at console.error (next/dist/server/node-environment",
+    "labels": [
+      "Performance",
+      "Turbopack",
+      "Error Handling"
+    ],
+    "state": "open",
+    "created_at": "2026-11-20T21:43:45Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "vercel/next.js",
+    "html_url": "https://github.com/vercel/next.js/issues/102157",
+    "user_login": "RaeesBhatti"
+  },
+  {
+    "number": 102153,
+    "title": "Forwarded Server Actions escape Skew Protection on Vercel: the forwarded request runs on the current production deployment",
+    "body": "### Link to the code that reproduces this issue\n\nhttps://github.com/gzucca/skew-forwarded-action-repro\n\n### To Reproduce\n\n1. Deploy the repo to a Vercel project with Skew Protection on (production deployment A).\n2. Open [`[/org/workspace](https://github.com/org/workspace)`](/org/workspace), then click **Open account modal**. That opens the intercepting route `@settings/(.)account`, and the URL becomes [`[/org/account](https://github.com/org/account)`](/org/account). Keep the tab open.\n3. Click **Call Server Action**. It succeeds, with `ranOnDeployment` A and `forwarded: true`.\n4. Deploy the same code again (production deployment B). Do not reload the tab.\n5. In the same tab, with the modal still open, click **Call Server Action**.\n6. Control: close the modal (browser back), then click **Call Server Action** again.\n\n### Current vs. Expected behavior\n\nCurrent: step 5 throws `UnrecognizedActionError: Server Action \"\u2026\" was not found on the server` (HTTP 409). Step 6 succeeds on deployment A.\n\nThe action is imported only by [`[/org/workspace](https://github.com/org/workspace)`](/org/workspace). While the modal is open, the action POST goes to [`[/org/account](https://github.com/org/account)`](/org/account), whose worker does not own the action, so `selectWorkerForForwarding` picks the [`[/org/workspace](https://github.com/org/workspace)`](/org/workspace) worker. `createForwardedActionResponse` then sends a `fetch()` to `${origin}/org/workspace` on the public production domain. On Vercel, that request reaches the **current production deployment**, not the client's pinned deployment. Vercel support confirmed that `x-deployment-id` is not honored on requests that a function sends. The current deployment does not know the action ID (IDs are salted with a per-build key), so it returns 409, and the pinned deployment passes that 409 to the client.\n\nRequest log from a run on `16.5.0-canary.58` (A = `dpl_FtMbBwfkLGUK3SQu7URoeHvBhB9p`, B = `dpl_yEdMuiCdWCP7c5qgdXg8rqFiF5Kk`):\n\n<me",
+    "labels": [
+      "Parallel & Intercepting Routes",
+      "Server Actions"
+    ],
+    "state": "open",
+    "created_at": "2026-11-20T20:25:02Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "vercel/next.js",
+    "html_url": "https://github.com/vercel/next.js/issues/102153",
+    "user_login": "gzucca"
+  },
+  {
+    "number": 102133,
+    "title": "`/_next/image` with `images.unoptimized: true` still runs `mkdir .next/cache/images` and causes an unhandled rejection when `.next` is not writable",
+    "body": "\n### Link to the code that reproduces this issue\n\nhttps://github.com/Stanzilla/next-image-unoptimized-unhandled-rejection\n\n### To Reproduce\n\n1. Clone the reproduction. It is an App Router app with one page and `images: { unoptimized: true }` in `next.config.js`.\n2. Run `./repro.sh` (requires Docker and curl). The `Dockerfile` builds the app as root and runs the server as the `node` user (`USER node`), as many production images do. The server cannot write to `.next`.\n3. The script starts the server with `next start`, then with `node .next/standalone/server.js`, and requests `GET /_next/image?url=/foo.png&w=64&q=75` two times in each mode.\n4. Read the server log that the script prints.\n5. Optional: `NEXT_VERSION=16.4.6 ./repro.sh` tests the latest stable release. `WORKAROUND=1 ./repro.sh` adds `images.maximumDiskCacheSize: 0`.\n\n### Current vs. Expected behavior\n\n**Current:** each request to `/_next/image` returns 404 (correct), but the server also logs an unhandled rejection:\n\n```\n\u2a2f unhandledRejection: Error: EACCES: permission denied, mkdir '/app/.next/cache/images'\n    at async Object.mkdir (node:internal/fs/promises:1719:10)\n    at async /app/node_modules/next/dist/server/lib/disk-lru-cache.external.js:36:17 {\n  errno: -13,\n  code: 'EACCES',\n  syscall: 'mkdir',\n  path: '/app/.next/cache/images'\n}\n```\n\nMeasured in `node:26-slim`:\n\n| Next.js | Server mode | `/_next/image` status | Unhandled rejections | Process |\n|---|---|---|---|---|\n| 16.5.0-canary.58 | `next start` | 404 | 1 per request | keeps running |\n| 16.5.0-canary.58 | `node .next/standalone/server.js` | 404 | 1 per request | keeps running |\n| 16.5.0-canary.58 | standalone, host exits on unhandled rejection (`-r ./exit-on-unhandled-rejection.cjs`) | no response | 1 | exits, code 1 |\n| 16.4.6 | same three modes | same results | same results | same results |\n| both | all modes, `images.maximumDiskCacheSize: 0` | 404 | 0 | keeps running |\n\nWith plain `next start` and standalone, the process does not crash. Next",
+    "labels": [
+      "Image (next/image)"
+    ],
+    "state": "open",
+    "created_at": "2026-11-20T11:17:33Z",
+    "closed_at": null,
+    "comments": 3,
+    "repo": "vercel/next.js",
+    "html_url": "https://github.com/vercel/next.js/issues/102133",
+    "user_login": "Stanzilla"
+  },
+  {
+    "number": 102131,
+    "title": "refresh() in server action causes full-page reload when a retained parallel route's URL was changed with history.replaceState",
+    "body": "### Link to the code that reproduces this issue\n\nhttps://github.com/fnberta/next-parallel-route-search-refresh-repro\n\n### To Reproduce\n\n1. `npm install && npm run build && npm start` (`npm run dev` shows the same behavior)\n2. Open `/` and click **Go to /s/one**. Slot `@one` renders its page.\n3. Click **Set ?q=1 with history.replaceState**.\n4. Click **Go to /s/two**. Slot `@one` has no match for `/s/two`, so it keeps showing `/s/one`'s page; slot `@two` renders its page.\n5. Click **Call refresh() in a server action**.\n\n### Current vs. Expected behavior\n\n**Expected:** the page stays the same document and both slots re-render with fresh data. This is what happens when step 3 is skipped.\n\n**Current:** the browser loads a new document. The `document:` value at the top of the page (`performance.timeOrigin`) changes, and all client state is lost.\n\nThe same happens with `revalidatePath()` instead of `refresh()`. Any search param written with `history.replaceState`/`pushState` while a slot's page is active triggers it, once that page is later retained.\n\n### Provide environment information\n\n```bash\nOperating System:\n  Platform: darwin\n  Arch: arm64\n  Version: Darwin Kernel Version 25.5.0\n  Available memory (MB): 36864\n  Available CPU cores: 12\nBinaries:\n  Node: 24.16.0\n  npm: 11.13.0\n  Yarn: N/A\n  pnpm: N/A\nRelevant Packages:\n  next: 16.4.6 // Latest available version is detected (16.4.6).\n  eslint-config-next: N/A\n  react: 19.3.1\n  react-dom: 19.3.1\n  typescript: N/A\nNext.js Config:\n  output: N/A\n```\n\n### Which area(s) are affected? (Select all that apply)\n\nParallel & Intercepting Routes, Server Actions\n\n### Which stage(s) are affected? (Select all that apply)\n\nnext dev (local), next start (local)\n\n### Additional context\n\nI reproduced this on 16.4.6 and 16.5.0-canary.58. The reproduction repo uses 16.4.6.\n\nIssue #62451 might be connected to this behaviour.",
+    "labels": [
+      "Parallel & Intercepting Routes",
+      "Server Actions"
+    ],
+    "state": "open",
+    "created_at": "2026-11-20T10:47:41Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "vercel/next.js",
+    "html_url": "https://github.com/vercel/next.js/issues/102131",
+    "user_login": "fnberta"
+  },
+  {
+    "number": 102105,
+    "title": "Turbopack: webpack loader options cost memory for every matched module",
+    "body": "### Link to the code that reproduces this issue\n\nhttps://github.com/vienneraphael/turbopack-loader-options-repro\n\n### To Reproduce\n\n1. `npm install`\n2. `npm run setup` (generates 2,000 one-line modules in `mods/`, imported by `app/page.tsx` and all matched by a passthrough loader rule in `next.config.ts`)\n3. `OPTION_ENTRIES=0 /usr/bin/time -l npm run build`\n4. `rm -rf .next && OPTION_ENTRIES=1500 /usr/bin/time -l npm run build` (the loader's `options` are now about 71 KB of JSON)\n5. Compare `maximum resident set size` between the two builds (on Linux, use `/usr/bin/time -v` and `Maximum resident set size`)\n\n### Current vs. Expected behavior\n\nThe loader returns its input unchanged, so both builds do the same work. Peak RSS still grows with option size times matched modules.\n\nWith `next@16.5.0-canary.56` and 2,000 modules, measured from a fresh clone of the repro:\n\n| Options | Peak RSS |\n| --- | --- |\n| empty | 652 MiB |\n| ~71 KB | 2,572 MiB |\n\nThe same happens on 16.4.6 (888 MiB to 2,836 MiB). There, the extra memory with ~71 KB options is about 1 MiB per matched module: +503 MiB at 500 modules, +991 MiB at 1,000, +1,939 MiB at 2,000 and +3,928 MiB at 4,000. With ~292 KB options, 2,000 modules peak at 8,194 MiB.\n\nI expected loader options to cost memory once per rule, since they are identical for every module the rule matches.\n\n### Provide environment information\n\n```bash\nOperating System:\n  Platform: darwin\n  Arch: arm64\n  Version: Darwin Kernel Version 25.6.0\n  Available memory (MB): 32768\n  Available CPU cores: 10\nBinaries:\n  Node: 24.22.1\n  npm: 11.19.1\n  Yarn: N/A\n  pnpm: 11.21.0\nRelevant Packages:\n  next: 16.5.0-canary.56 // Latest available version is detected (16.5.0-canary.56).\n  eslint-config-next: N/A\n  react: 19.3.1\n  react-dom: 19.3.1\n  typescript: 5.9.3\nNext.js Config:\n  output: N/A\n```\n\n### Which area(s) are affected? (Select all that apply)\n\nTurbopack, Webpack, Performance\n\n### Which stage(s) are affected? (Select all that apply)\n\nnext build (local)\n\n",
+    "labels": [
+      "Webpack",
+      "Performance",
+      "Turbopack"
+    ],
+    "state": "open",
+    "created_at": "2026-11-19T23:25:47Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "vercel/next.js",
+    "html_url": "https://github.com/vercel/next.js/issues/102105",
+    "user_login": "vienneraphael"
+  },
+  {
+    "number": 102079,
+    "title": "App Router: Hard navigation cannot be retried after HTTP 204 or dismissed beforeunload",
+    "body": "### Link to the code that reproduces this issue\n\nhttps://github.com/romanbakurov/nextjs-1645-canceled-mpa-repro\n\n### To Reproduce\n\nI reproduced this issue using a minimal application with two separate App Router root layouts, `/a` and `/b`.\n\nThe application uses the original Next.js package without custom patches.\n\n**Steps to reproduce:**\n\n1. Clone the public reproduction repository.\n2. Run `npm install`.\n3. Run `npx playwright install webkit`.\n4. Run `npm run repro`.\n\nThe script builds and starts the Next.js application in production mode and runs three scenarios:\n\n- **Normal navigation:** Navigate from `/a` to `/b` using a Next.js Link. This works correctly.\n- **HTTP 204:** Return HTTP 204 for the first document navigation to `/b`. The original document remains active. Click the same Link again.\n- **Dismissed beforeunload:** Trigger a native beforeunload confirmation dialog, dismiss it, remove the handler, and click the same Link again.\n\nIn both cancellation scenarios, the second navigation does not complete.\n\n### Current vs. Expected behavior\n\n**Expected behavior:**\n\nAfter a hard navigation is canceled, the App Router should allow the user to retry the same navigation. Clicking the Link again should initiate a new HTML document request and navigate to the destination.\n\n**Current behavior:**\n\nAfter an HTTP 204 response or a dismissed `beforeunload` dialog, the original document remains active, but clicking the same Link again does not initiate another HTML navigation.\n\nInstead, an RSC request is sent, and the navigation remains stuck.\n\nI reproduced this behavior with unmodified Next.js 16.4.5 and 16.5.0-canary.56 using Playwright WebKit.\n\n**Test results:**\n\n- Normal navigation: PASS\n- HTTP 204 cancellation: `retry-stuck`\n- Dismissed `beforeunload`: `retry-stuck`\n\nIn both failed scenarios:\n- HTML requests on retry: 0\n- RSC requests on retry: 1\n- JavaScript errors: 0\n\n### Provide environment information\n\n```bash\nOperating System:\n  Platform: darwin\n  Arch: arm64\n  V",
+    "labels": [
+      "Linking and Navigating"
+    ],
+    "state": "open",
+    "created_at": "2026-11-19T18:32:03Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "vercel/next.js",
+    "html_url": "https://github.com/vercel/next.js/issues/102079",
+    "user_login": "romanbakurov"
+  },
+  {
+    "number": 102078,
+    "title": "App Router hard navigation cannot be retried after HTTP 204 or dismissed beforeunload (Next 16.4.5)",
+    "body": "### Link to the code that reproduces this issue\n\nhttps://github.com/romanbakurov/nextjs-1645-canceled-mpa-repro\n\nThe repository is public and uses stock Next.js 16.4.5 in a production build. There is no framework patch, custom `fetch` override, Cloudflare integration, or Vellira code.\n\n### To Reproduce\n\nOn macOS or Linux with Node.js 22+:\n\n```bash\ngit clone https://github.com/romanbakurov/nextjs-1645-canceled-mpa-repro.git\ncd nextjs-1645-canceled-mpa-repro\nnpm install\nnpx playwright install webkit\nnpm run repro\n```\n\nThe independent fixture builds/starts a production Next.js App Router app with two separate root layouts: `/a` and `/b`. Route `/a` has a real `<Link href=\"/b\" prefetch={false}>`. A local HTTP proxy forwards requests to Next.js unchanged, except for an intentional **one-time HTTP 204 on the initial HTML navigation** in one case. The Playwright WebKit runner also tests a genuinely dismissed `beforeunload` dialog without interception.\n\nThree scenarios are tested independently:\n\n1. **Positive control:** click the Link to navigate from `/a` to `/b` with no interruption; a real cross-document navigation succeeds.\n2. **HTTP 204:** click the Link; respond 204 to the first `/b` **HTML document** request, leaving the original `/a` document alive; turn off the 204 behavior and click the same Link again.\n3. **Dismissed beforeunload:** register a native `beforeunload` handler in `/a`, dismiss the browser's actual confirmation dialog on the first click, remove the handler, then click the Link again.\n\n### Current vs. Expected behavior\n\n**Expected:** after a canceled hard navigation, a second Link click should be able to initiate a fresh HTML navigation to `/b`, or the router should otherwise recover navigability.\n\n**Observed (owner-run on Playwright WebKit):**\n\n| Scenario | Outcome | HTML requests on retry | RSC requests on retry | Browser JS errors |\n| --- | --- | ---: | ---: | ---: |\n| Uninterrupted navigation | `normal-hard-navigation-ok` | \u2014 | \u2014 | 0 |\n| Initial HT",
+    "labels": [
+      "invalid link"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-19T18:09:46Z",
+    "closed_at": "2026-11-19T18:10:02Z",
+    "comments": 1,
+    "repo": "vercel/next.js",
+    "html_url": "https://github.com/vercel/next.js/issues/102078",
+    "user_login": "romanbakurov"
+  },
+  {
+    "number": 102073,
+    "title": "next dev (webpack): server-reference-manifest.json exceeds V8's 536MB string limit on large apps \u2014 crash loop",
+    "body": "### Verify canary release\n\n- [x] I verified that the issue exists in the latest Next.js canary release\n\n### Provide environment information\n\n```bash\nOperating System:\n  Platform: darwin\n  Version: macOS 15.7.9\nBinaries:\n  Node: 22.19.0\n  npm: 10.x\nRelevant packages:\n  next: 15.5.28 (emission code verified unchanged in 16.4.6 / 16.5.0-canary.50)\n  react: 19.x\n  next-auth: 5.0.0-beta\n```\n\n### Which example does this report relate to?\n\nN/A \u2014 dev-server (webpack) internals, `FlightClientEntryPlugin.createActionAssets`\n\n### What browser are you using? (if relevant)\n\nN/A\n\n### How are you deploying your application? (if relevant)\n\nN/A \u2014 affects `next dev` locally\n\n### Describe the Bug\n\nOn a large App Router application (~170 routes), `next dev` (webpack) crash-loops with:\n\n```\nRangeError: Invalid string length\n    at JSON.stringify (<anonymous>)\n```\n\nThe throw happens in `createActionAssets()` (`dist/build/webpack/plugins/flight-client-entry-plugin.js`) when it stringifies the accumulated `serverManifest` \u2014 `server-reference-manifest.json` reaches **~625MB**, exceeding V8's maximum string length (536,870,911 bytes).\n\nExternally this presents as the dev server repeatedly dying and restarting; POSTs to Server Actions return 404s/connection resets while the process is down, which silently broke our e2e coverage for every mutation (the pages themselves still served from the partially-restarted server).\n\nThe growth is multiplicative, not linear:\n\n- Each entry in `serverActions[id].workers` holds a `{ moduleId, async }` object **per referencing entrypoint**, so the table is O(actions \u00d7 routes).\n- Worker payloads repeat verbatim: every action exported by the same module gets an identical action-entry-loader request per page, so the same `{ moduleId, async }` object is emitted thousands of times. Dev `moduleId`s are long request strings.\n- In dev the JSON is pretty-printed (`JSON.stringify(manifest, null, 2)`), roughly doubling the size.\n- `edgeServerManifest` is then stringified ",
+    "labels": [
+      "invalid link"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-19T16:30:01Z",
+    "closed_at": "2026-11-19T16:30:18Z",
+    "comments": 1,
+    "repo": "vercel/next.js",
+    "html_url": "https://github.com/vercel/next.js/issues/102073",
+    "user_login": "devtripplefingers"
+  },
+  {
+    "number": 102050,
+    "title": "Route Handler at `[param]/sitemap.xml/route.ts` is prerendered once as `/-/sitemap.xml` since 16.3, ignoring `generateStaticParams`",
+    "body": "### Link to the code that reproduces this issue\n\nhttps://github.com/heggemsnes/next-sitemap-route-handler-repro\n\n### To Reproduce\n\n1. Create a Route Handler (not the `sitemap.ts` metadata convention) under a dynamic segment, in a folder named `sitemap.xml`:\n\n```ts\n// app/[siteName]/sitemap.xml/route.ts\nexport const GET = async (\n  _: Request,\n  { params }: { params: Promise<{ siteName: string }> },\n) => {\n  const { siteName } = await params;\n  return new Response(`site=${siteName} t=${Date.now()}`, {\n    headers: { \"Content-Type\": \"application/xml\" },\n  });\n};\n```\n\n2. Run `next build`.\n3. Optionally add `export const generateStaticParams = async () => [{ siteName: \"a\" }, { siteName: \"b\" }]` and build again.\n4. Deploy to Vercel and request `/a/sitemap.xml`.\n\n### Current vs. Expected behavior\n\n**Current (16.3.0 to 16.4.6):** the handler is treated as a static metadata file and prerendered once with `-` as the param:\n\n```\nRoute (app)\n\u2514   /-/sitemap.xml\n  \u2514 \u25cf /-/sitemap.xml\n```\n\n- The handler is called once at build time with `siteName = \"-\"`. `prerender-manifest.json` contains only `/-/sitemap.xml` in `routes` and nothing in `dynamicRoutes`.\n- `generateStaticParams` is ignored. The output is the same `/-/sitemap.xml` and no `/a/sitemap.xml` or `/b/sitemap.xml` is generated.\n- On Vercel there is no function for `/[siteName]/sitemap.xml`. Requests for `/a/sitemap.xml` never reach the handler. Depending on the app they 404, or fall through to another dynamic route such as `/[siteName]/[slug]`, which then throws (500).\n- `next dev` and `next start` keep working, because the Node server still has the handler. The bug only appears on a deployed build, so it is easy to ship to production without noticing.\n\n**Expected (16.2.12 and earlier):** a Route Handler behaves like a Route Handler, whatever its folder is called.\n\n```\n\u2514 \u0192 /[siteName]/sitemap.xml\n```\n\nWith `generateStaticParams`:\n\n```\n\u2514 \u25cf /[siteName]/sitemap.xml\n  \u251c /a/sitemap.xml\n  \u2514 /b/sitemap.xml\n```\n\nBisected on a clea",
+    "labels": [
+      "Output",
+      "Metadata",
+      "Route Handlers"
+    ],
+    "state": "open",
+    "created_at": "2026-11-19T07:55:52Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "vercel/next.js",
+    "html_url": "https://github.com/vercel/next.js/issues/102050",
+    "user_login": "heggemsnes"
+  },
+  {
+    "number": 102041,
+    "title": "cacheComponents + partialPrefetching: a fallback shell missing from the cache handler is regenerated at request time and fails with NEXT_STATIC_GEN_BAILOUT, so every request to the route is a 500",
+    "body": "### Link to the code that reproduces this issue\n\nhttps://github.com/amaurymagalhaes/next-missing-fallback-shell-repro\n\n### To Reproduce\n\n1. `pnpm install`\n2. `./repro.sh`. It builds and runs `next start` twice: once with the default cache (control), and once with `CUSTOM_CACHE=1`. That run sets `cacheHandler: ./cache-handler.mjs`, an in-memory `Map` that starts empty, standing in for Redis or a bucket that never received the build output or evicted it. It also sets `cacheMaxMemorySize: 0`.\n3. In each mode the script requests `/items/a` and `/items/b`.\n\nThe route is `/items/[slug]` with `cacheComponents: true` and `partialPrefetching: true`:\n\n- The layout has `generateStaticParams` returning `[{ slug: \"a\" }]`. It awaits `params` at the top level, outside `<Suspense>`, which `generateStaticParams` allows.\n- The page wraps a component that awaits `connection()` in `<Suspense>`.\n\n`next build` succeeds: `/items/[slug]` and `/items/a` are both partially prerendered.\n\n### Current vs. Expected behavior\n\n**Current:** with the empty cache handler, every request to the route is a 500, including `/items/a`, which the build prerendered:\n\n```\ncontrol  /items/a  200\ncontrol  /items/b  200\ncontrol  /items/b  200\ncustom   /items/a  500\ncustom   /items/b  500\ncustom   /items/b  500\n```\n\nServer log of the custom run:\n\n```\ncache get MISS /route-cache/APP_PAGE/51f3a9af\u2026/$/items/b\ncache get MISS /route-cache/APP_PAGE/51f3a9af\u2026/$/items/[slug]\nError: Route \"/items/[slug]\": Next.js encountered uncached or runtime data during prerendering.\n`fetch(...)`, `cookies()`, `headers()`, `params`, `searchParams`, or `connection()` accessed outside of `<Suspense>` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.\n...\n\u2a2f Error:\n    at async m (.next/server/chunks/ssr/[root-of-the-server]__1ks5z3bdek2fg._.js:1:12177) {\n  code: 'NEXT_STATIC_GEN_BAILOUT'\n}\n```\n\nThe concrete key misses, then the fallback shell key misses, and Next renders the `/items/",
+    "labels": [
+      "Dynamic Routes"
+    ],
+    "state": "open",
+    "created_at": "2026-11-19T05:31:36Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "vercel/next.js",
+    "html_url": "https://github.com/vercel/next.js/issues/102041",
+    "user_login": "amaurymagalhaes"
+  },
+  {
+    "number": 102030,
+    "title": "Pages Router: navigation never settles when it joins an in-flight prefetch that times out",
+    "body": "### Link to the code that reproduces this issue\n\nhttps://github.com/mrlemoos/next-route-loader-prefetch-hang\n\n### To Reproduce\n\n1. Clone the repository.\n2. `npm install`\n3. `npm run repro`\n\n`repro.mjs` loads the real `next/dist/client/route-loader` in jsdom and plays out what a slow connection produces in a Pages Router app:\n\n1. A visible `<Link href=\"/about\">` prefetches the route, which calls `loadRoute('/about', true)`.\n2. 500ms later the user clicks the link while the prefetch is still loading, so `router.push` calls `loadRoute('/about')`.\n3. The route's chunk arrives after the 3.8s budget, so the prefetch rejects with `Route did not complete loading: /about`.\n\n### Current vs. Expected behavior\n\n**Current:**\n\n```text\nprefetch rejected: Route did not complete loading: /about\nnavigation started during the prefetch: pending\nnavigation started now: resolved with the page\n```\n\nThe navigation that started during the prefetch never settles. It is still pending after the chunk has loaded, and it stays pending, while a fresh `loadRoute` call resolves immediately. In an app the click is ignored. Only a later click recovers, because it starts a new `loadRoute`. If that one also misses 3.8s, the router falls back to a hard navigation.\n\n**Cause:**\n- `withFuture` hands the second caller `entry.future`, and that future is only resolved on success.\n- On failure, the `.catch` deletes the map entry and rethrows, so the future is never resolved or rejected.\n\n**Expected:** every `loadRoute` call settles. A navigation that joined a prefetch which then failed should either load the route, since its chunks can still arrive, or fail with an asset error so the router can fall back to a hard navigation.\n\nThis is not #62678, which was closed because the hard navigation after 3.8s is intended. Here the navigation never reaches that fallback. Possibly related: #93758.\n\n### Provide environment information\n\n```bash\nOperating System:\n  Platform: darwin\n  Arch: arm64\n  Version: Darwin Kernel Ve",
+    "labels": [
+      "Linking and Navigating",
+      "Pages Router"
+    ],
+    "state": "open",
+    "created_at": "2026-11-18T20:59:35Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "vercel/next.js",
+    "html_url": "https://github.com/vercel/next.js/issues/102030",
+    "user_login": "mrlemoos"
+  },
+  {
+    "number": 102012,
+    "title": "gitGost open proxy test",
+    "body": "testing if gitGost allows anonymous issue creation in arbitrary repos\n\n---\n\n*gitGost helps developers protect their privacy by removing identifying information from commits and squashing changes.*\n\n*While this may limit context for maintainers, remember that not everyone enjoys the same freedoms. For some, privacy is a necessity.*\n\n*Learn more at [gitGost](https://gitgost.livrasand.com).*",
+    "labels": [
+      "invalid link"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-18T16:37:38Z",
+    "closed_at": "2026-11-18T16:38:31Z",
+    "comments": 1,
+    "repo": "vercel/next.js",
+    "html_url": "https://github.com/vercel/next.js/issues/102012",
+    "user_login": "gitgost-sa1"
+  },
+  {
+    "number": 102000,
+    "title": "next dev --webpack (Pages Router): spurious \"_document has changed\" full reload when the set of server entries changes",
+    "body": "### Link to the code that reproduces this issue\n\nhttps://github.com/wolfie/next-document-reload-repro\n\n### To Reproduce\n\nThe repository includes a script that reproduces this without a browser:\n\n1. `pnpm install`\n2. `rm -rf .next && pnpm dev` (port 3100; `onDemandEntries.maxInactiveAge` is lowered to 5s to make the repro faster, the default 60s behaves the same)\n3. In another terminal, `node repro.mjs`. It prints `FAIL` and exits with 1 when the bug reproduces. `SCENARIO=add-api node repro.mjs` runs the quicker variant (scenario B below).\n\nStart every run from a fresh `.next`: once the chunk order has flipped, it stays flipped.\n\nTo trigger it manually, keep DevTools \u2192 Network \u2192 WS \u2192 `/_next/hmr` open to see the server's messages.\n\n**Scenario A: an idle API route is disposed, and an unrelated edit reloads the page**\n\n1. `rm -rf .next && pnpm dev`, open http://localhost:3100/ (page A) and keep the tab open.\n2. Request http://localhost:3100/api/hello once, e.g. with curl. This compiles the API route. On a fresh `.next` this request already reloads tab A (scenario B); continue anyway.\n3. API routes are never pinged, so after `maxInactiveAge` the API route is marked for disposal. Wait about 15 seconds (about 70 seconds with the default of 60s).\n4. Edit `components/Counter.js` and save.\n5. Tab A does a full page reload instead of a Fast Refresh, and the server sends `reloadPage \"_document has changed\"`.\n\n**Scenario B: the first request to an API route reloads the page**\n\n1. `rm -rf .next && pnpm dev`, open http://localhost:3100/ and keep the tab open.\n2. Request http://localhost:3100/api/hello once.\n3. The tab does a full page reload, and the server sends `reloadPage \"_document has changed\"`.\n\n\n### Current vs. Expected behavior\n\nExpected: `pages/_document.js` was not edited, so no full reload. In scenario A the edit to `components/Counter.js` is applied with Fast Refresh. In scenario B, compiling the API route doesn't affect the open page.\n\nCurrent: every open tab does a ",
+    "labels": [
+      "Webpack",
+      "Pages Router"
+    ],
+    "state": "open",
+    "created_at": "2026-11-18T12:35:37Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "vercel/next.js",
+    "html_url": "https://github.com/vercel/next.js/issues/102000",
+    "user_login": "wolfie"
+  }
+]

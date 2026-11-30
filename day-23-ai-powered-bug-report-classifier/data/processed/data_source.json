@@ -1,0 +1,130 @@
+{
+  "fetch_date": "2026-11-30",
+  "synthetic": false,
+  "seed": null,
+  "endpoints": [
+    "GET /repos/{repo}/issues?state=all&per_page=100&page=1..5"
+  ],
+  "repos": [
+    "vercel/next.js",
+    "rust-lang/rust",
+    "kubernetes/kubernetes",
+    "pandas-dev/pandas",
+    "react/react",
+    "microsoft/TypeScript",
+    "microsoft/vscode",
+    "tensorflow/tensorflow",
+    "nodejs/node"
+  ],
+  "per_repo": {
+    "vercel/next.js": {
+      "pages_fetched": 5,
+      "items_seen": null,
+      "prs_dropped": null,
+      "unlabeled_dropped": null,
+      "labeled_kept": 47,
+      "resumed_from_cache": true
+    },
+    "rust-lang/rust": {
+      "pages_fetched": 5,
+      "items_seen": null,
+      "prs_dropped": null,
+      "unlabeled_dropped": null,
+      "labeled_kept": 124,
+      "resumed_from_cache": true
+    },
+    "kubernetes/kubernetes": {
+      "pages_fetched": 5,
+      "items_seen": null,
+      "prs_dropped": null,
+      "unlabeled_dropped": null,
+      "labeled_kept": 101,
+      "resumed_from_cache": true
+    },
+    "pandas-dev/pandas": {
+      "pages_fetched": 5,
+      "items_seen": null,
+      "prs_dropped": null,
+      "unlabeled_dropped": null,
+      "labeled_kept": 57,
+      "resumed_from_cache": true
+    },
+    "react/react": {
+      "pages_fetched": 5,
+      "items_seen": null,
+      "prs_dropped": null,
+      "unlabeled_dropped": null,
+      "labeled_kept": 45,
+      "resumed_from_cache": true
+    },
+    "microsoft/TypeScript": {
+      "pages_fetched": 5,
+      "items_seen": null,
+      "prs_dropped": null,
+      "unlabeled_dropped": null,
+      "labeled_kept": 137,
+      "resumed_from_cache": true
+    },
+    "microsoft/vscode": {
+      "pages_fetched": 5,
+      "items_seen": null,
+      "prs_dropped": null,
+      "unlabeled_dropped": null,
+      "labeled_kept": 66,
+      "resumed_from_cache": true
+    },
+    "tensorflow/tensorflow": {
+      "pages_fetched": 5,
+      "items_seen": null,
+      "prs_dropped": null,
+      "unlabeled_dropped": null,
+      "labeled_kept": 46,
+      "resumed_from_cache": true
+    },
+    "nodejs/node": {
+      "pages_fetched": 5,
+      "items_seen": null,
+      "prs_dropped": null,
+      "unlabeled_dropped": null,
+      "labeled_kept": 57,
+      "resumed_from_cache": true
+    }
+  },
+  "dropped_repos": [],
+  "total_labeled": 369,
+  "total_pooled_before_rule": 401,
+  "per_repo_kept": {
+    "vercel/next.js": 0,
+    "rust-lang/rust": 81,
+    "kubernetes/kubernetes": 64,
+    "pandas-dev/pandas": 37,
+    "react/react": 14,
+    "microsoft/TypeScript": 97,
+    "microsoft/vscode": 26,
+    "tensorflow/tensorflow": 41,
+    "nodejs/node": 9
+  },
+  "final_classes": [
+    "bug",
+    "feature"
+  ],
+  "dropped_classes": {
+    "performance": 13,
+    "documentation": 13,
+    "question": 6
+  },
+  "class_support": {
+    "bug": 323,
+    "feature": 46
+  },
+  "accuracy": 0.918918918918919,
+  "macro_f1": 0.7897727272727273,
+  "max_calibration_gap": 0.2277102705003634,
+  "share_confidence_ge_080": 0.3108108108108108,
+  "share_confidence_lt_050": 0.0,
+  "team_coverage": 0.5528455284552846,
+  "train_rows": 295,
+  "test_rows": 74,
+  "core_remaining_before_fetch": 59,
+  "fetch_note": "Live fetch 2026-11-30: 45 core calls (5 pages x 9 repos), 680 labeled issues kept. Per-repo page/item/PR counts were only in memory when process() raised on the 1-class model, so items_seen / prs_dropped / unlabeled_dropped are recorded as null (unknown), not zero; only pages_fetched (5, known: every repo needed all 5 pages, none hit the 120 stop-early) and labeled_kept (counted from the committed raw files) are known. Total items fetched 4,500, so 3,820 items were dropped as PRs or unlabeled, split unknown."
+}

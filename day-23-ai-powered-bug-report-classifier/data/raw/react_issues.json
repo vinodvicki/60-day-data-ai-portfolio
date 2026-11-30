@@ -1,0 +1,695 @@
+[
+  {
+    "number": 38459,
+    "title": "Bug:",
+    "body": "<!--\n  Please provide a clear and concise description of what the bug is. Include\n  screenshots if needed. Please test using the latest version of the relevant\n  React packages to make sure your issue has not already been fixed.\n-->\n\nReact version:\n\n## Steps To Reproduce\n\n1.\n2.\n\n<!--\n  Your bug will get fixed much faster if we can run your code and it doesn't\n  have dependencies other than React. Issues without reproduction steps or\n  code examples may be immediately closed as not actionable.\n-->\n\nLink to code example:\n\n<!--\n  Please provide a CodeSandbox (https://codesandbox.io/s/new), a link to a\n  repository on GitHub, or provide a minimal code example that reproduces the\n  problem. You may provide a screenshot of the application if you think it is\n  relevant to your bug report. Here are some tips for providing a minimal\n  example: https://stackoverflow.com/help/mcve.\n-->\n\n## The current behavior\n\n\n## The expected behavior\n",
+    "labels": [
+      "Status: Unconfirmed"
+    ],
+    "state": "open",
+    "created_at": "2026-11-29T17:50:06Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "react/react",
+    "html_url": "https://github.com/react/react/issues/38459",
+    "user_login": "hazemzomahassan"
+  },
+  {
+    "number": 38428,
+    "title": "Bug: \"Maximum update depth exceeded\" when unrelated updates arrive in separate tasks",
+    "body": " **Update:** See https://github.com/react/react/issues/38428#issuecomment-7246126839\n\nReact version: 19.3.1 (works fine in 18.3.1)\n\n## Steps To Reproduce\n\n1. Render 30 rows like the ones below.\n2. Load each row's data once, each in its own `setTimeout(0)`. This is what TanStack Query does when it notifies queries.\n\n```jsx\nfunction Placeholder() {\n  const [visible, setVisible] = useState(true);\n  useEffect(() => {\n    setVisible(true); // already true\n  }, []);\n  return visible ? <span>\u2026</span> : null;\n}\n\nfunction Content({ store, onStatusChange }) {\n  const loaded = useSyncExternalStore(store.subscribe, store.getSnapshot);\n  useLayoutEffect(() => {\n    if (loaded) onStatusChange('loaded');\n  }, [loaded, onStatusChange]);\n  return loaded ? <b>content</b> : null;\n}\n\nfunction Row({ store }) {\n  const [, setStatus] = useState('loading');\n  return (\n    <div>\n      <Content store={store} onStatusChange={setStatus} />\n      <Placeholder />\n    </div>\n  );\n}\n\nstores.forEach((store) => setTimeout(() => store.load(), 0));\n```\n\nRepro: https://gist.github.com/phibr0/5c6f2fd5b053eebc93d398bee3b4e3bf\n\nWe hit this in a table with a Base UI avatar and one query per row.\n\n## The current behavior\n\nReact throws \"Maximum update depth exceeded\", but nothing is actually looping. Each row's store changes once, which means two commits per row. With 30 rows that's 60 commits, which is just over the limit of 50.\n\nIt goes away if I:\n- switch to React 18.3.1,\n- remove the `setVisible(true)`, or\n- load all rows in the same task.\n\n## The expected behavior\n\nNo error, same as in React 18.\n\n## Notes\n\nHere's what claude thinks is going on:\n\n- `setVisible(true)` bails out, but the update stays in the queue.\n- When the layout effect triggers a sync re-render, that leftover update gets skipped, and `DefaultLane` stays pending on the root ([ReactFiberHooks.js#L1429](https://github.com/react/react/blob/edae846a9a17442c00429f2b15375afbfa0376c9/packages/react-reconciler/src/ReactFiberHooks.js#L1429)).\n- T",
+    "labels": [
+      "Status: Unconfirmed"
+    ],
+    "state": "open",
+    "created_at": "2026-11-28T09:55:44Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "react/react",
+    "html_url": "https://github.com/react/react/issues/38428",
+    "user_login": "phibr0"
+  },
+  {
+    "number": 38415,
+    "title": "[Compiler Bug]:",
+    "body": "### What kind of issue is this?\n\n- [ ] React Compiler core (the JS output is incorrect, or your app works incorrectly after optimization)\n- [ ] babel-plugin-react-compiler (build issue installing or using the Babel plugin)\n- [ ] eslint-plugin-react-hooks (build issue installing or using the eslint plugin)\n- [ ] react-compiler-healthcheck (build issue installing or using the healthcheck script)\n\n### Link to repro\n\ncartoon Halim\n\n### Repro steps\n\n<!-- Failed to upload \"1791178399_W-05.10.2026_copy.pdf\" -->\n\n### How often does this bug happen?\n\nSometimes\n\n### What version of React are you using?\n\n2289122421307729\n\n### What version of React Compiler are you using?\n\n2289122421307729",
+    "labels": [
+      "Type: Bug",
+      "Status: Unconfirmed"
+    ],
+    "state": "open",
+    "created_at": "2026-11-28T01:58:54Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "react/react",
+    "html_url": "https://github.com/react/react/issues/38415",
+    "user_login": "hasannahied073-tech"
+  },
+  {
+    "number": 38414,
+    "title": "[Compiler Bug]:",
+    "body": "### What kind of issue is this?\n\n- [ ] React Compiler core (the JS output is incorrect, or your app works incorrectly after optimization)\n- [ ] babel-plugin-react-compiler (build issue installing or using the Babel plugin)\n- [ ] eslint-plugin-react-hooks (build issue installing or using the eslint plugin)\n- [ ] react-compiler-healthcheck (build issue installing or using the healthcheck script)\n\n### Link to repro\n\nhasannahied073@gmail.com\n\n### Repro steps\n\nimport { useEffect, useRef, useState } from 'react';\nimport { renderCounterRegistry, useRenderCounter } from 'react-compiler-runtime';\n\nexport function App() {\n  const [updates, setUpdates] = useState(0);\n  const log = useRef(null);\n  useRenderCounter('App');\n\n  useEffect(() => {\n    // Observe after the counter's effect without triggering another render.\n    const registered = renderCounterRegistry.get('App')?.size ?? 0;\n    log.current.textContent += `Updates: ${updates}; registered counters: ${registered}\\n`;\n  }, [updates]);\n\n  return (\n    <main>\n      <h1>React Compiler render counter registration</h1>\n      <p>Expected: one registered counter while this component is mounted.</p>\n      <button onClick={() => setUpdates(updates + 1)}>Update component: {updates}</button>\n      <pre ref={log} aria-live=\"polite\" />\n    </main>\n  );\n}\n\n### How often does this bug happen?\n\nEvery time\n\n### What version of React are you using?\n\n2289122421307729\n\n### What version of React Compiler are you using?\n\n2289122421307729",
+    "labels": [
+      "Type: Bug",
+      "Status: Unconfirmed"
+    ],
+    "state": "open",
+    "created_at": "2026-11-28T01:57:53Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "react/react",
+    "html_url": "https://github.com/react/react/issues/38414",
+    "user_login": "hasannahied073-tech"
+  },
+  {
+    "number": 38413,
+    "title": "[Compiler Bug]:",
+    "body": "### What kind of issue is this?\n\n- [x] React Compiler core (the JS output is incorrect, or your app works incorrectly after optimization)\n- [x] babel-plugin-react-compiler (build issue installing or using the Babel plugin)\n- [x] eslint-plugin-react-hooks (build issue installing or using the eslint plugin)\n- [x] react-compiler-healthcheck (build issue installing or using the healthcheck script)\n\n### Link to repro\n\n2289122421307729\n\n### Repro steps\n\nhttps://github.com/react/react/issues/38261\n\n### How often does this bug happen?\n\nEvery time\n\n### What version of React are you using?\n\nUsed by check_maintainer\n\n### What version of React Compiler are you using?\n\nUsed by check_maintainer",
+    "labels": [
+      "Type: Bug",
+      "Status: Unconfirmed"
+    ],
+    "state": "open",
+    "created_at": "2026-11-28T01:56:55Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "react/react",
+    "html_url": "https://github.com/react/react/issues/38413",
+    "user_login": "hasannahied073-tech"
+  },
+  {
+    "number": 38408,
+    "title": "Bug: A queued no-op useState update can roll back a guarded render-phase update.",
+    "body": "On React 19.3.1, a queued useState updater that returns the current value can cause a later render-phase update to be lost. In the reproduction, a prop change triggers two guarded setters during render: one records that the response was processed, and the other displays a validation message. Both updates appear in the first commit. In the next commit, the message reverts to empty while the processed marker stays updated, so the guard never restores the message.\n\nReact version: 19.3.1\n\n## Steps To Reproduce\n\nIn the CodeSandbox reproduction:\n1. Click Queue no-op. This calls setMessage(current => current).\n2. Click Submit in a transition and inspect the commit log.\n3. Reload the preview and repeat with Submit from a timer. \n\nTo run the control, reload again, queue the no-op, and click Submit directly.\n\nLink to code example: https://codesandbox.io/p/sandbox/l44nch\n\n## The current behavior\n\nFor both the transition and timer cases, the commit log first shows response=1, seen=1, message=\"Required\". The next commit shows response=1, seen=1, message=\"\". Because seen already matches response, the render guard never restores the message. In the direct-click control, the message stays \"Required\".\n\n## The expected behavior\n\nAfter the response changes, both guarded render-phase updates should persist. The processed marker should remain 1 and the message should remain \"Required\". The earlier no-op should leave the message unchanged.",
+    "labels": [
+      "Status: Unconfirmed"
+    ],
+    "state": "open",
+    "created_at": "2026-11-27T10:41:59Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "react/react",
+    "html_url": "https://github.com/react/react/issues/38408",
+    "user_login": "RoBackman"
+  },
+  {
+    "number": 38403,
+    "title": "Bug: effect cleanup cannot distinguish hidden Activity from unmount",
+    "body": "<!--\n  Please provide a clear and concise description of what the bug is. Include\n  screenshots if needed. Please test using the latest version of the relevant\n  React packages to make sure users have not already been fixed.\n-->\n\nReact version:\n\n- Affected React/React DOM version: to be verified\n- Reproduced with React Activity\n\n## Steps To Reproduce\n\n1. Place a component that owns a stateful external instance inside `<Activity mode=\"hidden\">`.\n2. Initialize the external instance in an effect.\n3. Hide the Activity so that React cleans up the effect and its cleanup destroys the instance.\n4. Restore the Activity so that React reruns the effect and initializes a new instance.\n5. Observe loss of scroll position or other instance state.\n\nLink to code example:\n\n- [KingSora/OverlayScrollbars#770](https://github.com/KingSora/OverlayScrollbars/issues/770)\n- `OverlayScrollbarsComponent` initializes in an effect and destroys `osInstance()` in its cleanup.\n\n## The current behavior\n\nActivity hiding currently runs the effect cleanup for the subtree. Cleanup cannot distinguish temporary hiding from a true unmount, so libraries that destroy external instances in effect cleanup destroy stateful resources even though the Activity DOM and component state are preserved.\n\nWhen the Activity becomes visible again, React reruns the effect and creates a new external instance. The previous scroll position and other instance state are lost.\n\n## The expected behavior\n\nReact should provide a supported way to distinguish temporary hiding of an Activity subtree from a real unmount, or otherwise provide a lifecycle mechanism that lets integrations preserve state and external resources during hiding.\n\nLibraries should be able to keep or suspend external resources while hidden and perform final destruction only when the component is truly unmounted.\n\nIf React intentionally does not expose this distinction, guidance for the recommended cleanup and restoration pattern would be helpful.\n\nRelated issue:",
+    "labels": [
+      "Status: Unconfirmed"
+    ],
+    "state": "open",
+    "created_at": "2026-11-27T01:30:05Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "react/react",
+    "html_url": "https://github.com/react/react/issues/38403",
+    "user_login": "xiaoxiyao"
+  },
+  {
+    "number": 38400,
+    "title": "Bug: i cant add rls",
+    "body": "",
+    "labels": [
+      "Status: Unconfirmed"
+    ],
+    "state": "open",
+    "created_at": "2026-11-26T14:21:42Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "react/react",
+    "html_url": "https://github.com/react/react/issues/38400",
+    "user_login": "MILOSOR"
+  },
+  {
+    "number": 38367,
+    "title": "Bug:",
+    "body": "<!--\n  Please provide a clear and concise description of what the bug is. Include\n  screenshots if needed. Please test using the latest version of the relevant\n  React packages to make sure your issue has not already been fixed.\n-->\n\nReact version:\n\n## Steps To Reproduce\n\n1.\n2.\n\n<!--\n  Your bug will get fixed much faster if we can run your code and it doesn't\n  have dependencies other than React. Issues without reproduction steps or\n  code examples may be immediately closed as not actionable.\n-->\n\nLink to code example:\n\n<!--\n  Please provide a CodeSandbox (https://codesandbox.io/s/new), a link to a\n  repository on GitHub, or provide a minimal code example that reproduces the\n  problem. You may provide a screenshot of the application if you think it is\n  relevant to your bug report. Here are some tips for providing a minimal\n  example: https://stackoverflow.com/help/mcve.\n-->\n\n## The current behavior\n\n\n## The expected behavior",
+    "labels": [
+      "Status: Unconfirmed"
+    ],
+    "state": "open",
+    "created_at": "2026-11-23T16:16:22Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "react/react",
+    "html_url": "https://github.com/react/react/issues/38367",
+    "user_login": "KRU-OFFY"
+  },
+  {
+    "number": 38351,
+    "title": "[DOM] Numeric hyphenateLimitLines gets px appended, so the browser drops the declaration",
+    "body": "`hyphenate-limit-lines` takes a bare integer (or `no-limit`), but React treats a numeric value as a length and appends `px`. The browser then drops the declaration as invalid, so the style silently never applies.\n\nReproduction (server rendering, React 19.2.0 and main):\n\n```jsx\nimport { renderToString } from 'react-dom/server';\n\nrenderToString(<div style={{ hyphenateLimitLines: 2 }} />);\n```\n\nActual output:\n\n```html\n<div style=\"hyphenate-limit-lines:2px\"></div>\n```\n\nExpected output:\n\n```html\n<div style=\"hyphenate-limit-lines:2\"></div>\n```\n\nThe same wrong value is assigned on the client path (`element.style` gets `hyphenate-limit-lines: 2px`).\n\nWhy `2` is correct: per CSS Text Module Level 4, `hyphenate-limit-lines` accepts a non-negative integer or the `no-limit` keyword (for example `hyphenate-limit-lines: 2` limits consecutive hyphenated lines to two, supported in Safari). A length such as `2px` is not a valid value for this property.\n\nCause: `hyphenateLimitLines` is missing from the unitless list in `packages/react-dom-bindings/src/shared/isUnitlessNumber.js`. Both rendering paths consult that list before appending `px`:\n- client: `packages/react-dom-bindings/src/client/CSSPropertyOperations.js:44-51`\n- server: `packages/react-dom-bindings/src/server/ReactFizzConfigDOM.js:1331-1335`\n\nThe fix is a one-line addition to that list, the same as earlier one-property additions there. Note that no dev warning fires for this (the style name is camelCase and the value is a finite number), so it fails silently.\n\nRelated: open PRs #37857, #38011 and #38045 fix the same class of bug for other properties (`fontSizeAdjust`, `shapeImageThreshold`, `mathDepth`, `initialLetter`, `hyphenateLimitChars`, `maskBorderSlice` and others), but none of them covers `hyphenateLimitLines`.",
+    "labels": [
+      "Status: Unconfirmed"
+    ],
+    "state": "open",
+    "created_at": "2026-11-22T17:34:51Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "react/react",
+    "html_url": "https://github.com/react/react/issues/38351",
+    "user_login": "swastiktawate"
+  },
+  {
+    "number": 38345,
+    "title": "Bug: stupid empty garbage issues",
+    "body": "#38277 and others from @10wandile @vinculbr-sketch and other bastards\n\nmaybe make some script to auto close all issues with nothing in the fields.\n",
+    "labels": [
+      "Status: Unconfirmed"
+    ],
+    "state": "open",
+    "created_at": "2026-11-22T00:30:13Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "react/react",
+    "html_url": "https://github.com/react/react/issues/38345",
+    "user_login": "tj-commits"
+  },
+  {
+    "number": 38335,
+    "title": "Bug: When I try to use [memo] wrap a form, the UI crash or dom mount/unmount",
+    "body": "<!--\n  Please provide a clear and concise description of what the bug is. Include\n  screenshots if needed. Please test using the latest version of the relevant\n  React packages to make sure your issue has not already been fixed.\n-->\n\nReact version:\n    \"react\": \"^19.3.1\",\n    \"react-dom\": \"^19.3.1\",\n    \"react-router\": \"^8.5.2\"\n\nmight ref issue: 38229\n\n## Steps To Reproduce\nUI Crashed, code\n```\nconst [form, setForm] = React.useState({ title: '', description: '' });\nconst MInput = React.memo(function MInput({ formValue, formChange }: InputProps) {\n  console.log('MInput render');\n  return <Input formValue={formValue} formChange={formChange} />;\n});\n  const onFormChange = useCallback((title: string, description: string) => {\n...}\n return (\n    <MInput formValue={form} formChange={onFormChange} />\n)\n```\nUI ok, code example\n```\n   <Input formValue={form} formChange={\n          onFormChange\n        } />\n```\n\n<img width=\"712\" height=\"272\" alt=\"Screenshot 2026-11-21 at 11 59 49\u202fAM\" src=\"https://github.com/user-attachments/assets/300f1804-6f5e-48fe-8abf-17f77ff3ac8f\" />\n\n1. Use MInput \u2014 the page freezes/hangs.\n2. Comment out MInput and use Input instead \u2014 the page displays normally.\n\n<!--\n  Your bug will get fixed much faster if we can run your code and it doesn't\n  have dependencies other than React. Issues without reproduction steps or\n  code examples may be immediately closed as not actionable.\n-->\n\nLink to code example:\n\n<!--\n  Please provide a CodeSandbox (https://codesandbox.io/s/new), a link to a\n  repository on GitHub, or provide a minimal code example that reproduces the\n  problem. You may provide a screenshot of the application if you think it is\n  relevant to your bug report. Here are some tips for providing a minimal\n  example: https://stackoverflow.com/help/mcve.\n-->\n\n## The current behavior\n\n\n## The expected behavior\n",
+    "labels": [
+      "Status: Unconfirmed"
+    ],
+    "state": "open",
+    "created_at": "2026-11-21T04:14:50Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "react/react",
+    "html_url": "https://github.com/react/react/issues/38335",
+    "user_login": "liuyiqi123"
+  },
+  {
+    "number": 38331,
+    "title": "RangeError when serializing a large Blob with readAsDataURL on Edge runtimes (no Buffer)",
+    "body": "When a Server Component returns a Blob larger than roughly 150-200 KB and the server runs in an environment without Node's `Buffer` (for example an Edge runtime), React throws `RangeError: Maximum call stack size exceeded` instead of returning a data URL.\n\n### Reproduction\n\n```js\n// In an Edge runtime (no Buffer), render a Server Component that returns\n// a Blob of about 200 KB, or call the fallback directly:\nconst encoded = btoa(\n  String.fromCharCode.apply(String, new Uint8Array(new ArrayBuffer(200000)))\n);\n// RangeError: Maximum call stack size exceeded\n```\n\nA 100 KB Blob works, a 200 KB Blob throws, so the threshold sits between those sizes on V8 (Node v24).\n\n### Root cause\n\n`readAsDataURL` falls back to `btoa(String.fromCharCode.apply(...))` when `Buffer` is unavailable, in two places:\n\n- `packages/react-server/src/ReactServerStreamConfigEdge.js:264`\n- `packages/react-dom-bindings/src/server/ReactDOMLegacyServerStreamConfig.js:89`\n\n`String.fromCharCode.apply` passes every byte as a separate argument, and engines cap the argument count, so large buffers blow the stack. The Node, Bun, and FB configs use `Buffer.from(arrayBuffer).toString('base64')` and are not affected.\n\n### Suggested fix\n\nConvert the buffer to a binary string in chunks (for example 32 KB per `fromCharCode.apply` call) before passing it to `btoa`, in both fallback branches. A previous PR (#37004) proposed the same fix for these two files but was closed without merging, and the vulnerable code is still present on main.\n\n### React version\n\nmain at 7b22099e3cfde41ea2fa27ebfbfc34623b4d1a4b (2026-11-20).",
+    "labels": [
+      "Status: Unconfirmed"
+    ],
+    "state": "open",
+    "created_at": "2026-11-21T00:11:01Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "react/react",
+    "html_url": "https://github.com/react/react/issues/38331",
+    "user_login": "swastiktawate"
+  },
+  {
+    "number": 38330,
+    "title": "Bug: credentialless=\"\" is dropped",
+    "body": "# Bug: `<iframe credentialless=\"\">` drops the attribute with no warning in 19.3.1\n\nReact version: 19.3.1 (19.2.4 renders the attribute)\n\n## Steps To Reproduce\n\n1. `npm install react@19.3.1 react-dom@19.3.1`\n2. Save the code below as `repro.js` and run `node repro.js`.\n3. Repeat with `react@19.2.4` and `react-dom@19.2.4`.\n\nCode example:\n\n```js\nconst React = require('react');\nconst {renderToStaticMarkup} = require('react-dom/server');\n\nfor (const value of ['', true, 'credentialless']) {\n  const html = renderToStaticMarkup(\n    React.createElement('iframe', {credentialless: value}),\n  );\n  console.log(JSON.stringify(value), '->', html);\n}\n```\n\n## The current behavior\n\n`credentialless` is now a boolean attribute (#36148), so an empty string counts as false and the attribute is left out. Nothing is logged in development.\n\n| `credentialless` prop | 19.2.4 | 19.3.1 |\n| --- | --- | --- |\n| `\"\"` | `<iframe credentialless=\"\">` | `<iframe>`, no warning |\n| `true` | `<iframe>`, warns about a non-boolean attribute | `<iframe credentialless=\"\">` |\n| `\"credentialless\"` | `<iframe credentialless=\"credentialless\">` | `<iframe credentialless=\"\">` |\n\nProduction builds give the same HTML, and so does `createRoot` in Chrome 157.\n\nIn 19.2.4, `true` was dropped, so code turned the attribute on with a string such as `\"\"`. Code that passes `\"\"` loses it on upgrade. The attribute keeps an embedded frame from the user's cookies and storage, so losing it silently weakens isolation.\n\n## The expected behavior\n\n`credentialless=\"\"` logs the same development warning that `inert=\"\"` does:\n\n> Received an empty string for a boolean attribute `inert`. This will treat the attribute as if it were false. Either pass `false` to silence this warning, or pass `true` if you used an empty string in earlier versions of React to indicate this attribute is true.",
+    "labels": [
+      "Status: Unconfirmed"
+    ],
+    "state": "open",
+    "created_at": "2026-11-20T20:40:33Z",
+    "closed_at": null,
+    "comments": 5,
+    "repo": "react/react",
+    "html_url": "https://github.com/react/react/issues/38330",
+    "user_login": "mccabe-ant"
+  },
+  {
+    "number": 38318,
+    "title": "Bug: False missing key warning for an outlined Flight element that is a lazy node holding a lazy node",
+    "body": "In development, a static child that Flight delivers as a lazy node holding a lazy node gets a false \"Each child in a list should have a unique \"key\" prop.\" warning. It's a case #37258 doesn't cover: `validateChildKeys` marks nothing when the lazy node is already fulfilled and its value is another lazy node, so there's no mark to transfer.\n\nReact version: `main` at 63d9c806be67. 19.3.1 ships the same `validateChildKeys`.\n\n## Steps To Reproduce\n\n1. On the server, render `<ClientComponent text={'a'.repeat(4000)} element={<Inner dependency={Dependency} shared={shared} />} data={promise} />`, where `Dependency` is a client module that hasn't loaded yet and `promise` resolves to `shared`.\n2. In `ClientComponent`, call `use(data)` and return `<div><span>{text.length}</span>{element}</div>`.\n\nLink to code example: `repro/ReactFlightLazyHoldingLazyKey-test.js` in the attached zip. Copy it into `packages/react-server-dom-webpack/src/__tests__/` and run `yarn test ReactFlightLazyHoldingLazyKey`.\n\n## The current behavior\n\nThe key warning, with \"Check the render method of `ClientComponent`.\" The test fails 3 of 3 times on `main` and passes in production. I first saw it in a Next.js app in development, after a client-side sort, with the same shape: a fulfilled lazy node whose value is a lazy node, both `validated: 0`.\n\n## The expected behavior\n\nNo warning, since `element` isn't in a list.\n\nThe zip's README has the cause, six controls with 120 runs, the raw logs and the machine. It still reproduces with #38289's server change applied and on #38284's head. Claude Code found this and wrote the test case and the README for me.\n\n[react-flight-lazy-key-warning.zip](https://github.com/user-attachments/files/35081052/react-flight-lazy-key-warning.zip)",
+    "labels": [
+      "Status: Unconfirmed"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-19T10:44:58Z",
+    "closed_at": "2026-11-19T11:07:25Z",
+    "comments": 0,
+    "repo": "react/react",
+    "html_url": "https://github.com/react/react/issues/38318",
+    "user_login": "trevorlasn"
+  },
+  {
+    "number": 38261,
+    "title": "[Compiler Bug]: Render counters unregister after the first update",
+    "body": "### What kind of issue is this?\n\n- [x] React Compiler core (the JS output is incorrect, or your app works incorrectly after optimization)\n- [ ] babel-plugin-react-compiler (build issue installing or using the Babel plugin)\n- [ ] eslint-plugin-react-hooks (build issue installing or using the eslint plugin)\n- [ ] react-compiler-healthcheck (build issue installing or using the healthcheck script)\n\n### Link to repro\n\nhttps://github.com/chengchuu/reproductions/tree/main/react/compiler-render-counters\n\n### Repro steps\n\n`react-compiler-runtime` loses a component's render counter registration after its first update. This example calls `useRenderCounter` directly and displays the registered counter count after each update.\n\n```jsx\nimport { useEffect, useRef, useState } from 'react';\nimport { renderCounterRegistry, useRenderCounter } from 'react-compiler-runtime';\n\nexport function App() {\n  const [updates, setUpdates] = useState(0);\n  const log = useRef(null);\n  useRenderCounter('App');\n\n  useEffect(() => {\n    // Observe after the counter's effect without triggering another render.\n    const registered = renderCounterRegistry.get('App')?.size ?? 0;\n    log.current.textContent += `Updates: ${updates}; registered counters: ${registered}\\n`;\n  }, [updates]);\n\n  return (\n    <main>\n      <h1>React Compiler render counter registration</h1>\n      <p>Expected: one registered counter while this component is mounted.</p>\n      <button onClick={() => setUpdates(updates + 1)}>Update component: {updates}</button>\n      <pre ref={log} aria-live=\"polite\" />\n    </main>\n  );\n}\n```\n\n### Steps To Reproduce\n\n1. Follow the [reproduction setup instructions](https://github.com/chengchuu/reproductions/tree/main/react/compiler-render-counters#get-started) to start the app.\n2. Open the URL printed in the terminal and click **Update component: 0**.\n\n### The current behavior\n\nThe registered counter count drops from `1` to `0` while the component remains mounted:\n\n```text\nUpdates: 0; registered counte",
+    "labels": [
+      "Type: Bug",
+      "Status: Unconfirmed"
+    ],
+    "state": "open",
+    "created_at": "2026-11-16T13:51:04Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "react/react",
+    "html_url": "https://github.com/react/react/issues/38261",
+    "user_login": "chengchuu"
+  },
+  {
+    "number": 38232,
+    "title": "Perf: Inserting many siblings in one commit is quadratic in getHostSibling",
+    "body": "> [!NOTE]\n> English isn't my first language (I'm Korean), so I wrote this with help from AI. Sorry if any of it reads a bit unnatural, and please let me know if anything is unclear.\n\nThis is a performance improvement rather than a correctness bug. I'm using the bug template because none of the other templates fit.\n\nReact version: 19.3.1 (also reproduced on `main` at 1620f7b9)\n\n## Steps To Reproduce\n\n1. Render an empty list into a root: `<ul></ul>`.\n2. In the next update, render `N` keyed children into that same `<ul>` in one commit.\n3. Time the commit with `flushSync`, for increasing `N`.\n\nThis is the common \"render the table shell, then fill it\" pattern. Reordering keyed rows and swapping a list for one with new keys take the same path (numbers below).\n\nLink to code example:\n\n```js\n// React 19.3.1, production build\nflushSync(() => root.render(<ul />));\nconst start = performance.now();\nflushSync(() => root.render(<ul>{ids.map(id => <Row key={id} id={id} />)}</ul>));\nconsole.log(performance.now() - start); // about 4x slower each time ids doubles\n```\n\n<details>\n<summary>Full HTML file (no build step)</summary>\n\n```html\n<!doctype html>\n<pre id=\"out\">running\u2026</pre>\n<script type=\"module\">\nimport { createElement as h } from 'https://esm.sh/react@19.3.1';\nimport { createRoot } from 'https://esm.sh/react-dom@19.3.1/client';\nimport { flushSync } from 'https://esm.sh/react-dom@19.3.1';\n\nfunction Row({ id }) {\n  return h('li', null, 'row ' + id);\n}\n\nfunction List({ n }) {\n  const rows = [];\n  for (let i = 0; i < n; i++) rows.push(h(Row, { key: i, id: i }));\n  return h('ul', null, rows);\n}\n\nfunction measure(n) {\n  const container = document.createElement('div');\n  document.body.appendChild(container);\n  const root = createRoot(container);\n  flushSync(() => root.render(h(List, { n: 0 })));\n  const start = performance.now();\n  flushSync(() => root.render(h(List, { n })));\n  const ms = performance.now() - start;\n  root.unmount();\n  container.remove();\n  return ms;\n}\n\nconst lines ",
+    "labels": [
+      "Status: Unconfirmed"
+    ],
+    "state": "open",
+    "created_at": "2026-11-12T10:40:38Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "react/react",
+    "html_url": "https://github.com/react/react/issues/38232",
+    "user_login": "CatIsApple"
+  },
+  {
+    "number": 38201,
+    "title": "Bug:",
+    "body": "<!--\n  Please provide a clear and concise description of what the bug is. Include\n  screenshots if needed. Please test using the latest version of the relevant\n  React packages to make sure your issue has not already been fixed.\n-->\n\nReact version:\n\n## Steps To Reproduce\n\n1.\n2.\n\n<!--\n  Your bug will get fixed much faster if we can run your code and it doesn't\n  have dependencies other than React. Issues without reproduction steps or\n  code examples may be immediately closed as not actionable.\n-->\n\nLink to code example:\n\n<!--\n  Please provide a CodeSandbox (https://codesandbox.io/s/new), a link to a\n  repository on GitHub, or provide a minimal code example that reproduces the\n  problem. You may provide a screenshot of the application if you think it is\n  relevant to your bug report. Here are some tips for providing a minimal\n  example: https://stackoverflow.com/help/mcve.\n-->\n\n## The current behavior\n\n\n## The expected behavior\n",
+    "labels": [
+      "Status: Unconfirmed"
+    ],
+    "state": "closed",
+    "created_at": "2026-11-11T06:26:11Z",
+    "closed_at": "2026-11-11T06:30:23Z",
+    "comments": 1,
+    "repo": "react/react",
+    "html_url": "https://github.com/react/react/issues/38201",
+    "user_login": "Mythrayane"
+  },
+  {
+    "number": 38194,
+    "title": "[DevTools Bug]:",
+    "body": "### Website or app\n\n-- \u0421\u043e\u0437\u0434\u0430\u043d\u0438\u0435 \u0442\u0430\u0431\u043b\u0438\u0446\u044b \u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u0439 \u0434\u043b\u044f \u0447\u0430\u0442\u0430 create table if not exists messages (     id uuid default gen_random_uuid() primary key,     created_at timestamp with time zone default timezone('utc'::text, now()) not null,     channel text default 'global' not null,     sender_id text not null,     sender_name text not null,     sender_avatar text,     is_admin boolean default false,     text text,     media_url text,     media_type text );  -- \u0412\u043a\u043b\u044e\u0447\u0435\u043d\u0438\u0435 \u0437\u0430\u0449\u0438\u0442\u044b \u0441\u0442\u0440\u043e\u043a \u0438 \u043d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0430 \u043f\u0443\u0431\u043b\u0438\u0447\u043d\u043e\u0433\u043e \u0434\u043e\u0441\u0442\u0443\u043f\u0430 \u0431\u0435\u0437 \u0431\u043b\u043e\u043a\u0438\u0440\u043e\u0432\u043e\u043a alter table messages enable row level security;  drop policy if exists \"Public messages select\" on messages; create policy \"Public messages select\" on messages for select using (true);  drop policy if exists \"Public messages insert\" on messages; create policy \"Public messages insert\" on messages for insert with check (true);  -- \u0418\u043d\u0434\u0435\u043a\u0441 \u0434\u043b\u044f \u0431\u044b\u0441\u0442\u0440\u043e\u0439 \u0441\u043e\u0440\u0442\u0438\u0440\u043e\u0432\u043a\u0438 \u0438\u0441\u0442\u043e\u0440\u0438\u0438 \u043f\u043e \u0432\u0440\u0435\u043c\u0435\u043d\u0438 create index if not exists messages_created_at_idx on messages (created_at asc);\n\n### Repro steps\n\n\u0432\n\n### How often does this bug happen?\n\nEvery time\n\n### DevTools package (automated)\n\n_No response_\n\n### DevTools version (automated)\n\n_No response_\n\n### Error message (automated)\n\n_No response_\n\n### Error call stack (automated)\n\n```text\n\n```\n\n### Error component stack (automated)\n\n```text\n\n```\n\n### GitHub query string (automated)\n\n```text\n\n```",
+    "labels": [
+      "Type: Bug",
+      "Status: Unconfirmed",
+      "Component: Developer Tools"
+    ],
+    "state": "open",
+    "created_at": "2026-11-10T18:05:52Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "react/react",
+    "html_url": "https://github.com/react/react/issues/38194",
+    "user_login": "duhas1993"
+  },
+  {
+    "number": 38188,
+    "title": "[Compiler Bug]: Hook guards crash during rendering with React 19",
+    "body": "### What kind of issue is this?\n\n- [x] React Compiler core (the JS output is incorrect, or your app works incorrectly after optimization)\n- [ ] babel-plugin-react-compiler (build issue installing or using the Babel plugin)\n- [ ] eslint-plugin-react-hooks (build issue installing or using the eslint plugin)\n- [ ] react-compiler-healthcheck (build issue installing or using the healthcheck script)\n\n### Link to repro\n\nhttps://github.com/chengchuu/reproductions/tree/main/react/compiler-hook-guards\n\n### Repro steps\n\nWith `environment.enableEmitHookGuards` enabled, this compiled component crashes during rendering with React 19.3.1:\n\n```jsx\nimport { useState } from 'react';\n\nexport function App() {\n  const [count, setCount] = useState(0);\n  return <button onClick={() => setCount(count + 1)}>Count: {count}</button>;\n}\n```\n\n### Steps To Reproduce\n\n1. Follow the [reproduction setup instructions](https://github.com/chengchuu/reproductions/tree/main/react/compiler-hook-guards#readme) to build the compiler and `react-compiler-runtime` from React revision `fd51cb10dd154aee73e4e7948005c02968651c3d`.\n2. Run `yarn dev` from the example's directory and open the URL printed in the terminal.\n\nThe example enables `enableEmitHookGuards` with `$dispatcherGuard` from the pinned runtime.\n\n### The current behavior\n\nThe page is blank, and the browser console reports:\n\n```text\nTypeError: Cannot read properties of undefined (reading 'current')\n```\n\nReproduced in Chrome on macOS.\n\n### The expected behavior\n\nThe page should display `Count: 0`, and clicking the button should increment the count without throwing.\n\n\n### How often does this bug happen?\n\nEvery time\n\n### What version of React are you using?\n\n19.3.1\n\n### What version of React Compiler are you using?\n\nbabel-plugin-react-compiler and react-compiler-runtime from react/react@fd51cb10dd154aee73e4e7948005c02968651c3d",
+    "labels": [
+      "Type: Bug",
+      "Status: Unconfirmed"
+    ],
+    "state": "open",
+    "created_at": "2026-11-10T15:03:26Z",
+    "closed_at": null,
+    "comments": 2,
+    "repo": "react/react",
+    "html_url": "https://github.com/react/react/issues/38188",
+    "user_login": "chengchuu"
+  },
+  {
+    "number": 38129,
+    "title": "[Compiler Bug]: Rust Babel adapter fails to compile lone surrogates after backslashes",
+    "body": "### What kind of issue is this?\n\n- [ ] React Compiler core (the JS output is incorrect, or your app works incorrectly after optimization)\n- [x] babel-plugin-react-compiler (build issue installing or using the Babel plugin)\n- [ ] eslint-plugin-react-hooks (build issue installing or using the eslint plugin)\n- [ ] react-compiler-healthcheck (build issue installing or using the healthcheck script)\n\n### Link to repro\n\nhttps://github.com/chengchuu/reproductions/tree/main/react/rust-compiler-surrogate-escape\n\n### Repro steps\n\n`babel-plugin-react-compiler-rust` fails to compile a valid JavaScript string containing a literal backslash followed by a lone surrogate:\n\n```jsx\nfunction App() {\n  'use memo';\n  const text = \"\\\\\\uD800\";\n  return <p>{text.length}</p>;\n}\n```\n\nThe string contains two UTF-16 code units: `005C` (a backslash) and `D800` (a lone high surrogate). Keep all three backslashes as shown. `\"\\\\uD800\"` contains literal escape text and does not trigger this bug.\n\n### Steps To Reproduce\n\n1. Follow the [reproduction setup instructions](https://github.com/chengchuu/reproductions/tree/main/react/rust-compiler-surrogate-escape#readme) to build the adapter from React revision `fd51cb10dd154aee73e4e7948005c02968651c3d`.\n2. Run `yarn build` from the example's directory.\n\n### The current behavior\n\nCompilation fails during `yarn build`, which exits with code 1 and reports:\n\n```text\nFailed to parse AST JSON: unexpected end of hex escape at line 1 column 3364\n```\n\nReproduced on macOS with Node.js 22.21.1, Yarn Classic 1.22.22, Cargo 1.99.1.\n\n### The expected behavior\n\nThe app should build and display 2, preserving the original string.\n\n\n### How often does this bug happen?\n\nEvery time\n\n### What version of React are you using?\n\n19.3.1\n\n### What version of React Compiler are you using?\n\n`babel-plugin-react-compiler-rust`, built from react/react revision `fd51cb10dd154aee73e4e7948005c02968651c3d`.",
+    "labels": [
+      "Type: Bug",
+      "Status: Unconfirmed"
+    ],
+    "state": "open",
+    "created_at": "2026-11-06T16:31:50Z",
+    "closed_at": null,
+    "comments": 2,
+    "repo": "react/react",
+    "html_url": "https://github.com/react/react/issues/38129",
+    "user_login": "chengchuu"
+  },
+  {
+    "number": 38126,
+    "title": "Bug:",
+    "body": "<!--\n  Please provide a clear and concise description of what the bug is. Include\n  screenshots if needed. Please test using the latest version of the relevant\n  React packages to make sure your issue has not already been fixed.\n-->\n\nReact version:\n\n## Steps To Reproduce\n\n1.\n2.\n\n<!--\n  Your bug will get fixed much faster if we can run your code and it doesn't\n  have dependencies other than React. Issues without reproduction steps or\n  code examples may be immediately closed as not actionable.\n-->\n\nLink to code example:\n\n<!--\n  Please provide a CodeSandbox (https://codesandbox.io/s/new), a link to a\n  repository on GitHub, or provide a minimal code example that reproduces the\n  problem. You may provide a screenshot of the application if you think it is\n  relevant to your bug report. Here are some tips for providing a minimal\n  example: https://stackoverflow.com/help/mcve.\n-->\n\n## The current behavior\n\n\n## The expected behavior\n\n[YEMNA_full_ui_flutter.zip](https://github.com/user-attachments/files/34464305/YEMNA_full_ui_flutter.zip)",
+    "labels": [
+      "Status: Unconfirmed"
+    ],
+    "state": "open",
+    "created_at": "2026-11-06T06:15:12Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "react/react",
+    "html_url": "https://github.com/react/react/issues/38126",
+    "user_login": "alkhrambdrbh681-star"
+  },
+  {
+    "number": 38125,
+    "title": "Bug:",
+    "body": "<!--\n  Please provide a clear and concise description of what the bug is. Include\n  screenshots if needed. Please test using the latest version of the relevant\n  React packages to make sure your issue has not already been fixed.\n-->\n\nReact version:\n\n## Steps To Reproduce\n\n1.\n2.\n\n<!--\n  Your bug will get fixed much faster if we can run your code and it doesn't\n  have dependencies other than React. Issues without reproduction steps or\n  code examples may be immediately closed as not actionable.\n-->\n\nLink to code example:\n\n<!--\n  Please provide a CodeSandbox (https://codesandbox.io/s/new), a link to a\n  repository on GitHub, or provide a minimal code example that reproduces the\n  problem. You may provide a screenshot of the application if you think it is\n  relevant to your bug report. Here are some tips for providing a minimal\n  example: https://stackoverflow.com/help/mcve.\n-->\n\n## The current behavior\n\n\n## The expected behavior\n\n[YEMNA_full_ui_flutter.zip](https://github.com/user-attachments/files/34464301/YEMNA_full_ui_flutter.zip)",
+    "labels": [
+      "Status: Unconfirmed"
+    ],
+    "state": "open",
+    "created_at": "2026-11-06T06:14:56Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "react/react",
+    "html_url": "https://github.com/react/react/issues/38125",
+    "user_login": "alkhrambdrbh681-star"
+  },
+  {
+    "number": 38119,
+    "title": "Bug: encodeReply silently drops null-prototype objects when temporaryReferences is set",
+    "body": "React version: 19.2.5 (react-server-dom-webpack, as bundled in Next.js 16.3.1)\n\n## Steps To Reproduce\n\n1. Create a null-prototype object: `const attrs = Object.create(null); attrs.src = \"https://example.com/a.jpg\";`\n2. Encode it without temporary references: `await encodeReply({ attrs })`\n3. Encode it with temporary references: `await encodeReply({ attrs }, { temporaryReferences: createTemporaryReferenceSet() })`\n\nLink to code example:\n\n```js\nconst { encodeReply, createTemporaryReferenceSet } =\n  require(\"react-server-dom-webpack/client\");\n\nconst attrs = Object.create(null);\nattrs.src = \"https://example.com/a.jpg\";\n\nawait encodeReply({ attrs });\n// throws: \"...Classes or null prototypes are not supported.\"\n\nawait encodeReply({ attrs }, { temporaryReferences: createTemporaryReferenceSet() });\n// '{\"attrs\":\"$T\"}', no error or warning\n```\n\n## The current behavior\n\nWith `temporaryReferences` set, which Next.js does for every Server Action call, a null-prototype object is encoded as `\"$T\"` with no error or warning. The server receives an opaque temporary reference so any code that stores or reads it silently loses the data.\n\nReal-world impact: ProseMirror (and so Tiptap) build every node's and mark's `attrs` with `Object.create(null)`. Saving `editor.getJSON()` through a Server Action stores the document with all attrs missing: image `src`, link `href`, heading `level`. We lost production content this way. Another user reported the same symptom in a [comment on vercel/next.js#47447](https://github.com/vercel/next.js/issues/47447).\n\n## The expected behavior\n\nThe same error as without `temporaryReferences`, or at least a dev-mode warning, so the misuse will be explicit. Other paths already reject null prototypes: Server \u2192 Client props ([vercel/next.js#47447](https://github.com/vercel/next.js/issues/47447)) and values bound to a server action on the server ([vercel/next.js#61208](https://github.com/vercel/next.js/issues/61208)).\n\nSupporting null prototypes as data is a sepa",
+    "labels": [
+      "Status: Unconfirmed"
+    ],
+    "state": "open",
+    "created_at": "2026-11-05T13:44:44Z",
+    "closed_at": null,
+    "comments": 4,
+    "repo": "react/react",
+    "html_url": "https://github.com/react/react/issues/38119",
+    "user_login": "TIMMLOPK"
+  },
+  {
+    "number": 38117,
+    "title": "[DevTools Bug] Cannot add child \"2470\" to parent \"276\" because parent node was not found in the Store.",
+    "body": "### Website or app\n\nInternal Project\n\n### Repro steps\n\nThis appears in dev tools\n\n<img width=\"756\" height=\"184\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/bfa99117-ee61-4b85-82f0-e80fd15eb7bb\" />\n\nMoved cursor over this element\n\n<img width=\"377\" height=\"38\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/acc2155c-4799-4845-a4dd-dba4dce99be3\" />\n\nMui X library was used\n\n### How often does this bug happen?\n\nEvery time\n\n### DevTools package (automated)\n\nreact-devtools-extensions\n\n### DevTools version (automated)\n\n8.0.0-1d34f91dfd\n\n### Error message (automated)\n\nCannot add child \"2470\" to parent \"276\" because parent node was not found in the Store.\n\n### Error call stack (automated)\n\n```text\nemit@moz-extension://e9811c6e-dae7-4620-96cf-90219fc3e04f/build/main.js:1:490467\nemit@moz-extension://e9811c6e-dae7-4620-96cf-90219fc3e04f/build/main.js:1:493013\n_/<@moz-extension://e9811c6e-dae7-4620-96cf-90219fc3e04f/build/main.js:1:492093\nnextBridgePortListener@moz-extension://e9811c6e-dae7-4620-96cf-90219fc3e04f/build/main.js:1:907257\n```\n\n### Error component stack (automated)\n\n```text\n\n```\n\n### GitHub query string (automated)\n\n```text\nhttps://api.github.com/search/issues?q=Cannot add child  to parent  because parent node was not found in the Store. in:title is:issue is:open is:public label:\"Component: Developer Tools\" repo:facebook/react\n```",
+    "labels": [
+      "Type: Bug",
+      "Status: Unconfirmed",
+      "Component: Developer Tools"
+    ],
+    "state": "open",
+    "created_at": "2026-11-05T13:06:23Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "react/react",
+    "html_url": "https://github.com/react/react/issues/38117",
+    "user_login": "WiktorGruszczynski"
+  },
+  {
+    "number": 38112,
+    "title": "Bug: No me deja ir a la sesion principal",
+    "body": "<!--\n  Please provide a clear and concise description of what the bug is. Include\n  screenshots if needed. Please test using the latest version of the relevant\n  React packages to make sure your issue has not already been fixed.\n-->\n\nReact version:\n\n## Steps To Reproduce\n\n1.\n2.\n\n<!--\n  Your bug will get fixed much faster if we can run your code and it doesn't\n  have dependencies other than React. Issues without reproduction steps or\n  code examples may be immediately closed as not actionable.\n-->\n\nLink to code example:\n\n<!--\n  Please provide a CodeSandbox (https://codesandbox.io/s/new), a link to a\n  repository on GitHub, or provide a minimal code example that reproduces the\n  problem. You may provide a screenshot of the application if you think it is\n  relevant to your bug report. Here are some tips for providing a minimal\n  example: https://stackoverflow.com/help/mcve.\n-->\n\n## The current behavior\n\n\n## The expected behavior\n",
+    "labels": [
+      "Status: Unconfirmed"
+    ],
+    "state": "open",
+    "created_at": "2026-11-04T23:13:46Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "react/react",
+    "html_url": "https://github.com/react/react/issues/38112",
+    "user_login": "gatiakevin12-commits"
+  },
+  {
+    "number": 38103,
+    "title": "Bug:",
+    "body": "<!--\n  Please provide a clear and concise description of what the bug is. Include\n  screenshots if needed. Please test using the latest version of the relevant\n  React packages to make sure your issue has not already been fixed.\n-->\n\nReact version:\n\n## Steps To Reproduce\n\n1.\n2.\n\n<!--\n  Your bug will get fixed much faster if we can run your code and it doesn't\n  have dependencies other than React. Issues without reproduction steps or\n  code examples may be immediately closed as not actionable.\n-->\n\nLink to code example:\n\n<!--\n  Please provide a CodeSandbox (https://codesandbox.io/s/new), a link to a\n  repository on GitHub, or provide a minimal code example that reproduces the\n  problem. You may provide a screenshot of the application if you think it is\n  relevant to your bug report. Here are some tips for providing a minimal\n  example: https://stackoverflow.com/help/mcve.\n-->\n\n## The current behavior\n\n\n## The expected behavior\n",
+    "labels": [
+      "Status: Unconfirmed"
+    ],
+    "state": "open",
+    "created_at": "2026-11-03T15:03:02Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "react/react",
+    "html_url": "https://github.com/react/react/issues/38103",
+    "user_login": "vinculbr-sketch"
+  },
+  {
+    "number": 38097,
+    "title": "Bug:",
+    "body": "<!--\n  Please provide a clear and concise description of what the bug is. Include\n  screenshots if needed. Please test using the latest version of the relevant\n  React packages to make sure your issue has not already been fixed.\n-->\n\nReact version:\n\n## Steps To Reproduce\n\n1.\n2.\n\n<!--\n  Your bug will get fixed much faster if we can run your code and it doesn't\n  have dependencies other than React. Issues without reproduction steps or\n  code examples may be immediately closed as not actionable.\n-->\n\nLink to code example:\n\n<!--\n  Please provide a CodeSandbox (https://codesandbox.io/s/new), a link to a\n  repository on GitHub, or provide a minimal code example that reproduces the\n  problem. You may provide a screenshot of the application if you think it is\n  relevant to your bug report. Here are some tips for providing a minimal\n  example: https://stackoverflow.com/help/mcve.\n-->\n\n## The current behavior\n\n\n## The expected behavior\n",
+    "labels": [
+      "Status: Unconfirmed"
+    ],
+    "state": "open",
+    "created_at": "2026-11-02T23:57:26Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "react/react",
+    "html_url": "https://github.com/react/react/issues/38097",
+    "user_login": "developer7gomez"
+  },
+  {
+    "number": 38093,
+    "title": "[Compiler Bug]: Array spreads lose required catch handlers",
+    "body": "### What kind of issue is this?\n\n- [x] React Compiler core (the JS output is incorrect, or your app works incorrectly after optimization)\n- [ ] babel-plugin-react-compiler (build issue installing or using the Babel plugin)\n- [ ] eslint-plugin-react-hooks (build issue installing or using the eslint plugin)\n- [ ] react-compiler-healthcheck (build issue installing or using the healthcheck script)\n\n### Link to repro\n\nhttps://playground.react.dev/#N4Igzg9grgTgxgUxALhAMygOzgFwJYSYAEaEEAFAJRHAA6xRA5FGAkQLYLsSMDc9RIjhgBPGgMFEYCHLGIBtAHTKAjAF1eRAPRaiAFQAWMCAHcw+kQAcEAURjGYyIiqJ5zmCDlc4EMAIYARgA2CBIAvkRwfjhwBuIMgtKyMMSMUVAA5gY4fNq6NgAe1rgIACZSCGBQQTjh9GEgADQgcIRoeBkoIHQMOq3slnhB0QSYALIQpQhOtCB+QUGz9U3gBqYAkpg+KfNgKGi7CGFAA\n\n### Repro steps\n\nThe compiler removes a required catch handler around an array spread. The original function returns `'caught'`, but the compiled function will throw `TypeError: 1 is not iterable` from `[...1]`.\n\n### Steps To Reproduce\n\n#### Playground\n\n1. Open the [React Compiler Playground reproduction](https://playground.react.dev/#N4Igzg9grgTgxgUxALhAMygOzgFwJYSYAEaEEAFAJRHAA6xRA5FGAkQLYLsSMDc9RIjhgBPGgMFEYCHLGIBtAHTKAjAF1eRAPRaiAFQAWMCAHcw+kQAcEAURjGYyIiqJ5zmCDlc4EMAIYARgA2CBIAvkRwfjhwBuIMgtKyMMSMUVAA5gY4fNq6NgAe1rgIACZSCGBQQTjh9GEgADQgcIRoeBkoIHQMOq3slnhB0QSYALIQpQhOtCB+QUGz9U3gBqYAkpg+KfNgKGi7CGFAA). It loads this function:\n\n```js\nfunction foo() {\n  'use memo';\n  try {\n    return [...1]; // Throws TypeError: 1 is not iterable\n  } catch {\n    return 'caught'; // Expected result\n  }\n}\n```\n\n2. Inspect the generated output: `[...1]` remains, but its `try/catch` is removed.\n\n```js\nimport { c as _c } from \"react/compiler-runtime\";\nfunction foo() {\n  \"use memo\";\n  const $ = _c(1);\n  let t0;\n  if ($[0] === Symbol.for(\"react.memo_cache_sentinel\")) {\n    t0 = [...1]; // Still throws, but no try/catch remains\n    $[0] = t0;\n  } else {\n    t0 = $[0];\n  }\n  return t0;\n}\n```\n\n#### Reproduction repository\n\nThe [Rust Babel-adapter reproduction](https://github.com/c",
+    "labels": [
+      "Type: Bug",
+      "Status: Unconfirmed"
+    ],
+    "state": "open",
+    "created_at": "2026-11-02T11:16:10Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "react/react",
+    "html_url": "https://github.com/react/react/issues/38093",
+    "user_login": "chengchuu"
+  },
+  {
+    "number": 38091,
+    "title": "[DevTools Bug] Cannot add child \"256\" to parent \"173\" because parent node was not found in the Store.",
+    "body": "### Website or app\n\nit was local host, so..\n\n### Repro steps\n\n- open components in dev tools.\n- message shows up\n\n### How often does this bug happen?\n\nEvery time\n\n### DevTools package (automated)\n\nreact-devtools-extensions\n\n### DevTools version (automated)\n\n8.0.0-1d34f91dfd\n\n### Error message (automated)\n\nCannot add child \"256\" to parent \"173\" because parent node was not found in the Store.\n\n### Error call stack (automated)\n\n```text\nat chrome-extension://fmkadmapgofadopljbjfkapdkoienihi/build/main.js:1:537038\n    at _.emit (chrome-extension://fmkadmapgofadopljbjfkapdkoienihi/build/main.js:1:490467)\n    at _.emit (chrome-extension://fmkadmapgofadopljbjfkapdkoienihi/build/main.js:1:493013)\n    at chrome-extension://fmkadmapgofadopljbjfkapdkoienihi/build/main.js:1:492093\n    at nextBridgePortListener (chrome-extension://fmkadmapgofadopljbjfkapdkoienihi/build/main.js:1:907981)\n```\n\n### Error component stack (automated)\n\n```text\n\n```\n\n### GitHub query string (automated)\n\n```text\nhttps://api.github.com/search/issues?q=Cannot add child  to parent  because parent node was not found in the Store. in:title is:issue is:open is:public label:\"Component: Developer Tools\" repo:facebook/react\n```",
+    "labels": [
+      "Type: Bug",
+      "Status: Unconfirmed",
+      "Component: Developer Tools"
+    ],
+    "state": "open",
+    "created_at": "2026-11-02T00:12:06Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "react/react",
+    "html_url": "https://github.com/react/react/issues/38091",
+    "user_login": "eliebouzaglou"
+  },
+  {
+    "number": 38089,
+    "title": "Bug:",
+    "body": "<!--\n  Please provide a clear and concise description of what the bug is. Include\n  screenshots if needed. Please test using the latest version of the relevant\n  React packages to make sure your issue has not already been fixed.\n-->\n\nReact version:\n\n## Steps To Reproduce\n\n1.\n2.\n\n<!--\n  Your bug will get fixed much faster if we can run your code and it doesn't\n  have dependencies other than React. Issues without reproduction steps or\n  code examples may be immediately closed as not actionable.\n-->\n\nLink to code example:\n\n<!--\n  Please provide a CodeSandbox (https://codesandbox.io/s/new), a link to a\n  repository on GitHub, or provide a minimal code example that reproduces the\n  problem. You may provide a screenshot of the application if you think it is\n  relevant to your bug report. Here are some tips for providing a minimal\n  example: https://stackoverflow.com/help/mcve.\n-->\n\n## The current behavior\n\n\n## The expected behavior\n",
+    "labels": [
+      "Status: Unconfirmed"
+    ],
+    "state": "open",
+    "created_at": "2026-11-01T20:25:17Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "react/react",
+    "html_url": "https://github.com/react/react/issues/38089",
+    "user_login": "itai-SEND"
+  },
+  {
+    "number": 38086,
+    "title": "[Compiler Bug]:",
+    "body": "### What kind of issue is this?\n\n- [x] React Compiler core (the JS output is incorrect, or your app works incorrectly after optimization)\n- [x] babel-plugin-react-compiler (build issue installing or using the Babel plugin)\n- [x] eslint-plugin-react-hooks (build issue installing or using the eslint plugin)\n- [x] react-compiler-healthcheck (build issue installing or using the healthcheck script)\n\n### Link to repro\n\nnedenac\u0131lm\u0131yor\n\n### Repro steps\n\nyen\u0131 g\u0131rd\u0131m ve ac\u0131lmad\u0131 surekl\u0131 hata verd\u0131\n\n### How often does this bug happen?\n\nEvery time\n\n### What version of React are you using?\n\ny484775\n\n### What version of React Compiler are you using?\n\n975474",
+    "labels": [
+      "Type: Bug",
+      "Status: Unconfirmed"
+    ],
+    "state": "open",
+    "created_at": "2026-10-31T21:17:27Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "react/react",
+    "html_url": "https://github.com/react/react/issues/38086",
+    "user_login": "poyrazyildiz163-sudo"
+  },
+  {
+    "number": 38078,
+    "title": "Bug:",
+    "body": "<!--\n  Please provide a clear and concise description of what the bug is. Include\n  screenshots if needed. Please test using the latest version of the relevant\n  React packages to make sure your issue has not already been fixed.\n-->\n\nReact version:\n\n## Steps To Reproduce\n\n1.\n2.\n\n<!--\n  Your bug will get fixed much faster if we can run your code and it doesn't\n  have dependencies other than React. Issues without reproduction steps or\n  code examples may be immediately closed as not actionable.\n-->\n\nLink to code example:\n\n<!--\n  Please provide a CodeSandbox (https://codesandbox.io/s/new), a link to a\n  repository on GitHub, or provide a minimal code example that reproduces the\n  problem. You may provide a screenshot of the application if you think it is\n  relevant to your bug report. Here are some tips for providing a minimal\n  example: https://stackoverflow.com/help/mcve.\n-->\n\n## The current behavior\n\n\n## The expected behavior\n",
+    "labels": [
+      "Status: Unconfirmed"
+    ],
+    "state": "closed",
+    "created_at": "2026-10-30T23:09:08Z",
+    "closed_at": "2026-11-05T12:58:14Z",
+    "comments": 0,
+    "repo": "react/react",
+    "html_url": "https://github.com/react/react/issues/38078",
+    "user_login": "joker11500"
+  },
+  {
+    "number": 38054,
+    "title": "Add example of focusing an input using callback refs",
+    "body": "I was exploring how to focus an input element automatically when a component mounts.\n\nThe documentation explains how to use useRef to access DOM elements, but it would also be helpful to include an example using callback refs.\n\nExample:\n\nfunction Chat() {\n  const inputRef = (element) => {\n    element?.focus();\n  };\n\n  return (\n    <input\n      ref={inputRef}\n      placeholder=\"Type something...\"\n    />\n  );\n}\n\nExpected explanation:\n\nReact calls the callback ref when the DOM element is attached.\n\nThe DOM element is passed as an argument to the callback.\n\nWe can directly call DOM methods such as .focus() inside the callback.\n\nReact calls the callback with null when the element is detached (for the usual callback-ref pattern).\n\nIt would be helpful to include this approach alongside the useRef and useEffect example to demonstrate how callback refs can be used for DOM interactions.",
+    "labels": [
+      "Status: Unconfirmed"
+    ],
+    "state": "open",
+    "created_at": "2026-10-30T06:59:26Z",
+    "closed_at": null,
+    "comments": 5,
+    "repo": "react/react",
+    "html_url": "https://github.com/react/react/issues/38054",
+    "user_login": "OjasvDixit-Ibotix"
+  },
+  {
+    "number": 38043,
+    "title": "Bug: Submitting or resetting forms crashes when form fields are named \"reset\" or \"method\"",
+    "body": "### React version:\n19.x / main branch\n\n### Steps To Reproduce\n1. Include an `<input name=\"reset\" />` inside a form using React 19 form actions:\n```jsx\n<form action={myAction}>\n  <input name=\"username\" defaultValue=\"test\" />\n  <input type=\"reset\" name=\"reset\" value=\"Reset\" />\n</form>\n```\n2. Include an `<input type=\"hidden\" name=\"method\" value=\"DELETE\" />` inside a form using `useFormStatus()`.\n\n### Current Behavior\nIn HTML DOM, named form controls shadow properties on `HTMLFormElement`:\n1. In `resetFormInstance`, calling `form.reset()` throws `TypeError: form.reset is not a function` because `form.reset` is the input element.\n2. In `FormActionEventPlugin`, reading `form.method` returns the `HTMLInputElement` instead of `'get'` or `'post'`, which corrupts `useFormStatus().method` and crashes if rendered into JSX (`Objects are not valid as a React child`).\n\n### Expected Behavior\n1. React should invoke `HTMLFormElement.prototype.reset.call(form)` to ensure the form is safely reset.\n2. React should read `form.getAttribute('method')` to normalize `useFormStatus().method` to a valid string (`'get'`, `'post'`, `'dialog'`).",
+    "labels": [
+      "Status: Unconfirmed"
+    ],
+    "state": "open",
+    "created_at": "2026-10-29T15:14:53Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "react/react",
+    "html_url": "https://github.com/react/react/issues/38043",
+    "user_login": "ShakilUrRehman21"
+  },
+  {
+    "number": 38042,
+    "title": "Bug: shapeImageThreshold and mathDepth have 'px' erroneously appended",
+    "body": "### React version:\n19.x / main branch\n\n### Steps To Reproduce\n1. Render an element with `shapeImageThreshold` or `mathDepth` in style:\n```jsx\n<div style={{ shapeImageThreshold: 0.5, mathDepth: 1 }} />\n```\n\n### Current Behavior\nReact checks `isUnitlessNumber(name)`. Because `shapeImageThreshold` and `mathDepth` are not in `unitlessNumbers`, React automatically appends `'px'`, generating:\n`shape-image-threshold: 0.5px; math-depth: 1px;`\nPer the CSS Shapes Level 1 and MathML specs, these properties only accept unitless numbers. Browsers reject values with `px` units as invalid CSS and silently discard them.\n\n### Expected Behavior\nReact should recognize `shapeImageThreshold`, `mathDepth`, and `maskBorder*` properties as unitless numbers and output them without `'px'`.",
+    "labels": [
+      "Status: Unconfirmed"
+    ],
+    "state": "open",
+    "created_at": "2026-10-29T15:14:23Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "react/react",
+    "html_url": "https://github.com/react/react/issues/38042",
+    "user_login": "ShakilUrRehman21"
+  },
+  {
+    "number": 38041,
+    "title": "Bug: onResize does not use SyntheticUIEvent (event.view and event.detail are undefined)",
+    "body": "### React version:\n19.x / main branch\n\n### Steps To Reproduce\n1. Render an element with an `onResize` listener (e.g. `<video onResize={e => console.log(e.view, e.detail)} />`).\n2. Dispatch or trigger a native `resize` event (`new UIEvent('resize', { view: window, detail: 0 })`).\n\n### Current Behavior\nIn `packages/react-dom-bindings/src/events/plugins/SimpleEventPlugin.js`, `SyntheticUIEvent` is used for `scroll` and `scrollend`:\n```javascript\ncase 'scroll':\ncase 'scrollend':\n  SyntheticEventCtor = SyntheticUIEvent;\n  break;\n```\nHowever, `case 'resize':` is missing from the switch statement. As a result, `onResize` falls back to base `SyntheticEvent`. Because `SyntheticEvent` does not implement `UIEventInterface`, properties like `event.view` (the Window) and `event.detail` evaluate to `undefined`.\n\n### Expected Behavior\nPer the W3C UI Events specification, `resize` is an instance of `UIEvent`. `onResize` should instantiate `SyntheticUIEvent` alongside `scroll` and `scrollend` so that `event.view` and `event.detail` are properly normalized.",
+    "labels": [
+      "Status: Unconfirmed"
+    ],
+    "state": "open",
+    "created_at": "2026-10-29T15:13:40Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "react/react",
+    "html_url": "https://github.com/react/react/issues/38041",
+    "user_login": "ShakilUrRehman21"
+  },
+  {
+    "number": 38039,
+    "title": "Bug:  [Flight] File system stack trace filenames on Windows are not prefixed with file:// URI scheme",
+    "body": "### Description\nIn `packages/react-client/src/ReactFlightClient.js:4139-4146`, when generating source-mapped fake functions for printed component stack traces received from the server, the client attempts to identify absolute file paths by checking `filename.startsWith('/')`:\n```javascript\nif (filename.startsWith('/')) {\n  // If the filename starts with `/` we assume that it is a file system file\n  // rather than relative to the current host. Since on the server fully qualified\n  // stack traces use the file path.\n  // TODO: What does this look like on Windows?\n  filename = 'file://' + filename;\n}\n```\nOn Windows hosts, fully qualified absolute file system paths start with a drive letter and colon (e.g. `C:\\app\\Component.js` or `C:/app/Component.js`), not `/`. As a result, Windows file paths are never normalized into `file://` URLs, leaving source map DevTools group mapping inconsistent across platforms.\nReact version: 19.3.0 (`main` / commit `16a1d5d`)\n## Steps To Reproduce\n1. Run an RSC application where the server environment runs on Windows.\n2. Render a component that throws or generates a server-side component stack trace where `filename` is an absolute Windows file path (e.g., `C:\\repo\\App.js`).\n3. Inspect the resulting `# sourceURL` comment generated by `ReactFlightClient`.\n\nLink to code example:\n`packages/react-client/src/ReactFlightClient.js:4139-4146`:\n```javascript\nfunction formatSourceMappedFakeFunction(...) {\n  ...\n  if (filename.startsWith('/')) {\n    // TODO: What does this look like on Windows?\n    filename = 'file://' + filename;\n  }\n  ...\n}\n```\n## The current behavior\nOn Windows, absolute file paths starting with drive letters (`C:/` or `C:\\`) bypass the condition and are not prefixed with `file://`.\n## The expected behavior\nFile paths on Windows (matching drive letter patterns like `/^[a-zA-Z]:[/\\\\]/`) should be converted to valid `file:///` URLs consistent with POSIX file system paths.",
+    "labels": [
+      "Status: Unconfirmed"
+    ],
+    "state": "open",
+    "created_at": "2026-10-29T15:05:29Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "react/react",
+    "html_url": "https://github.com/react/react/issues/38039",
+    "user_login": "sujlcodes"
+  },
+  {
+    "number": 38038,
+    "title": "Bug: Nested FormData in Server Action arguments is returned empty when partId >= 10 due to decimal/hex mismatch",
+    "body": "When passing nested `FormData` instances as arguments to a Server Action (`encodeReply` / `decodeReply`), any `FormData` object corresponding to part ID 10 or greater (i.e. `refId >= 10`) has all its entries silently discarded and is decoded as an empty `FormData` (`data.entries().next().done === true`).\nThis is caused by an integer-radix mismatch between the serializer and deserializer:\n1. In `packages/react-client/src/ReactFlightReplyClient.js:707`, field entries are keyed with a decimal prefix:\n   ```javascript\n   const prefix = formFieldPrefix + '_' + refId + '_';\n   ```\n   When `refId` is `10`, the entries are appended as `formFieldPrefix + '_10_' + key`.\n2. The reference token emitted by `serializeFormDataReference` (`packages/react-client/src/ReactFlightReplyClient.js:138`) is formatted as hexadecimal:\n   ```javascript\n   function serializeFormDataReference(id: number): string {\n     return '$K' + id.toString(16);\n   }\n   ```\n   When `refId` is `10`, it emits `'$Ka'`.\n3. In `packages/react-server/src/ReactFlightReplyServer.js:1765-1773`, the server slices off `'$K'` and reconstructs the prefix directly from the hex string without calling `parseInt(..., 16)`:\n   ```javascript\n   case 'K': {\n     const stringId = value.slice(2);\n     const formPrefix = response._prefix + '_' + stringId + '_';\n     return consumeBackingEntries(response._formData, formPrefix);\n   }\n   ```\n   The server looks for `response._prefix + '_a_'`.\n4. In `consumeBackingEntries` (`packages/react-server/src/ReactFlightReplyBackingFormData.js:130-141`), the key `_10_...` fails `key.startsWith(formPrefix)` (`_a_`). The loop immediately breaks, returning an empty `FormData` and leaving `keyPointer` at `0`, causing subsequent `FormData` objects in the payload to also fail and return empty.\nEvery other handler in `ReactFlightReplyServer.js` (`case 'B'`, `case 'Q'`, `case 'W'`, `case 'A'`, `case 'R'`, etc.) parses the hex reference ID to integer via `parseInt(..., 16)` before constructing the key",
+    "labels": [
+      "Status: Unconfirmed"
+    ],
+    "state": "open",
+    "created_at": "2026-10-29T15:01:58Z",
+    "closed_at": null,
+    "comments": 1,
+    "repo": "react/react",
+    "html_url": "https://github.com/react/react/issues/38038",
+    "user_login": "sujlcodes"
+  },
+  {
+    "number": 38016,
+    "title": "Bug:",
+    "body": "<!--\n  Please provide a clear and concise description of what the bug is. Include\n  screenshots if needed. Please test using the latest version of the relevant\n  React packages to make sure your issue has not already been fixed.\n-->\n\nReact version:\n\n## Steps To Reproduce\n\n1.\n2.\n\n<!--\n  Your bug will get fixed much faster if we can run your code and it doesn't\n  have dependencies other than React. Issues without reproduction steps or\n  code examples may be immediately closed as not actionable.\n-->\n\nLink to code example:\n\n<!--\n  Please provide a CodeSandbox (https://codesandbox.io/s/new), a link to a\n  repository on GitHub, or provide a minimal code example that reproduces the\n  problem. You may provide a screenshot of the application if you think it is\n  relevant to your bug report. Here are some tips for providing a minimal\n  example: https://stackoverflow.com/help/mcve.\n-->\n\n## The current behavior\n\n\n## The expected behavior\n",
+    "labels": [
+      "Status: Unconfirmed"
+    ],
+    "state": "open",
+    "created_at": "2026-10-27T12:01:19Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "react/react",
+    "html_url": "https://github.com/react/react/issues/38016",
+    "user_login": "abwahmdqsy190-tech"
+  },
+  {
+    "number": 38014,
+    "title": "Bug: [Flight] A Node.js Buffer is sent as binary at the root but through toJSON when nested",
+    "body": "<!--\n  Please provide a clear and concise description of what the bug is. Include\n  screenshots if needed. Please test using the latest version of the relevant\n  React packages to make sure your issue has not already been fixed.\n-->\n\nReact version: 19.3.1\n\n## Steps To Reproduce\n\n1. Pass a Node.js `Buffer` to the client, once as the root and once inside an object.\n2. Look at the different outcomes of `createFromNodeStream`.\n\n\nserver.mjs (`node --conditions react-server server.mjs`):\n\n```js\nimport { renderToPipeableStream } from \"react-server-dom-webpack/server.node\";\n\nconst buffer = Buffer.from([1, 2, 3, 4]);\nconst model =\n  process.argv[2] === \"root\"\n    ? buffer\n    : { nested: buffer, viaPromise: Promise.resolve(buffer) };\nrenderToPipeableStream(model, {}).pipe(process.stdout);\n```\n\nclient.mjs (`node client.mjs`):\n\n```js\nimport { createFromNodeStream } from \"react-server-dom-webpack/client.node\";\n\nconst result = await createFromNodeStream(process.stdin, {\n  moduleMap: {},\n  serverModuleMap: null,\n  moduleLoading: null,\n});\nif (ArrayBuffer.isView(result)) {\n  console.log(\"root:\", result);\n} else {\n  console.log(\"nested:\", result.nested);\n  console.log(\"viaPromise:\", await result.viaPromise);\n}\n```\n\n```sh\nnode --conditions react-server server.mjs | node client.mjs\nnode --conditions react-server server.mjs root | node client.mjs\n```\n\nLink to code example: https://github.com/timostamm/flight-bytes-repro\n\n## The current behavior\n\n```text\nnested: { type: 'Buffer', data: [ 1, 2, 3, 4 ] }\nviaPromise: Uint8Array(4) [ 1, 2, 3, 4 ]\nroot: Uint8Array(4) [ 1, 2, 3, 4 ]\n```\n\nAs the root, or as the value of a Promise, the Buffer arrives as a Uint8Array. Inside an object or array it goes through `Buffer.prototype.toJSON` first and arrives as `{type: 'Buffer', data: [...]}`.\n\n\n## The expected behavior\n\nI'd expect a Buffer to be sent as binary everywhere, the same way it already is at the root. It is a Uint8Array, and structuredClone treats it as one too (`structuredClone(Buffer.fro",
+    "labels": [
+      "Status: Unconfirmed"
+    ],
+    "state": "open",
+    "created_at": "2026-10-27T10:37:04Z",
+    "closed_at": null,
+    "comments": 0,
+    "repo": "react/react",
+    "html_url": "https://github.com/react/react/issues/38014",
+    "user_login": "timostamm"
+  },
+  {
+    "number": 37994,
+    "title": "[Compiler Bug]: React Compiler loses the sign of negative zero",
+    "body": "### What kind of issue is this?\n\n- [x] React Compiler core (the JS output is incorrect, or your app works incorrectly after optimization)\n- [ ] babel-plugin-react-compiler (build issue installing or using the Babel plugin)\n- [ ] eslint-plugin-react-hooks (build issue installing or using the eslint plugin)\n- [ ] react-compiler-healthcheck (build issue installing or using the healthcheck script)\n\n### Link to repro\n\nhttps://playground.react.dev/#N4Igzg9grgTgxgUxALhAgHgBwjALgAgDMoA7OXASwhPwGUKBzEhAEwC0EYIAKYfOaiwqVq+AL4BKfMAA6NfABsEBAG4BDBVAQBuOfnwVC+bgJJCRJKbPn71mhPgC8+AAy75Y-AgVgH1-bYaWk74ALRueuKRMMqwNAA80LiYULgAfMAAjPgA9Ph2WmLxOUkp6e5iIAA0IKaEjCgg-rk5AgC2mBQKahYAshAsCMj4MiAaCqNylTVgABYQAO4AkiS4nCQaYCiEmwhiQA\n\n### Repro steps\n\nWhen a prop selects between `0` and `-0`, the compiled component returns `Infinity` for `1 / value` in both branches. The negative-zero branch should return `-Infinity`.\n\n#### Steps To Reproduce\n\n##### Playground\n\n1. Open the [React Compiler Playground reproduction - playground.react.dev](https://playground.react.dev/#N4Igzg9grgTgxgUxALhAgHgBwjALgAgDMoA7OXASwhPwGUKBzEhAEwC0EYIAKYfOaiwqVq+AL4BKfMAA6NfABsEBAG4BDBVAQBuOfnwVC+bgJJCRJKbPn71mhPgC8+AAy75Y-AgVgH1-bYaWk74ALRueuKRMMqwNAA80LiYULgAfMAAjPgA9Ph2WmLxOUkp6e5iIAA0IKaEjCgg-rk5AgC2mBQKahYAshAsCMj4MiAaCqNylTVgABYQAO4AkiS4nCQaYCiEmwhiQA).\n2. Inspect the compiled output for this component:\n\n```jsx\nexport function SignedZero({ condition }) {\n  let value;\n  if (condition) {\n    value = 0;\n  } else {\n    value = -0;\n  }\n  return <output>{1 / value}</output>;\n}\n```\n\n##### Reproduction repository\n\nThe [repository reproduction](https://github.com/chengchuu/reproductions/tree/main/react/compiler-signed-zero) includes setup instructions and a runtime comparison using React **19.3.1** and the TypeScript compiler built from commit [`9ffcb463b`](https://github.com/react/react/commit/9ffcb463b0ab01a42e781d4dc2e00f3a1b97a188). It was tested on macOS arm64 with Node.js 22.22.2 and Yarn Classic 1.22.22.\n\n#### The c",
+    "labels": [
+      "Type: Bug",
+      "Status: Unconfirmed"
+    ],
+    "state": "closed",
+    "created_at": "2026-10-25T11:34:16Z",
+    "closed_at": "2026-10-26T11:40:44Z",
+    "comments": 0,
+    "repo": "react/react",
+    "html_url": "https://github.com/react/react/issues/37994",
+    "user_login": "chengchuu"
+  },
+  {
+    "number": 37984,
+    "title": "Bug: onTransitionRun, onTransitionStart, and onTransitionCancel do not receive SyntheticTransitionEvent (missing propertyName, elapsedTime, pseudoElement)",
+    "body": "```markdown\nReact version: 19.x / `main` (latest)\n\n## Steps To Reproduce\n\n1. Attach an `onTransitionRun`, `onTransitionStart`, or `onTransitionCancel` handler to any DOM element.\n2. Inspect `e.propertyName`, `e.elapsedTime`, or `e.pseudoElement` on the event object.\n3. Observe that these properties are all `undefined`.\n\n### Reproduction Example\n\n```jsx\nfunction App() {\n  return (\n    <div\n      onTransitionRun={e => {\n        // Expected: \"opacity\" (or transitioning property name)\n        // Actual: undefined\n        console.log('transitionrun propertyName:', e.propertyName);\n        console.log('transitionrun elapsedTime:', e.elapsedTime);\n        console.log('transitionrun pseudoElement:', e.pseudoElement);\n      }}\n      onTransitionEnd={e => {\n        // Works as expected: \"opacity\"\n        console.log('transitionend propertyName:', e.propertyName);\n      }}\n    >\n      Transition Box\n    </div>\n  );\n}\n```\n\n## The current behavior\n\nWhen `onTransitionRun`, `onTransitionStart`, or `onTransitionCancel` fires, the event object passed to the handler is a base generic `SyntheticEvent` instead of `SyntheticTransitionEvent`. \n\nBecause base `SyntheticEvent` does not implement `TransitionEventInterface`, standard transition properties (`propertyName`, `elapsedTime`, `pseudoElement`) are not normalized and evaluate to `undefined`.\n\nIn contrast, `onTransitionEnd` (as well as all four `onAnimation*` events) properly instantiates its corresponding synthetic event constructor.\n\n## The expected behavior\n\n`onTransitionRun`, `onTransitionStart`, and `onTransitionCancel` should receive an instance of `SyntheticTransitionEvent` with normalized properties (`propertyName`, `elapsedTime`, `pseudoElement`), consistent with `onTransitionEnd` and the CSS Transitions specification.\n\n## Root Cause & Fix\n\nIn [`packages/react-dom-bindings/src/events/plugins/SimpleEventPlugin.js`](file:///d:/Projects/react/packages/react-dom-bindings/src/events/plugins/SimpleEventPlugin.js), `TRANSITION_CANCE",
+    "labels": [
+      "Status: Unconfirmed"
+    ],
+    "state": "closed",
+    "created_at": "2026-10-24T13:09:18Z",
+    "closed_at": "2026-10-27T07:30:52Z",
+    "comments": 0,
+    "repo": "react/react",
+    "html_url": "https://github.com/react/react/issues/37984",
+    "user_login": "ShakilUrRehman21"
+  },
+  {
+    "number": 37955,
+    "title": "[Compiler Bug]: `react-hooks/refs` false positive when using `PanResponder` from React Native",
+    "body": "### What kind of issue is this?\n\n- [ ] React Compiler core (the JS output is incorrect, or your app works incorrectly after optimization)\n- [ ] babel-plugin-react-compiler (build issue installing or using the Babel plugin)\n- [x] eslint-plugin-react-hooks (build issue installing or using the eslint plugin)\n- [ ] react-compiler-healthcheck (build issue installing or using the healthcheck script)\n\n### Link to repro\n\nhttps://playground.react.dev/#N4Igzg9grgTgxgUxALhASwLYAcIwC4AEwBUYCASggGYEC+BVMEGBA5DAgIZx6sDcAHQB2mHPiIEACpyGUwOIQBMEMADQEAamgQB3OgyYt2XHgFohnPGgBuCfsOF4AnlgQEAyjrSuAggA80MAIAXjY-VgIAHzYneyFhKighHjQIIQIAcwQ8T28Ef0CACkU-ZAIhKAwAIxV1RScyiuqVAEoy3N8AoOik5So0IQRFImECAjQaQoBZSwALADpOKrBivxaCAB4CAEYABgIAMgOCGbwFpZX69a299eBRsYIOPFh03uoBocF0ugfn15Oc0Wy1W6wAfICzsDLk51gB+MIRMqsWLfWgOQZ+MSERLJKxpDxeVxLAA2CAAwpwYIpCncHnA0mBCGAifkupQaKFSBRqBsOmzAlESEoPoNFGDCu9+mKWt96YzCFgZHIFMoYCEpMqEPI0mr5nAOJYEIV7j8xmkphBbO5ZtASYp3NlpLJtaqVGVCgB9BC2IR4dRZJmwBDuPBG9bBCGmx6PBlCJkEThdDVZHKsgorQMvDiho3zEoB7XZkNhvAIfOw74xsYTAiFJOC4KhCokkl0s3V-4wdJUTgkshV6vojtjFl5DMc-WwDh+jUNsCDmNd9J4GBQBCLuiqB7moTOlW6lSUMmcMgeiNRnePMedQKTuDThCzrki6VfK+0bcdtL712HmAACoqBgAxGueISXiOBA3gKYD3o+z7Cn0nyKJun4PLQsoYmMy6bFoujQc4ZLBMAxBeIoZxlAATLsuzqLMCBoBksx4NRtF0PQwDzNxSoujqIowPMvEABIyIoZIwGA9AAPRgmiICqCAcb9BkKAgNGBDSdJDLYGgJKWKkQiWsoZQCCAfYkmZwi0Ap4C2joACSfoqBY-YoL2-YILQQA\n\n### Repro steps\n\nThis is the same problem as #35982, which was closed by #37764. That fix only seems to cover the `IntersectionObserver` case. The compiler appears to assume that functions passed as arguments to a call made during render are themselves called during render. That makes it impossible to write refs in callbacks of imperative APIs like `PanResponder.create`, even though the React Compiler is supposed to make manual memoization unnecessary here.\n\n#### Reproducer\n\n```tsx\nimport { useRef } from 'react';\nimport { PanResponder, View } from 'react-native';\n\ntype SwipeAxis = 'x' | 'y';\n\nfunction getSwipeAxis(dx: number, dy: number): Swip",
+    "labels": [
+      "Type: Bug",
+      "Status: Unconfirmed"
+    ],
+    "state": "closed",
+    "created_at": "2026-10-22T13:49:48Z",
+    "closed_at": "2026-10-26T11:33:39Z",
+    "comments": 2,
+    "repo": "react/react",
+    "html_url": "https://github.com/react/react/issues/37955",
+    "user_login": "SimpleCreations"
+  },
+  {
+    "number": 37954,
+    "title": "[DevTools Bug] Cannot remove node \"1465\" because no matching node was found in the Store.",
+    "body": "### Website or app\n\nhttps://rita-ui-dev.ritaone.ai/home\n\n### Repro steps\n\nDuring profiling in progress\n\n### How often does this bug happen?\n\nOnly once\n\n### DevTools package (automated)\n\nreact-devtools-extensions\n\n### DevTools version (automated)\n\n8.0.0-1d34f91dfd\n\n### Error message (automated)\n\nCannot remove node \"1465\" because no matching node was found in the Store.\n\n### Error call stack (automated)\n\n```text\nat chrome-extension://fmkadmapgofadopljbjfkapdkoienihi/build/main.js:1:538069\n    at _.emit (chrome-extension://fmkadmapgofadopljbjfkapdkoienihi/build/main.js:1:490467)\n    at _.emit (chrome-extension://fmkadmapgofadopljbjfkapdkoienihi/build/main.js:1:493013)\n    at chrome-extension://fmkadmapgofadopljbjfkapdkoienihi/build/main.js:1:492093\n    at nextBridgePortListener (chrome-extension://fmkadmapgofadopljbjfkapdkoienihi/build/main.js:1:907981)\n```\n\n### Error component stack (automated)\n\n```text\n\n```\n\n### GitHub query string (automated)\n\n```text\nhttps://api.github.com/search/issues?q=Cannot remove node  because no matching node was found in the Store. in:title is:issue is:open is:public label:\"Component: Developer Tools\" repo:facebook/react\n```",
+    "labels": [
+      "Type: Bug",
+      "Status: Unconfirmed",
+      "Component: Developer Tools"
+    ],
+    "state": "open",
+    "created_at": "2026-10-22T11:18:38Z",
+    "closed_at": null,
+    "comments": 2,
+    "repo": "react/react",
+    "html_url": "https://github.com/react/react/issues/37954",
+    "user_login": "biswajitmaity2019"
+  }
+]

@@ -1,0 +1,75 @@
+repo,number,title,true_category,predicted_category,confidence,top2_category,top2_confidence,uncertain,correct,team
+microsoft/vscode,351077,"editorView: variable line heights and token fontSize/fontFamily (markdown headings, tokenColorCustomizations) are ignored, so text drifts away from the cursor",bug,bug,0.7459957644003915,feature,0.2540042355996085,False,True,VS Code Core
+rust-lang/rust,166772,"`libc::O_NOFOLLOW` missing for libc when building vxworks, motor, vex targets",bug,bug,0.7013809893407565,feature,0.2986190106592435,False,True,Libs Team
+microsoft/TypeScript,65118,Let a module augmentation with a wildcard add to every file it matches,feature,feature,0.8777238109932132,bug,0.12227618900678683,False,True,TypeScript Core
+pandas-dev/pandas,71953,BUG: Series.dt.total_seconds raises ArrowInvalid for duration[ns][pyarrow] longer than ~104 days,bug,bug,0.8208190582863564,feature,0.17918094171364368,False,True,Pandas Core
+tensorflow/tensorflow,130615,"TFLite 16x8 quantization: weight-shared CONV_2D ops with different input scales share one int64 bias, quantized for the first op's input scale (wrong output for the others)",bug,bug,0.7583782862887585,feature,0.24162171371124153,False,True,TensorFlow Core
+microsoft/TypeScript,65601,"7.1: same package is installed twice in two connected project, TS sees only one (get TS2883)",bug,bug,0.7223624497418868,feature,0.27763755025811326,False,True,TypeScript Core
+tensorflow/tensorflow,130356,"tf.float16 gradient clipping overflows on finite inputs, silently zeroing gradients or producing NaNs",bug,bug,0.8480119357595334,feature,0.1519880642404666,False,True,TensorFlow Core
+rust-lang/rust,166482,"[ICE]: `expected projection alias, found OpaqueTy`",bug,bug,0.8535400111703555,feature,0.14645998882964456,False,True,Compiler Team
+microsoft/TypeScript,65526,Duplicate callsite ranges for a single method call in callHierarchy/outgoingCalls,bug,bug,0.7114526067057161,feature,0.2885473932942839,False,True,Ls: Symbol Navigation
+microsoft/TypeScript,65598,"Calls through `#private` members lose `this` below ES2022 when the callee is parenthesized or has `!`, `as` or `satisfies`",bug,bug,0.807981568213547,feature,0.19201843178645298,False,True,TypeScript Core
+rust-lang/rust,166460,"[ICE]: `entered unreachable code: we only replace regions in nll_relate, not types`",bug,bug,0.8419193683499964,feature,0.1580806316500037,False,True,Compiler Team
+microsoft/TypeScript,65458,Native API: Wtf8Decoder drops U+FEFF from string literals and template text,bug,bug,0.7218317788040365,feature,0.27816822119596357,False,True,Api
+rust-lang/rust,166418,aarch64 Linux: outline atomics never use LSE,bug,bug,0.8312891605316497,feature,0.16871083946835025,False,True,Libs Team
+microsoft/TypeScript,65620,An assertion over a large union of string literals never finishes,bug,bug,0.7342693275014336,feature,0.2657306724985664,False,True,Performance
+microsoft/TypeScript,65605,Declaration emit exports the renamed locals of reserved-word expando members after the first one,bug,bug,0.771538783713811,feature,0.22846121628618893,False,True,TypeScript Core
+kubernetes/kubernetes,144336,"pvc-protection: full Pod LIST per namespace in askAPIServer retains a []v1.Pod copy — memory spike in large, high-churn namespaces",bug,bug,0.6221912972537418,feature,0.3778087027462583,False,True,Storage SIG
+react/react,38413,[Compiler Bug]:,bug,bug,0.77446567239995,feature,0.22553432760005002,False,True,React Core
+kubernetes/kubernetes,144277,kubectl get -o custom-columns-file ignores --no-headers,bug,bug,0.6963008920909235,feature,0.30369910790907656,False,True,Cli SIG
+react/react,38086,[Compiler Bug]:,bug,bug,0.7974280700001435,feature,0.20257192999985651,False,True,React Core
+microsoft/TypeScript,65513,Object-rest for-of lowering skips transformations on direct body statements,bug,bug,0.754376933361682,feature,0.245623066638318,False,True,TypeScript Core
+microsoft/TypeScript,65356,Compiler accepts `abstract declare class` as well as `declare abstract class`,bug,bug,0.6984303667686738,feature,0.30156963323132624,False,True,TypeScript Core
+kubernetes/kubernetes,144110,DRA: Pod waits ~5 min for a device released by a deleted Pod that was waiting on BindingConditions [1.37 regression],bug,bug,0.6987094560407652,feature,0.3012905439592348,False,True,Scheduling SIG
+microsoft/TypeScript,65127,Native tsc: interface-only string index signatures no longer simplify under generic indexed access (regressed in #65059),bug,bug,0.7601655858044976,feature,0.2398344141955024,False,True,TypeScript Core
+rust-lang/rust,166465,[ICE]: `assertion failed: fcx.closure_kind(self.closure_ty).is_some()`,bug,bug,0.8726898578694868,feature,0.12731014213051323,False,True,Compiler Team
+microsoft/TypeScript,65452,Checker crashes on yield* of a synchronous iterable containing an invalid thenable,bug,bug,0.7700711937344193,feature,0.22992880626558065,False,True,Crashes
+rust-lang/rust,166461,[ICE]: `it should not be possible to encounter unnormalized aliases in borrowck`,bug,bug,0.8466441611637788,feature,0.15335583883622114,False,True,Compiler Team
+microsoft/TypeScript,65655,Regression from 6.0: downlevel async methods throw for `for (super.x of ...)` and `for (super.x in ...)` because `_super` only gets a getter,bug,bug,0.8033302188621687,feature,0.19666978113783126,False,True,Js Emit
+microsoft/TypeScript,65507,JSDoc `#` link resolution behavior broke in TS 7,bug,bug,0.7610668945065342,feature,0.23893310549346577,False,True,Jsdoc
+tensorflow/tensorflow,130399,tf.image.grayscale_to_rgb raises AttributeError for NumPy array and list input,bug,bug,0.8160885495514443,feature,0.1839114504485557,False,True,TensorFlow Core
+tensorflow/tensorflow,130734,[Documentation] convolution and conv3d omit supported extended batch dimensions,bug,bug,0.8608245708048705,feature,0.13917542919512949,False,True,TensorFlow Core
+pandas-dev/pandas,72296,BUG: read_sql_table ignores dtype_backend for an empty table,bug,bug,0.8421787584583597,feature,0.15782124154164037,False,True,Pandas Core
+pandas-dev/pandas,72353,DataFrame.loc setitem with all-False mask raises ValueError when column list includes a new column,bug,bug,0.8478866287242417,feature,0.15211337127575827,False,True,Pandas Core
+nodejs/node,67849,fs: add copyFileRange() to copy a byte range between file descriptors,feature,feature,0.6910876464156224,bug,0.30891235358437763,False,True,Node.js Core
+microsoft/vscode,350855,Creating a new terminal with a shortcut is broken when I added multiple folders in VS Code.,bug,bug,0.6607090708721018,feature,0.33929092912789816,False,True,terminal
+kubernetes/kubernetes,144324,Topology manager: `container_aligned_compute_resources_count` grows on every retry of a deferred pod update,bug,feature,0.5743982592065967,bug,0.4256017407934033,False,False,Node SIG
+pandas-dev/pandas,71996,ENH: Add random hot-deck (frequency-proportional) option to fillna for categorical data,feature,feature,0.6326283203981032,bug,0.36737167960189676,False,True,Missing-data
+rust-lang/rust,166578,rustup: llvm-tools: please package `llvm-extract`,feature,bug,0.641290186520141,feature,0.3587098134798589,False,False,Compiler Team
+rust-lang/rust,166688,.rmeta is decoded without any integrity check: single-byte edit silently miscompiles downstream crates,feature,bug,0.7630822229563217,feature,0.2369177770436784,False,False,METADATA
+rust-lang/rust,166459,[ICE]: `adding a def'n for node-id NodeId and def kind LifetimeParam but a previous def'n exists: DefKey`,bug,bug,0.8411345003223275,feature,0.15886549967767247,False,True,Compiler Team
+pandas-dev/pandas,71987,"BUG: to_datetime skips format inference (PDEP-4) for np.str_ and str subclasses, silently parsing mixed formats",bug,bug,0.7905179973890468,feature,0.2094820026109532,False,True,Datetime
+pandas-dev/pandas,72099,API: usecols in read_csv/read_excel,feature,bug,0.6001155421963319,feature,0.3998844578036681,False,False,Pandas Core
+microsoft/TypeScript,65123,Honor @deprecated on a literal member of a union,feature,feature,0.8558688327453713,bug,0.1441311672546287,False,True,TypeScript Core
+kubernetes/kubernetes,144414,nodelifecycle: slow removal of node.kubernetes.io/not-ready taint during large scale-ups,bug,bug,0.5678423670002839,feature,0.43215763299971605,False,True,Scalability SIG
+rust-lang/rust,166660,Using -C prefer-dynamic on Apple lipo-able targets results in mismatched libstd load commands,bug,bug,0.8303955837565699,feature,0.16960441624343014,False,True,Rust Core
+rust-lang/rust,166727,"Slower code generation with ""-C target-feature=+fma"" (i7-12700K, rustc 1.100.1)",bug,bug,0.6096814502265223,feature,0.3903185497734777,False,True,LLVM
+microsoft/vscode,351083,editorView GPU: selectionHighlight loses its border and half its background; relative current line number is right-aligned,bug,bug,0.7428363641407008,feature,0.25716363585929924,False,True,VS Code Core
+microsoft/TypeScript,65433,Incorrect error message when ASI errors involve a nonstandard newline,bug,bug,0.6885090801232738,feature,0.3114909198767261,False,True,TypeScript Core
+microsoft/TypeScript,65615,Declaration emit aliases an expando member to an out-of-scope or different identifier when the assigned value is an identifier,bug,bug,0.7587755233049474,feature,0.24122447669505262,False,True,Declaration Emit
+tensorflow/tensorflow,130675,tf.image.non_max_suppression_padded does not suppress boxes whose corners are in a different order than the first box,bug,bug,0.780304160476816,feature,0.219695839523184,False,True,TensorFlow Core
+nodejs/node,67794,Expose the signature hash algorithm of X509Certificate,feature,feature,0.5925804051924258,bug,0.40741959480757417,False,True,Node.js Core
+microsoft/vscode,350733,"Bug P2 Entering fullscreen/Zen mode logs unhandled ""InvalidStateError: lock() request could not be registered."" (keyboard.lock promise not handled)",bug,bug,0.7064562553995816,feature,0.29354374460041843,False,True,VS Code Core
+microsoft/TypeScript,65657,No tests cover some module resolution and module specifier cases,feature,bug,0.5451312592075463,feature,0.45486874079245365,False,False,TypeScript Core
+rust-lang/rust,166336,Nested array w/ incorrect size suggests changing wrong const generic,bug,bug,0.7342414204815788,feature,0.2657585795184212,False,True,DIAGNOSTICS
+rust-lang/rust,166659,"E0084 rejects every `#[repr]` on zero-variant enums, including representations the language allows",bug,bug,0.6327009822301785,feature,0.36729901776982155,False,True,Lang Team
+microsoft/TypeScript,65087,Native API: formatDiagnosticsWithColorAndContext drops related information without a file location,bug,bug,0.6890756631515361,feature,0.3109243368484639,False,True,Api
+tensorflow/tensorflow,130480,`tf.experimental.numpy.ravel` ignores `order` and `reshape` rejects NumPy's `shape` keyword,bug,bug,0.8115525207669303,feature,0.18844747923306973,False,True,TensorFlow Core
+kubernetes/kubernetes,144462,kubectl autoscale fails to fallback to autoscaling/v1 when --cpu is not set,bug,bug,0.7036463405516462,feature,0.29635365944835385,False,True,Cli SIG
+rust-lang/rust,166472,"[ICE]: `expected expr, found HirId`",bug,bug,0.8618083261707008,feature,0.13819167382929914,False,True,Compiler Team
+microsoft/TypeScript,65350,Content mappers: TS7016 suggestion for a mapped file reached through a package in node_modules,bug,bug,0.6567927722422248,feature,0.34320722775777524,False,True,Content Mappers
+microsoft/TypeScript,65333,Downlevel `this.#x &&= v` / `||=` / `??=` on a private accessor always calls the setter,bug,bug,0.7684248011709559,feature,0.23157519882904412,False,True,TypeScript Core
+microsoft/vscode,350746,P2 Extension host: every file event is glob-matched against every FileSystemWatcher (hundreds of per-file TypeScript watchers → ~42k–54k isEqualOrParent calls / ~600 ms per 1.5k changes),bug,bug,0.650163119612241,feature,0.349836880387759,False,True,VS Code Core
+tensorflow/tensorflow,130733,[Documentation] confusion_matrix omits its removable trailing-singleton normalization,bug,bug,0.8585219932072413,feature,0.1414780067927587,False,True,TensorFlow Core
+tensorflow/tensorflow,130680,Binomial sampling accepts probabilities outside zero to one,bug,bug,0.8543831719127634,feature,0.14561682808723664,False,True,TensorFlow Core
+kubernetes/kubernetes,144499,scheduler: single-pod requeue clears in-flight PodGroup marker during workload-aware scheduling,bug,bug,0.5932262705806521,feature,0.4067737294193478,False,True,Scheduling SIG
+microsoft/TypeScript,65148,Native printer: `new (C?.().D)` emits as `new (C?.()).D` (optional call trips hasUnparenthesizedCall),bug,bug,0.6925241602874457,feature,0.30747583971255427,False,True,TypeScript Core
+rust-lang/rust,166463,[ICE]: `assertion failed: layout.is_sized()` with `generic_const_items`,bug,bug,0.8545993772219479,feature,0.14540062277805207,False,True,Compiler Team
+react/react,38414,[Compiler Bug]:,bug,bug,0.7849963399994325,feature,0.2150036600005675,False,True,React Core
+microsoft/vscode,351173,Markdown editor undo grouping tests depend on focus and are skipped,bug,feature,0.526087423061108,bug,0.473912576938892,False,False,VS Code Core
+react/react,38117,"[DevTools Bug] Cannot add child ""2470"" to parent ""276"" because parent node was not found in the Store.",bug,bug,0.6763606438724773,feature,0.3236393561275227,False,True,React Core
+microsoft/TypeScript,65311,"`in` inside an array literal in a `for` initializer is a syntax error (`for (let i = 0, a = [k in o]; …)`)",bug,bug,0.7651119679178101,feature,0.2348880320821899,False,True,TypeScript Core
+rust-lang/rust,166464,[ICE]: `unexpected type encountered in variance inference:`,bug,bug,0.8631179153399859,feature,0.136882084660014,False,True,Compiler Team
+kubernetes/kubernetes,144265,EndpointSlice Auto topology hints can stay stale after CPU changes and fail to recover after fallback,bug,bug,0.5247079906951252,feature,0.4752920093048748,False,True,Network SIG
+kubernetes/kubernetes,144439,"kubectl logs: when a pod's last log line has no trailing newline, the next pod's output (and its --prefix) is concatenated onto it",bug,bug,0.6639444806911552,feature,0.33605551930884486,False,True,Cli SIG
+microsoft/vscode,351047,"editorView: editor.letterSpacing is ignored on lines that contain non-ASCII text, so caret and selection drift off the glyphs",bug,bug,0.7246492572020181,feature,0.2753507427979819,False,True,VS Code Core
