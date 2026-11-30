@@ -50,6 +50,10 @@ threshold is a floor, not a target. Streamlit `app.py` files are the
 largest uncovered share (they are exercised by the smoke test, not by
 pytest).
 
+## 2026-11-30 — Day 23: AI-Powered Bug Report Classifier
+
+- GitHub REST API (9 flagship repos, fetched 2026-11-30; 45 core calls, all HTTP 200): 680 labeled issues kept; final classes bug (323) vs feature (46) after the ≥25-example rule (dropped performance 13, documentation 13, question 6). TF-IDF + logistic regression: accuracy 0.919, macro-F1 0.790; bug F1 0.955, feature F1 0.625; confusion 63/2/4/5. 5-fold CV 0.9458 ± 0.0127 vs majority baseline 0.468. Max calibration gap 0.228; 31.1% of test predictions at ≥0.80 confidence, none below 0.50. Rule-based team suggestion covers 55.3% (204/369). pytest 24/24, coverage 59.02%.
+
 ## 2026-11-29 — Day 22: GitHub Open-Source Trends Analyzer
 
 - GitHub REST API (10 flagship repos, fetched 2026-11-29; 50 core + 50 search calls, all HTTP 200): maintenance-momentum composite (fixed-weight formula 0.30/0.25/0.25/0.20, always with all four sub-scores) tops out at rust-lang/rust 95.3, nodejs/node 95.1, vercel/next.js 94.4; react/react has the most stars (252,931) but ranks 9th (73.0) and tensorflow/tensorflow last (61.2) with 1 stable release in 12 months. Total stars 1,438,725; 258 stable releases in 12 months; mean lifetime issue closure rate 0.9179. Median days to close is a thin-sample estimate (n=0–8 closed non-PR issues in the newest 100). pytest 25/25, coverage 63.97%.
