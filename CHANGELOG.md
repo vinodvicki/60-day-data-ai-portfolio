@@ -50,6 +50,10 @@ threshold is a floor, not a target. Streamlit `app.py` files are the
 largest uncovered share (they are exercised by the smoke test, not by
 pytest).
 
+## 2026-12-01 — Day 24: Software Adoption Trend Dashboard
+
+- GitHub REST API (17 items: 9 languages + 8 frameworks, fetched 2026-12-01; 34 core + 51 search calls, all HTTP 200): new-repo creation flow 2025 totals 23,540,867 (languages) and 152,211 (frameworks); TypeScript +99.9% YoY (CAGR +65.8%), momentum 78.4; Flask +44.7% YoY; React momentum 74.4; k-means k=3 silhouette 0.2387 (weakly separated); clusters High-volume incumbents / Fast risers / Steady niche; issues per 1k stars 0.1 (Flask) to 460.4 (dotnet/runtime); Vue flagship stale at 782 days (legacy Vue 2 repo, topic count a lower bound). pytest 65/65, coverage 57.50%, orchestrator validate 11/11.
+
 ## 2026-11-30 — Day 23: AI-Powered Bug Report Classifier
 
 - GitHub REST API (9 flagship repos, fetched 2026-11-30; 45 core calls, all HTTP 200): 680 labeled issues kept; final classes bug (323) vs feature (46) after the ≥25-example rule (dropped performance 13, documentation 13, question 6). TF-IDF + logistic regression: accuracy 0.919, macro-F1 0.790; bug F1 0.955, feature F1 0.625; confusion 63/2/4/5. 5-fold CV 0.9458 ± 0.0127 vs majority baseline 0.468. Max calibration gap 0.228; 31.1% of test predictions at ≥0.80 confidence, none below 0.50. Rule-based team suggestion covers 55.3% (204/369). pytest 24/24, coverage 59.02%.
