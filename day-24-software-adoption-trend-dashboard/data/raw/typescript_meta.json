@@ -1,0 +1,822 @@
+{
+  "full_name": "microsoft/TypeScript",
+  "description": "TypeScript is a superset of JavaScript that compiles to clean JavaScript output.",
+  "topics": [
+    "javascript",
+    "language",
+    "typechecker",
+    "typescript"
+  ],
+  "stargazers_count": 111962,
+  "forks_count": 14521,
+  "open_issues_count": 5292,
+  "pushed_at": "2026-12-01T05:27:57Z",
+  "language": "Go",
+  "archived": false,
+  "html_url": "https://github.com/microsoft/TypeScript",
+  "owner_login": "microsoft",
+  "releases": [
+    {
+      "tag_name": "vscode-typescript/v1.0.2",
+      "name": "vscode-typescript/v1.0.2",
+      "published_at": "2026-11-06T16:43:23Z",
+      "body": "Bundles TypeScript 7.0.2 from commit b37cbdc6886df3c2a34cbde8d20fbb4637a35503.",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v7.1-beta",
+      "name": "TypeScript 7.1 Beta",
+      "published_at": "2026-10-20T17:38:20Z",
+      "body": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-beta/\r\n\r\nDownloads are available on [npm](https://www.npmjs.com/package/typescript/v/7.1.0-beta).",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "vscode-typescript/v1.0.1",
+      "name": "vscode-typescript/v1.0.1",
+      "published_at": "2026-09-30T19:10:03Z",
+      "body": "Bundles TypeScript 7.0.2 from commit b6eaace9d7cfd63c018ab25340ba463baae07fb5.",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v7.0.2",
+      "name": "TypeScript 7.0.2",
+      "published_at": "2026-08-20T18:09:49Z",
+      "body": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/\r\n\r\nThis tag was originally released at: https://github.com/microsoft/typescript-go/releases/tag/typescript%2Fv7.0.2",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v6.0.3",
+      "name": "TypeScript 6.0.3",
+      "published_at": "2026-04-16T23:43:08Z",
+      "body": "For release notes, check out the [release announcement blog post](https://devblogs.microsoft.com/typescript/announcing-typescript-6-0/).\r\n\r\n* [fixed issues query for TypeScript 6.0.0 (Beta)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+6.0.0%22).\r\n* [fixed issues query for TypeScript 6.0.1 (RC)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+6.0.1%22).\r\n* [fixed issues query for TypeScript 6.0.2 (Stable)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+6.0.2%22).\r\n* [fixed issues query for TypeScript 6.0.3 (Stable)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+6.0.3%22).\r\n\r\nDownloads are available on:\r\n* [npm](https://www.npmjs.com/package/typescript)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v6.0.2",
+      "name": "TypeScript 6.0",
+      "published_at": "2026-03-23T16:19:11Z",
+      "body": "For release notes, check out the [release announcement blog post](https://devblogs.microsoft.com/typescript/announcing-typescript-6-0/).\r\n\r\n* [fixed issues query for TypeScript 6.0.0 (Beta)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+6.0.0%22).\r\n* [fixed issues query for TypeScript 6.0.1 (RC)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+6.0.1%22).\r\n* [fixed issues query for TypeScript 6.0.2 (Stable)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+6.0.2%22).\r\n\r\nDownloads are available on:\r\n* [npm](https://www.npmjs.com/package/typescript)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v6.0-rc",
+      "name": "TypeScript 6.0.1 RC",
+      "published_at": "2026-03-06T17:56:53Z",
+      "body": "For release notes, check out the [release announcement blog post](https://devblogs.microsoft.com/typescript/announcing-typescript-6-0-rc/).\r\n\r\n* [fixed issues query for TypeScript 6.0.0 (Beta)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+6.0.0%22).\r\n* [fixed issues query for TypeScript 6.0.1 (RC)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+6.0.1%22).\r\n\r\nDownloads are available on:\r\n* [npm](https://www.npmjs.com/package/typescript)",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v6.0-beta",
+      "name": "TypeScript 6.0 Beta",
+      "published_at": "2026-02-18T18:11:46Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-6-0-beta/).\r\n\r\n* [fixed issues query for Typescript 6.0.0 (Beta)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+6.0.0%22+is%3Aclosed+).\r\n\r\nDownloads are available on:\r\n* [npm](https://www.npmjs.com/package/typescript)",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v5.9.3",
+      "name": "TypeScript 5.9.3",
+      "published_at": "2025-10-01T19:06:07Z",
+      "body": "Note: this tag was recreated to point at the correct commit. The npm package contained the correct content.\r\n\r\nFor release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-5-9/)\r\n\r\n* [fixed issues query for Typescript 5.9.0 (Beta)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.9.0%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript 5.9.1 (RC)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.9.1%22+is%3Aclosed+).\r\n* *No specific changes for TypeScript 5.9.2 (Stable)*\r\n* [fixed issues query for Typescript 5.9.3 (Stable)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.9.3%22+is%3Aclosed+).\r\n\r\nDownloads are available on:\r\n* [npm](https://www.npmjs.com/package/typescript)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v5.9.2",
+      "name": "TypeScript 5.9",
+      "published_at": "2025-10-01T20:37:10Z",
+      "body": "Note: this tag was recreated to point at the correct commit. The npm package contained the correct content.\r\n\r\nFor release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-5-9/)\r\n\r\n* [fixed issues query for Typescript 5.9.0 (Beta)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.9.0%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript 5.9.1 (RC)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.9.1%22+is%3Aclosed+).\r\n* *No specific changes for TypeScript 5.9.2 (Stable)*\r\n\r\n\r\nDownloads are available on:\r\n* [npm](https://www.npmjs.com/package/typescript)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v5.9-rc",
+      "name": "TypeScript 5.9 RC",
+      "published_at": "2025-10-01T20:35:11Z",
+      "body": "Note: this tag was recreated to point at the correct commit. The npm package contained the correct content.\r\n\r\nFor release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-5-9-rc/)\r\n\r\n* [fixed issues query for Typescript 5.9.0 (Beta)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.9.0%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript 5.9.1 (RC)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.9.1%22+is%3Aclosed+).\r\n\r\nDownloads are available on:\r\n* [npm](https://www.npmjs.com/package/typescript)",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v5.9-beta",
+      "name": "TypeScript 5.9 Beta",
+      "published_at": "2025-10-01T20:32:50Z",
+      "body": "Note: this tag was recreated to point at the correct commit. The npm package contained the correct content.\r\n\r\nFor release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-5-9-beta/).\r\n\r\n* [fixed issues query for Typescript 5.9.0 (Beta)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.9.0%22+is%3Aclosed+).\r\n\r\nDownloads are available on:\r\n* [npm](https://www.npmjs.com/package/typescript)",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v5.8.3",
+      "name": "TypeScript 5.8.3",
+      "published_at": "2025-10-01T20:29:30Z",
+      "body": "Note: this tag was recreated to point at the correct commit. The npm package contained the correct content.\r\n\r\nFor release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-5-8/).\r\n\r\n* [fixed issues query for Typescript 5.8.0 (Beta)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.8.0%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript 5.8.1 (RC)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.8.1%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript 5.8.2 (Stable)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.8.2%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript 5.8.3 (Stable)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.8.3%22+is%3Aclosed+).\r\n\r\nDownloads are available on:\r\n* [npm](https://www.npmjs.com/package/typescript)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v5.8.2",
+      "name": "TypeScript 5.8",
+      "published_at": "2025-02-28T19:49:17Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-5-8/).\r\n\r\n* [fixed issues query for Typescript 5.8.0 (Beta)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.8.0%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript 5.8.1 (RC)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.8.1%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript 5.8.2 (Stable)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.8.2%22+is%3Aclosed+).\r\n\r\nDownloads are available on:\r\n* [npm](https://www.npmjs.com/package/typescript)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v5.8-rc",
+      "name": "TypeScript 5.8 RC",
+      "published_at": "2025-02-28T19:48:50Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-5-8-rc/).\r\n\r\n* [fixed issues query for Typescript 5.8.0 (Beta)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.8.0%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript 5.8.1 (RC)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.8.1%22+is%3Aclosed+).\r\n\r\nDownloads are available on:\r\n* [npm](https://www.npmjs.com/package/typescript)",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v5.8-beta",
+      "name": "TypeScript 5.8 Beta",
+      "published_at": "2025-01-29T18:54:36Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-5-8-beta/).\r\n\r\n* [fixed issues query for Typescript 5.8.0 (Beta)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.8.0%22+is%3Aclosed+).\r\n\r\nDownloads are available on:\r\n* [npm](https://www.npmjs.com/package/typescript)",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v5.7.3",
+      "name": "TypeScript 5.7.3",
+      "published_at": "2025-01-08T21:33:30Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-5-7/).\r\n\r\n* [fixed issues query for Typescript 5.7.0 (Beta)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.7.0%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript 5.7.1 (RC)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.7.1%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript 5.7.2 (Stable)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.7.2%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript 5.7.3 (Stable)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.7.2%22+is%3Aclosed+).\r\n\r\nDownloads are available on [npm](https://www.npmjs.com/package/typescript)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v5.7.2",
+      "name": "TypeScript 5.7",
+      "published_at": "2024-11-22T18:27:31Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-5-7/).\r\n\r\n* [fixed issues query for Typescript 5.7.0 (Beta)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.7.0%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript 5.7.1 (RC)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.7.1%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript 5.7.2 (Stable)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.7.2%22+is%3Aclosed+).\r\n\r\n\r\nDownloads are available on:\r\n* [npm](https://www.npmjs.com/package/typescript)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v5.7-rc",
+      "name": "TypeScript 5.7 RC",
+      "published_at": "2024-11-08T21:03:33Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-5-7-rc/).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for Typescript 5.7.0 (Beta)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.7.0%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript 5.7.1 (RC)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.7.1%22+is%3Aclosed+).\r\n\r\nDownloads are available on:\r\n\r\n* [npm](https://www.npmjs.com/package/typescript)\r\n\r\n",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v5.6.3",
+      "name": "TypeScript 5.6.3",
+      "published_at": "2024-10-09T01:59:49Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-5-6/).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for Typescript 5.6.0 (Beta)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.6.0%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript 5.6.1 (RC)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.6.1%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript 5.6.2 (Stable)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.6.2%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript 5.6.3 (Stable)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.6.3%22+is%3Aclosed+).\r\n\r\nDownloads are available on:\r\n\r\n* [npm](https://www.npmjs.com/package/typescript)\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)\r\n\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v5.7-beta",
+      "name": "TypeScript 5.7 Beta",
+      "published_at": "2024-10-09T21:02:17Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-5-7-beta/).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for Typescript 5.7.0 (Beta)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.7.0%22+is%3Aclosed+).\r\n\r\nDownloads are available on:\r\n* [npm](https://www.npmjs.com/package/typescript)\r\n",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v5.6.2",
+      "name": "TypeScript 5.6",
+      "published_at": "2024-09-09T17:19:35Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-5-6/).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for Typescript 5.6.0 (Beta)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.6.0%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript 5.6.1 (RC)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.6.1%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript 5.6.2 (Stable)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.6.2%22+is%3Aclosed+).\r\n\r\nDownloads are available on:\r\n\r\n* [npm](https://www.npmjs.com/package/typescript)\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)\r\n\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v5.6-rc",
+      "name": "TypeScript 5.6 RC",
+      "published_at": "2024-08-23T16:33:36Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-5-6-rc/).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for TypeScript v5.6.1 (RC)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&milestone%3A%22TypeScript+5.6.1%22+is%3Aclosed+).\r\n* [fixed issues query for TypeScript v5.6.0 (Beta)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&milestone%3A%22TypeScript+5.6.0%22+is%3Aclosed+).\r\n\r\n\r\nDownloads are available on:\r\n* [npm](https://www.npmjs.com/package/typescript)\r\n\r\n",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v5.6-beta",
+      "name": "TypeScript 5.6 Beta",
+      "published_at": "2024-07-26T14:29:23Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-5-6-beta/).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for Typescript 5.6.0 (Beta)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.6.0%22+is%3Aclosed+).\r\n\r\nDownloads are available on:\r\n\r\n* [npm](https://www.npmjs.com/package/typescript)\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)\r\n\r\n",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v5.5.4",
+      "name": "TypeScript 5.5.4",
+      "published_at": "2024-07-22T23:09:26Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-5-5/).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for TypeScript v5.5.4 (Stable)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=is%3Aissue+milestone%3A%22TypeScript+5.5.4%22+is%3Aclosed+).\r\n* [fixed issues query for TypeScript v5.5.3 (Stable)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=is%3Aissue+milestone%3A%22TypeScript+5.5.3%22+is%3Aclosed+).\r\n* [fixed issues query for TypeScript v5.5.2 (Stable)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=is%3Aissue+milestone%3A%22TypeScript+5.5.2%22+is%3Aclosed+).\r\n* [fixed issues query for TypeScript v5.5.1 (RC)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=is%3Aissue+milestone%3A%22TypeScript+5.5.1%22+is%3Aclosed+).\r\n* [fixed issues query for TypeScript v5.5.0 (Beta)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=is%3Aissue+milestone%3A%22TypeScript+5.5.0%22+is%3Aclosed+).\r\n\r\n\r\nDownloads are available on:\r\n* [npm](https://www.npmjs.com/package/typescript)\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild) (soon!)\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v5.5.3",
+      "name": "TypeScript 5.5.3",
+      "published_at": "2024-07-01T18:48:55Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-5-5/).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for TypeScript v5.5.3 (Stable)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=is%3Aissue+milestone%3A%22TypeScript+5.5.3%22+is%3Aclosed+).\r\n* [fixed issues query for TypeScript v5.5.2 (Stable)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=is%3Aissue+milestone%3A%22TypeScript+5.5.2%22+is%3Aclosed+).\r\n* [fixed issues query for TypeScript v5.5.1 (RC)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=is%3Aissue+milestone%3A%22TypeScript+5.5.1%22+is%3Aclosed+).\r\n* [fixed issues query for TypeScript v5.5.0 (Beta)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=is%3Aissue+milestone%3A%22TypeScript+5.5.0%22+is%3Aclosed+).\r\n\r\n\r\nDownloads are available on:\r\n* [npm](https://www.npmjs.com/package/typescript)\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v5.5.2",
+      "name": "TypeScript 5.5",
+      "published_at": "2024-06-20T18:18:26Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-5-5/).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for TypeScript v5.5.2 (Stable)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=is%3Aissue+milestone%3A%22TypeScript+5.5.2%22+is%3Aclosed+).\r\n* [fixed issues query for TypeScript v5.5.1 (RC)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=is%3Aissue+milestone%3A%22TypeScript+5.5.1%22+is%3Aclosed+).\r\n* [fixed issues query for TypeScript v5.5.0 (Beta)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=is%3Aissue+milestone%3A%22TypeScript+5.5.0%22+is%3Aclosed+).\r\n\r\n\r\nDownloads are available on:\r\n* [npm](https://www.npmjs.com/package/typescript)\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v5.5-rc",
+      "name": "TypeScript 5.5 RC",
+      "published_at": "2024-06-06T21:37:25Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-5-5-rc/).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for Typescript 5.5.0 (Beta)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.5.0%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript 5.5.1 (RC)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.5.1%22+is%3Aclosed+).\r\n\r\nDownloads are available on:\r\n\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)\r\n",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v5.5-beta",
+      "name": "TypeScript 5.5 Beta",
+      "published_at": "2024-04-25T21:32:02Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-5-5-beta/).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for Typescript 5.5.0 (Beta)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.5.0%22+is%3Aclosed+).\r\n\r\nDownloads are available on:\r\n\r\n* [npm](https://www.npmjs.com/package/typescript)\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)\r\n\r\n",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v5.4.5",
+      "name": "TypeScript 5.4.5",
+      "published_at": "2024-04-10T14:29:30Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-5-4/).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for Typescript 5.4.0 (Beta)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.4.0%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript 5.4.1 (RC)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.4.1%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript 5.4.2 (Stable)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.4.2%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript 5.4.3 (Stable)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.4.3%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript 5.4.4 (Stable)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.4.4%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript 5.4.5 (Stable)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.4.5%22+is%3Aclosed+).\r\n\r\nDownloads are available on:\r\n\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v5.4.4",
+      "name": "TypeScript 5.4.4",
+      "published_at": "2024-04-04T18:12:24Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-5-4/).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for Typescript 5.4.0 (Beta)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.4.0%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript 5.4.1 (RC)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.4.1%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript 5.4.2 (Stable)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.4.2%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript 5.4.3 (Stable)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.4.3%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript 5.4.4 (Stable)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.4.4%22+is%3Aclosed+).\r\n\r\nDownloads are available on:\r\n\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v5.4.3",
+      "name": "TypeScript 5.4.3",
+      "published_at": "2024-03-20T19:35:21Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-5-4/).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for Typescript 5.4.0 (Beta)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.4.0%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript 5.4.1 (RC)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.4.1%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript 5.4.2 (Stable)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.4.2%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript 5.4.3 (Stable)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.4.3%22+is%3Aclosed+).\r\n\r\nDownloads are available on:\r\n\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v5.4.2",
+      "name": "TypeScript 5.4",
+      "published_at": "2024-03-06T18:31:56Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-5-4/).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for Typescript 5.4.0 (Beta)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.4.0%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript 5.4.1 (RC)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.4.1%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript 5.4.2 (Stable)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.4.2%22+is%3Aclosed+).\r\n\r\nDownloads are available on:\r\n\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v5.4-rc",
+      "name": "TypeScript 5.4 RC",
+      "published_at": "2024-02-22T18:39:31Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-5-4-rc/).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for Typescript 5.4.0 (Beta)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.4.0%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript 5.4.1 (RC)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.4.1%22+is%3Aclosed+).\r\n\r\nDownloads are available on:\r\n\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)\r\n",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v5.4-beta",
+      "name": "TypeScript 5.4 Beta",
+      "published_at": "2024-01-29T17:43:16Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-5-4-beta/).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for Typescript 5.4.0 (Beta)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.4.0%22+is%3Aclosed+).\r\n\r\nDownloads are available on:\r\n\r\n* [npm](https://www.npmjs.com/package/typescript)\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)\r\n\r\n",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v5.3.3",
+      "name": "TypeScript 5.3.3",
+      "published_at": "2023-12-06T19:08:52Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-5-3/).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for Typescript 5.3.0 (Beta)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.3.0%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript 5.3.1 (RC)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.3.1%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript 5.3.2 (Stable)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.3.2%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript 5.3.3 (Stable)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.3.3%22+is%3Aclosed+).\r\n\r\nDownloads are available on:\r\n\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v5.3.2",
+      "name": "TypeScript 5.3",
+      "published_at": "2023-11-20T19:27:10Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-5-3/).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for Typescript 5.3.0 (Beta)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.3.0%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript 5.3.1 (RC)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.3.1%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript 5.3.2 (Stable)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.3.2%22+is%3Aclosed+).\r\n\r\nDownloads are available on:\r\n\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v5.3-rc",
+      "name": "TypeScript 5.3 RC",
+      "published_at": "2023-11-03T17:41:03Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-5-3-rc/).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for Typescript 5.3.0 (Beta)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.3.0%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript 5.3.1 (RC)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.3.1%22+is%3Aclosed+).\r\n\r\nDownloads are available on:\r\n\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)\r\n",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v5.3-beta",
+      "name": "TypeScript 5.3 Beta",
+      "published_at": "2023-10-23T17:04:15Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-5-3-beta/).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for Typescript v5.3.0 (Beta)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.3.0%22+is%3Aclosed+).\r\n\r\nDownloads are available on [npm](https://www.npmjs.com/package/typescript).\r\n",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v5.2.2",
+      "name": "TypeScript 5.2",
+      "published_at": "2023-08-25T16:58:01Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-5-2/).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for Typescript 5.2.0 (Beta)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.2.0%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript 5.2.1 (RC)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.2.1%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript 5.2.2 (Stable)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.2.2%22+is%3Aclosed+).\r\n\r\nDownloads are available on:\r\n\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v5.2-rc",
+      "name": "TypeScript 5.2 RC",
+      "published_at": "2023-08-09T20:17:38Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-5-2-rc/).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for Typescript 5.2.0 (Beta)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.2.0%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript 5.2.1 (RC)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.2.1%22+is%3Aclosed+).\r\n\r\nDownloads are available on:\r\n\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)\r\n",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v5.1.6",
+      "name": "TypeScript 5.1.6",
+      "published_at": "2023-07-05T18:14:45Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-5-1/).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for Typescript v5.1.0 (Beta)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.1.0%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript v5.1.1 (RC)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.1.1%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript v5.1.2 (Stable)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.1.2%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript v5.1.3 (Stable)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.1.3%22+is%3Aclosed+).\r\n* (5.1.4 [intentionally skipped](https://github.com/microsoft/TypeScript/issues/53031#issuecomment-1610038922))\r\n* [fixed issues query for Typescript v5.1.5 (Stable)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.1.5%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript v5.1.6 (Stable)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.1.6%22+is%3Aclosed+).\r\n\r\nDownloads are available on [npm](https://www.npmjs.com/package/typescript)\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v5.1.5",
+      "name": "TypeScript 5.1.5",
+      "published_at": "2023-06-27T23:14:18Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-5-1/).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for Typescript v5.1.0 (Beta)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.1.0%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript v5.1.1 (RC)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.1.1%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript v5.1.2 (Stable)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.1.2%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript v5.1.3 (Stable)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.1.3%22+is%3Aclosed+).\r\n* (5.1.4 [intentionally skipped](https://github.com/microsoft/TypeScript/issues/53031#issuecomment-1610038922))\r\n* [fixed issues query for Typescript v5.1.5 (Stable)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.1.5%22+is%3Aclosed+).\r\n\r\nDownloads are available on:\r\n* [npm](https://www.npmjs.com/package/typescript)\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v5.2-beta",
+      "name": "TypeScript 5.2 Beta",
+      "published_at": "2023-07-05T18:16:49Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-5-2-beta/).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for Typescript v5.2.0 (Beta)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.2.0%22+is%3Aclosed+).\r\n\r\nDownloads are available on [npm](https://www.npmjs.com/package/typescript).\r\n",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v5.1.3",
+      "name": "TypeScript 5.1.3",
+      "published_at": "2023-06-01T18:34:12Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-5-1/).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for Typescript 5.1.0 (Beta)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.1.0%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript 5.1.1 (RC)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.1.1%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript 5.1.3 (Stable)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.1.3%22+is%3Aclosed+).\r\n\r\nDownloads are available on:\r\n\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v5.1-rc",
+      "name": "TypeScript 5.1 RC",
+      "published_at": "2023-05-23T01:39:40Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-5-1-rc/).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for Typescript 5.1.0 (Beta)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.1.0%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript 5.1.1 (RC)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.1.1%22+is%3Aclosed+).\r\n\r\nDownloads are available on:\r\n\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)\r\n",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v5.1-beta",
+      "name": "TypeScript 5.1 Beta",
+      "published_at": "2023-04-19T03:17:24Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-5-1-beta/).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for Typescript 5.1.0 (Beta)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=is%3Aissue+milestone%3A%22TypeScript+5.1.0%22+is%3Aclosed+).\r\n\r\nDownloads are available on:\r\n\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)\r\n",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v5.0.4",
+      "name": "TypeScript 5.0.4",
+      "published_at": "2023-04-07T17:53:55Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-5-0/).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for Typescript v5.0.0 (Beta)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.0.0%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript v5.0.1 (RC)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.0.1%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript v5.0.2 (Stable)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.0.2%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript v5.0.3 (Stable)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.0.3%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript v5.0.4 (Stable)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.0.4%22+is%3Aclosed+).\r\n\r\nDownloads are available on:\r\n* [npm](https://www.npmjs.com/package/typescript)\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v5.0.3",
+      "name": "TypeScript 5.0.3",
+      "published_at": "2023-04-05T20:41:33Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-5-0/).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for Typescript v5.0.0 (Beta)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.0.0%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript v5.0.1 (RC)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.0.1%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript v5.0.2 (Stable)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.0.2%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript v5.0.3 (Stable)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.0.3%22+is%3Aclosed+).\r\n\r\nDownloads are available on:\r\n* [npm](https://www.npmjs.com/package/typescript)\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v5.0.2",
+      "name": "TypeScript 5.0",
+      "published_at": "2023-03-16T22:41:23Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-5-0/).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for Typescript v5.0.0 (Beta)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=is%3Aissue+milestone%3A%22TypeScript+5.0.0%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript v5.0.1 (RC)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=is%3Aissue+milestone%3A%22TypeScript+5.0.1%22+is%3Aclosed+).\r\n* [fixed issues query for Typescript v5.0.2 (Stable)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=is%3Aissue+milestone%3A%22TypeScript+5.0.2%22+is%3Aclosed+).\r\n\r\nDownloads are available on:\r\n* [npm](https://www.npmjs.com/package/typescript)\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v5.0-rc",
+      "name": "TypeScript 5.0 RC",
+      "published_at": "2023-03-16T22:39:46Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-5-0-rc/).\r\n",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v4.9.5",
+      "name": "TypeScript 4.9.5",
+      "published_at": "2023-01-31T17:16:02Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-4-9/).\r\n\r\nDownloads are available on:\r\n\r\n* [npm](https://www.npmjs.com/package/typescript)\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)\r\n\r\n## Changes:\r\n\r\n* 69e88ef5513a81acf69ec78f4af1f927da0d0584 Port ignore deprecations to 4.9 (#52419)\r\n* daf4e817a18def96b70ac34703b158ff0e6d58df Port timestamp fix to 4.9 (#52426)\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v5.0-beta",
+      "name": "TypeScript 5.0 Beta",
+      "published_at": "2023-01-27T18:57:34Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-5-0-beta/).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for Typescript v5.0-beta](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=is%3Aissue+milestone%3A%22TypeScript+5.0.0%22+is%3Aclosed+).\r\n\r\nDownloads are available on:\r\n* [npm](https://www.npmjs.com/package/typescript)\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)\r\n",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v4.9.4",
+      "name": "TypeScript 4.9.4",
+      "published_at": "2022-12-08T00:02:39Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-4-9).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for Typescript v4.9.4](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=is%3Aissue+milestone%3A%22TypeScript+4.9.4%22+is%3Aclosed+).\r\n\r\nDownloads are available on:\r\n* [npm](https://www.npmjs.com/package/typescript)\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)\r\n\r\n## Changes:\r\n\r\n* e2868216f637e875a74c675845625eb15dcfe9a2 Bump version to 4.9.4 and LKG.\r\n* eb5419fc8d980859b98553586dfb5f40d811a745 Cherry-pick #51704 to release 4.9 (#51712)\r\n* b4d382b9b12460adf2da4cc0d1429cf19f8dc8be Cherry-pick changes for narrowing to tagged literal types.\r\n* e7a02f43fce47e1a39259ada5460bcc33c8e98b5 Port of #51626 and #51689 to release-4.9 (#51627)\r\n* 1727912f0437a7f367d90040fc4b0b4f3efd017a Cherry-pick fix around `visitEachChild` to release-4.9. (#51544)\r\n\r\nThis list of changes was [auto generated](https://typescript.visualstudio.com/cf7ac146-d525-443c-b23c-0d58337efebc/_release?releaseId=117&_a=release-summary).",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v4.9.3",
+      "name": "TypeScript 4.9",
+      "published_at": "2022-11-17T18:09:29Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-4-9/).\r\n\r\nDownloads are available on:\r\n* [npm](https://www.npmjs.com/package/typescript)\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)\r\n\r\n## Changes:\r\n\r\n* 93bd577458d55cd720b2677705feab5c91eb12ce Bump version to 4.9.3 and LKG.\r\n* 107f832b80df2dc97748021cb00af2b6813db75b Update LKG.\r\n* 31bee5682df130a14ffdd5742f994dbe7313dd0e Cherry-pick PR #50977 into release-4.9 (#51363) [ #50872 ]\r\n* 1e2fa7ae15f8530910fef8b916ec8a4ed0b59c45 Update version to 4.9.2-rc and LKG.\r\n* 7ab89e5c6e401d161f31f28a6c555a3ba530910e Merge remote-tracking branch 'origin/main' into release-4.9\r\n* e5cd686defb1a4cbdb36bd012357ba5bed28f371 Update package-lock.json\r\n* 8d40dc15d1b9945837e7860320fdccfe27c40cad Update package-lock.json\r\n* 5cfb3a2fe344a5350734305193e6cc99516285ca Only call return() for an abrupt completion in user code (#51297)\r\n* a7a9d158e817fcb0e94dc1c24e0a401b21be0cc9 Fix for broken baseline in yieldInForInInDownlevelGenerator (#51345)\r\n* 7f8426f4df0d0a7dd8b72079dafc3e60164a23b1 fix for-in enumeration containing yield in generator (#51295)\r\n<details><summary><b>See More</b></summary>\r\n\r\n* 3d2b4017eb6b9a2b94bc673291e56ae95e8beddd Fix assertion functions accessed via wildcard imports (#51324)\r\n* 64d0d5ae140b7b26a09e75114517b418d6bcaa9f fix(51301): Fixing an unused import at the end of a line removes the newline (#51320)\r\n* 754eeb2986bde30d5926e0fa99c87dda9266d01b Update CodeQL workflow and configuration, fix found bugs (#51263)\r\n* d8aad262006ad2d2c91aa7a0e4449b4b83c57f7b Update package-lock.json\r\n* d4f26c840b1db76c0b25a405c8e73830a2b45cbc fix(51245): Class with parameter decorator in arrow function causes \"convert to default export\" refactoring failure (#51256)\r\n* 16faf45682173ea437a50330feb4785578923d7f Update package-lock.json\r\n* 8b1ecdb701e2a2e19e9f8bcdd6b2beac087eabee fix(50654): \"Move to a new file\" breaks the declaration of refer",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v4.9-rc",
+      "name": "TypeScript 4.9 RC",
+      "published_at": "2023-03-16T22:39:05Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-4-9-rc/).\r\n",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v4.8.4",
+      "name": "TypeScript 4.8.4",
+      "published_at": "2022-09-27T22:30:08Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-4-8/).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for Typescript 4.8.0 (Beta)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.8.0%22+).\r\n* [fixed issues query for Typescript 4.8.1 (RC)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.8.1%22+).\r\n* [fixed issues query for Typescript 4.8.2 (Stable)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.8.2%22+).\r\n* [fixed issues query for Typescript 4.8.3 (Stable)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.8.3%22+).\r\n* [fixed issues query for Typescript 4.8.4 (Stable)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.8.4%22+).\r\n\r\nDownloads are available on:\r\n\r\n* [npm](https://www.npmjs.com/package/typescript)\r\n* [Visual Studio 2022/2019](https://marketplace.visualstudio.com/items?itemName=TypeScriptTeam.TypeScript-484) ([Select new version in project options](https://github.com/Microsoft/TypeScript/wiki/Updating-TypeScript-in-Visual-Studio-2017))\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v4.9-beta",
+      "name": "TypeScript 4.9 Beta",
+      "published_at": "2023-03-16T22:38:34Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-4-9-beta/).\r\n\r\n",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v4.8.3",
+      "name": "TypeScript 4.8.3",
+      "published_at": "2022-09-08T17:54:37Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-4-8/).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for Typescript 4.8.0 (Beta)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.8.0%22+).\r\n* [fixed issues query for Typescript 4.8.1 (RC)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.8.1%22+).\r\n* [fixed issues query for Typescript 4.8.2 (Stable)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.8.2%22+).\r\n* [fixed issues query for Typescript 4.8.3 (Stable)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.8.3%22+).\r\n\r\nDownloads are available on:\r\n\r\n* [npm](https://www.npmjs.com/package/typescript)\r\n* [Visual Studio 2022/2019](https://marketplace.visualstudio.com/items?itemName=TypeScriptTeam.TypeScript-483) ([Select new version in project options](https://github.com/Microsoft/TypeScript/wiki/Updating-TypeScript-in-Visual-Studio-2017))\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v4.8.2",
+      "name": "TypeScript 4.8",
+      "published_at": "2022-08-26T00:02:54Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-4-8/).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for Typescript 4.8.0 (Beta)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.8.0%22+).\r\n* [fixed issues query for Typescript 4.8.1 (RC)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.8.1%22+).\r\n* [fixed issues query for Typescript 4.8.1 (Stable)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.8.2%22+).\r\n\r\nDownloads are available on:\r\n\r\n* [npm](https://www.npmjs.com/package/typescript)\r\n* [Visual Studio 2022/2019](https://marketplace.visualstudio.com/items?itemName=TypeScriptTeam.TypeScript-48) ([Select new version in project options](https://github.com/Microsoft/TypeScript/wiki/Updating-TypeScript-in-Visual-Studio-2017))\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v4.8-rc",
+      "name": "TypeScript 4.8 RC",
+      "published_at": "2022-08-11T20:12:04Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-4-8-rc/).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for Typescript 4.8.0 (Beta)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.8.0%22+).\r\n* [fixed issues query for Typescript 4.8.1 (RC)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.8.1%22+).\r\n\r\nDownloads are available on:\r\n\r\n* [npm](https://www.npmjs.com/package/typescript)\r\n* [Visual Studio 2022/2019](https://marketplace.visualstudio.com/items?itemName=TypeScriptTeam.TypeScript-48rc) ([Select new version in project options](https://github.com/Microsoft/TypeScript/wiki/Updating-TypeScript-in-Visual-Studio-2017))\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)\r\n",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v4.8-beta",
+      "name": "TypeScript 4.8 Beta",
+      "published_at": "2022-06-21T23:15:11Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-4-8-beta/).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for Typescript 4.8.0 (Beta)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.8.0%22+).\r\n\r\nDownloads are available on:\r\n\r\n* [npm](https://www.npmjs.com/package/typescript)\r\n* [Visual Studio 2022/2019](https://marketplace.visualstudio.com/items?itemName=TypeScriptTeam.TypeScript-48beta) ([Select new version in project options](https://github.com/Microsoft/TypeScript/wiki/Updating-TypeScript-in-Visual-Studio-2017))\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)\r\n",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v4.7.4",
+      "name": "TypeScript 4.7.4",
+      "published_at": "2022-06-17T18:52:34Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-4-7/).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for Typescript 4.7.0 (Beta)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.7.0%22+).\r\n* [fixed issues query for Typescript 4.7.1 (RC)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.7.1%22+).\r\n* [fixed issues query for Typescript 4.7.2 (Stable)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.7.2%22+).\r\n* [fixed issues query for Typescript 4.7.3 (Stable)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.7.3%22+).\r\n* [fixed issues query for Typescript 4.7.4 (Stable)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.7.4%22+).\r\n\r\nDownloads are available on:\r\n\r\n* [npm](https://www.npmjs.com/package/typescript)\r\n* [Visual Studio 2022/2019](https://marketplace.visualstudio.com/items?itemName=TypeScriptTeam.TypeScript-474) ([Select new version in project options](https://github.com/Microsoft/TypeScript/wiki/Updating-TypeScript-in-Visual-Studio-2017))\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v4.7.3",
+      "name": "TypeScript 4.7.3",
+      "published_at": "2022-06-03T19:29:12Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-4-7/).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for Typescript 4.7.0 (Beta)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.7.0%22+).\r\n* [fixed issues query for Typescript 4.7.1 (RC)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.7.1%22+).\r\n* [fixed issues query for Typescript 4.7.2 (Stable)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.7.2%22+).\r\n* [fixed issues query for Typescript 4.7.3 (Stable)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.7.3%22+).\r\n\r\nDownloads are available on:\r\n\r\n* [npm](https://www.npmjs.com/package/typescript)\r\n* [Visual Studio 2022/2019](https://marketplace.visualstudio.com/items?itemName=TypeScriptTeam.TypeScript-473) ([Select new version in project options](https://github.com/Microsoft/TypeScript/wiki/Updating-TypeScript-in-Visual-Studio-2017))\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v4.7.2",
+      "name": "TypeScript 4.7.2",
+      "published_at": "2022-05-24T19:41:03Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-4-7/).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for Typescript 4.7.0 (Beta)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.7.0%22+).\r\n* [fixed issues query for Typescript 4.7.1 (RC)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.7.1%22+).\r\n* [fixed issues query for Typescript 4.7.2 (Stable)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.7.2%22+).\r\n\r\nDownloads are available on:\r\n\r\n* [npm](https://www.npmjs.com/package/typescript)\r\n* [Visual Studio 2022/2019](https://marketplace.visualstudio.com/items?itemName=TypeScriptTeam.TypeScript-472) ([Select new version in project options](https://github.com/Microsoft/TypeScript/wiki/Updating-TypeScript-in-Visual-Studio-2017))\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v4.7-rc",
+      "name": "TypeScript 4.7 RC",
+      "published_at": "2022-05-11T22:10:45Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-4-7-rc/).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for Typescript 4.7.0 (Beta)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.7.0%22+).\r\n* [fixed issues query for Typescript 4.7.1 (RC)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.7.1%22+).\r\n\r\nDownloads are available on:\r\n\r\n* [npm](https://www.npmjs.com/package/typescript)\r\n* [Visual Studio 2022/2019](https://marketplace.visualstudio.com/items?itemName=TypeScriptTeam.TypeScript-47rc) ([Select new version in project options](https://github.com/Microsoft/TypeScript/wiki/Updating-TypeScript-in-Visual-Studio-2017))\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)\r\n",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v4.7-beta",
+      "name": "TypeScript 4.7 Beta",
+      "published_at": "2022-04-13T23:15:42Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-4-7-beta/).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for Typescript 4.7.0 (Beta)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.7.0+%28Beta%29%22+).\r\n\r\nDownloads are available on:\r\n* [npm](https://www.npmjs.com/package/typescript)\r\n* [Visual Studio 2022/2019](https://marketplace.visualstudio.com/items?itemName=TypeScriptTeam.TypeScript-47beta) ([Select new version in project options](https://github.com/Microsoft/TypeScript/wiki/Updating-TypeScript-in-Visual-Studio-2017))\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)\r\n",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v4.6.4",
+      "name": "TypeScript 4.6.4",
+      "published_at": "2022-04-28T22:01:18Z",
+      "body": "This release includes [a bug fix for text formatting on certain ranges](Studiohttps://github.com/microsoft/TypeScript/pull/48463), which was impacting Visual Studio users.\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for Typescript 4.6.0 (Beta)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.6.0%22+).\r\n* [fixed issues query for Typescript 4.6.1 (RC)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.6.1%22+).\r\n* [fixed issues query for Typescript 4.6.2 (Stable)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.6.2%22+).\r\n* [fixed issues query for Typescript 4.6.3 (Stable)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.6.3%22+).\r\n* [fixed issues query for Typescript 4.6.4 (Stable)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.6.4%22+).\r\n\r\nDownloads are available on:\r\n* [npm](https://www.npmjs.com/package/typescript)\r\n* [Visual Studio 2022/2019](https://marketplace.visualstudio.com/items?itemName=TypeScriptTeam.TypeScript-464) ([Select new version in project options](https://github.com/Microsoft/TypeScript/wiki/Updating-TypeScript-in-Visual-Studio-2017))\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v4.6.3",
+      "name": "TypeScript 4.6.3",
+      "published_at": "2022-03-24T23:07:51Z",
+      "body": "This release includes fixes for\r\n\r\n* [an incremental parsing bug caused by faulty error recovery logic](https://github.com/microsoft/TypeScript/issues/47895)\r\n* [improved results from the TypeScript API's `preProcessFile` function](https://github.com/microsoft/TypeScript/pull/47657)\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for Typescript 4.6.0 (Beta)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.6.0%22+).\r\n* [fixed issues query for Typescript 4.6.1 (RC)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.6.1%22+).\r\n* [fixed issues query for Typescript 4.6.2 (Stable)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.6.2%22+).\r\n* [fixed issues query for Typescript 4.6.3 (Stable)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.6.3%22+).\r\n\r\nDownloads are available on:\r\n* [npm](https://www.npmjs.com/package/typescript)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v4.6.2",
+      "name": "TypeScript 4.6.2",
+      "published_at": "2022-03-01T00:03:05Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-4-6/).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for Typescript 4.6.0 (Beta)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.6.0%22+).\r\n* [fixed issues query for Typescript 4.6.1 (RC)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.6.1%22+).\r\n* [fixed issues query for Typescript 4.6.2 (Stable)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.6.2%22+).\r\n\r\nDownloads are available on:\r\n* [npm](https://www.npmjs.com/package/typescript)\r\n* [Visual Studio 2022/2019](https://marketplace.visualstudio.com/items?itemName=TypeScriptTeam.TypeScript-46) ([Select new version in project options](https://github.com/Microsoft/TypeScript/wiki/Updating-TypeScript-in-Visual-Studio-2017))\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v4.6-rc",
+      "name": "TypeScript 4.6 RC",
+      "published_at": "2022-02-11T20:30:27Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-4-6-rc/).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for Typescript 4.5.0 (Beta)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.6.0%22+).\r\n* [fixed issues query for Typescript 4.5.1 (RC)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.6.1%22+).\r\n\r\nDownloads are available on:\r\n* [npm](https://www.npmjs.com/package/typescript)\r\n* [Visual Studio 2022/2019](https://marketplace.visualstudio.com/items?itemName=TypeScriptTeam.TypeScript-46rc) ([Select new version in project options](https://github.com/Microsoft/TypeScript/wiki/Updating-TypeScript-in-Visual-Studio-2017))\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)\r\n",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v4.6-beta",
+      "name": "TypeScript 4.6 Beta",
+      "published_at": "2022-01-27T18:51:19Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-4-6-beta/).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for Typescript 4.6.0 (Beta)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.6.0+%28Beta%29%22+).\r\n\r\nDownloads are available on:\r\n* [npm](https://www.npmjs.com/package/typescript)\r\n* [Visual Studio 2017/2019](https://marketplace.visualstudio.com/items?itemName=TypeScriptTeam.TypeScript-46beta) ([Select new version in project options](https://github.com/Microsoft/TypeScript/wiki/Updating-TypeScript-in-Visual-Studio-2017))\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)\r\n",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v4.5.5",
+      "name": "TypeScript 4.5.5",
+      "published_at": "2022-01-20T21:19:12Z",
+      "body": "This [patch release](https://github.com/microsoft/TypeScript/issues?q=is%3Aissue+milestone%3A%22TypeScript+4.5.5%22+is%3Aclosed) includes a number of fixes to language service crashes and assertion violations, along with improvements to JSX attribute snippets.\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for Typescript 4.5.0 (Beta)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.5.0%22+).\r\n* [fixed issues query for Typescript 4.5.1 (RC)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.5.1%22+).\r\n* [fixed issues query for Typescript 4.5.2 (Stable)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.5.2%22+).\r\n* [fixed issues query for Typescript 4.5.3 (Stable)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.5.3%22+).\r\n* [fixed issues query for Typescript 4.5.4 (Stable)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.5.4%22+).\r\n* [fixed issues query for Typescript 4.5.5 (Stable)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.5.5%22+).\r\n\r\n\r\nDownloads are available on:\r\n\r\n* [npm](https://www.npmjs.com/package/typescript)\r\n<!-- * [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild) -->\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v4.5.4",
+      "name": "TypeScript 4.5.4",
+      "published_at": "2021-12-13T22:35:55Z",
+      "body": "This patch release includes a fix for [incorrectly offering up JSX attribute snippet completions at the beginning of a tag name](https://github.com/microsoft/TypeScript/issues/47090).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for Typescript 4.5.0 (Beta)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.5.0%22+).\r\n* [fixed issues query for Typescript 4.5.1 (RC)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.5.1%22+).\r\n* [fixed issues query for Typescript 4.5.2 (Stable)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.5.2%22+).\r\n* [fixed issues query for Typescript 4.5.3 (Stable)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.5.3%22+).\r\n* * [fixed issues query for Typescript 4.5.4 (Stable)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.5.4%22+).\r\n\r\n\r\nDownloads are available on:\r\n\r\n* [npm](https://www.npmjs.com/package/typescript)\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v4.5.3",
+      "name": "TypeScript 4.5.3",
+      "published_at": "2021-12-10T23:49:08Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-4-5/).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for Typescript 4.5.0 (Beta)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.5.0%22+).\r\n* [fixed issues query for Typescript 4.5.1 (RC)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.5.1%22+).\r\n* [fixed issues query for Typescript 4.5.2 (Stable)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.5.2%22+).\r\n* [fixed issues query for Typescript 4.5.3 (Stable)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.5.3%22+).\r\n\r\n\r\nDownloads are available on:\r\n\r\n* [npm](https://www.npmjs.com/package/typescript)\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v4.5.2",
+      "name": "TypeScript 4.5",
+      "published_at": "2021-11-17T20:18:56Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-4-5/).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for Typescript 4.5.0 (Beta)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.5.0%22+).\r\n* [fixed issues query for Typescript 4.5.1 (RC)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.5.1%22+).\r\n* [fixed issues query for Typescript 4.5.1 (Stable)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.5.2%22+).\r\n\r\nDownloads are available on:\r\n* [npm](https://www.npmjs.com/package/typescript)\r\n* [Visual Studio 2017/2019](https://marketplace.visualstudio.com/items?itemName=TypeScriptTeam.TypeScript-45) ([Select new version in project options](https://github.com/Microsoft/TypeScript/wiki/Updating-TypeScript-in-Visual-Studio-2017))\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v4.5-rc",
+      "name": "TypeScript 4.5 RC",
+      "published_at": "2021-11-02T22:57:07Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-4-5-rc/).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for Typescript 4.5.0 (Beta)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.5.0%22+).\r\n* [fixed issues query for Typescript 4.5.1 (RC)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.5.1%22+).\r\n\r\nDownloads are available on:\r\n* [npm](https://www.npmjs.com/package/typescript)\r\n* [Visual Studio 2017/2019](https://marketplace.visualstudio.com/items?itemName=TypeScriptTeam.TypeScript-45rc) ([Select new version in project options](https://github.com/Microsoft/TypeScript/wiki/Updating-TypeScript-in-Visual-Studio-2017))\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)\r\n",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v4.4.4",
+      "name": "TypeScript 4.4.4",
+      "published_at": "2021-10-12T19:22:27Z",
+      "body": "This patch release contains fixes for [a performance regression in `--build` mode](https://github.com/microsoft/TypeScript/issues/46204) by [only calling `realpath` on `package.json`](https://github.com/microsoft/TypeScript/pull/462090) files only when those files are known to exist on disk, and [to only perform this work under `--watch` mode](https://github.com/microsoft/TypeScript/pull/46211).\r\n____\r\n\r\nFor release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-4-4/).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for Typescript 4.4.0 (Beta)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.4.0+%28Beta%29%22+).\r\n* [fixed issues query for Typescript 4.4.1 (RC)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.4.1+%28RC%29%22+).\r\n* [fixed issues query for Typescript 4.4.2](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.4.2%22+).\r\n* [fixed issues query for Typescript 4.4.3](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.4.3%22+).\r\n* [fixed issues query for Typescript 4.4.4](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.4.4%22+).\r\n\r\nDownloads are available on:\r\n* [npm](https://www.npmjs.com/package/typescript)\r\n* [Visual Studio 2017/2019](https://marketplace.visualstudio.com/items?itemName=TypeScriptTeam.TypeScript-444) ([Select new version in project options](https://github.com/Microsoft/TypeScript/wiki/Updating-TypeScript-in-Visual-Studio-2017))\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v4.5-beta",
+      "name": "TypeScript 4.5 Beta",
+      "published_at": "2021-10-01T23:48:20Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-4-5-beta/).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for Typescript 4.5.0 (Beta)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.5.0+%28Beta%29%22+).\r\n\r\nDownloads are available on:\r\n* [npm](https://www.npmjs.com/package/typescript)\r\n* [Visual Studio 2017/2019](https://marketplace.visualstudio.com/items?itemName=TypeScriptTeam.TypeScript-45beta) ([Select new version in project options](https://github.com/Microsoft/TypeScript/wiki/Updating-TypeScript-in-Visual-Studio-2017))\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)\r\n",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v4.4.3",
+      "name": "TypeScript 4.4.3",
+      "published_at": "2021-09-10T21:27:01Z",
+      "body": "This patch release contains [a fix for leaking file watchers on `package.json`](https://github.com/microsoft/TypeScript/issues/45633), and a [minor fix for completions in JavaScript files](https://github.com/microsoft/TypeScript/issues/45436).\r\n____\r\n\r\nFor release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-4-4/).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for Typescript 4.4.0 (Beta)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.4.0+%28Beta%29%22+).\r\n* [fixed issues query for Typescript 4.4.1 (RC)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.4.1+%28RC%29%22+).\r\n* [fixed issues query for Typescript 4.4.2](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.4.2%22+).\r\n* [fixed issues query for Typescript 4.4.3](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.4.3%22+).\r\n\r\n\r\nDownloads are available on:\r\n* [npm](https://www.npmjs.com/package/typescript)\r\n<!--* [Visual Studio 2017/2019](https://marketplace.visualstudio.com/items?itemName=TypeScriptTeam.TypeScript-442) ([Select new version in project options](https://github.com/Microsoft/TypeScript/wiki/Updating-TypeScript-in-Visual-Studio-2017))-->\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v4.4.2",
+      "name": "TypeScript 4.4.2",
+      "published_at": "2021-08-26T21:59:24Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-4-4/).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for Typescript 4.4.0 (Beta)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.4.0+%28Beta%29%22+).\r\n* [fixed issues query for Typescript 4.4.1 (RC)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.4.1+%28RC%29%22+).\r\n* [fixed issues query for Typescript 4.4.2](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.4.2%22+).\r\n\r\n\r\nDownloads are available on:\r\n* [npm](https://www.npmjs.com/package/typescript)\r\n* [Visual Studio 2017/2019](https://marketplace.visualstudio.com/items?itemName=TypeScriptTeam.TypeScript-442) ([Select new version in project options](https://github.com/Microsoft/TypeScript/wiki/Updating-TypeScript-in-Visual-Studio-2017))\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v4.4-rc",
+      "name": "TypeScript 4.4 RC",
+      "published_at": "2021-08-12T23:26:00Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-4-4-rc/).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for Typescript 4.4.0 (Beta)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.4.0+%28Beta%29%22+).\r\n* [fixed issues query for Typescript 4.4.1 (RC)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.4.1+%28RC%29%22+).\r\n\r\n\r\nDownloads are available on:\r\n* [npm](https://www.npmjs.com/package/typescript)\r\n* [Visual Studio 2017/2019](https://marketplace.visualstudio.com/items?itemName=TypeScriptTeam.TypeScript-44rc) ([Select new version in project options](https://github.com/Microsoft/TypeScript/wiki/Updating-TypeScript-in-Visual-Studio-2017))\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)\r\n",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v4.3.5",
+      "name": "TypeScript 4.3.5",
+      "published_at": "2021-06-30T23:49:54Z",
+      "body": "This release contains a bug fix for auto-imports on JSX components in the TypeScript language service. [See the relevant change for more details](https://github.com/microsoft/TypeScript/pull/44724).",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v4.4-beta",
+      "name": "TypeScript 4.4 Beta",
+      "published_at": "2021-07-01T19:54:54Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-4-4-beta/).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for Typescript 4.4.0 (Beta)](https://github.com/microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.4.0+%28Beta%29%22+).\r\n\r\nDownloads are available on:\r\n* [npm](https://www.npmjs.com/package/typescript)\r\n* [Visual Studio 2017/2019](https://marketplace.visualstudio.com/items?itemName=TypeScriptTeam.TypeScript-44beta) ([Select new version in project options](https://github.com/Microsoft/TypeScript/wiki/Updating-TypeScript-in-Visual-Studio-2017))\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)\r\n",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v4.3.4",
+      "name": "TypeScript 4.3.4",
+      "published_at": "2021-06-17T18:32:49Z",
+      "body": "This release\r\n\r\n* adds an optional `getCustomTransformers` method to the `SolutionBuilderHost*` APIs\r\n* uses the transforms given by `getCustomTransformers` in Builder Program instances when running `emit()` methods in cases where `customTransforms` are not given.\r\n\r\n[See the change for more details](https://github.com/microsoft/TypeScript/pull/44489)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v4.3.3",
+      "name": "TypeScript 4.3.3",
+      "published_at": "2021-06-16T23:20:04Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-4-3).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for TypeScript v4.3.0 (Beta)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=is%3Aissue+milestone%3A%22TypeScript+4.3.0%22+is%3Aclosed+).\r\n* [fixed issues query for TypeScript v4.3.1 (RC)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=is%3Aissue+milestone%3A%22TypeScript+4.3.1%22+is%3Aclosed+).\r\n* [fixed issues query for TypeScript v4.3.2](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=is%3Aissue+milestone%3A%22TypeScript+4.3.2%22+is%3Aclosed+).\r\n* [fixed issues query for TypeScript v4.3.3](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=is%3Aissue+milestone%3A%22TypeScript+4.3.2%22+is%3Aclosed+).\r\n\r\nDownloads are available on:\r\n* [npm](https://www.npmjs.com/package/typescript)\r\n* [Visual Studio 2017/2019](https://marketplace.visualstudio.com/items?itemName=TypeScriptTeam.TypeScript-43) ([Select new version in project options](https://github.com/Microsoft/TypeScript/wiki/Updating-TypeScript-in-Visual-Studio-2017))\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v4.1.6",
+      "name": "TypeScript 4.1.6",
+      "published_at": "2021-06-17T07:19:14Z",
+      "body": "This release ships both an overall performance improvement, along with a mitigation for a performance regression when upgrading to Node.js 16. See [the change for more details](https://github.com/microsoft/TypeScript/pull/44584).",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v4.0.8",
+      "name": "TypeScript 4.0.8",
+      "published_at": "2021-06-16T23:40:56Z",
+      "body": "This release ships both an overall performance improvement, along with a mitigation for a performance regression when upgrading to Node.js 16. See [the change for more details](https://github.com/microsoft/TypeScript/pull/44583).",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v3.9.10",
+      "name": "TypeScript 3.9.10",
+      "published_at": "2021-06-16T23:03:27Z",
+      "body": "This release ships both an overall performance improvement, along with a mitigation for a performance regression when upgrading to Node.js 16. See [the change for more details](https://github.com/microsoft/TypeScript/pull/44582).",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v4.3.2",
+      "name": "TypeScript 4.3.2",
+      "published_at": "2021-05-26T20:56:42Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-4-3).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for TypeScript v4.3.0 (Beta)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=is%3Aissue+milestone%3A%22TypeScript+4.3.0%22+is%3Aclosed+).\r\n* [fixed issues query for TypeScript v4.3.1 (RC)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=is%3Aissue+milestone%3A%22TypeScript+4.3.1%22+is%3Aclosed+).\r\n* [fixed issues query for TypeScript v4.3.2](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=is%3Aissue+milestone%3A%22TypeScript+4.3.2%22+is%3Aclosed+).\r\n\r\nDownloads are available on:\r\n* [npm](https://www.npmjs.com/package/typescript)\r\n* [Visual Studio 2017/2019](https://marketplace.visualstudio.com/items?itemName=TypeScriptTeam.TypeScript-43) ([Select new version in project options](https://github.com/Microsoft/TypeScript/wiki/Updating-TypeScript-in-Visual-Studio-2017))\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v4.3-rc",
+      "name": "TypeScript 4.3 RC",
+      "published_at": "2021-05-26T20:56:34Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-4-3-rc).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for TypeScript v4.3.0 (Beta)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=is%3Aissue+milestone%3A%22TypeScript+4.3.0%22+is%3Aclosed+).\r\n* [fixed issues query for TypeScript v4.3.1 (RC)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=is%3Aissue+milestone%3A%22TypeScript+4.3.1%22+is%3Aclosed+).\r\n\r\nDownloads are available on:\r\n* [npm](https://www.npmjs.com/package/typescript)\r\n* [Visual Studio 2017/2019](https://marketplace.visualstudio.com/items?itemName=TypeScriptTeam.TypeScript-43) ([Select new version in project options](https://github.com/Microsoft/TypeScript/wiki/Updating-TypeScript-in-Visual-Studio-2017))\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v4.2.4",
+      "name": "TypeScript 4.2.4",
+      "published_at": "2021-04-09T22:52:21Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-4-2).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for TypeScript v4.2.0 (Beta)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=is%3Aissue+milestone%3A%22TypeScript+4.2.0%22+is%3Aclosed+).\r\n* [fixed issues query for TypeScript v4.2.1 (RC)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=is%3Aissue+milestone%3A%22TypeScript+4.2.1%22+is%3Aclosed+).\r\n* [fixed issues query for TypeScript v4.2.2 (Stable)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=is%3Aissue+milestone%3A%22TypeScript+4.2.2%22+is%3Aclosed+).\r\n* [fixed issues query for TypeScript v4.2.3](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=is%3Aissue+milestone%3A%22TypeScript+4.2.3%22+is%3Aclosed+).\r\n* [fixed issues query for TypeScript v4.2.4](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=is%3Aissue+milestone%3A%22TypeScript+4.2.4%22+is%3Aclosed+).\r\n\r\nDownloads are available on:\r\n* [npm](https://www.npmjs.com/package/typescript)\r\n* [Visual Studio 2017/2019](https://marketplace.visualstudio.com/items?itemName=TypeScriptTeam.TypeScript-424) ([Select new version in project options](https://github.com/Microsoft/TypeScript/wiki/Updating-TypeScript-in-Visual-Studio-2017))\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v4.3-beta",
+      "name": "TypeScript 4.3 Beta",
+      "published_at": "2021-04-09T22:56:15Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-4-3-beta/).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for Typescript 4.3.0 (Beta)](https://github.com/Microsoft/TypeScript/issues?q=milestone%3A%22TypeScript+4.3.0%22).\r\n\r\nDownloads are available on:\r\n* [npm](https://www.npmjs.com/package/typescript)\r\n* [Visual Studio 2017/2019](https://marketplace.visualstudio.com/items?itemName=TypeScriptTeam.TypeScript-43beta) ([Select new version in project options](https://github.com/Microsoft/TypeScript/wiki/Updating-TypeScript-in-Visual-Studio-2017))\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)\r\n",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v4.2.3",
+      "name": "TypeScript 4.2.3",
+      "published_at": "2021-03-05T21:25:05Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-4-2).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for TypeScript v4.2.0 (Beta)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=is%3Aissue+milestone%3A%22TypeScript+4.2.0%22+is%3Aclosed+).\r\n* [fixed issues query for TypeScript v4.2.1 (RC)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=is%3Aissue+milestone%3A%22TypeScript+4.2.1%22+is%3Aclosed+).\r\n* [fixed issues query for TypeScript v4.2.2 (Stable)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=is%3Aissue+milestone%3A%22TypeScript+4.2.2%22+is%3Aclosed+).\r\n* [fixed issues query for TypeScript v4.2.3](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=is%3Aissue+milestone%3A%22TypeScript+4.2.3%22+is%3Aclosed+).\r\n\r\nDownloads are available on:\r\n* [npm](https://www.npmjs.com/package/typescript)\r\n* [Visual Studio 2017/2019](https://marketplace.visualstudio.com/items?itemName=TypeScriptTeam.TypeScript-423) ([Select new version in project options](https://github.com/Microsoft/TypeScript/wiki/Updating-TypeScript-in-Visual-Studio-2017))\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v4.2.2",
+      "name": "TypeScript 4.2",
+      "published_at": "2021-02-25T23:36:52Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-4-2).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for TypeScript v4.2.0 (Beta)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=is%3Aissue+milestone%3A%22TypeScript+4.2.0%22+is%3Aclosed+).\r\n* [fixed issues query for TypeScript v4.2.1 (RC)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=is%3Aissue+milestone%3A%22TypeScript+4.2.1%22+is%3Aclosed+).\r\n* [fixed issues query for TypeScript v4.2.2](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=is%3Aissue+milestone%3A%22TypeScript+4.2.2%22+is%3Aclosed+).\r\n\r\nDownloads are available on:\r\n* [npm](https://www.npmjs.com/package/typescript)\r\n* [Visual Studio 2017/2019](https://marketplace.visualstudio.com/items?itemName=TypeScriptTeam.TypeScript-42) ([Select new version in project options](https://github.com/Microsoft/TypeScript/wiki/Updating-TypeScript-in-Visual-Studio-2017))\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v4.1.5",
+      "name": "TypeScript 4.1.5",
+      "published_at": "2021-02-10T20:45:23Z",
+      "body": "This release contains a fix for [an issue when language service plugins have no specified name](https://github.com/microsoft/TypeScript/issues/42718).",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v4.0.7",
+      "name": "TypeScript 4.0.7",
+      "published_at": "2021-02-10T20:45:13Z",
+      "body": "This release contains a fix for [an issue when language service plugins have no specified name](https://github.com/microsoft/TypeScript/issues/42718).",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v4.2-rc",
+      "name": "TypeScript 4.2 RC",
+      "published_at": "2021-02-11T23:33:33Z",
+      "body": "For release notes, check out the [release announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-4-2-rc).\r\n\r\nFor the complete list of fixed issues, check out the\r\n\r\n* [fixed issues query for TypeScript v4.2.0 (Beta)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=is%3Aissue+milestone%3A%22TypeScript+4.2.0%22+is%3Aclosed+).\r\n* [fixed issues query for TypeScript v4.2.1 (RC)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=is%3Aissue+milestone%3A%22TypeScript+4.2.1%22+is%3Aclosed+).\r\n\r\nDownloads are available on:\r\n* [npm](https://www.npmjs.com/package/typescript)\r\n* [Visual Studio 2017/2019](https://marketplace.visualstudio.com/items?itemName=TypeScriptTeam.TypeScript-42rc) ([Select new version in project options](https://github.com/Microsoft/TypeScript/wiki/Updating-TypeScript-in-Visual-Studio-2017))\r\n* [NuGet package](https://www.nuget.org/packages/Microsoft.TypeScript.MSBuild)",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v3.9.9",
+      "name": "TypeScript 3.9.9",
+      "published_at": "2021-02-10T20:44:52Z",
+      "body": "This release contains a fix for [an issue when language service plugins have no specified name](https://github.com/microsoft/TypeScript/issues/42718).",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v3.7.7",
+      "name": "TypeScript 3.7.7",
+      "published_at": "2021-02-10T20:44:42Z",
+      "body": "This release contains a fix for [an issue when language service plugins have no specified name](https://github.com/microsoft/TypeScript/issues/42718).",
+      "draft": false,
+      "prerelease": false
+    }
+  ],
+  "releases_returned": 100,
+  "flagship_status": "verified"
+}

@@ -1,0 +1,308 @@
+[
+  {
+    "query": "language:javascript created:2023-01-01..2023-12-31",
+    "total_count": 5841749,
+    "incomplete_results": false,
+    "fetched_at": "2026-12-01T14:26:33Z"
+  },
+  {
+    "query": "language:javascript created:2024-01-01..2024-12-31",
+    "total_count": 6144950,
+    "incomplete_results": false,
+    "fetched_at": "2026-12-01T14:26:40Z"
+  },
+  {
+    "query": "language:javascript created:2025-01-01..2025-12-31",
+    "total_count": 7322546,
+    "incomplete_results": false,
+    "fetched_at": "2026-12-01T14:26:48Z"
+  },
+  {
+    "query": "language:python created:2023-01-01..2023-12-31",
+    "total_count": 3213654,
+    "incomplete_results": false,
+    "fetched_at": "2026-12-01T14:26:55Z"
+  },
+  {
+    "query": "language:python created:2024-01-01..2024-12-31",
+    "total_count": 4035331,
+    "incomplete_results": false,
+    "fetched_at": "2026-12-01T14:27:02Z"
+  },
+  {
+    "query": "language:python created:2025-01-01..2025-12-31",
+    "total_count": 6865420,
+    "incomplete_results": false,
+    "fetched_at": "2026-12-01T14:27:10Z"
+  },
+  {
+    "query": "language:typescript created:2023-01-01..2023-12-31",
+    "total_count": 1638119,
+    "incomplete_results": false,
+    "fetched_at": "2026-12-01T14:27:18Z"
+  },
+  {
+    "query": "language:typescript created:2024-01-01..2024-12-31",
+    "total_count": 2251202,
+    "incomplete_results": false,
+    "fetched_at": "2026-12-01T14:27:25Z"
+  },
+  {
+    "query": "language:typescript created:2025-01-01..2025-12-31",
+    "total_count": 4500427,
+    "incomplete_results": false,
+    "fetched_at": "2026-12-01T14:27:33Z"
+  },
+  {
+    "query": "language:java created:2023-01-01..2023-12-31",
+    "total_count": 2374549,
+    "incomplete_results": false,
+    "fetched_at": "2026-12-01T14:27:40Z"
+  },
+  {
+    "query": "language:java created:2024-01-01..2024-12-31",
+    "total_count": 2347401,
+    "incomplete_results": false,
+    "fetched_at": "2026-12-01T14:27:48Z"
+  },
+  {
+    "query": "language:java created:2025-01-01..2025-12-31",
+    "total_count": 2630660,
+    "incomplete_results": false,
+    "fetched_at": "2026-12-01T14:27:55Z"
+  },
+  {
+    "query": "language:c# created:2023-01-01..2023-12-31",
+    "total_count": 931644,
+    "incomplete_results": false,
+    "fetched_at": "2026-12-01T14:28:02Z"
+  },
+  {
+    "query": "language:c# created:2024-01-01..2024-12-31",
+    "total_count": 939759,
+    "incomplete_results": false,
+    "fetched_at": "2026-12-01T14:28:10Z"
+  },
+  {
+    "query": "language:c# created:2025-01-01..2025-12-31",
+    "total_count": 1080086,
+    "incomplete_results": false,
+    "fetched_at": "2026-12-01T14:28:17Z"
+  },
+  {
+    "query": "language:go created:2023-01-01..2023-12-31",
+    "total_count": 270044,
+    "incomplete_results": false,
+    "fetched_at": "2026-12-01T14:28:25Z"
+  },
+  {
+    "query": "language:go created:2024-01-01..2024-12-31",
+    "total_count": 319577,
+    "incomplete_results": false,
+    "fetched_at": "2026-12-01T14:28:32Z"
+  },
+  {
+    "query": "language:go created:2025-01-01..2025-12-31",
+    "total_count": 389465,
+    "incomplete_results": false,
+    "fetched_at": "2026-12-01T14:28:39Z"
+  },
+  {
+    "query": "language:kotlin created:2023-01-01..2023-12-31",
+    "total_count": 318183,
+    "incomplete_results": false,
+    "fetched_at": "2026-12-01T14:28:47Z"
+  },
+  {
+    "query": "language:kotlin created:2024-01-01..2024-12-31",
+    "total_count": 324469,
+    "incomplete_results": false,
+    "fetched_at": "2026-12-01T14:28:54Z"
+  },
+  {
+    "query": "language:kotlin created:2025-01-01..2025-12-31",
+    "total_count": 355771,
+    "incomplete_results": false,
+    "fetched_at": "2026-12-01T14:29:02Z"
+  },
+  {
+    "query": "language:rust created:2023-01-01..2023-12-31",
+    "total_count": 163466,
+    "incomplete_results": false,
+    "fetched_at": "2026-12-01T14:29:09Z"
+  },
+  {
+    "query": "language:rust created:2024-01-01..2024-12-31",
+    "total_count": 190654,
+    "incomplete_results": false,
+    "fetched_at": "2026-12-01T14:29:17Z"
+  },
+  {
+    "query": "language:rust created:2025-01-01..2025-12-31",
+    "total_count": 243504,
+    "incomplete_results": false,
+    "fetched_at": "2026-12-01T14:29:24Z"
+  },
+  {
+    "query": "language:swift created:2023-01-01..2023-12-31",
+    "total_count": 166730,
+    "incomplete_results": false,
+    "fetched_at": "2026-12-01T14:29:31Z"
+  },
+  {
+    "query": "language:swift created:2024-01-01..2024-12-31",
+    "total_count": 147919,
+    "incomplete_results": false,
+    "fetched_at": "2026-12-01T14:29:39Z"
+  },
+  {
+    "query": "language:swift created:2025-01-01..2025-12-31",
+    "total_count": 152988,
+    "incomplete_results": false,
+    "fetched_at": "2026-12-01T14:29:46Z"
+  },
+  {
+    "query": "topic:react created:2023-01-01..2023-12-31",
+    "total_count": 68150,
+    "incomplete_results": false,
+    "fetched_at": "2026-12-01T14:29:54Z"
+  },
+  {
+    "query": "topic:react created:2024-01-01..2024-12-31",
+    "total_count": 52120,
+    "incomplete_results": false,
+    "fetched_at": "2026-12-01T14:30:01Z"
+  },
+  {
+    "query": "topic:react created:2025-01-01..2025-12-31",
+    "total_count": 65705,
+    "incomplete_results": false,
+    "fetched_at": "2026-12-01T14:30:09Z"
+  },
+  {
+    "query": "topic:nextjs created:2023-01-01..2023-12-31",
+    "total_count": 25516,
+    "incomplete_results": false,
+    "fetched_at": "2026-12-01T14:30:16Z"
+  },
+  {
+    "query": "topic:nextjs created:2024-01-01..2024-12-31",
+    "total_count": 25970,
+    "incomplete_results": false,
+    "fetched_at": "2026-12-01T14:30:23Z"
+  },
+  {
+    "query": "topic:nextjs created:2025-01-01..2025-12-31",
+    "total_count": 35362,
+    "incomplete_results": false,
+    "fetched_at": "2026-12-01T14:30:31Z"
+  },
+  {
+    "query": "topic:spring-boot created:2023-01-01..2023-12-31",
+    "total_count": 11066,
+    "incomplete_results": false,
+    "fetched_at": "2026-12-01T14:30:38Z"
+  },
+  {
+    "query": "topic:spring-boot created:2024-01-01..2024-12-31",
+    "total_count": 11157,
+    "incomplete_results": false,
+    "fetched_at": "2026-12-01T14:30:46Z"
+  },
+  {
+    "query": "topic:spring-boot created:2025-01-01..2025-12-31",
+    "total_count": 13766,
+    "incomplete_results": false,
+    "fetched_at": "2026-12-01T14:30:53Z"
+  },
+  {
+    "query": "topic:flask created:2023-01-01..2023-12-31",
+    "total_count": 7830,
+    "incomplete_results": false,
+    "fetched_at": "2026-12-01T14:31:00Z"
+  },
+  {
+    "query": "topic:flask created:2024-01-01..2024-12-31",
+    "total_count": 8334,
+    "incomplete_results": false,
+    "fetched_at": "2026-12-01T14:31:08Z"
+  },
+  {
+    "query": "topic:flask created:2025-01-01..2025-12-31",
+    "total_count": 12057,
+    "incomplete_results": false,
+    "fetched_at": "2026-12-01T14:31:15Z"
+  },
+  {
+    "query": "topic:django created:2023-01-01..2023-12-31",
+    "total_count": 10542,
+    "incomplete_results": false,
+    "fetched_at": "2026-12-01T14:31:22Z"
+  },
+  {
+    "query": "topic:django created:2024-01-01..2024-12-31",
+    "total_count": 8942,
+    "incomplete_results": false,
+    "fetched_at": "2026-12-01T14:31:30Z"
+  },
+  {
+    "query": "topic:django created:2025-01-01..2025-12-31",
+    "total_count": 8366,
+    "incomplete_results": false,
+    "fetched_at": "2026-12-01T14:31:37Z"
+  },
+  {
+    "query": "topic:laravel created:2023-01-01..2023-12-31",
+    "total_count": 6365,
+    "incomplete_results": false,
+    "fetched_at": "2026-12-01T14:31:45Z"
+  },
+  {
+    "query": "topic:laravel created:2024-01-01..2024-12-31",
+    "total_count": 5773,
+    "incomplete_results": false,
+    "fetched_at": "2026-12-01T14:31:52Z"
+  },
+  {
+    "query": "topic:laravel created:2025-01-01..2025-12-31",
+    "total_count": 6747,
+    "incomplete_results": false,
+    "fetched_at": "2026-12-01T14:32:00Z"
+  },
+  {
+    "query": "topic:angular created:2023-01-01..2023-12-31",
+    "total_count": 7886,
+    "incomplete_results": false,
+    "fetched_at": "2026-12-01T14:32:08Z"
+  },
+  {
+    "query": "topic:angular created:2024-01-01..2024-12-31",
+    "total_count": 6217,
+    "incomplete_results": false,
+    "fetched_at": "2026-12-01T14:32:15Z"
+  },
+  {
+    "query": "topic:angular created:2025-01-01..2025-12-31",
+    "total_count": 5887,
+    "incomplete_results": false,
+    "fetched_at": "2026-12-01T14:32:23Z"
+  },
+  {
+    "query": "topic:vue created:2023-01-01..2023-12-31",
+    "total_count": 5654,
+    "incomplete_results": false,
+    "fetched_at": "2026-12-01T14:32:30Z"
+  },
+  {
+    "query": "topic:vue created:2024-01-01..2024-12-31",
+    "total_count": 4023,
+    "incomplete_results": false,
+    "fetched_at": "2026-12-01T14:32:37Z"
+  },
+  {
+    "query": "topic:vue created:2025-01-01..2025-12-31",
+    "total_count": 4321,
+    "incomplete_results": false,
+    "fetched_at": "2026-12-01T14:32:45Z"
+  }
+]

@@ -1,0 +1,824 @@
+{
+  "full_name": "react/react",
+  "description": "The library for web and native user interfaces.",
+  "topics": [
+    "declarative",
+    "frontend",
+    "javascript",
+    "library",
+    "react",
+    "ui"
+  ],
+  "stargazers_count": 253006,
+  "forks_count": 51900,
+  "open_issues_count": 1652,
+  "pushed_at": "2026-12-01T03:03:31Z",
+  "language": "JavaScript",
+  "archived": false,
+  "html_url": "https://github.com/react/react",
+  "owner_login": "react",
+  "releases": [
+    {
+      "tag_name": "v19.3.1",
+      "name": "19.3.1 (October 14th, 2026)",
+      "published_at": "2026-10-14T17:06:15Z",
+      "body": "## React Server Components\r\n\r\n- Improve transport protocol ([#37845](https://github.com/facebook/react/pull/37845) by @unstubbable and @eps1lon)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v19.2.9",
+      "name": "19.2.9 (October 14th, 2026)",
+      "published_at": "2026-10-14T17:06:10Z",
+      "body": "## React Server Components\r\n\r\n- Improve transport protocol ([#37844](https://github.com/facebook/react/pull/37844) by @unstubbable and @eps1lon)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v19.1.10",
+      "name": "19.1.10 (October 14th, 2026)",
+      "published_at": "2026-10-14T17:06:06Z",
+      "body": "## React Server Components\r\n\r\n- Improve transport protocol ([#37843](https://github.com/facebook/react/pull/37843) by @unstubbable and @eps1lon)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v19.0.9",
+      "name": "19.0.9 (October 14th, 2026)",
+      "published_at": "2026-10-14T17:05:59Z",
+      "body": "## React Server Components\r\n\r\n- Improve transport protocol ([#37842](https://github.com/facebook/react/pull/37842) by @unstubbable and @eps1lon)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v19.3.0",
+      "name": "19.3.0 (September 9, 2026)",
+      "published_at": "2026-09-09T18:01:33Z",
+      "body": "Below is a list of all new features, APIs, and bug fixes.\r\n\r\nRead the [React 19.3 release post](https://react.dev/blog/2026/09/09/react-19-3) for more information.\r\n\r\n## New React Features\r\n\r\n- `<ViewTransition />`: Adds `<ViewTransition />` and `addTransitionType` APIs to power View Transition animations in React (@sebmarkbage, @jackpope, @gaearon: [#31975](https://github.com/facebook/react/pull/31975), [#31987](https://github.com/facebook/react/pull/31987), [#31996](https://github.com/facebook/react/pull/31996), [#31999](https://github.com/facebook/react/pull/31999), [#32001](https://github.com/facebook/react/pull/32001), [#32002](https://github.com/facebook/react/pull/32002), [#32028](https://github.com/facebook/react/pull/32028), [#32029](https://github.com/facebook/react/pull/32029), [#32031](https://github.com/facebook/react/pull/32031), [#32034](https://github.com/facebook/react/pull/32034), [#32038](https://github.com/facebook/react/pull/32038), [#32041](https://github.com/facebook/react/pull/32041), [#32050](https://github.com/facebook/react/pull/32050), [#32090](https://github.com/facebook/react/pull/32090), [#32105](https://github.com/facebook/react/pull/32105), [#32254](https://github.com/facebook/react/pull/32254), [#32379](https://github.com/facebook/react/pull/32379), [#32422](https://github.com/facebook/react/pull/32422), [#32462](https://github.com/facebook/react/pull/32462), [#32540](https://github.com/facebook/react/pull/32540), [#32545](https://github.com/facebook/react/pull/32545), [#32585](https://github.com/facebook/react/pull/32585), [#32599](https://github.com/facebook/react/pull/32599), [#32611](https://github.com/facebook/react/pull/32611), [#32612](https://github.com/facebook/react/pull/32612), [#32617](https://github.com/facebook/react/pull/32617), [#32651](https://github.com/facebook/react/pull/32651), [#32653](https://github.com/facebook/react/pull/32653), [#32656](https://github.com/facebook/react/pull/32656), [#32664](https://github.",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v19.2.8",
+      "name": "19.2.8 (July 21st, 2026)",
+      "published_at": "2026-07-21T15:49:09Z",
+      "body": "## React Server Components\r\n\r\n- Performance improvements when decoding\r\n ([#37087](https://github.com/facebook/react/pull/37087) by @eps1lon)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v19.1.9",
+      "name": "19.1.9 (July 21st, 2026)",
+      "published_at": "2026-07-21T15:48:51Z",
+      "body": "## React Server Components\r\n\r\n- Performance improvements when decoding\r\n ([#37088](https://github.com/facebook/react/pull/37088) by @eps1lon)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v19.0.8",
+      "name": "19.0.8 (July 21st, 2026)",
+      "published_at": "2026-07-21T15:48:28Z",
+      "body": "## React Server Components\r\n\r\n- Performance improvements when decoding\r\n ([#37089](https://github.com/facebook/react/pull/37089) by @eps1lon)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v19.2.7",
+      "name": "19.2.7 (June 1st, 2026)",
+      "published_at": "2026-06-01T18:04:24Z",
+      "body": "## React Server Components\r\n\r\n- Fixed missing `FormData` entries in Server Actions which regressed in 19.2.6\r\n ([#36566](https://github.com/facebook/react/pull/36566) by @unstubbable)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v19.1.8",
+      "name": "19.1.8 (June 1st, 2026)",
+      "published_at": "2026-06-01T18:04:14Z",
+      "body": "## React Server Components\r\n\r\n- Fixed missing `FormData` entries in Server Actions which regressed in 19.1.7\r\n ([#36567](https://github.com/facebook/react/pull/36567) by @unstubbable)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v19.0.7",
+      "name": "19.0.7 (June 1st, 2026)",
+      "published_at": "2026-06-01T18:04:09Z",
+      "body": "## React Server Components\r\n\r\n- Fixed missing `FormData` entries in Server Actions which regressed in 19.0.6\r\n ([#36568](https://github.com/facebook/react/pull/36568) by @unstubbable)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v19.2.6",
+      "name": "19.2.6 (May 6th, 2026)",
+      "published_at": "2026-05-06T16:27:45Z",
+      "body": "## React Server Components\r\n\r\n- Type hardening and performance improvements\r\n ([#36425](https://github.com/facebook/react/pull/36425) by @eps1lon and @unstubbable)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v19.1.7",
+      "name": "19.1.7 (May 6th, 2026)",
+      "published_at": "2026-05-06T16:27:39Z",
+      "body": "## React Server Components\r\n\r\n- Type hardening and performance improvements\r\n ([#36425](https://github.com/facebook/react/pull/36425) by @eps1lon and @unstubbable)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v19.0.6",
+      "name": "19.0.6 (May 6th, 2026)",
+      "published_at": "2026-05-06T16:27:36Z",
+      "body": "## React Server Components\r\n\r\n- Type hardening and performance improvements\r\n ([#36425](https://github.com/facebook/react/pull/36425) by @eps1lon and @unstubbable)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "eslint-plugin-react-hooks@7.1.1",
+      "name": "eslint-plugin-react-hooks@7.1.1 (April 17, 2026)",
+      "published_at": "2026-04-17T20:51:48Z",
+      "body": "**Note:** 7.1.0 accidentally removed the `component-hook-factories` rule, causing errors for users who referenced it in their ESLint config. This is now fixed.\r\n\r\n- Add deprecated no-op `component-hook-factories` rule for backwards compatibility. ([@mofeiZ](https://github.com/mofeiZ) in [#36307](https://github.com/facebook/react/pull/36307))\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "eslint-plugin-react-hooks@7.1.0",
+      "name": "eslint-plugin-react-hooks@7.1.0 (April 16, 2026)",
+      "published_at": "2026-04-17T19:41:40Z",
+      "body": "This release adds ESLint v10 support, improves performance by skipping compilation for non-React files, and includes compiler lint improvements including better `set-state-in-effect` detection, improved ref validation, and more helpful error reporting.\r\n\r\n- Add ESLint v10 support. ([@azat-io](https://github.com/azat-io) in [#35720](https://github.com/facebook/react/pull/35720))\r\n- Skip compilation for non-React files to improve performance. ([@josephsavona](https://github.com/josephsavona) in [#35589](https://github.com/facebook/react/pull/35589))\r\n- Fix exhaustive deps bug with Flow type casting. ([@jorge-cab](https://github.com/jorge-cab) in [#35691](https://github.com/facebook/react/pull/35691))\r\n- Fix `useEffectEvent` checks in component syntax. ([@jbrown215](https://github.com/jbrown215) in [#35041](https://github.com/facebook/react/pull/35041))\r\n- Improved `set-state-in-effect` validation with fewer false negatives. ([@jorge-cab](https://github.com/jorge-cab) in [#35134](https://github.com/facebook/react/pull/35134), [@josephsavona](https://github.com/josephsavona) in [#35147](https://github.com/facebook/react/pull/35147), [@jackpope](https://github.com/jackpope) in [#35214](https://github.com/facebook/react/pull/35214), [@chesnokov-tony](https://github.com/chesnokov-tony) in [#35419](https://github.com/facebook/react/pull/35419), [@jsleitor](https://github.com/jsleitor) in [#36107](https://github.com/facebook/react/pull/36107))\r\n- Improved ref validation for non-mutating functions and event handler props. ([@josephsavona](https://github.com/josephsavona) in [#35893](https://github.com/facebook/react/pull/35893), [@kolvian](https://github.com/kolvian) in [#35062](https://github.com/facebook/react/pull/35062))\r\n- Compiler now reports all errors instead of stopping at the first. ([@josephsavona](https://github.com/josephsavona) in [#35873](https://github.com/facebook/react/pull/35873)\u2013[#35884](https://github.com/facebook/react/pull/35884))\r\n- Improved source loc",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v19.2.5",
+      "name": "19.2.5 (April 8th, 2026)",
+      "published_at": "2026-04-08T18:49:20Z",
+      "body": "## React Server Components\r\n\r\n- Add more cycle protections ([#36236](https://github.com/facebook/react/pull/36236) by @eps1lon and @unstubbable)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v19.1.6",
+      "name": "19.1.6 (April 8th, 2026)",
+      "published_at": "2026-04-08T18:49:16Z",
+      "body": "## React Server Components\r\n\r\n- Add more cycle protections ([#36236](https://github.com/facebook/react/pull/36236) by @eps1lon and @unstubbable)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v19.0.5",
+      "name": "19.0.5 (April 8th, 2026)",
+      "published_at": "2026-04-08T18:49:11Z",
+      "body": "## React Server Components\r\n\r\n- Add more cycle protections ([#36236](https://github.com/facebook/react/pull/36236) by @eps1lon and @unstubbable)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v19.2.4",
+      "name": "19.2.4 (January 26th, 2026)",
+      "published_at": "2026-01-26T18:29:43Z",
+      "body": "## React Server Components\r\n\r\n- Add more DoS mitigations to Server Actions, and harden Server Components ([#35632](https://github.com/facebook/react/pull/35632) by @gnoff, @lubieowoce, @sebmarkbage, @unstubbable)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v19.1.5",
+      "name": "19.1.5 (January 26th, 2026)",
+      "published_at": "2026-01-26T18:29:34Z",
+      "body": "## React Server Components\r\n\r\n- Add more DoS mitigations to Server Actions, and harden Server Components ([#35632](https://github.com/facebook/react/pull/35632) by @gnoff, @lubieowoce, @sebmarkbage, @unstubbable)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v19.0.4",
+      "name": "19.0.4 (January 26th, 2026)",
+      "published_at": "2026-01-26T18:29:19Z",
+      "body": "## React Server Components\r\n\r\n- Add more DoS mitigations to Server Actions, and harden Server Components ([#35632](https://github.com/facebook/react/pull/35632) by @gnoff, @lubieowoce, @sebmarkbage, @unstubbable)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v19.1.4",
+      "name": "19.1.4 (December 11th, 2025)",
+      "published_at": "2025-12-12T00:11:45Z",
+      "body": "## React Server Components\r\n\r\n- Add extra loop protection to React Server Functions (@sebmarkbage [#35351](https://github.com/facebook/react/pull/35351))",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v19.0.3",
+      "name": "19.0.3 (December 11th, 2025)",
+      "published_at": "2025-12-12T00:12:32Z",
+      "body": "## React Server Components\r\n\r\n- Add extra loop protection to React Server Functions (@sebmarkbage [#35351](https://github.com/facebook/react/pull/35351))",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v19.2.3",
+      "name": "19.2.3 (December 11th, 2025)",
+      "published_at": "2025-12-11T23:57:59Z",
+      "body": "## React Server Components\r\n\r\n- Add extra loop protection to React Server Functions (@sebmarkbage [#35351](https://github.com/facebook/react/pull/35351))",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v19.2.2",
+      "name": "19.2.2 (December 11th, 2025)",
+      "published_at": "2025-12-11T20:15:52Z",
+      "body": "## React Server Components\r\n\r\n- Move `react-server-dom-webpack/*.unbundled` to private `react-server-dom-unbundled` (@eps1lon https://github.com/facebook/react/pull/35290)\r\n- Patch Promise cycles and toString on Server Functions (@sebmarkbage, @unstubbable [#35289](https://github.com/facebook/react/pull/35289), [#35345](https://github.com/facebook/react/pull/35345))",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v19.1.3",
+      "name": "19.1.3 (December 11th, 2025)",
+      "published_at": "2025-12-11T20:26:39Z",
+      "body": "## React Server Components\r\n\r\n- Move `react-server-dom-webpack/*.unbundled` to private `react-server-dom-unbundled` (@eps1lon [#35290](https://github.com/facebook/react/pull/35290))\r\n- Patch Promise cycles and toString on Server Functions (@sebmarkbage, @unstubbable [#35289](https://github.com/facebook/react/pull/35289), [#35345](https://github.com/facebook/react/pull/35345))",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v19.0.2",
+      "name": "19.0.2 (December 11th, 2025)",
+      "published_at": "2025-12-11T20:27:21Z",
+      "body": "## React Server Components\r\n\r\n - Patch Promise cycles and toString on Server Functions (@sebmarkbage, @unstubbable [#35289](https://github.com/facebook/react/pull/35289), [#35345](https://github.com/facebook/react/pull/35345))",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v19.2.1",
+      "name": "19.2.1 (December 3rd, 2025)",
+      "published_at": "2025-12-03T15:46:02Z",
+      "body": "## React Server Components\r\n - Bring React Server Component fixes to Server Actions (@sebmarkbage [#35277](https://github.com/facebook/react/pull/35277))",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v19.1.2",
+      "name": "19.1.2 (December 3rd, 2025)",
+      "published_at": "2025-12-03T15:45:57Z",
+      "body": "## React Server Components\r\n - Bring React Server Component fixes to Server Actions (@sebmarkbage [#35277](https://github.com/facebook/react/pull/35277))",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v19.0.1",
+      "name": "19.0.1 (December 3rd, 2025)",
+      "published_at": "2025-12-03T15:45:53Z",
+      "body": "## React Server Components\r\n - Bring React Server Component fixes to Server Actions (@sebmarkbage [#35277](https://github.com/facebook/react/pull/35277))",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v19.2.0",
+      "name": "19.2.0 (Oct 1, 2025)",
+      "published_at": "2025-10-01T21:50:48Z",
+      "body": "Below is a list of all new features, APIs, and bug fixes.\r\n\r\nRead the [React 19.2 release post](https://react.dev/blog/2025/10/01/react-19-2) for more information.\r\n\r\n## New React Features\r\n\r\n- [`<Activity>`](https://react.dev/reference/react/Activity): A new API to hide and restore the UI and internal state of its children.\r\n- [`useEffectEvent`](https://react.dev/reference/react/useEffectEvent) is a React Hook that lets you extract non-reactive logic into an [Effect Event](https://react.dev/learn/separating-events-from-effects#declaring-an-effect-event).\r\n- [`cacheSignal`](https://react.dev/reference/react/cacheSignal) (for RSCs) lets your know when the `cache()` lifetime is over.\r\n- [React Performance tracks](https://react.dev/reference/developer-tooling/react-performance-tracks) appear on the Performance panel\u2019s timeline in your browser developer tools\r\n\r\n## New React DOM Features\r\n\r\n- Added resume APIs for partial pre-rendering with Web Streams:\r\n  - [`resume`](https://react.dev/reference/react-dom/server/resume): to resume a prerender to a stream.\r\n  - [`resumeAndPrerender`](https://react.dev/reference/react-dom/static/resumeAndPrerender): to resume a prerender to HTML.\r\n- Added resume APIs for partial pre-rendering with Node Streams:\r\n  - [`resumeToPipeableStream`](https://react.dev/reference/react-dom/server/resumeToPipeableStream): to resume a prerender to a stream.\r\n  - [`resumeAndPrerenderToNodeStream`](https://react.dev/reference/react-dom/static/resumeAndPrerenderToNodeStream): to resume a prerender to HTML.\r\n- Updated [`prerender`](https://react.dev/reference/react-dom/static/prerender) APIs to return a `postponed` state that can be passed to the `resume` APIs.\r\n\r\n## Notable changes\r\n\r\n- React DOM now batches suspense boundary reveals, matching the behavior of client side rendering. This change is especially noticeable when animating the reveal of Suspense boundaries e.g. with the upcoming `<ViewTransition>` Component. React will batch as much reveals a",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v19.1.1",
+      "name": "19.1.1 (July 28, 2025)",
+      "published_at": "2025-07-28T15:04:10Z",
+      "body": "### React\r\n- Fixed Owner Stacks to work with ES2015 function.name semantics ([#33680](https://github.com/facebook/react/pull/33680) by @hoxyq)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v19.1.0",
+      "name": "19.1.0 (March 28, 2025)",
+      "published_at": "2025-03-28T21:02:48Z",
+      "body": "### Owner Stack\r\n\r\nAn Owner Stack is a string representing the components that are directly responsible for rendering a particular component. You can log Owner Stacks when debugging or use Owner Stacks to enhance error overlays or other development tools. Owner Stacks are only available in development builds. Component Stacks in production are unchanged.\r\n\r\n* An Owner Stack is a development-only stack trace that helps identify which components are responsible for rendering a particular component. An Owner Stack is distinct from a Component Stacks, which shows the hierarchy of components leading to an error.\r\n* The [captureOwnerStack API](https://react.dev/reference/react/captureOwnerStack) is only available in development mode and returns a Owner Stack, if available. The API can be used to enhance error overlays or log component relationships when debugging. [#29923](https://github.com/facebook/react/pull/29923), [#32353](https://github.com/facebook/react/pull/32353), [#30306](https://github.com/facebook/react/pull/30306),\r\n[#32538](https://github.com/facebook/react/pull/32538), [#32529](https://github.com/facebook/react/pull/32529), [#32538](https://github.com/facebook/react/pull/32538)\r\n\r\n### React\r\n* Enhanced support for Suspense boundaries to be used anywhere, including the client, server, and during hydration. [#32069](https://github.com/facebook/react/pull/32069), [#32163](https://github.com/facebook/react/pull/32163), [#32224](https://github.com/facebook/react/pull/32224), [#32252](https://github.com/facebook/react/pull/32252)\r\n* Reduced unnecessary client rendering through improved hydration scheduling [#31751](https://github.com/facebook/react/pull/31751)\r\n* Increased priority of client rendered Suspense boundaries [#31776](https://github.com/facebook/react/pull/31776)\r\n* Fixed frozen fallback states by rendering unfinished Suspense boundaries on the client. [#31620](https://github.com/facebook/react/pull/31620)\r\n* Reduced garbage collection pressure by imp",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v19.0.0",
+      "name": "19.0.0 (December 5, 2024)",
+      "published_at": "2024-12-05T21:05:14Z",
+      "body": "Below is a list of all new features, APIs, deprecations, and breaking changes. Read [React 19 release post](https://react.dev/blog/2024/04/25/react-19) and [React 19 upgrade guide](https://react.dev/blog/2024/04/25/react-19-upgrade-guide) for more information.\r\n\r\n> Note: To help make the upgrade to React 19 easier, we\u2019ve published a react@18.3 release that is identical to 18.2 but adds warnings for deprecated APIs and other changes that are needed for React 19. We recommend upgrading to React 18.3.1 first to help identify any issues before upgrading to React 19.\r\n\r\n## New Features\r\n\r\n### React\r\n\r\n* Actions: `startTransition` can now accept async functions. Functions passed to `startTransition` are called \u201cActions\u201d. A given Transition can include one or more Actions which update state in the background and update the UI with one commit. In addition to updating state, Actions can now perform side effects including async requests, and the Action will wait for the work to finish before finishing the Transition. This feature allows Transitions to include side effects like `fetch()` in the pending state, and provides support for error handling, and optimistic updates.  \r\n* `useActionState`: is a new hook to order Actions inside of a Transition with access to the state of the action, and the pending state. It accepts a reducer that can call Actions, and the initial state used for first render. It also accepts an optional string that is used if the action is passed to a form `action` prop to support progressive enhancement in forms.  \r\n* `useOptimistic`: is a new hook to update state while a Transition is in progress. It returns the state, and a set function that can be called inside a transition to \u201coptimistically\u201d update the state to expected final value immediately while the Transition completes in the background. When the transition finishes, the state is updated to the new value.  \r\n* `use`: is a new API that allows reading resources in render. In React 19, `use` accep",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "eslint-plugin-react-hooks@5.0.0",
+      "name": "eslint-plugin-react-hooks@5.0.0 (Oct 11, 2024)",
+      "published_at": "2024-10-11T13:32:09Z",
+      "body": "This release only contains `eslint-plugin-react-hooks`. Notably, new violations and support for ESLint v9 were added.\r\n\r\n## `eslint-plugin-react-hooks`\r\n\r\n* **New Violations:** Component names now need to start with an uppercase letter instead of a non-lowercase letter. This means `_Button` or `_component` are no longer valid. ([@kassens](https://github.com/kassens)) in [#25162](https://github.com/facebook/react/pull/25162)\r\n    For example, in\r\n    ```tsx\r\n    function _Component() {\r\n      useState()\r\n      ^^^^^^^^ A React Hook \"useState\" is called in function \"_Component\" which is neither a Component nor a custom React Hook function.\r\n    }\r\n    ```\r\n    `_Component` should be renamed to `Component`.\r\n    \r\n\r\n- Add support for ESLint v9. ([@eps1lon](https://github.com/eps1lon) in [#28773](https://github.com/facebook/react/pull/28773))\r\n- Consider dispatch from `useActionState` stable. ([@eps1lon](https://github.com/eps1lon) in [#29665](https://github.com/facebook/react/pull/29665))\r\n- Accept `as` expression in callback. ([@StyleShit](https://github.com/StyleShit) in [#28202](https://github.com/facebook/react/pull/28202))\r\n- Accept `as` expressions in deps array. ([@StyleShit](https://github.com/StyleShit) in [#28189](https://github.com/facebook/react/pull/28189))\r\n- Treat `React.use()` the same as `use()`. ([@kassens](https://github.com/kassens) in [#27769](https://github.com/facebook/react/pull/27769))\r\n- Move `use()` lint to non-experimental. ([@kassens](https://github.com/kassens) in [#27768](https://github.com/facebook/react/pull/27768))\r\n- Support Flow `as` expressions. ([@cpojer](https://github.com/cpojer) in [#27590](https://github.com/facebook/react/pull/27590))\r\n- Allow `useEffect(fn, undefined)`. ([@kassens](https://github.com/kassens) in [#27525](https://github.com/facebook/react/pull/27525))\r\n- Disallow hooks in async functions. ([@acdlite](https://github.com/acdlite) in [#27045](https://github.com/facebook/react/pull/27045))\r\n- Rename experimental `",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v18.3.1",
+      "name": "18.3.1 (April 26, 2024)",
+      "published_at": "2024-04-26T19:53:42Z",
+      "body": "- Export `act` from `react` [f1338f](https://github.com/facebook/react/commit/f1338f8080abd1386454a10bbf93d67bfe37ce85)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v18.3.0",
+      "name": "18.3.0 (April 25, 2024)",
+      "published_at": "2024-04-26T19:48:51Z",
+      "body": "This release is identical to 18.2 but adds warnings for deprecated APIs and other changes that are needed for React 19.\r\n\r\nRead the [React 19 Upgrade Guide](https://react.dev/blog/2024/04/25/react-19-upgrade-guide) for more info.\r\n\r\n### React\r\n\r\n- Allow writing to `this.refs` to support string ref codemod [909071](https://github.com/facebook/react/commit/9090712fd3ca4e1099e1f92e67933c2cb4f32552)\r\n- Warn for deprecated `findDOMNode` outside StrictMode [c3b283](https://github.com/facebook/react/commit/c3b283964108b0e8dbcf1f9eb2e7e67815e39dfb)\r\n- Warn for deprecated `test-utils` methods [d4ea75](https://github.com/facebook/react/commit/d4ea75dc4258095593b6ac764289f42bddeb835c)\r\n- Warn for deprecated Legacy Context outside StrictMode [415ee0](https://github.com/facebook/react/commit/415ee0e6ea0fe3e288e65868df2e3241143d5f7f)\r\n- Warn for deprecated string refs outside StrictMode [#25383](https://github.com/facebook/react/pull/25383)\r\n- Warn for deprecated `defaultProps` for function components [#25699](https://github.com/facebook/react/pull/25699)\r\n- Warn when spreading `key` [#25697](https://github.com/facebook/react/pull/25697)\r\n- Warn when using `act` from `test-utils` [d4ea75](https://github.com/facebook/react/commit/d4ea75dc4258095593b6ac764289f42bddeb835c)\r\n\r\n### React DOM\r\n- Warn for deprecated `unmountComponentAtNode` [8a015b](https://github.com/facebook/react/commit/8a015b68cc060079878e426610e64e86fb328f8d)\r\n- Warn for deprecated `renderToStaticNodeStream` [#28874](https://github.com/facebook/react/pull/28874)\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v18.2.0",
+      "name": "18.2.0 (June 14, 2022)",
+      "published_at": "2022-06-14T19:54:21Z",
+      "body": "### React DOM\r\n\r\n* Provide a component stack as a second argument to `onRecoverableError`. ([@gnoff](https://github.com/gnoff) in [#24591](https://github.com/facebook/react/pull/24591))\r\n* Fix hydrating into `document` causing a blank page on mismatch. ([@gnoff](https://github.com/gnoff) in [#24523](https://github.com/facebook/react/pull/24523))\r\n* Fix false positive hydration errors with Suspense. ([@gnoff](https://github.com/gnoff) in [#24480](https://github.com/facebook/react/pull/24480) and  [@acdlite](https://github.com/acdlite) in [#24532](https://github.com/facebook/react/pull/24532))\r\n* Fix ignored `setState` in Safari when adding an iframe. ([@gaearon](https://github.com/gaearon) in [#24459](https://github.com/facebook/react/pull/24459))\r\n\r\n### React DOM Server\r\n\r\n* Pass information about server errors to the client. ([@salazarm](https://github.com/salazarm) and [@gnoff](https://github.com/gnoff) in [#24551](https://github.com/facebook/react/pull/24551) and [#24591](https://github.com/facebook/react/pull/24591))\r\n* Allow to provide a reason when aborting the HTML stream. ([@gnoff](https://github.com/gnoff) in [#24680](https://github.com/facebook/react/pull/24680))\r\n* Eliminate extraneous text separators in the HTML where possible. ([@gnoff](https://github.com/gnoff) in [#24630](https://github.com/facebook/react/pull/24630))\r\n* Disallow complex children inside `<title>` elements to match the browser constraints. ([@gnoff](https://github.com/gnoff) in [#24679](https://github.com/facebook/react/pull/24679))\r\n* Fix buffering in some worker environments by explicitly setting `highWaterMark` to `0`. ([@jplhomer](https://github.com/jplhomer) in [#24641](https://github.com/facebook/react/pull/24641))\r\n\r\n### Server Components (Experimental)\r\n\r\n* Add support for `useId()` inside Server Components. ([@gnoff](https://github.com/gnoff)) in [#24172](https://github.com/facebook/react/pull/24172)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v18.1.0",
+      "name": "18.1.0 (April 26, 2022)",
+      "published_at": "2022-04-26T21:15:00Z",
+      "body": "### React DOM\r\n\r\n* Fix the false positive warning about `react-dom/client` when using UMD bundle. ([@alireza-molaee](https://github.com/alireza-molaee) in [#24274](https://github.com/facebook/react/pull/24274))\r\n* Fix `suppressHydrationWarning` to work in production too. ([@gaearon](https://github.com/gaearon) in [#24271](https://github.com/facebook/react/pull/24271))\r\n* Fix `componentWillUnmount` firing twice inside of Suspense. ([@acdlite](https://github.com/acdlite) in [#24308](https://github.com/facebook/react/pull/24308))\r\n* Fix some transition updates being ignored. ([@acdlite](https://github.com/acdlite) in [#24353](https://github.com/facebook/react/pull/24353))\r\n* Fix `useDeferredValue` causing an infinite loop when passed an unmemoized value. ([@acdlite](https://github.com/acdlite) in [#24247](https://github.com/facebook/react/pull/24247))\r\n* Fix throttling of revealing Suspense fallbacks. ([@sunderls](https://github.com/sunderls) in [#24253](https://github.com/facebook/react/pull/24253))\r\n* Fix an inconsistency in whether the props object is the same between renders. ([@Andarist](https://github.com/Andarist) and [@acdlite](https://github.com/acdlite) in [#24421](https://github.com/facebook/react/pull/24421))\r\n* Fix a missing warning about a `setState` loop in `useEffect`. ([@gaearon](https://github.com/gaearon) in [#24298](https://github.com/facebook/react/pull/24298))\r\n* Fix a spurious hydration error. ([@gnoff](https://github.com/gnoff) in [#24404](https://github.com/facebook/react/pull/24404))\r\n* Warn when calling `setState` in `useInsertionEffect`. ([@gaearon](https://github.com/gaearon) in [#24295](https://github.com/facebook/react/pull/24295))\r\n* Ensure the reason for hydration errors is always displayed. ([@gaearon](https://github.com/gaearon) in [#24276](https://github.com/facebook/react/pull/24276))\r\n\r\n### React DOM Server\r\n\r\n* Fix escaping for the `bootstrapScriptContent` contents. ([@gnoff](https://github.com/gnoff) in [#24385](https://github.co",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v18.0.0",
+      "name": "18.0.0 (March 29, 2022)",
+      "published_at": "2022-03-29T17:22:34Z",
+      "body": "Below is a list of all new features, APIs, deprecations, and breaking changes.\r\nRead [React 18 release post](https://reactjs.org/blog/2022/03/29/react-v18.html) and [React 18 upgrade guide](https://reactjs.org/blog/2022/03/08/react-18-upgrade-guide.html) for more information.\r\n\r\n### New Features\r\n\r\n### React\r\n\r\n* `useId` is a new hook for generating unique IDs on both the client and server, while avoiding hydration mismatches. It is primarily useful for component libraries integrating with accessibility APIs that require unique IDs. This solves an issue that already exists in React 17 and below, but it\u2019s even more important in React 18 because of how the new streaming server renderer delivers HTML out-of-order.\r\n* `startTransition` and `useTransition` let you mark some state updates as not urgent. Other state updates are considered urgent by default. React will allow urgent state updates (for example, updating a text input) to interrupt non-urgent state updates (for example, rendering a list of search results).\r\n* `useDeferredValue` lets you defer re-rendering a non-urgent part of the tree. It is similar to debouncing, but has a few advantages compared to it. There is no fixed time delay, so React will attempt the deferred render right after the first render is reflected on the screen. The deferred render is interruptible and doesn't block user input.\r\n* `useSyncExternalStore` is a new hook that allows external stores to support concurrent reads by forcing updates to the store to be synchronous. It removes the need for `useEffect` when implementing subscriptions to external data sources, and is recommended for any library that integrates with state external to React.\r\n* `useInsertionEffect` is a new hook that allows CSS-in-JS libraries to address performance issues of injecting styles in render. Unless you\u2019ve already built a CSS-in-JS library we don\u2019t expect you to ever use this. This hook will run after the DOM is mutated, but before layout effects read the new lay",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v17.0.2",
+      "name": "17.0.2 (March 22, 2021)",
+      "published_at": "2021-03-22T22:00:26Z",
+      "body": "### React DOM\r\n\r\n* Remove an unused dependency to address the [`SharedArrayBuffer` cross-origin isolation warning](https://developer.chrome.com/blog/enabling-shared-array-buffer/). ([@koba04](https://github.com/koba04) and [@bvaughn](https://github.com/bvaughn) in [#20831](https://github.com/facebook/react/pull/20831), [#20832](https://github.com/facebook/react/pull/20832), and [#20840](https://github.com/facebook/react/pull/20840))\r\n\r\n## Artifacts\r\n\r\n- react: https://unpkg.com/react@17.0.2/umd/\r\n- react-art: https://unpkg.com/react-art@17.0.2/umd/\r\n- react-dom: https://unpkg.com/react-dom@17.0.2/umd/\r\n- react-is: https://unpkg.com/react-is@17.0.2/umd/\r\n- react-test-renderer: https://unpkg.com/react-test-renderer@17.0.2/umd/\r\n- scheduler: https://unpkg.com/scheduler@0.20.2/umd/",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v17.0.1",
+      "name": "17.0.1 (October 22, 2020)",
+      "published_at": "2021-03-22T21:59:46Z",
+      "body": "### React DOM\r\n\r\n* Fix a crash in IE11. ([@gaearon](https://github.com/gaearon) in [#20071](https://github.com/facebook/react/pull/20071))\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v17.0.0",
+      "name": "17.0.0 (October 20, 2020)",
+      "published_at": "2020-10-20T20:45:11Z",
+      "body": "Today, we are releasing React 17!\r\n\r\n**[Learn more about React 17 and how to update to it on the official React blog.](https://reactjs.org/blog/2020/10/20/react-v17.html)**\r\n\r\n### React\r\n\r\n* Add `react/jsx-runtime` and `react/jsx-dev-runtime` for the [new JSX transform](https://babeljs.io/blog/2020/03/16/7.9.0#a-new-jsx-transform-11154-https-githubcom-babel-babel-pull-11154). ([@lunaruan](https://github.com/lunaruan) in [#18299](https://github.com/facebook/react/pull/18299))\r\n* Build component stacks from native error frames. ([@sebmarkbage](https://github.com/sebmarkbage) in [#18561](https://github.com/facebook/react/pull/18561))\r\n* Allow to specify `displayName` on context for improved stacks. ([@eps1lon](https://github.com/eps1lon) in [#18224](https://github.com/facebook/react/pull/18224))\r\n* Prevent `'use strict'` from leaking in the UMD bundles. ([@koba04](https://github.com/koba04) in [#19614](https://github.com/facebook/react/pull/19614))\r\n* Stop using `fb.me` for redirects. ([@cylim](https://github.com/cylim) in [#19598](https://github.com/facebook/react/pull/19598))\r\n\r\n### React DOM\r\n\r\n* Delegate events to roots instead of `document`. ([@trueadm](https://github.com/trueadm) in [#18195](https://github.com/facebook/react/pull/18195) and [others](https://github.com/facebook/react/pulls?q=is%3Apr+author%3Atrueadm+modern+event+is%3Amerged))\r\n* Clean up all effects before running any next effects. ([@bvaughn](https://github.com/bvaughn) in [#17947](https://github.com/facebook/react/pull/17947))\r\n* Run `useEffect` cleanup functions asynchronously. ([@bvaughn](https://github.com/bvaughn) in [#17925](https://github.com/facebook/react/pull/17925))\r\n* Use browser `focusin` and `focusout` for `onFocus` and `onBlur`. ([@trueadm](https://github.com/trueadm) in [#19186](https://github.com/facebook/react/pull/19186))\r\n* Make all `Capture` events use the browser capture phase. ([@trueadm](https://github.com/trueadm) in [#19221](https://github.com/facebook/react/pull/19221))",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v16.14.0",
+      "name": "16.14.0 (October 14, 2020)",
+      "published_at": "2020-10-14T19:58:32Z",
+      "body": "### React\r\n\r\n* Add support for the [new JSX transform](https://reactjs.org/blog/2020/09/22/introducing-the-new-jsx-transform.html). ([@lunaruan](https://github.com/lunaruan) in [#18299](https://github.com/facebook/react/pull/18299))\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v15.7.0",
+      "name": "15.7.0 (October 14, 2020)",
+      "published_at": "2020-10-14T19:57:17Z",
+      "body": "### React\r\n\r\n* Backport support for the [new JSX transform](https://reactjs.org/blog/2020/09/22/introducing-the-new-jsx-transform.html) to 15.x. ([@lunaruan](https://github.com/lunaruan) in [#18299](https://github.com/facebook/react/pull/18299) and [@gaearon](https://github.com/gaearon) in [#20024](https://github.com/facebook/react/pull/20024))\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "0.14.10",
+      "name": "0.14.10 (October 14, 2020)",
+      "published_at": "2020-10-14T19:57:50Z",
+      "body": "### React\r\n\r\n* Backport support for the [new JSX transform](https://reactjs.org/blog/2020/09/22/introducing-the-new-jsx-transform.html) to 0.14.x. ([@lunaruan](https://github.com/lunaruan) in [#18299](https://github.com/facebook/react/pull/18299) and [@gaearon](https://github.com/gaearon) in [#20024](https://github.com/facebook/react/pull/20024))\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v16.13.1",
+      "name": "16.13.1 (March 19, 2020)",
+      "published_at": "2020-03-19T20:29:38Z",
+      "body": "### React DOM\r\n\r\n* Fix bug in legacy mode Suspense where effect clean-up functions are not fired. This only affects users who use Suspense for data fetching in legacy mode, which is not technically supported. ([@acdlite](https://github.com/acdlite) in [#18238](https://github.com/facebook/react/pull/18238))\r\n* Revert warning for cross-component updates that happen inside class render lifecycles (`componentWillReceiveProps`, `shouldComponentUpdate`, and so on). ([@gaearon](https://github.com/gaearon) in [#18330](https://github.com/facebook/react/pull/18330))\r\n\r\n## Artifacts\r\n\r\n- react: https://unpkg.com/react@16.13.1/umd/\r\n- react-art: https://unpkg.com/react-art@16.13.1/umd/\r\n- react-dom: https://unpkg.com/react-dom@16.13.1/umd/\r\n- react-is: https://unpkg.com/react-is@16.13.1/umd/\r\n- react-test-renderer: https://unpkg.com/react-test-renderer@16.13.1/umd/\r\n- scheduler: https://unpkg.com/scheduler@0.19.1/umd/",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v16.13.0",
+      "name": "16.13.0 (February 26, 2020)",
+      "published_at": "2020-02-26T20:39:13Z",
+      "body": "### React \r\n\r\n* Warn when a string ref is used in a manner that's not amenable to a future codemod ([@lunaruan](https://github.com/lunaruan) in [#17864](https://github.com/facebook/react/pull/17864))\r\n* Deprecate `React.createFactory()` ([@trueadm](https://github.com/trueadm) in [#17878](https://github.com/facebook/react/pull/17878))\r\n\r\n### React DOM\r\n\r\n* Warn when changes in `style` may cause an unexpected collision ([@sophiebits](https://github.com/sophiebits) in [#14181](https://github.com/facebook/react/pull/14181), [#18002](https://github.com/facebook/react/pull/18002))\r\n* Warn when a function component is updated during another component's render phase ([@acdlite]((https://github.com/acdlite)) in [#17099](https://github.com/facebook/react/pull/17099))\r\n* Deprecate `unstable_createPortal` ([@trueadm](https://github.com/trueadm) in [#17880](https://github.com/facebook/react/pull/17880))\r\n* Fix `onMouseEnter` being fired on disabled buttons ([@AlfredoGJ](https://github.com/AlfredoGJ) in [#17675](https://github.com/facebook/react/pull/17675))\r\n* Call `shouldComponentUpdate` twice when developing in `StrictMode` ([@bvaughn](https://github.com/bvaughn) in [#17942](https://github.com/facebook/react/pull/17942))\r\n* Add `version` property to ReactDOM ([@ealush](https://github.com/ealush) in [#15780](https://github.com/facebook/react/pull/15780))\r\n* Don't call `toString()` of `dangerouslySetInnerHTML` ([@sebmarkbage](https://github.com/sebmarkbage) in [#17773](https://github.com/facebook/react/pull/17773))\r\n* Show component stacks in more warnings ([@gaearon](https://github.com/gaearon) in [#17922](https://github.com/facebook/react/pull/17922), [#17586](https://github.com/facebook/react/pull/17586))\r\n\r\n### Concurrent Mode (Experimental)\r\n\r\n* Warn for problematic usages of `ReactDOM.createRoot()` ([@trueadm](https://github.com/trueadm) in [#17937](https://github.com/facebook/react/pull/17937))\r\n* Remove `ReactDOM.createRoot()` callback params and added warnings on usage ",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v16.12.0",
+      "name": "16.12.0 (November 14, 2019)",
+      "published_at": "2019-11-15T00:12:04Z",
+      "body": "### React DOM\r\n\r\n* Fix passive effects (`useEffect`) not being fired in a multi-root app. ([@acdlite](https://github.com/acdlite) in [#17347](https://github.com/facebook/react/pull/17347))\r\n\r\n### React Is\r\n\r\n* Fix `lazy` and `memo` types considered elements instead of components ([@bvaughn](https://github.com/bvaughn) in [#17278](https://github.com/facebook/react/pull/17278))\r\n\r\n## Artifacts\r\n\r\n\u2022 react: https://unpkg.com/react@16.12.0/umd/\r\n\u2022 react-art: https://unpkg.com/react-art@16.12.0/umd/\r\n\u2022 react-dom: https://unpkg.com/react-dom@16.12.0/umd/\r\n\u2022 react-is: https://unpkg.com/react-is@16.12.0/umd/\r\n\u2022 react-test-renderer: https://unpkg.com/react-test-renderer@16.12.0/umd/\r\n\u2022 scheduler: https://unpkg.com/scheduler@0.18.0/umd/",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v16.11.0",
+      "name": "16.11.0 (October 22, 2019)",
+      "published_at": "2019-10-22T21:37:39Z",
+      "body": "### React DOM\r\n\r\n* Fix `mouseenter` handlers from firing twice inside nested React containers. [@yuanoook](https://github.com/yuanoook) in [#16928](https://github.com/facebook/react/pull/16928)\r\n* Remove `unstable_createRoot` and `unstable_createSyncRoot` experimental APIs. (These are available in the Experimental channel as `createRoot` and `createSyncRoot`.) ([@acdlite](http://github.com/acdlite) in [#17088](https://github.com/facebook/react/pull/17088))\r\n\r\n## Artifacts\r\n\r\n\u2022 react: https://unpkg.com/react@16.11.0/umd/\r\n\u2022 react-art: https://unpkg.com/react-art@16.11.0/umd/\r\n\u2022 react-dom: https://unpkg.com/react-dom@16.11.0/umd/\r\n\u2022 react-is: https://unpkg.com/react-is@16.11.0/umd/\r\n\u2022 react-test-renderer: https://unpkg.com/react-test-renderer@16.11.0/umd/\r\n\u2022 scheduler: https://unpkg.com/scheduler@0.17.0/umd/\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v16.10.2",
+      "name": "16.10.2 (October 3, 2019)",
+      "published_at": "2019-10-03T21:18:44Z",
+      "body": "### React DOM\r\n\r\n* Fix regression in react-native-web by restoring order of arguments in event plugin extractors ([@necolas](https://github.com/necolas) in [#16978](https://github.com/facebook/react/pull/16978))\r\n\r\n## Artifacts\r\n\r\n\u2022 react: https://unpkg.com/react@16.10.2/umd/\r\n\u2022 react-art: https://unpkg.com/react-art@16.10.2/umd/\r\n\u2022 react-dom: https://unpkg.com/react-dom@16.10.2/umd/\r\n\u2022 react-is: https://unpkg.com/react-is@16.10.2/umd/\r\n\u2022 react-test-renderer: https://unpkg.com/react-test-renderer@16.10.2/umd/\r\n\u2022 scheduler: https://unpkg.com/scheduler@0.16.2/umd/",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v16.10.1",
+      "name": "16.10.1 (September 28, 2019)",
+      "published_at": "2019-09-28T18:25:25Z",
+      "body": "### React DOM\r\n\r\n* Fix regression in Next.js apps by allowing Suspense mismatch during hydration to silently proceed ([@sebmarkbage](https://github.com/sebmarkbage) in [#16943](https://github.com/facebook/react/pull/16943))\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v16.10.0",
+      "name": "16.10.0 (September 27, 2019)",
+      "published_at": "2019-09-27T20:36:53Z",
+      "body": "### React DOM\r\n\r\n* Fix edge case where a hook update wasn't being memoized. ([@sebmarkbage](http://github.com/sebmarkbage) in [#16359](https://github.com/facebook/react/pull/16359))\r\n* Fix heuristic for determining when to hydrate, so we don't incorrectly hydrate during an update. ([@sebmarkbage](http://github.com/sebmarkbage) in [#16739](https://github.com/facebook/react/pull/16739))\r\n* Clear additional fiber fields during unmount to save memory. ([@trueadm](http://github.com/trueadm) in [#16807](https://github.com/facebook/react/pull/16807))\r\n* Fix bug with required text fields in Firefox. ([@halvves](http://github.com/halvves) in [#16578](https://github.com/facebook/react/pull/16578))\r\n* Prefer `Object.is` instead of inline polyfill, when available. ([@ku8ar](http://github.com/ku8ar) in [#16212](https://github.com/facebook/react/pull/16212))\r\n* Fix bug when mixing Suspense and error handling. ([@acdlite](http://github.com/acdlite) in [#16801](https://github.com/facebook/react/pull/16801))\r\n\r\n\r\n### Scheduler (Experimental)\r\n\r\n* Improve queue performance by switching its internal data structure to a min binary heap. ([@acdlite](http://github.com/acdlite) in [#16245](https://github.com/facebook/react/pull/16245))\r\n* Use `postMessage` loop with short intervals instead of attempting to align to frame boundaries with `requestAnimationFrame`. ([@acdlite](http://github.com/acdlite) in [#16214](https://github.com/facebook/react/pull/16214))\r\n\r\n### useSubscription\r\n\r\n* Avoid tearing issue when a mutation happens and the previous update is still in progress. ([@bvaughn](http://github.com/bvaughn) in [#16623](https://github.com/facebook/react/pull/16623))\r\n\r\n## Artifacts\r\n\r\n\u2022 react: https://unpkg.com/react@16.10.0/umd/\r\n\u2022 react-art: https://unpkg.com/react-art@16.10.0/umd/\r\n\u2022 react-dom: https://unpkg.com/react-dom@16.10.0/umd/\r\n\u2022 react-is: https://unpkg.com/react-is@16.10.0/umd/\r\n\u2022 react-test-renderer: https://unpkg.com/react-test-renderer@16.10.0/umd/\r\n\u2022 scheduler: https://",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v16.9.0",
+      "name": "16.9.0 (August 8, 2019)",
+      "published_at": "2019-08-08T21:14:59Z",
+      "body": "### React\r\n\r\n* Add `<React.Profiler>` API for gathering performance measurements programmatically. ([@bvaughn](https://github.com/bvaughn) in [#15172](https://github.com/facebook/react/pull/15172))\r\n* Remove `unstable_ConcurrentMode` in favor of `unstable_createRoot`. ([@acdlite](https://github.com/acdlite) in [#15532](https://github.com/facebook/react/pull/15532))\r\n\r\n### React DOM\r\n\r\n* Deprecate old names for the `UNSAFE_*` lifecycle methods. ([@bvaughn](https://github.com/bvaughn) in [#15186](https://github.com/facebook/react/pull/15186) and [@threepointone](https://github.com/threepointone) in [#16103](https://github.com/facebook/react/pull/16103))\r\n* Deprecate `javascript:` URLs as a common attack surface. ([@sebmarkbage](https://github.com/sebmarkbage) in [#15047](https://github.com/facebook/react/pull/15047))\r\n* Deprecate uncommon \"module pattern\" (factory) components. ([@sebmarkbage](https://github.com/sebmarkbage) in [#15145](https://github.com/facebook/react/pull/15145))\r\n* Add support for the `disablePictureInPicture` attribute on `<video>`. ([@eek](https://github.com/eek) in [#15334](https://github.com/facebook/react/pull/15334))\r\n* Add support for `onLoad` event for `<embed>`. ([@cherniavskii](https://github.com/cherniavskii) in [#15614](https://github.com/facebook/react/pull/15614))\r\n* Add support for editing `useState` state from DevTools. ([@bvaughn](https://github.com/bvaughn) in [#14906](https://github.com/facebook/react/pull/14906))\r\n* Add support for toggling Suspense from DevTools. ([@gaearon](https://github.com/gaearon) in [#15232](https://github.com/facebook/react/pull/15232))\r\n* Warn when `setState` is called from `useEffect`, creating a loop. ([@gaearon](https://github.com/gaearon) in [#15180](https://github.com/facebook/react/pull/15180))\r\n* Fix a memory leak. ([@paulshen](https://github.com/paulshen) in [#16115](https://github.com/facebook/react/pull/16115))\r\n* Fix a crash inside `findDOMNode` for components wrapped in `<Suspense>`. ([@acdl",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v16.9.0-rc.0",
+      "name": "",
+      "published_at": "2019-08-05T22:27:49Z",
+      "body": "This is a release candidate for React v16.9.0.\r\n\r\nChangelog is available in https://github.com/facebook/react/pull/16254.\r\n\r\n## UMD builds\r\n\u2022 react: https://unpkg.com/react@16.9.0-rc.0/umd/\r\n\u2022 react-art: https://unpkg.com/react-art@16.9.0-rc.0/umd/\r\n\u2022 react-dom: https://unpkg.com/react-dom@16.9.0-rc.0/umd/\r\n\u2022 react-is: https://unpkg.com/react-is@16.9.0-rc.0/umd/\r\n\u2022 react-test-renderer: https://unpkg.com/react-test-renderer@16.9.0-rc.0/umd/\r\n\u2022 scheduler: https://unpkg.com/scheduler@0.15.0-rc.0/umd/",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.9.0-alpha.0",
+      "name": "v16.9.0-alpha.0",
+      "published_at": "2019-04-03T17:46:00Z",
+      "body": "## v16.9.0-alpha.0 (April 3, 2019)\r\n\r\n* (`await act(async () => ...)` ([@threepointone](https://github.com/threepointone) in #14853)\r\n\r\n## Artifacts\r\n\r\n* react: https://unpkg.com/react@16.9.0-alpha.0/umd/\r\n* react-art: https://unpkg.com/react-art@16.9.0-alpha.0/umd/\r\n* react-dom: https://unpkg.com/react-dom@16.9.0-alpha.0/umd/\r\n* react-is: https://unpkg.com/react-is@16.9.0-alpha.0/umd/\r\n* react-test-renderer: https://unpkg.com/react-test-renderer@16.9.0-alpha.0/umd/\r\n* scheduler: https://unpkg.com/scheduler@0.14.0-alpha.0/umd/",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.8.6",
+      "name": "v16.8.6",
+      "published_at": "2019-03-28T07:13:00Z",
+      "body": "## 16.8.6 (March 27, 2019)\r\n\r\n### React DOM\r\n\r\n* Fix an incorrect bailout in `useReducer()`. ([@acdlite](https://github.com/acdlite) in [#15124](https://github.com/facebook/react/pull/15124))\r\n* Fix iframe warnings in Safari DevTools. ([@renanvalentin](https://github.com/renanvalentin) in [#15099](https://github.com/facebook/react/pull/15099))\r\n* Warn if `contextType` is set to `Context.Consumer` instead of `Context`. ([@aweary](https://github.com/aweary) in [#14831](https://github.com/facebook/react/pull/14831))\r\n* Warn if `contextType` is set to invalid values. ([@gaearon](https://github.com/gaearon) in [#15142](https://github.com/facebook/react/pull/15142))\r\n\r\n## Artifacts\r\n* **react**: https://unpkg.com/react@16.8.6/umd/\r\n* **react-art**: https://unpkg.com/react-art@16.8.6/umd/\r\n* **react-dom**: https://unpkg.com/react-dom@16.8.6/umd/\r\n* **react-is**: https://unpkg.com/react-is@16.8.6/umd/\r\n* **react-test-renderer**: https://unpkg.com/react-test-renderer@16.8.6/umd/\r\n* **scheduler**: https://unpkg.com/scheduler@0.13.6/umd/",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v16.8.5",
+      "name": "v16.8.5",
+      "published_at": "2019-03-22T16:49:06Z",
+      "body": "## 16.8.5 (March 22, 2019)\r\n\r\n### React DOM\r\n\r\n* Don't set the first option as selected in select tag with `size` attribute. ([@kulek1](https://github.com/kulek1) in [#14242](https://github.com/facebook/react/pull/14242))\r\n* Improve the `useEffect(async () => ...)` warning message. ([@gaearon](https://github.com/gaearon) in [#15118](https://github.com/facebook/react/pull/15118))\r\n* Improve the error message sometimes caused by duplicate React. ([@jaredpalmer](https://github.com/jaredpalmer) in [#15139](https://github.com/facebook/react/pull/15139))\r\n\r\n### React DOM Server\r\n\r\n* Improve the `useLayoutEffect` warning message when server rendering. ([@gaearon](https://github.com/gaearon) in [#15158](https://github.com/facebook/react/pull/15158))\r\n\r\n### React Shallow Renderer\r\n\r\n* Fix `setState` in shallow renderer to work with Hooks. ([@gaearon](https://github.com/gaearon) in [#15120](https://github.com/facebook/react/pull/15120))\r\n* Fix shallow renderer to support `React.memo`. ([@aweary](https://github.com/aweary) in [#14816](https://github.com/facebook/react/pull/14816))\r\n* Fix shallow renderer to support Hooks inside `forwardRef`. ([@eps1lon](https://github.com/eps1lon) in [#15100](https://github.com/facebook/react/pull/15100))\r\n\r\n## Artifacts\r\n* **react**: https://unpkg.com/react@16.8.5/umd/\r\n* **react-art**: https://unpkg.com/react-art@16.8.5/umd/\r\n* **react-dom**: https://unpkg.com/react-dom@16.8.5/umd/\r\n* **react-is**: https://unpkg.com/react-is@16.8.5/umd/\r\n* **react-test-renderer**: https://unpkg.com/react-test-renderer@16.8.5/umd/\r\n* **scheduler**: https://unpkg.com/scheduler@0.13.5/umd/",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v16.8.4",
+      "name": "",
+      "published_at": "2019-03-05T23:17:16Z",
+      "body": "## 16.8.4 (March 5, 2019)\r\n\r\n### React DOM and other renderers\r\n\r\n- Fix a bug where DevTools caused a runtime error when inspecting a component that used a `useContext` hook. ([@bvaughn](https://github.com/bvaughn) in [#14940](https://github.com/facebook/react/pull/14940))",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v16.8.3",
+      "name": "v16.8.3",
+      "published_at": "2019-02-21T18:18:32Z",
+      "body": "## 16.8.3 (February 21, 2019)\r\n\r\n### React DOM\r\n\r\n* Fix a bug that caused inputs to behave incorrectly in UMD builds. ([@gaearon](https://github.com/gaearon) in [#14914](https://github.com/facebook/react/pull/14914))\r\n* Fix a bug that caused render phase updates to be discarded. ([@gaearon](https://github.com/gaearon) in [#14852](https://github.com/facebook/react/pull/14852))\r\n\r\n### React DOM Server\r\n* Unwind the context stack when a stream is destroyed without completing, to prevent incorrect values during a subsequent render. ([@overlookmotel](https://github.com/overlookmotel) in [#14706](https://github.com/facebook/react/pull/14706/))\r\n\r\n### ESLint Plugin for React Hooks\r\n\r\n* Add a new recommended `exhaustive-deps` rule. ([@gaearon](https://github.com/gaearon) in [#14636](https://github.com/facebook/react/pull/14636))\r\n\r\n## Artifacts\r\n* **react**: https://unpkg.com/react@16.8.3/umd/\r\n* **react-art**: https://unpkg.com/react-art@16.8.3/umd/\r\n* **react-dom**: https://unpkg.com/react-dom@16.8.3/umd/\r\n* **react-is**: https://unpkg.com/react-is@16.8.3/umd/\r\n* **react-test-renderer**: https://unpkg.com/react-test-renderer@16.8.3/umd/\r\n* **scheduler**: https://unpkg.com/scheduler@0.13.3/umd/",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v16.8.2",
+      "name": "v16.8.2",
+      "published_at": "2019-02-14T19:15:42Z",
+      "body": "\r\n## 16.8.2 (February 14, 2019)\r\n\r\n### React DOM\r\n\r\n* Fix `ReactDOM.render` being ignored inside `useEffect`. ([@gaearon](https://github.com/gaearon) in [#14799](https://github.com/facebook/react/pull/14799))\r\n* Fix a crash when unmounting empty portals. ([@gaearon](https://github.com/gaearon) in [#14820](https://github.com/facebook/react/pull/14820))\r\n* Fix `useImperativeHandle` to work correctly when no deps are specified. ([@gaearon](https://github.com/gaearon) in [#14801](https://github.com/facebook/react/pull/14801))\r\n* Fix `crossOrigin` attribute to work in SVG `image` elements. ([@aweary](https://github.com/aweary) in [#14832](https://github.com/facebook/react/pull/14832))\r\n* Fix a false positive warning when using Suspense with Hooks. ([@gaearon](https://github.com/gaearon) in [#14821](https://github.com/facebook/react/pull/14821))\r\n\r\n### React Test Utils and React Test Renderer\r\n\r\n* Include component stack into the `act()` warning. ([@threepointone](https://github.com/threepointone) in [#14855](https://github.com/facebook/react/pull/14855))\r\n\r\n## Artifacts\r\n* **react**: https://unpkg.com/react@16.8.2/umd/\r\n* **react-art**: https://unpkg.com/react-art@16.8.2/umd/\r\n* **react-dom**: https://unpkg.com/react-dom@16.8.2/umd/\r\n* **react-is**: https://unpkg.com/react-is@16.8.2/umd/\r\n* **react-test-renderer**: https://unpkg.com/react-test-renderer@16.8.2/umd/\r\n* **scheduler**: https://unpkg.com/scheduler@0.13.2/umd/",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v16.8.1",
+      "name": "v16.8.1",
+      "published_at": "2019-02-08T18:45:25Z",
+      "body": "## 16.8.1 (February 6, 2019)\r\n\r\n### React DOM and React Test Renderer\r\n\r\n* Fix a crash when used together with an older version of React. ([@bvaughn](https://github.com/bvaughn) in [#14770](https://github.com/facebook/react/pull/14770))\r\n\r\n### React Test Utils\r\n\r\n* Fix a crash in Node environment. ([@threepointone](https://github.com/threepointone) in [#14768](https://github.com/facebook/react/pull/14768))\r\n\r\n## Artifacts\r\n* **react**: https://unpkg.com/react@16.8.1/umd/\r\n* **react-art**: https://unpkg.com/react-art@16.8.1/umd/\r\n* **react-dom**: https://unpkg.com/react-dom@16.8.1/umd/\r\n* **react-is**: https://unpkg.com/react-is@16.8.1/umd/\r\n* **react-test-renderer**: https://unpkg.com/react-test-renderer@16.8.1/umd/\r\n* **scheduler**: https://unpkg.com/scheduler@0.13.1/umd/",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v16.8.0",
+      "name": "v16.8.0",
+      "published_at": "2019-02-06T08:19:40Z",
+      "body": "### React\r\n\r\n* Add [Hooks](https://reactjs.org/docs/hooks-intro.html) \u2014 a way to use state and other React features without writing a class. ([@acdlite](https://github.com/acdlite) et al. in [#13968](https://github.com/facebook/react/pull/13968))\r\n* Improve the `useReducer` Hook lazy initialization API. ([@acdlite](https://github.com/acdlite) in [#14723](https://github.com/facebook/react/pull/14723))\r\n\r\n### React DOM\r\n\r\n* Bail out of rendering on identical values for `useState` and `useReducer` Hooks. ([@acdlite](https://github.com/acdlite) in [#14569](https://github.com/facebook/react/pull/14569))\r\n* Use `Object.is` algorithm for comparing `useState` and `useReducer` values. ([@Jessidhia](https://github.com/Jessidhia) in [#14752](https://github.com/facebook/react/pull/14752))\r\n* Don\u2019t compare the first argument passed to `useEffect`/`useMemo`/`useCallback` Hooks. ([@acdlite](https://github.com/acdlite) in [#14594](https://github.com/facebook/react/pull/14594))\r\n* Support synchronous thenables passed to `React.lazy()`. ([@gaearon](https://github.com/gaearon) in [#14626](https://github.com/facebook/react/pull/14626))\r\n* Render components with Hooks twice in Strict Mode (DEV-only) to match class behavior. ([@gaearon](https://github.com/gaearon) in [#14654](https://github.com/facebook/react/pull/14654))\r\n* Warn about mismatching Hook order in development. ([@threepointone](https://github.com/threepointone) in [#14585](https://github.com/facebook/react/pull/14585) and [@acdlite](https://github.com/acdlite) in [#14591](https://github.com/facebook/react/pull/14591))\r\n* Effect clean-up functions must return either `undefined` or a function. All other values, including `null`, are not allowed. [@acdlite](https://github.com/acdlite) in [#14119](https://github.com/facebook/react/pull/14119)\r\n\r\n### React Test Renderer and Test Utils\r\n\r\n* Support Hooks in the shallow renderer. ([@trueadm](https://github.com/trueadm) in [#14567](https://github.com/facebook/react/pull/14567))\r\n* ",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v16.7.0",
+      "name": "",
+      "published_at": "2018-12-20T01:39:58Z",
+      "body": "### React DOM\r\n\r\n* Fix performance of `React.lazy` for large numbers of lazily-loaded components. ([@acdlite](http://github.com/acdlite) in [#14429](https://github.com/facebook/react/pull/14429))\r\n* Clear fields on unmount to avoid memory leaks. ([@trueadm](http://github.com/trueadm) in [#14276](https://github.com/facebook/react/pull/14276))\r\n* Fix bug with SSR and context when mixing `react-dom/server@16.6` and `react@<16.6`. ([@gaearon](http://github.com/gaearon) in [#14291](https://github.com/facebook/react/pull/14291))\r\n* Fix a performance regression in profiling mode. ([@bvaughn](http://github.com/bvaughn) in [#14383](https://github.com/facebook/react/pull/14383))\r\n\r\n### Scheduler (Experimental)\r\n\r\n* Post to MessageChannel instead of window. ([@acdlite](http://github.com/acdlite) in [#14234](https://github.com/facebook/react/pull/14234))\r\n* Reduce serialization overhead. ([@developit](http://github.com/developit) in [#14249](https://github.com/facebook/react/pull/14249))\r\n* Fix fallback to `setTimeout` in testing environments. ([@bvaughn](http://github.com/bvaughn) in [#14358](https://github.com/facebook/react/pull/14358))\r\n* Add methods for debugging. ([@mrkev](http://github.com/mrkev) in [#14053](https://github.com/facebook/react/pull/14053))\r\n\r\n## Artifacts\r\n* **react**: https://unpkg.com/react@16.7.0/umd/\r\n* **react-art**: https://unpkg.com/react-art@16.7.0/umd/\r\n* **react-dom**: https://unpkg.com/react-dom@16.7.0/umd/\r\n* **react-is**: https://unpkg.com/react-is@16.7.0/umd/\r\n* **react-test-renderer**: https://unpkg.com/react-test-renderer@16.7.0/umd/\r\n* **scheduler**: https://unpkg.com/scheduler@0.12.0/umd/",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v16.6.3",
+      "name": "v16.6.3",
+      "published_at": "2018-11-13T20:44:40Z",
+      "body": "## 16.6.3 (November 12, 2018)\r\n\r\n### React DOM\r\n\r\n* Fix bugs in `Suspense` and `lazy`. ([@acdlite](https://github.com/acdlite) in [#14133](https://github.com/facebook/react/pull/14133), [#14157](https://github.com/facebook/react/pull/14157), and [#14164](https://github.com/facebook/react/pull/14164))\r\n* Fix highlighting of `React.memo` updates in React DevTools. ([@bvaughn](https://github.com/bvaughn) in [#14141](https://github.com/facebook/react/pull/14141))\r\n* Fix interaction of Suspense with the React Profiler. ([@bvaughn](https://github.com/bvaughn) in [#14065](https://github.com/facebook/react/pull/14065))\r\n* Fix a false positive warning when using Suspense. ([@acdlite](https://github.com/acdlite) in [#14158](https://github.com/facebook/react/pull/14158))\r\n\r\n### React DOM Server\r\n\r\n* Fix incorrect sharing of context state between `renderToNodeStream()` calls. ([@sebmarkbage](https://github.com/sebmarkbage) in [#14182](https://github.com/facebook/react/pull/14182))\r\n* Add a warning about incorrect usage of the context API. ([@trueadm](https://github.com/trueadm) in [#14033](https://github.com/facebook/react/pull/14033))",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v16.6.1",
+      "name": "v16.6.1",
+      "published_at": "2018-11-07T02:40:29Z",
+      "body": "## 16.6.1 (November 6, 2018)\r\n\r\n### React DOM\r\n\r\n* Fallback should not remount every time a promise resolves. ([@acdlite](https://github.com/acdlite) in [#14083](https://github.com/facebook/react/pull/14083))\r\n* Fix bug where Suspense keeps showing fallback even after everything finishes loading. ([@acdlite](https://github.com/acdlite) in [#14083](https://github.com/facebook/react/pull/14083))\r\n* Fix a crash when Suspense finishes loading in IE11. ([@sophiebits](https://github.com/sophiebits) in [#14126](https://github.com/facebook/react/pull/14126))\r\n* Fix unresolved default props in lifecycle methods of a lazy component. ([@gaearon](https://github.com/gaearon) in [#14112](https://github.com/facebook/react/pull/14112))\r\n* Fix bug when recovering from an error thrown during complete phase. ([@gaearon](https://github.com/gaearon) in [#14104](https://github.com/facebook/react/pull/14104))\r\n\r\n### Scheduler (Experimental)\r\n\r\n* Switch from deadline object to `shouldYield` API. ([@acdlite](https://github.com/acdlite) in [#14025](https://github.com/facebook/react/pull/14025))\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v16.6.0",
+      "name": "v16.6.0",
+      "published_at": "2018-10-24T00:03:15Z",
+      "body": "## 16.6.0 (October 23, 2018)\r\n\r\n### React\r\n\r\n* Add `React.memo()` as an alternative to `PureComponent` for functions. ([@acdlite](https://github.com/acdlite) in [#13748](https://github.com/facebook/react/pull/13748))\r\n* Add `React.lazy()` for code splitting components. ([@acdlite](https://github.com/acdlite) in [#13885](https://github.com/facebook/react/pull/13885))\r\n* `React.StrictMode` now warns about legacy context API. ([@bvaughn](https://github.com/bvaughn) in [#13760](https://github.com/facebook/react/pull/13760))\r\n* `React.StrictMode` now warns about `findDOMNode`. ([@sebmarkbage](https://github.com/sebmarkbage) in [#13841](https://github.com/facebook/react/pull/13841))\r\n* Rename `unstable_AsyncMode` to `unstable_ConcurrentMode`. ([@trueadm](https://github.com/trueadm) in [#13732](https://github.com/facebook/react/pull/13732))\r\n* Rename `unstable_Placeholder` to `Suspense`, and `delayMs` to `maxDuration`. ([@gaearon](https://github.com/gaearon) in [#13799](https://github.com/facebook/react/pull/13799) and [@sebmarkbage](https://github.com/sebmarkbage) in [#13922](https://github.com/facebook/react/pull/13922))\r\n\r\n### React DOM\r\n\r\n* Add `contextType` as a more ergonomic way to subscribe to context from a class. ([@bvaughn](https://github.com/bvaughn) in [#13728](https://github.com/facebook/react/pull/13728))\r\n* Add `getDerivedStateFromError` lifecycle method for catching errors in a future asynchronous server-side renderer. ([@bvaughn](https://github.com/bvaughn) in [#13746](https://github.com/facebook/react/pull/13746))\r\n* Warn when `<Context>` is used instead of `<Context.Consumer>`. ([@trueadm](https://github.com/trueadm) in [#13829](https://github.com/facebook/react/pull/13829))\r\n* Fix gray overlay on iOS Safari. ([@philipp-spiess](https://github.com/philipp-spiess) in [#13778](https://github.com/facebook/react/pull/13778))\r\n* Fix a bug caused by overwriting `window.event` in development. ([@sergei-startsev](https://github.com/sergei-startsev) in [#13697](h",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v16.5.2",
+      "name": "v16.5.2",
+      "published_at": "2018-09-18T19:39:38Z",
+      "body": "### React DOM\r\n\r\n* Fixed a recent `<iframe>` regression ([@JSteunou](https://github.com/JSteunou) in [#13650](https://github.com/facebook/react/pull/13650))\r\n* Fix `updateWrapper` so that `<textarea>`s no longer re-render when data is unchanged ([@joelbarbosa](https://github.com/joelbarbosa) in [#13643](https://github.com/facebook/react/pull/13643))\r\n\r\n### Schedule (Experimental)\r\n\r\n* Renaming \"tracking\" API to \"tracing\" ([@bvaughn](https://github.com/bvaughn) in [#13641](https://github.com/facebook/react/pull/13641))\r\n* Add UMD production+profiling entry points ([@bvaughn](https://github.com/bvaughn) in [#13642](https://github.com/facebook/react/pull/13642))\r\n* Refactored `schedule` to remove some React-isms and improve performance for when deferred updates time out ([@acdlite](https://github.com/acdlite) in [#13582](https://github.com/facebook/react/pull/13582))",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v16.5.1",
+      "name": "v16.5.1",
+      "published_at": "2018-09-13T18:36:47Z",
+      "body": "## 16.5.1 (September 13, 2018)\r\n\r\n### React\r\n\r\n* Improve the warning when `React.forwardRef` receives an unexpected number of arguments. ([@andresroberto](https://github.com/andresroberto) in [#13636](https://github.com/facebook/react/issues/13636))\r\n\r\n### React DOM\r\n\r\n* Fix a regression in unstable exports used by React Native Web. ([@aweary](https://github.com/aweary) in [#13598](https://github.com/facebook/react/issues/13598))\r\n* Fix a crash when component defines a method called `isReactComponent`. ([@gaearon](https://github.com/gaearon) in [#13608](https://github.com/facebook/react/issues/13608))\r\n* Fix a crash in development mode in IE9 when printing a warning. ([@link-alex](https://github.com/link-alex) in [#13620](https://github.com/facebook/react/issues/13620))\r\n* Provide a better error message when running `react-dom/profiling` with `schedule/tracking`. ([@bvaughn](https://github.com/bvaughn) in [#13605](https://github.com/facebook/react/issues/13605))\r\n* If a `ForwardRef` component defines a `displayName`, use it in warnings. ([@probablyup](https://github.com/probablyup) in [#13615](https://github.com/facebook/react/issues/13615))\r\n\r\n### Schedule (Experimental)\r\n\r\n* Add a separate profiling entry point at `schedule/tracking-profiling`. ([@bvaughn](https://github.com/bvaughn) in [#13605](https://github.com/facebook/react/issues/13605))\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v16.5.0",
+      "name": "v16.5.0",
+      "published_at": "2018-09-06T20:00:25Z",
+      "body": "## 16.5.0 (September 5, 2018)\r\n\r\n### React\r\n\r\n* Add a warning if `React.forwardRef` render function doesn't take exactly two arguments ([@bvaughn](https://github.com/bvaughn) in [#13168](https://github.com/facebook/react/issues/13168))\r\n* Improve the error message when passing an element to `createElement` by mistake ([@DCtheTall](https://github.com/DCtheTall) in [#13131](https://github.com/facebook/react/issues/13131))\r\n* Don't call profiler `onRender` until after mutations ([@bvaughn](https://github.com/bvaughn) in [#13572](https://github.com/facebook/react/issues/13572))\r\n\r\n### React DOM\r\n\r\n* Add support for React DevTools Profiler ([@bvaughn](https://github.com/bvaughn) in [#13058](https://github.com/facebook/react/issues/13058))\r\n* Add `react-dom/profiling` entry point alias for profiling in production ([@bvaughn](https://github.com/bvaughn) in [#13570](https://github.com/facebook/react/issues/13570))\r\n* Add `onAuxClick` event for browsers that support it ([@jquense](https://github.com/jquense) in [#11571](https://github.com/facebook/react/issues/11571))\r\n* Add `movementX` and `movementY` fields to mouse events ([@jasonwilliams](https://github.com/jasonwilliams) in [#9018](https://github.com/facebook/react/issues/9018))\r\n* Add `tangentialPressure` and `twist` fields to pointer events ([@motiz88](https://github.com/motiz88) in [#13374](https://github.com/facebook/react/issues/13374))\r\n* Minimally support iframes (nested browsing contexts) in selection event handling ([@acusti](https://github.com/acusti) in [#12037](https://github.com/facebook/react/issues/12037))\r\n* Support passing booleans to the `focusable` SVG attribute ([@gaearon](https://github.com/gaearon) in [#13339](https://github.com/facebook/react/issues/13339))\r\n* Ignore `<noscript>` on the client when when hydrating ([@Ephem](https://github.com/Ephem) in [#13537](https://github.com/facebook/react/issues/13537))\r\n* Fix `gridArea` to be treated as a unitless CSS property ([@mgol](https://github.com/mgo",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v16.4.2",
+      "name": "v16.4.2",
+      "published_at": "2018-08-01T19:32:14Z",
+      "body": "## 16.4.2 (August 1, 2018)\r\n\r\n### React DOM Server\r\n\r\n* Fix a [potential XSS vulnerability when the attacker controls an attribute name](https://reactjs.org/blog/2018/08/01/react-v-16-4-2.html) (`CVE-2018-6341`). This fix is available in the latest `react-dom@16.4.2`, as well as in previous affected minor versions: `react-dom@16.0.1`, `react-dom@16.1.2`, `react-dom@16.2.1`, and `react-dom@16.3.3`. ([@gaearon](https://github.com/gaearon) in [#13302](https://github.com/facebook/react/pull/13302))\r\n\r\n* Fix a crash in the server renderer when an attribute is called `hasOwnProperty`. This fix is only available in `react-dom@16.4.2`. ([@gaearon](https://github.com/gaearon) in [#13303](https://github.com/facebook/react/pull/13303))\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v16.4.1",
+      "name": "v16.4.1",
+      "published_at": "2018-06-13T16:52:39Z",
+      "body": "## 16.4.1 (June 13, 2018)\r\n\r\n### React\r\n\r\n* You can now assign `propTypes` to components returned by `React.ForwardRef`. ([@bvaughn](https://github.com/bvaughn) in [#12911](https://github.com/facebook/react/pull/12911))\r\n\r\n### React DOM\r\n\r\n* Fix a crash when the input `type` changes from some other types to `text`. ([@spirosikmd](https://github.com/spirosikmd) in [#12135](https://github.com/facebook/react/pull/12135))\r\n* Fix a crash in IE11 when restoring focus to an SVG element. ([@ThaddeusJiang](https://github.com/ThaddeusJiang) in [#12996](https://github.com/facebook/react/pull/12996))\r\n* Fix a range input not updating in some cases. ([@Illu](https://github.com/Illu) in [#12939](https://github.com/facebook/react/pull/12939))\r\n* Fix input validation triggering unnecessarily in Firefox. ([@nhunzaker](https://github.com/nhunzaker) in [#12925](https://github.com/facebook/react/pull/12925))\r\n* Fix an incorrect `event.target` value for the `onChange` event in IE9. ([@nhunzaker](https://github.com/nhunzaker) in [#12976](https://github.com/facebook/react/pull/12976))\r\n* Fix a false positive error when returning an empty `<React.Fragment />` from a component. ([@philipp-spiess](https://github.com/philipp-spiess) in [#12966](https://github.com/facebook/react/pull/12966))\r\n\r\n### React DOM Server\r\n\r\n* Fix an incorrect value being provided by new context API. ([@ericsoderberghp](https://github.com/ericsoderberghp) in [#12985](https://github.com/facebook/react/pull/12985), [@gaearon](https://github.com/gaearon) in [#13019](https://github.com/facebook/react/pull/13019))\r\n\r\n### React Test Renderer\r\n\r\n* Allow multiple root children in test renderer traversal API. ([@gaearon](https://github.com/gaearon) in [#13017](https://github.com/facebook/react/pull/13017))\r\n* Fix `getDerivedStateFromProps()` in the shallow renderer to not discard the pending state. ([@fatfisz](https://github.com/fatfisz) in [#13030](https://github.com/facebook/react/pull/13030))",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v16.4.0",
+      "name": "v16.4.0",
+      "published_at": "2018-05-24T01:19:16Z",
+      "body": "### React\r\n\r\n* Add a new [experimental](https://github.com/reactjs/rfcs/pull/51) `React.unstable_Profiler` component for measuring performance. ([@bvaughn](https://github.com/bvaughn) in [#12745](https://github.com/facebook/react/pull/12745))\r\n\r\n### React DOM\r\n\r\n* Add support for the Pointer Events specification. ([@philipp-spiess](https://github.com/philipp-spiess) in [#12507](https://github.com/facebook/react/pull/12507))\r\n* Properly call `getDerivedStateFromProps()` regardless of the reason for re-rendering. ([@acdlite](https://github.com/acdlite) in [#12600](https://github.com/facebook/react/pull/12600) and [#12802](https://github.com/facebook/react/pull/12802))\r\n* Fix a bug that prevented context propagation in some cases. ([@gaearon](https://github.com/gaearon) in [#12708](https://github.com/facebook/react/pull/12708))\r\n* Fix re-rendering of components using `forwardRef()` on a deeper `setState()`. ([@gaearon](https://github.com/gaearon) in [#12690](https://github.com/facebook/react/pull/12690))\r\n* Fix some attributes incorrectly getting removed from custom element nodes. ([@airamrguez](https://github.com/airamrguez) in [#12702](https://github.com/facebook/react/pull/12702))\r\n* Fix context providers to not bail out on children if there's a legacy context provider above. ([@gaearon](https://github.com/gaearon) in [#12586](https://github.com/facebook/react/pull/12586))\r\n* Add the ability to specify `propTypes` on a context provider component. ([@nicolevy](https://github.com/nicolevy) in [#12658](https://github.com/facebook/react/pull/12658))\r\n* Fix a false positive warning when using `react-lifecycles-compat` in `<StrictMode>`. ([@bvaughn](https://github.com/bvaughn) in [#12644](https://github.com/facebook/react/pull/12644))\r\n* Warn when the `forwardRef()` render function has `propTypes` or `defaultProps`. ([@bvaughn](https://github.com/bvaughn) in [#12644](https://github.com/facebook/react/pull/12644))\r\n* Improve how `forwardRef()` and context consumers are dis",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v16.3.2",
+      "name": "v16.3.2",
+      "published_at": "2018-04-16T15:33:38Z",
+      "body": "## 16.3.2 (April 16, 2018)\r\n\r\n### React\r\n\r\n* Improve the error message when passing `null` or `undefined` to `React.cloneElement`. ([@nicolevy](https://github.com/nicolevy) in [#12534](https://github.com/facebook/react/pull/12534))\r\n\r\n### React DOM\r\n\r\n* Fix an IE crash in development when using `<StrictMode>`. ([@bvaughn](https://github.com/bvaughn) in [#12546](https://github.com/facebook/react/pull/12546))\r\n* Fix labels in User Timing measurements for new component types. ([@bvaughn](https://github.com/bvaughn) in [#12609](https://github.com/facebook/react/pull/12609))\r\n* Improve the warning about wrong component type casing. ([@nicolevy](https://github.com/nicolevy) in [#12533](https://github.com/facebook/react/pull/12533))\r\n* Improve general performance in development mode. ([@gaearon](https://github.com/gaearon) in [#12537](https://github.com/facebook/react/pull/12537))\r\n* Improve performance of the experimental `unstable_observedBits` API with nesting. ([@gaearon](https://github.com/gaearon) in [#12543](https://github.com/facebook/react/pull/12543))\r\n\r\n### React Test Renderer\r\n\r\n* Add a UMD build. ([@bvaughn](https://github.com/bvaughn) in [#12594](https://github.com/facebook/react/pull/12594))\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v16.3.1",
+      "name": "v16.3.1",
+      "published_at": "2018-04-04T00:43:13Z",
+      "body": "## 16.3.1 (April 3, 2018)\r\n\r\n### React\r\n\r\n* Fix a false positive warning in IE11 when using `Fragment`. ([@heikkilamarko](https://github.com/heikkilamarko) in [#12504](https://github.com/facebook/react/pull/12504))\r\n* Prefix a private API. ([@Andarist](https://github.com/Andarist) in [#12501](https://github.com/facebook/react/pull/12501))\r\n* Improve the warning when calling `setState()` in constructor. ([@gaearon](https://github.com/gaearon) in [#12532](https://github.com/facebook/react/pull/12532))\r\n\r\n### React DOM\r\n\r\n* Fix `getDerivedStateFromProps()` not getting applied in some cases. ([@acdlite](https://github.com/acdlite) in [#12528](https://github.com/facebook/react/pull/12528))\r\n* Fix a performance regression in development mode. ([@gaearon](https://github.com/gaearon) in [#12510](https://github.com/facebook/react/pull/12510))\r\n* Fix error handling bugs in development mode. ([@gaearon](https://github.com/gaearon) and [@acdlite](https://github.com/acdlite) in [#12508](https://github.com/facebook/react/pull/12508))\r\n* Improve user timing API messages for profiling. ([@flarnie](https://github.com/flarnie) in [#12384](https://github.com/facebook/react/pull/12384))\r\n\r\n### Create Subscription\r\n\r\n* Set the package version to be in sync with React releases. ([@bvaughn](https://github.com/bvaughn) in [#12526](https://github.com/facebook/react/pull/12526))\r\n* Add a peer dependency on React 16.3+. ([@NMinhNguyen](https://github.com/NMinhNguyen) in [#12496](https://github.com/facebook/react/pull/12496))\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v16.3.0",
+      "name": "v16.3.0",
+      "published_at": "2018-03-29T20:57:42Z",
+      "body": "## 16.3.0 (March 29, 2018)\r\n\r\n### React\r\n\r\n* Add a new officially supported context API. ([@acdlite](https://github.com/acdlite) in [#11818](https://github.com/facebook/react/pull/11818))\r\n* Add a new `React.createRef()` API as an ergonomic alternative to callback refs. ([@trueadm](https://github.com/trueadm) in [#12162](https://github.com/facebook/react/pull/12162))\r\n* Add a new `React.forwardRef()` API to let components forward their refs to a child. ([@bvaughn](https://github.com/bvaughn) in [#12346](https://github.com/facebook/react/pull/12346))\r\n* Fix a false positive warning in IE11 when using `React.Fragment`. ([@XaveScor](https://github.com/XaveScor) in [#11823](https://github.com/facebook/react/pull/11823))\r\n* Replace `React.unstable_AsyncComponent` with `React.unstable_AsyncMode`. ([@acdlite](https://github.com/acdlite) in [#12117](https://github.com/facebook/react/pull/12117))\r\n* Improve the error message when calling `setState()` on an unmounted component. ([@sophiebits](https://github.com/sophiebits) in [#12347](https://github.com/facebook/react/pull/12347))\r\n\r\n### React DOM\r\n\r\n* Add a new `getDerivedStateFromProps()` lifecycle and `UNSAFE_` aliases for the legacy lifecycles. ([@bvaughn](https://github.com/bvaughn) in [#12028](https://github.com/facebook/react/pull/12028))\r\n* Add a new `getSnapshotBeforeUpdate()` lifecycle. ([@bvaughn](https://github.com/bvaughn) in [#12404](https://github.com/facebook/react/pull/12404))\r\n* Add a new `<React.StrictMode>` wrapper to help prepare apps for async rendering. ([@bvaughn](https://github.com/bvaughn) in [#12083](https://github.com/facebook/react/pull/12083))\r\n* Add support for `onLoad` and `onError` events on the `<link>` tag. ([@roderickhsiao](https://github.com/roderickhsiao) in [#11825](https://github.com/facebook/react/pull/11825))\r\n* Add support for `noModule` boolean attribute on the `<script>` tag. ([@aweary](https://github.com/aweary) in [#11900](https://github.com/facebook/react/pull/11900))\r\n* Fix min",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v16.2.0",
+      "name": "v16.2.0",
+      "published_at": "2017-11-28T21:39:44Z",
+      "body": "### React\r\n\r\n* Add `Fragment` as named export to React. ([@clemmy](https://github.com/clemmy) in [#10783](https://github.com/facebook/react/pull/10783))\r\n* Support experimental Call/Return types in `React.Children` utilities. ([@MatteoVH](https://github.com/MatteoVH) in [#11422](https://github.com/facebook/react/pull/11422))\r\n\r\n### React DOM\r\n\r\n* Fix radio buttons not getting checked when using multiple lists of radios. ([@landvibe](https://github.com/landvibe) in [#11227](https://github.com/facebook/react/pull/11227))\r\n* Fix radio buttons not receiving the `onChange` event in some cases. ([@jquense](https://github.com/jquense) in [#11028](https://github.com/facebook/react/pull/11028))\r\n\r\n### React Test Renderer\r\n\r\n* Fix `setState()` callback firing too early when called from `componentWillMount`. ([@accordeiro](https://github.com/accordeiro) in [#11507](https://github.com/facebook/react/pull/11507))\r\n\r\n### React Reconciler\r\n\r\n* Expose `react-reconciler/reflection` with utilities useful to custom renderers. ([@rivenhk](https://github.com/rivenhk) in [#11683](https://github.com/facebook/react/pull/11683))\r\n\r\n### Internal Changes\r\n\r\n* Many tests were rewritten against the public API. Big thanks to [everyone who contributed](https://github.com/facebook/react/issues/11299)!",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v16.1.1",
+      "name": "v16.1.1",
+      "published_at": "2017-11-13T16:15:29Z",
+      "body": "## 16.1.1 (November 13, 2017)\r\n\r\n### React\r\n\r\n* Improve the warning about undefined component type. ([@selbekk](https://github.com/selbekk) in [#11505](https://github.com/facebook/react/pull/11505))\r\n\r\n### React DOM\r\n\r\n* Support string values for the `capture` attribute. ([@maxschmeling](https://github.com/maxschmeling) in [#11424](https://github.com/facebook/react/pull/11424))\r\n\r\n### React DOM Server\r\n\r\n* Don't freeze the `ReactDOMServer` public API. ([@travi](https://github.com/travi) in [#11531](https://github.com/facebook/react/pull/11531))\r\n* Don't emit `autoFocus={false}` attribute on the server. ([@gaearon](https://github.com/gaearon) in [#11543](https://github.com/facebook/react/pull/11543))\r\n\r\n### React Reconciler\r\n\r\n* Change the hydration API for better Flow typing. ([@sebmarkbage](https://github.com/sebmarkbage) in [#11493](https://github.com/facebook/react/pull/11493))",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v16.1.0",
+      "name": "v16.1.0",
+      "published_at": "2017-11-09T15:17:08Z",
+      "body": "## 16.1.0 (November 9, 2017)\r\n\r\n### Discontinuing Bower Releases\r\n\r\nStarting with 16.1.0, we will no longer be publishing new releases on Bower. You can continue using Bower for old releases, or point your Bower configs to the [React UMD builds hosted on unpkg](https://reactjs.org/docs/installation.html#using-a-cdn) that mirror npm releases and will continue to be updated.\r\n\r\n### All Packages\r\n\r\n* Fix an accidental extra global variable in the UMD builds. ([@gaearon](https://github.com/gaearon) in [#10935](https://github.com/facebook/react/pull/10935))\r\n\r\n### React\r\n\r\n* Add support for portals in `React.Children` utilities. ([@MatteoVH](https://github.com/MatteoVH) in [#11378](https://github.com/facebook/react/pull/11378))\r\n* Warn when a class has a `render` method but doesn't extend a known base class. ([@sw-yx](https://github.com/sw-yx) in [#11168](https://github.com/facebook/react/pull/11168))\r\n* Improve the warning when accidentally returning an object from constructor. ([@deanbrophy](https://github.com/deanbrophy) in [#11395](https://github.com/facebook/react/pull/11395))\r\n\r\n### React DOM\r\n\r\n* Allow `on` as a custom attribute for AMP. ([@nuc](https://github.com/nuc) in [#11153](https://github.com/facebook/react/pull/11153))\r\n* Fix `onMouseEnter` and `onMouseLeave` firing on wrong elements. ([@gaearon](https://github.com/gaearon) in [#11164](https://github.com/facebook/react/pull/11164))\r\n* Fix `null` showing up in a warning instead of the component stack. ([@gaearon](https://github.com/gaearon) in [#10915](https://github.com/facebook/react/pull/10915))\r\n* Fix IE11 crash in development mode. ([@leidegre](https://github.com/leidegre) in [#10921](https://github.com/facebook/react/pull/10921))\r\n* Fix `tabIndex` not getting applied to SVG elements. ([@gaearon](http://github.com/gaearon) in [#11034](https://github.com/facebook/react/pull/11034))\r\n* Fix SVG children not getting cleaned up on `dangerouslySetInnerHTML` in IE. ([@OriR](https://github.com/OriR) in [#11108",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v16.0.0",
+      "name": "v16.0.0",
+      "published_at": "2017-09-26T17:19:18Z",
+      "body": "## 16.0.0 (September 26, 2017)\r\n\r\n**Learn more in the [React 16.0 announcement post](https://facebook.github.io/react/blog/2017/09/26/react-v16.0.html)!**\r\n\r\n----\r\n\r\n### New JS Environment Requirements\r\n\r\n * React 16 depends on the collection types [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map) and [Set](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set), as well as [requestAnimationFrame](https://developer.mozilla.org/en-US/docs/Web/API/window/requestAnimationFrame). If you support older browsers and devices which may not yet provide these natively (e.g. <IE11), [you may want to include a polyfill](https://gist.github.com/gaearon/9a4d54653ae9c50af6c54b4e0e56b583).\r\n\r\n### New Features\r\n* Components can now return arrays and strings from `render`. (Docs coming soon!)\r\n* Improved error handling with introduction of \"error boundaries\". [Error boundaries](https://facebook.github.io/react/blog/2017/07/26/error-handling-in-react-16.html) are React components that catch JavaScript errors anywhere in their child component tree, log those errors, and display a fallback UI instead of the component tree that crashed.\r\n* First-class support for declaratively rendering a subtree into another DOM node with `ReactDOM.createPortal()`. (Docs coming soon!)\r\n* Streaming mode for server side rendering is enabled with `ReactDOMServer.renderToNodeStream()` and `ReactDOMServer.renderToStaticNodeStream()`. ([@aickin](https://github.com/aickin) in [#10425](https://github.com/facebook/react/pull/10425), [#10044](https://github.com/facebook/react/pull/10044), [#10039](https://github.com/facebook/react/pull/10039), [#10024](https://github.com/facebook/react/pull/10024), [#9264](https://github.com/facebook/react/pull/9264), and others.)\r\n* [React DOM now allows passing non-standard attributes](https://facebook.github.io/react/blog/2017/09/08/dom-attributes-in-react-16.html). ([@nhunzaker](https://github.com/nhunzake",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v15.6.2",
+      "name": "v15.6.2",
+      "published_at": "2017-11-15T13:16:04Z",
+      "body": "# 15.6.2 (September 25, 2017)\r\n\r\n### All Packages\r\n\r\n* Switch from BSD + Patents to MIT license\r\n\r\n### React DOM\r\n\r\n* Fix a bug where modifying `document.documentMode` would trigger IE detection in other browsers, breaking change events. ([@aweary](https://github.com/aweary) in [#10032](https://github.com/facebook/react/pull/10032))\r\n* CSS Columns are treated as unitless numbers. ([@aweary](https://github.com/aweary) in [#10115](https://github.com/facebook/react/pull/10115))\r\n* Fix bug in QtWebKit when wrapping synthetic events in proxies. ([@walrusfruitcake](https://github.com/walrusfruitcake) in [#10115](https://github.com/facebook/react/pull/10011))\r\n* Prevent event handlers from receiving extra argument in development. ([@aweary](https://github.com/aweary) in [#10115](https://github.com/facebook/react/pull/8363))\r\n* Fix cases where `onChange` would not fire with `defaultChecked` on radio inputs. ([@jquense](https://github.com/jquense) in [#10156](https://github.com/facebook/react/pull/10156))\r\n* Add support for `controlList` attribute to DOM property whitelist ([@nhunzaker](https://github.com/nhunzaker) in [#9940](https://github.com/facebook/react/pull/9940))\r\n* Fix a bug where creating an element with a ref in a constructor did not throw an error in development. ([@iansu](https://github.com/iansu) in [#10025](https://github.com/facebook/react/pull/10025))",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v15.6.1",
+      "name": "v15.6.1",
+      "published_at": "2017-06-15T14:21:20Z",
+      "body": "## 15.6.1 (June 14, 2017)\r\n\r\n### React DOM\r\n\r\n* Fix a crash on iOS Safari. ([@jquense](https://github.com/jquense) in [#9960](https://github.com/facebook/react/pull/9960))\r\n* Don't add `px` to custom CSS property values. ([@TrySound](https://github.com/TrySound) in [#9966](https://github.com/facebook/react/pull/9966))",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v15.6.0",
+      "name": "v15.6.0",
+      "published_at": "2017-06-13T18:01:17Z",
+      "body": "## 15.6.0 (June 13, 2017)\r\n\r\n### React\r\n\r\n* Downgrade deprecation warnings to use `console.warn` instead of `console.error`. ([@flarnie](https://github.com/flarnie) in [#9753](https://github.com/facebook/react/pull/9753))\r\n* Add a deprecation warning for `React.createClass`. Points users to `create-react-class` instead. ([@flarnie](https://github.com/flarnie) in [#9771](https://github.com/facebook/react/pull/9771))\r\n* Add deprecation warnings and separate module for `React.DOM` factory helpers. ([@nhunzaker](https://github.com/nhunzaker) in [#8356](https://github.com/facebook/react/pull/8356))\r\n* Warn for deprecation of `React.createMixin` helper, which was never used. ([@aweary](https://github.com/aweary) in [#8853](https://github.com/facebook/react/pull/8853))\r\n\r\n### React DOM\r\n\r\n* Add support for CSS variables in `style` attribute. ([@aweary](https://github.com/aweary) in [#9302](https://github.com/facebook/react/pull/9302))\r\n* Add support for CSS Grid style properties. ([@ericsakmar](https://github.com/ericsakmar) in [#9185](https://github.com/facebook/react/pull/9185))\r\n* Fix bug where inputs mutated value on type conversion. ([@nhunzaker](https://github.com/mhunzaker) in [#9806](https://github.com/facebook/react/pull/9806))\r\n* Fix issues with `onChange` not firing properly for some inputs. ([@jquense](https://github.com/jquense) in [#8575](https://github.com/facebook/react/pull/8575))\r\n* Fix bug where controlled number input mistakenly allowed period. ([@nhunzaker](https://github.com/nhunzaker) in [#9584](https://github.com/facebook/react/pull/9584))\r\n* Fix bug where performance entries were being cleared. ([@chrisui](https://github.com/chrisui) in [#9451](https://github.com/facebook/react/pull/9451))\r\n\r\n### React Addons\r\n\r\n* Fix AMD support for addons depending on `react`. ([@flarnie](https://github.com/flarnie) in [#9919](https://github.com/facebook/react/issues/9919))\r\n* Fix `isMounted()` to return `true` in `componentWillUnmount`. ([@mridgway](https://gith",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v15.5.4",
+      "name": "v15.5.4",
+      "published_at": "2017-05-01T16:20:19Z",
+      "body": "## 15.5.4 (April 11, 2017)\r\n\r\n### React Addons\r\n* **Critical Bugfix:** Update the version of `prop-types` to fix critical bug.  ([@gaearon](https://github.com/gaearon) in [545c87f](https://github.com/facebook/react/commit/545c87fdc348f82eb0c3830bef715ed180785390))\r\n* Fix `react-addons-create-fragment` package to include `loose-envify` transform for Browserify users. ([@mridgway](https://github.com/mridgway) in [#9642](https://github.com/facebook/react/pull/9642))\r\n\r\n### React Test Renderer\r\n* Fix compatibility with Enzyme by exposing `batchedUpdates` on shallow renderer. ([@gaearon](https://github.com/gaearon) in [#9382](https://github.com/facebook/react/commit/69933e25c37cf5453a9ef132177241203ee8d2fd))",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v15.5.3",
+      "name": "v15.5.3",
+      "published_at": "2017-05-01T16:19:43Z",
+      "body": "## 15.5.3 (April 7, 2017)\r\n\r\n**Note: this release has a critical issue and was deprecated. Please update to 15.5.4 or higher.**\r\n\r\n### React Addons\r\n* Fix `react-addons-create-fragment` package to export correct thing. ([@gaearon](https://github.com/gaearon) in [#9385](https://github.com/facebook/react/pull/9383))\r\n* Fix `create-react-class` package to include `loose-envify` transform for Browserify users. ([@mridgway](https://github.com/mridgway) in [#9642](https://github.com/facebook/react/pull/9642))",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v15.5.2",
+      "name": "v15.5.2",
+      "published_at": "2017-05-01T16:19:06Z",
+      "body": "## 15.5.2 (April 7, 2017)\r\n\r\n**Note: this release has a critical issue and was deprecated. Please update to 15.5.4 or higher.**\r\n\r\n### React Addons\r\n* Fix the production single-file builds to not include the development code. ([@gaearon](https://github.com/gaearon) in [#9385](https://github.com/facebook/react/pull/9383))\r\n* Apply better minification to production single-file builds. ([@gaearon](https://github.com/gaearon) in [#9385](https://github.com/facebook/react/pull/9383))\r\n* Add missing and remove unnecessary dependencies to packages. ([@gaearon](https://github.com/gaearon) in [#9385](https://github.com/facebook/react/pull/9383))",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v15.5.1",
+      "name": "v15.5.1",
+      "published_at": "2017-05-01T16:16:18Z",
+      "body": "## 15.5.1 (April 7, 2017)\r\n\r\n**Note: this release has a critical issue and was deprecated. Please update to 15.5.4 or higher.**\r\n\r\n### React\r\n* Fix erroneous PropTypes access warning. ([@acdlite](https://github.com/acdlite) in ([ec97ebb](https://github.com/facebook/react/commit/ec97ebbe7f15b58ae2f1323df39d06f119873344))",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v15.5.0",
+      "name": "v15.5.0",
+      "published_at": "2017-04-07T21:43:16Z",
+      "body": "## 15.5.0 (April 7, 2017)\r\n\r\n**Note: this release has a critical issue and was deprecated. Please update to 15.5.4 or higher.**\r\n\r\n### React\r\n\r\n* Added a deprecation warning for `React.createClass`. Points users to create-react-class instead. ([@acdlite](https://github.com/acdlite) in [d9a4fa4](https://github.com/facebook/react/commit/d9a4fa4f51c6da895e1655f32255cf72c0fe620e))\r\n* Added a deprecation warning for `React.PropTypes`. Points users to prop-types instead. ([@acdlite](https://github.com/acdlite) in [043845c](https://github.com/facebook/react/commit/043845ce75ea0812286bbbd9d34994bb7e01eb28))\r\n* Fixed an issue when using `ReactDOM` together with `ReactDOMServer`. ([@wacii](https://github.com/wacii) in [#9005](https://github.com/facebook/react/pull/9005))\r\n* Fixed issue with Closure Compiler. ([@anmonteiro](https://github.com/anmonteiro) in [#8895](https://github.com/facebook/react/pull/8895))\r\n* Another fix for Closure Compiler. ([@Shastel](https://github.com/Shastel) in [#8882](https://github.com/facebook/react/pull/8882))\r\n* Added component stack info to invalid element type warning. ([@n3tr](https://github.com/n3tr) in [#8495](https://github.com/facebook/react/pull/8495))\r\n\r\n### React DOM\r\n\r\n* Fixed Chrome bug when backspacing in number inputs. ([@nhunzaker](https://github.com/nhunzaker) in [#7359](https://github.com/facebook/react/pull/7359))\r\n* Added `react-dom/test-utils`, which exports the React Test Utils. ([@bvaughn](https://github.com/bvaughn))\r\n\r\n### React Test Renderer\r\n\r\n* Fixed bug where `componentWillUnmount` was not called for children. ([@gre](https://github.com/gre) in [#8512](https://github.com/facebook/react/pull/8512))\r\n* Added `react-test-renderer/shallow`, which exports the shallow renderer. ([@bvaughn](https://github.com/bvaughn))\r\n\r\n### React Addons\r\n\r\n* Last release for addons; they will no longer be actively maintained.\r\n* Removed `peerDependencies` so that addons continue to work indefinitely. ([@acdlite](https://github.com/acdlite",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v15.4.2",
+      "name": "",
+      "published_at": "2017-01-06T20:32:46Z",
+      "body": "## 15.4.2 (January 6, 2017)\r\n\r\n### React\r\n- Fixed build issues with the Brunch bundler. ([@gaearon](https://github.com/gaearon) in [#8686](https://github.com/facebook/react/pull/8686))\r\n- Improved error messages for invalid element types. ([@spicyj](https://github.com/spicyj) in [#8612](https://github.com/facebook/react/pull/8612))\r\n- Removed a warning about `getInitialState` when `this.state` is set. ([@bvaughn](https://github.com/bvaughn) in [#8594](https://github.com/facebook/react/pull/8594))\r\n- Removed some dead code. ([@diegomura](https://github.com/diegomura) in [#8050](https://github.com/facebook/react/pull/8050), [@dfrownfelter](https://github.com/dfrownfelter) in [#8597](https://github.com/facebook/react/pull/8597))\r\n\r\n### React DOM\r\n- Fixed a decimal point issue on uncontrolled number inputs. ([@nhunzaker](https://github.com/nhunzaker) in [#7750](https://github.com/facebook/react/pull/7750))\r\n- Fixed rendering of textarea placeholder in IE11. ([@aweary](https://github.com/aweary) in [#8020](https://github.com/facebook/react/pull/8020))\r\n- Worked around a script engine bug in IE9. ([@eoin](https://github.com/eoin) in [#8018](https://github.com/facebook/react/pull/8018))\r\n\r\n### React Addons\r\n- Fixed build issues in RequireJS and SystemJS environments. ([@gaearon](https://github.com/gaearon) in [#8686](https://github.com/facebook/react/pull/8686))\r\n- Added missing package dependencies. ([@kweiberth](https://github.com/kweiberth) in [#8467](https://github.com/facebook/react/pull/8467))\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v15.4.1",
+      "name": "v15.4.1",
+      "published_at": "2016-11-23T02:01:23Z",
+      "body": "### React\n- Restructure variable assignment to work around a Rollup bug ([@gaearon](https://github.com/gaearon) in [#8384](https://github.com/facebook/react/pull/8384))\n\n### React DOM\n- Fixed event handling on disabled button elements ([@spicyj](https://github.com/spicyj) in [#8387](https://github.com/facebook/react/pull/8387))\n- Fixed compatibility of browser build with AMD environments ([@zpao](https://github.com/zpao) in [#8374](https://github.com/facebook/react/pull/8374))\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v15.4.0",
+      "name": "",
+      "published_at": "2016-11-16T14:37:23Z",
+      "body": "### React\n- React package and browser build no longer \"secretly\" includes React DOM. ([@sebmarkbage](https://github.com/sebmarkbage) in [#7164](https://github.com/facebook/react/pull/7164) and [#7168](https://github.com/facebook/react/pull/7168))\n- Required PropTypes now fail with specific messages for null and undefined. ([@chenglou](https://github.com/chenglou) in [#7291](https://github.com/facebook/react/pull/7291))\n- Improved development performance by freezing children instead of copying. ([@keyanzhang](https://github.com/keyanzhang) in [#7455](https://github.com/facebook/react/pull/7455))\n\n### React DOM\n- Fixed occasional test failures when React DOM is used together with shallow renderer. ([@goatslacker](https://github.com/goatslacker) in [#8097](https://github.com/facebook/react/pull/8097))\n- Added a warning for invalid `aria-` attributes. ([@jessebeach](https://github.com/jessebeach) in [#7744](https://github.com/facebook/react/pull/7744))\n- Added a warning for using `autofocus` rather than `autoFocus`. ([@hkal](https://github.com/hkal) in [#7694](https://github.com/facebook/react/pull/7694))\n- Removed an unnecessary warning about polyfilling `String.prototype.split`. ([@nhunzaker](https://github.com/nhunzaker) in [#7629](https://github.com/facebook/react/pull/7629))\n- Clarified the warning about not calling PropTypes manually. ([@jedwards1211](https://github.com/jedwards1211) in [#7777](https://github.com/facebook/react/pull/7777))\n- The unstable `batchedUpdates` API now passes the wrapped function's return value through. ([@bgnorlov](https://github.com/bgnorlov) in [#7444](https://github.com/facebook/react/pull/7444))\n- Fixed a bug with updating text in IE 8. ([@mnpenner](https://github.com/mnpenner) in [#7832](https://github.com/facebook/react/pull/7832))\n\n### React Perf\n- When ReactPerf is started, you can now view the relative time spent in components as a chart in Chrome Timeline. ([@gaearon](https://github.com/gaearon) in [#7549](https://github.com/f",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v15.3.2",
+      "name": "",
+      "published_at": "2016-09-19T17:54:25Z",
+      "body": "### React\n- Remove plain object warning from React.createElement & React.cloneElement. ([@spudly](https://github.com/spudly) in [#7724](https://github.com/facebook/react/pull/7724))\n\n### React DOM\n- Add `playsInline` to supported HTML attributes. ([@reaperhulk](https://github.com/reaperhulk) in [#7519](https://github.com/facebook/react/pull/7519))\n- Add `as` to supported HTML attributes. ([@kevinslin](https://github.com/kevinslin) in [#7582](https://github.com/facebook/react/pull/7582))\n- Improve DOM nesting validation warning about whitespace. ([@spicyj](https://github.com/spicyj) in [#7515](https://github.com/facebook/react/pull/7515))\n- Avoid \"Member not found\" exception in IE10 when calling `preventDefault()` in Synthetic Events. ([@g-palmer](https://github.com/g-palmer) in [#7411](https://github.com/facebook/react/pull/7411))\n- Fix memory leak in `onSelect` implementation. ([@AgtLucas](https://github.com/AgtLucas) in [#7533](https://github.com/facebook/react/pull/7533))\n- Improve robustness of `document.documentMode` checks to handle Google Tag Manager. ([@SchleyB](https://github.com/SchleyB) in [#7594](https://github.com/facebook/react/pull/7594))\n- Add more cases to controlled inputs warning. ([@marcin-mazurek](https://github.com/marcin-mazurek) in [#7544](https://github.com/facebook/react/pull/7544))\n- Handle case of popup blockers overriding `document.createEvent`. ([@Andarist](https://github.com/Andarist) in [#7621](https://github.com/facebook/react/pull/7621))\n- Fix issue with `dangerouslySetInnerHTML` and SVG in Internet Explorer. ([@zpao](https://github.com/zpao) in [#7618](https://github.com/facebook/react/pull/7618))\n- Improve handling of Japanese IME on Internet Explorer. ([@msmania](https://github.com/msmania) in [#7107](https://github.com/facebook/react/pull/7107))\n\n### React Test Renderer\n- Support error boundaries. ([@millermedeiros](https://github.com/millermedeiros) in [#7558](https://github.com/facebook/react/pull/7558), [#7569](https://github",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v15.3.1",
+      "name": "",
+      "published_at": "2016-08-19T18:52:36Z",
+      "body": "### React\n- Improve performance of development builds in various ways. ([@gaearon](https://github.com/gaearon) in [#7461](https://github.com/facebook/react/pull/7461), [#7463](https://github.com/facebook/react/pull/7463), [#7483](https://github.com/facebook/react/pull/7483), [#7488](https://github.com/facebook/react/pull/7488), [#7491](https://github.com/facebook/react/pull/7491), [#7510](https://github.com/facebook/react/pull/7510))\n- Cleanup internal hooks to improve performance of development builds. ([@gaearon](https://github.com/gaearon) in [#7464](https://github.com/facebook/react/pull/7464), [#7472](https://github.com/facebook/react/pull/7472), [#7481](https://github.com/facebook/react/pull/7481), [#7496](https://github.com/facebook/react/pull/7496))\n- Upgrade fbjs to pick up another performance improvement from [@gaearon](https://github.com/gaearon) for development builds. ([@zpao](https://github.com/zpao) in [#7532](https://github.com/facebook/react/pull/7532))\n- Improve startup time of React in Node. ([@zertosh](https://github.com/zertosh) in [#7493](https://github.com/facebook/react/pull/7493))\n- Improve error message of `React.Children.only`. ([@spicyj](https://github.com/spicyj) in [#7514](https://github.com/facebook/react/pull/7514))\n\n### React DOM\n- Avoid `<input>` validation warning from browsers when changing `type`. ([@nhunzaker](https://github.com/nhunzaker) in [#7333](https://github.com/facebook/react/pull/7333))\n- Avoid \"Member not found\" exception in IE10 when calling `stopPropagation()` in Synthetic Events. ([@nhunzaker](https://github.com/nhunzaker) in [#7343](https://github.com/facebook/react/pull/7343))\n- Fix issue resulting in inability to update some `<input>` elements in mobile browsers. ([@keyanzhang](https://github.com/keyanzhang) in [#7397](https://github.com/facebook/react/pull/7397))\n- Fix memory leak in server rendering. ([@keyanzhang](https://github.com/keyanzhang) in [#7410](https://github.com/facebook/react/pull/7410))\n- Fix iss",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v15.3.0",
+      "name": "",
+      "published_at": "2016-07-29T18:46:39Z",
+      "body": "### React\n- Add `React.PureComponent` - a new base class to extend, replacing `react-addons-pure-render-mixin` now that mixins don't work with ES2015 classes. ([@spicyj](https://github.com/spicyj) in [#7195](https://github.com/facebook/react/pull/7195))\n- Add new warning when modifying `this.props.children`. ([@jimfb](https://github.com/jimfb) in [#7001](https://github.com/facebook/react/pull/7001))\n- Fixed issue with ref resolution order. ([@gaearon](https://github.com/gaearon) in [#7101](https://github.com/facebook/react/pull/7101))\n- Warn when mixin is undefined. ([@swaroopsm](https://github.com/swaroopsm) in [#6158](https://github.com/facebook/react/pull/6158))\n- Downgrade \"unexpected batch number\" invariant to a warning. ([@spicyj](https://github.com/spicyj) in [#7133](https://github.com/facebook/react/pull/7133))\n- Validate arguments to `oneOf` and `oneOfType` PropTypes sooner. ([@troydemonbreun](https://github.com/troydemonbreun) in [#6316](https://github.com/facebook/react/pull/6316))\n- Warn when calling PropTypes directly. ([@Aweary](https://github.com/Aweary) in [#7132](https://github.com/facebook/react/pull/7132), [#7194](https://github.com/facebook/react/pull/7194))\n- Improve warning when using Maps as children. ([@keyanzhang](https://github.com/keyanzhang) in [#7260](https://github.com/facebook/react/pull/7260))\n- Add additional type information to the `PropTypes.element` warning. ([@alexzherdev](https://github.com/alexzherdev) in [#7319](https://github.com/facebook/react/pull/7319))\n- Improve component identification in no-op `setState` warning. ([@keyanzhang](https://github.com/keyanzhang) in [#7326](https://github.com/facebook/react/pull/7326))\n\n### React DOM\n- Fix issue with nested server rendering. ([@Aweary](https://github.com/Aweary) in [#7033](https://github.com/facebook/react/pull/7033))\n- Add `xmlns`, `xmlnsXlink` to supported SVG attributes. ([@salzhrani](https://github.com/salzhrani) in [#6471](https://github.com/facebook/react/pull/6471))\n-",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v15.2.1",
+      "name": "",
+      "published_at": "2016-07-08T22:45:33Z",
+      "body": "### React\n- Fix errant warning about missing React element. ([@gaearon](https://github.com/gaearon) in [#7193](https://github.com/facebook/react/pull/7193))\n- Better removal of dev-only code, leading to a small reduction in the minified production bundle size. ([@gaearon](https://github.com/gaearon) in [#7188](https://github.com/facebook/react/pull/7188), [#7189](https://github.com/facebook/react/pull/7189))\n\n### React DOM\n- Add stack trace to null input value warning. ([@jimfb](https://github.com/jimfb) in [#7040](https://github.com/facebook/react/pull/7040))\n- Fix webcomponents example. ([@jalexanderfox](https://github.com/jalexanderfox) in [#7057](https://github.com/facebook/react/pull/7057))\n- Fix `unstable_renderSubtreeIntoContainer` so that context properly updates when linked to state. ([@gaearon](https://github.com/gaearon) in [#7125](https://github.com/facebook/react/pull/7125))\n- Improve invariant wording for void elements. ([@starkch](https://github.com/starkch) in [#7066](https://github.com/facebook/react/pull/7066))\n- Ensure no errors are thrown due to event handlers in server rendering. ([@rricard](https://github.com/rricard) in [#7127](https://github.com/facebook/react/pull/7127))\n- Fix regression resulting in `value`-less submit and reset inputs removing the browser-default text. ([@zpao](https://github.com/zpao) in [#7197](https://github.com/facebook/react/pull/7197))\n- Fix regression resulting in empty `name` attribute being added to inputs when not provided. ([@okonet](https://github.com/okonet) in [#7199](https://github.com/facebook/react/pull/7199))\n- Fix issue with nested server rendering. ([@Aweary](https://github.com/Aweary) in [#7033](https://github.com/facebook/react/pull/7033))\n\n### React Perf Add-on\n- Make `ReactPerf.start()` work properly during lifecycle methods. ([@gaearon](https://github.com/gaearon) in [#7208](https://github.com/facebook/react/pull/7208)).\n\n### React CSSTransitionGroup Add-on\n- Fix issue resulting in spurious unknown",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v15.2.0",
+      "name": "",
+      "published_at": "2016-07-01T19:03:22Z",
+      "body": "### React\n- Add error codes to production invariants, with links to the view the full error text. ([@keyanzhang](https://github.com/keyanzhang) in [#6948](https://github.com/facebook/react/pull/6948))\n- Include component stack information in PropType validation warnings. ([@spicyj](https://github.com/spicyj) in [#6771](https://github.com/facebook/react/pull/6771))\n- Include component stack information in key warnings. ([@keyanzhang](https://github.com/keyanzhang) in [#6799](https://github.com/facebook/react/pull/6799))\n- Stop validating props at mount time, only validate at element creation. ([@keyanzhang](https://github.com/keyanzhang) in [#6823](https://github.com/facebook/react/pull/6823))\n- New invariant providing actionable error in missing instance case. ([@yungsters](https://github.com/yungsters) in [#6990](https://github.com/facebook/react/pull/6990))\n- Add `React.PropTypes.symbol` to support ES2015 Symbols as props. ([@puradox](https://github.com/puradox) in [#6377](https://github.com/facebook/react/pull/6377))\n- Fix incorrect coercion of ref or key that are undefined in development ([@gaearon](https://github.com/gaearon) in [#6880](https://github.com/facebook/react/pull/6880))\n- Fix a false positive when passing other element\u2019s props to cloneElement ([@ericmatthys](https://github.com/ericmatthys) in [#6268](https://github.com/facebook/react/pull/6268))\n\n### React DOM\n- Add warning for unknown properties on DOM elements. ([@jimfb](https://github.com/jimfb) in [#6800](https://github.com/facebook/react/pull/6800), [@gm758](https://github.com/gm758) in [#7152](https://github.com/facebook/react/pull/7152))\n- Properly remove attributes from custom elements. ([@grassator](https://github.com/grassator) in [#6748](https://github.com/facebook/react/pull/6748))\n- Fix invalid unicode escape in attribute name regular expression. ([@nbjahan](https://github.com/nbjahan) in [#6772](https://github.com/facebook/react/pull/6772))\n- Add `onLoad` handling to `<link>` element. ",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v15.1.0",
+      "name": "",
+      "published_at": "2016-05-20T23:18:26Z",
+      "body": "### React\n- Ensure we're using the latest `object-assign`, which has protection against a non-spec-compliant native `Object.assign`. ([@zpao](https://github.com/zpao) in [#6681](https://github.com/facebook/react/pull/6681))\n- Add a new warning to communicate that `props` objects passed to `createElement` must be plain objects. ([@richardscarrott](https://github.com/richardscarrott) in [#6134](https://github.com/facebook/react/pull/6134))\n- Fix a batching bug resulting in some lifecycle methods incorrectly being called multiple times. ([@spicyj](https://github.com/spicyj) in [#6650](https://github.com/facebook/react/pull/6650))\n\n### React DOM\n- Fix regression in custom elements support. ([@jscissr](https://github.com/jscissr) in [#6570](https://github.com/facebook/react/pull/6570))\n- Stop incorrectly warning about using `onScroll` event handler with server rendering. ([@Aweary](https://github.com/Aweary) in [#6678](https://github.com/facebook/react/pull/6678))\n- Fix grammar in the controlled input warning. ([@jakeboone02](https://github.com/jakeboone02) in [#6657](https://github.com/facebook/react/pull/6657))\n- Fix issue preventing `<object>` nodes from being able to read `<param>` nodes in IE. ([@syranide](https://github.com/syranide) in [#6691](https://github.com/facebook/react/pull/6691))\n- Fix issue resulting in crash when using experimental error boundaries with server rendering. ([@jimfb](https://github.com/jimfb) in [#6694](https://github.com/facebook/react/pull/6694))\n- Add additional information to the controlled input warning. ([@borisyankov](https://github.com/borisyankov) in [#6341](https://github.com/facebook/react/pull/6341))\n\n### React Perf Add-on\n- Completely rewritten to collect data more accurately and to be easier to maintain. ([@gaearon](https://github.com/gaearon) in [#6647](https://github.com/facebook/react/pull/6647), [#6046](https://github.com/facebook/react/pull/6046))\n\n### React Native Renderer\n- Remove some special cases for platform specif",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v15.0.2",
+      "name": "",
+      "published_at": "2016-04-30T00:42:36Z",
+      "body": "### React\n- Removed extraneous files from npm package. ([@gaearon](https://github.com/gaearon) in [#6388](https://github.com/facebook/react/pull/6388))\n- Ensure `componentWillUnmount` is only called once. ([@jimfb](https://github.com/jimfb) in [#6613](https://github.com/facebook/react/pull/6613))\n\n### ReactDOM\n- Fixed bug resulting in disabled buttons responding to mouse events in IE. ([@nhunzaker](https://github.com/nhunzaker) in [#6215](https://github.com/facebook/react/pull/6215))\n- Ensure `<option>`s are correctly selected when inside `<optgroup>`. ([@trevorsmith](https://github.com/trevorsmith) in [#6442](https://github.com/facebook/react/pull/6442))\n- Restore support for rendering into a shadow root. ([@Wildhoney](https://github.com/Wildhoney) in [#6462](https://github.com/facebook/react/pull/6462))\n- Ensure nested `<body>` elements are caught when warning for invalid markup. ([@keyanzhang](https://github.com/keyanzhang) in [#6469](https://github.com/facebook/react/pull/6469))\n- Improve warning when encountering multiple elements with the same key. ([@hkal](https://github.com/hkal) in [#6500](https://github.com/facebook/react/pull/6500))\n\n### React TestUtils Add-on\n- Ensure that functional components do not have an owner. ([@gaearon](https://github.com/gaearon) in [#6362](https://github.com/facebook/react/pull/6362))\n- Handle invalid arguments to `scryRenderedDOMComponentsWithClass` better. ([@ipeters90](https://github.com/ipeters90) in [#6529](https://github.com/facebook/react/pull/6529))\n\n### React Perf Add-on\n- Ignore DOM operations that occur outside the batch operation. ([@gaearon](https://github.com/gaearon) in [#6516](https://github.com/facebook/react/pull/6516))\n\n### React Native Renderer\n- These files are now shipped inside the React npm package. They have no impact on React core or ReactDOM.\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v15.0.1",
+      "name": "",
+      "published_at": "2016-04-08T18:33:15Z",
+      "body": "### React\n- Restore `React.__spread` API to unbreak code compiled with some tools making use of this undocumented API. It is now officially deprecated. ([@zpao](https://github.com/zpao) in [#6444](https://github.com/facebook/react/pull/6444))\n\n### ReactDOM\n- Fixed issue resulting in loss of cursor position in controlled inputs. ([@spicyj](https://github.com/spicyj) in [#6449](https://github.com/facebook/react/pull/6449))\n",
+      "draft": false,
+      "prerelease": false
+    }
+  ],
+  "releases_returned": 100,
+  "flagship_status": "verified"
+}

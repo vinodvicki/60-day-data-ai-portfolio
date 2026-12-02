@@ -1,0 +1,26 @@
+{
+  "full_name": "django/django",
+  "description": "The Web framework for perfectionists with deadlines.",
+  "topics": [
+    "apps",
+    "django",
+    "framework",
+    "models",
+    "orm",
+    "python",
+    "templates",
+    "views",
+    "web"
+  ],
+  "stargazers_count": 91860,
+  "forks_count": 35013,
+  "open_issues_count": 537,
+  "pushed_at": "2026-11-30T20:08:35Z",
+  "language": "Python",
+  "archived": false,
+  "html_url": "https://github.com/django/django",
+  "owner_login": "django",
+  "releases": [],
+  "releases_returned": 0,
+  "flagship_status": "verified"
+}

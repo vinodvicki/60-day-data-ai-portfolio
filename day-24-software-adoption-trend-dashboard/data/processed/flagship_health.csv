@@ -1,0 +1,18 @@
+item,group,flagship_repo,stars,forks,open_issues,issues_per_1k_stars,pushed_at,days_since_push,recency_band,releases_365,releases_365_lower_bound,flagship_status
+JavaScript,language,nodejs/node,124114,37939,1289,10.385613,2026-12-01T13:58:42Z,0,active,65,False,verified
+Python,language,python/cpython,78505,36492,9373,119.393669,2026-12-01T14:13:53Z,0,active,0,False,verified
+TypeScript,language,microsoft/TypeScript,111962,14521,5292,47.266037,2026-12-01T05:27:57Z,0,active,5,False,verified
+Java,language,openjdk/jdk,23601,6560,427,18.092454,2026-12-01T14:09:12Z,0,active,0,False,verified
+C#,language,dotnet/runtime,18478,5782,8508,460.439441,2026-12-01T13:56:17Z,0,active,38,False,verified
+Go,language,golang/go,140022,20087,9988,71.331648,2026-12-01T02:55:35Z,0,active,0,False,verified
+Kotlin,language,JetBrains/kotlin,53740,6487,564,10.494976,2026-12-01T14:21:34Z,0,active,8,False,verified
+Rust,language,rust-lang/rust,122740,16606,12660,103.144859,2026-12-01T13:56:10Z,0,active,16,False,verified
+Swift,language,swiftlang/swift,70647,11153,9693,137.203278,2026-12-01T14:15:20Z,0,active,11,False,verified
+React,framework,react/react,253006,51900,1652,6.529489,2026-12-01T03:03:31Z,0,active,31,False,verified
+Next.js,framework,vercel/next.js,143886,32658,4164,28.939577,2026-12-01T14:14:35Z,0,active,12,True,verified
+Spring Boot,framework,spring-projects/spring-boot,81939,42594,498,6.077692,2026-11-30T13:20:09Z,1,active,24,False,verified
+Flask,framework,pallets/flask,75347,17323,6,0.079632,2026-10-30T15:05:22Z,32,quiet,1,False,verified
+Django,framework,django/django,91860,35013,537,5.845852,2026-11-30T20:08:35Z,1,active,0,False,verified
+Laravel,framework,laravel/laravel,85429,25315,31,0.362874,2026-11-25T15:43:55Z,6,active,21,False,verified
+Angular,framework,angular/angular,101650,28061,989,9.729464,2026-12-01T01:16:53Z,0,active,69,True,verified
+Vue,framework,vuejs/vue,212564,33650,641,3.015562,2024-10-10T07:24:15Z,782,stale,0,False,verified

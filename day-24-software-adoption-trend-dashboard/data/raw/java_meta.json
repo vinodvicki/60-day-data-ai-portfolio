@@ -1,0 +1,20 @@
+{
+  "full_name": "openjdk/jdk",
+  "description": "JDK main-line development https://openjdk.org/projects/jdk",
+  "topics": [
+    "java",
+    "jvm",
+    "openjdk"
+  ],
+  "stargazers_count": 23601,
+  "forks_count": 6560,
+  "open_issues_count": 427,
+  "pushed_at": "2026-12-01T14:09:12Z",
+  "language": "Java",
+  "archived": false,
+  "html_url": "https://github.com/openjdk/jdk",
+  "owner_login": "openjdk",
+  "releases": [],
+  "releases_returned": 0,
+  "flagship_status": "verified"
+}

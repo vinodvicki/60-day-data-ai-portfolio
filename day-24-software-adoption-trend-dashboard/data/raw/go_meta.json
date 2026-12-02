@@ -1,0 +1,21 @@
+{
+  "full_name": "golang/go",
+  "description": "The Go programming language",
+  "topics": [
+    "go",
+    "golang",
+    "language",
+    "programming-language"
+  ],
+  "stargazers_count": 140022,
+  "forks_count": 20087,
+  "open_issues_count": 9988,
+  "pushed_at": "2026-12-01T02:55:35Z",
+  "language": "Go",
+  "archived": false,
+  "html_url": "https://github.com/golang/go",
+  "owner_login": "golang",
+  "releases": [],
+  "releases_returned": 0,
+  "flagship_status": "verified"
+}

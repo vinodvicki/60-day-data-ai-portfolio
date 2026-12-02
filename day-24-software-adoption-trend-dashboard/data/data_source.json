@@ -1,0 +1,151 @@
+{
+  "fetch_date": "2026-12-01",
+  "synthetic": false,
+  "seed": null,
+  "endpoints": [
+    "GET /rate_limit",
+    "GET /repos/{owner}/{repo}",
+    "GET /repos/{owner}/{repo}/releases?per_page=100",
+    "GET /search/repositories?q={qualifier}+created:{year}-01-01..{year}-12-31&per_page=1"
+  ],
+  "items": [
+    "JavaScript",
+    "Python",
+    "TypeScript",
+    "Java",
+    "C#",
+    "Go",
+    "Kotlin",
+    "Rust",
+    "Swift",
+    "React",
+    "Next.js",
+    "Spring Boot",
+    "Flask",
+    "Django",
+    "Laravel",
+    "Angular",
+    "Vue"
+  ],
+  "per_item": {
+    "JavaScript": {
+      "resumed_from_cache": true,
+      "flagship_status": null,
+      "releases_returned": null
+    },
+    "Python": {
+      "resumed_from_cache": true,
+      "flagship_status": null,
+      "releases_returned": null
+    },
+    "TypeScript": {
+      "resumed_from_cache": true,
+      "flagship_status": null,
+      "releases_returned": null
+    },
+    "Java": {
+      "resumed_from_cache": true,
+      "flagship_status": null,
+      "releases_returned": null
+    },
+    "C#": {
+      "resumed_from_cache": true,
+      "flagship_status": null,
+      "releases_returned": null
+    },
+    "Go": {
+      "resumed_from_cache": true,
+      "flagship_status": null,
+      "releases_returned": null
+    },
+    "Kotlin": {
+      "resumed_from_cache": true,
+      "flagship_status": null,
+      "releases_returned": null
+    },
+    "Rust": {
+      "resumed_from_cache": true,
+      "flagship_status": null,
+      "releases_returned": null
+    },
+    "Swift": {
+      "resumed_from_cache": true,
+      "flagship_status": null,
+      "releases_returned": null
+    },
+    "React": {
+      "resumed_from_cache": true,
+      "flagship_status": null,
+      "releases_returned": null
+    },
+    "Next.js": {
+      "resumed_from_cache": true,
+      "flagship_status": null,
+      "releases_returned": null
+    },
+    "Spring Boot": {
+      "resumed_from_cache": true,
+      "flagship_status": null,
+      "releases_returned": null
+    },
+    "Flask": {
+      "resumed_from_cache": true,
+      "flagship_status": null,
+      "releases_returned": null
+    },
+    "Django": {
+      "resumed_from_cache": true,
+      "flagship_status": null,
+      "releases_returned": null
+    },
+    "Laravel": {
+      "resumed_from_cache": true,
+      "flagship_status": null,
+      "releases_returned": null
+    },
+    "Angular": {
+      "resumed_from_cache": true,
+      "flagship_status": null,
+      "releases_returned": null
+    },
+    "Vue": {
+      "resumed_from_cache": true,
+      "flagship_status": null,
+      "releases_returned": null
+    }
+  },
+  "quota_before": {
+    "core": {
+      "limit": 60,
+      "remaining": 56,
+      "reset": 1796137933
+    },
+    "search": {
+      "limit": 10,
+      "remaining": 10,
+      "reset": 1796136359
+    }
+  },
+  "quota_after": {
+    "core": {
+      "limit": 60,
+      "remaining": 56,
+      "reset": 1796137933
+    },
+    "search": {
+      "limit": 10,
+      "remaining": 10,
+      "reset": 1796136359
+    }
+  },
+  "item_count": 17,
+  "count_rows": 51,
+  "unresolved_flagships": [],
+  "momentum_not_computed": {},
+  "silhouette_score": 0.23872206329851609,
+  "cluster_labels": {
+    "2": "High-volume incumbents",
+    "0": "Fast risers",
+    "1": "Steady niche"
+  }
+}

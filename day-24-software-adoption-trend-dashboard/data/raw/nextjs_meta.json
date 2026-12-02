@@ -1,0 +1,832 @@
+{
+  "full_name": "vercel/next.js",
+  "description": "The React Framework",
+  "topics": [
+    "blog",
+    "browser",
+    "compiler",
+    "components",
+    "hybrid",
+    "nextjs",
+    "node",
+    "react",
+    "server-rendering",
+    "ssg",
+    "static",
+    "static-site-generator",
+    "universal",
+    "vercel"
+  ],
+  "stargazers_count": 143886,
+  "forks_count": 32658,
+  "open_issues_count": 4164,
+  "pushed_at": "2026-12-01T14:14:35Z",
+  "language": "JavaScript",
+  "archived": false,
+  "html_url": "https://github.com/vercel/next.js",
+  "owner_login": "vercel",
+  "releases": [
+    {
+      "tag_name": "v16.5.0-rc.1",
+      "name": "v16.5.0-rc.1",
+      "published_at": "2026-11-30T20:50:33Z",
+      "body": "### Core Changes\n\n- [16.5] fix(next/image): Cap upstream image cache ages at 2^31 seconds (#102517): #102588\n- [16.5] Keep immutable static assets with output: standalone when an adapter is configured: #102585\n\n### Misc Changes\n\n- [16.5] test: skip @next/mcp e2e in deploy mode: #102538\n- [16.5] test: mock the canary lookup in the agent upgrade reuse test: #102562\n\n### Credits \n\nHuge thanks to @mischnic and @sokra for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.75",
+      "name": "v16.5.0-canary.75",
+      "published_at": "2026-11-30T16:40:06Z",
+      "body": "### Core Changes\n\n- fix(next/image): Cap upstream image cache ages at 2^31 seconds: #102517\n- Keep immutable static assets with output: standalone when an adapter is configured: #100674\n\n### Misc Changes\n\n- Fix static Go route rewrites in adapter deployments: #102589\n- test: keep custom-bots oversized pattern beyond adapter limit: #102574\n- docs: clarify Activity cleanup and hidden state: #102504\n\n### Credits \n\nHuge thanks to @timneutkens, @sokra, @aurorascharff, @styfle, and @vjeux for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.74",
+      "name": "v16.5.0-canary.74",
+      "published_at": "2026-11-30T12:29:39Z",
+      "body": "### Core Changes\n\n- Improve Go route validation diagnostics: #102579\n- Go routes: compile all route.go handlers into one binary for production builds: #101985\n\n### Misc Changes\n\n- Use preload instead of deprecated priority in create-next-app templates: #102403\n\n### Credits \n\nHuge thanks to @timneutkens and @icyJoseph for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.73",
+      "name": "v16.5.0-canary.73",
+      "published_at": "2026-11-29T23:47:19Z",
+      "body": "### Core Changes\n\n- turbopack: document chunking defaults as minified sizes: #102540\n- Add statically analyzed Go route and proxy configuration: #101551\n\n### Misc Changes\n\n- test: mock the canary lookup in the agent upgrade reuse test: #102553\n\n### Credits \n\nHuge thanks to @sokra, @lukesandberg, and @timneutkens for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-rc.0",
+      "name": "v16.5.0-rc.0",
+      "published_at": "2026-11-28T16:13:00Z",
+      "body": "### Core Changes\n\n- [16.5] Enable turbopackMinifyBeforeChunking by default: #102520\n- [16.5] [upgrade] Register the CI upgrade secrets from next upgrade --ci: #102513\n- [16.5] [upgrade] Ask for the model and effort in next upgrade --ci: #102512\n- [16.5] [upgrade] Set up CI upgrades with next upgrade --ci: #102511\n- [16.5] [upgrade] Write handoff files for CI runs: #102510\n- [16.5] Mark @next/mcp as private: #102451\n\n### Misc Changes\n\n- [16.5] ci(trigger_release): print workflow inputs before the approval-gated job: #102529\n- [16.5] Use suite-specific names for externals-transitive fixture deps: #102479\n- Restore canary version 16.5.0-canary.67 after v16.5.0-preview.0 preview release\n\n### Credits \n\nHuge thanks to @sokra, @lukesandberg, @devjiwonchoi, and @mischnic for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.72",
+      "name": "v16.5.0-canary.72",
+      "published_at": "2026-11-28T23:44:24Z",
+      "body": "### Core Changes\n\n- [upgrade] Show a * for each character of a pasted secret: #102528\n- [upgrade] Support a Claude subscription in next upgrade --ci: #102521\n- [upgrade] Support Vercel AI Gateway keys in next upgrade --ci: #102515\n- [CC] Allow scheduling sequential tasks via MessagePort.postMessage: #102462\n- [CC] Allow scheduling sequential tasks via setImmediate: #102505\n- Enable turbopackMinifyBeforeChunking by default: #102377\n\n### Credits \n\nHuge thanks to @devjiwonchoi, @lubieowoce, and @lukesandberg for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.71",
+      "name": "v16.5.0-canary.71",
+      "published_at": "2026-11-28T00:04:30Z",
+      "body": "### Core Changes\n\n- [image-optimizer] Add request cancellation support when using nsio: #102405\n- [upgrade] Register the CI upgrade secrets from next upgrade --ci: #102422\n- [upgrade] Ask for the model and effort in next upgrade --ci: #102433\n- [upgrade] Set up CI upgrades with next upgrade --ci: #102432\n- [upgrade] Write handoff files for CI runs: #102427\n- Ship the error pages in the bundled docs: #102499\n- [CC] refactor: restructure sequential task scheduling: #102486\n\n### Misc Changes\n\n- docs: show how to handle react-hooks/purity after connection(): #102500\n- Docs: clarify prerender errors for time, randomness, and crypto: #102245\n- docs: explain intentional empty Suspense fallbacks: #102485\n- docs: clarify Suspense placement for shared session promises: #102468\n\n### Credits \n\nHuge thanks to @bgw, @devjiwonchoi, @aurorascharff, and @lubieowoce for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.70",
+      "name": "v16.5.0-canary.70",
+      "published_at": "2026-11-27T07:47:58Z",
+      "body": "### Misc Changes\n\n- Use instant() to inspect a link on the dev server: #102453\n- test: rename externals-transitive fixture deps: #102464\n- Turbopack: return StaticImageData for images imported from node_modules: #102389\n\n### Credits \n\nHuge thanks to @aurorascharff and @mischnic for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.69",
+      "name": "v16.5.0-canary.69",
+      "published_at": "2026-11-26T19:20:53Z",
+      "body": "### Core Changes\n\n- Upgrade React from `89d7b2b4-20261123` to `edae846a-20261125`: #102463\n- Reword the error for a blocking route loaded while navigations are paused: #102398\n- Say that dev validation is skipped when server caches are bypassed: #102386\n\n### Misc Changes\n\n- test: skip @next/mcp e2e in deploy mode: #102454\n- docs: clarify route groups in route type helpers: #102460\n- docs: lead with use(browser()) for browser-only rendering: #102401\n\n### Credits \n\nHuge thanks to @sokra, @aurorascharff, and @icyJoseph for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.68",
+      "name": "v16.5.0-canary.68",
+      "published_at": "2026-11-26T14:54:15Z",
+      "body": "### Core Changes\n\n- Mark @next/mcp as private: #102446\n- Clarify the Cache Components error for static exports: #101250\n- Add the next/go SDK and move Go Proxy helpers into it: #101874\n\n### Misc Changes\n\n- Fix Go package declaration in native proxy security fixture: #102447\n- Fix Go proxy RSC dot-segment authorization bypass: #102444\n- Go routes: compile route.go/proxy.go directories as importable packages, not package main: #101898\n- ci(trigger_release): print workflow inputs before the approval-gated job: #102442\n- Reassign review owners and update team auto-label roster: #102439\n\n### Credits \n\nHuge thanks to @sokra, @timneutkens, and @aurorascharff for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.67",
+      "name": "v16.5.0-canary.67",
+      "published_at": "2026-11-26T10:27:00Z",
+      "body": "### Core Changes\r\n\r\n- Enable durableUseCacheEntries by default: #101922\r\n- Drop experimental_prepare() from the client bundle when the flag is off: #102423\r\n- [image-optimizer] Remove mentions of possible support for ImageResponse from the safe mode option: #102402\r\n\r\n### Misc Changes\r\n\r\n- [cd] Require bot-approved for releases dispatched from release branches: #102437\r\n- docs: use \"random values and timestamps\" in Route Handlers: #102395\r\n- docs: prerender sitemap.js with Cache Components: #102394\r\n\r\n### Credits \r\n\r\nHuge thanks to @mischnic, @sokra, @devjiwonchoi, @bgw, and @icyJoseph for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.66",
+      "name": "v16.5.0-canary.66",
+      "published_at": "2026-11-26T10:26:44Z",
+      "body": "### Core Changes\r\n\r\n- Add migration guidance for removed --no-lint option: #102190\r\n- Revert \"Enable lazy dynamic imports by default in development (#101873)\": #102379\r\n- Support output: 'standalone' with experimental.goRoutes: #102362\r\n- Fix the CLI environment leaking into agent upgrades: #102070\r\n\r\n### Misc Changes\r\n\r\n- docs: explain importing @next/env from native ES modules: #102360\r\n- docs: note that Client Component props add to the page's HTML: #102324\r\n\r\n### Credits \r\n\r\nHuge thanks to @aurorascharff, @jimmyhmiller, @timneutkens, @devjiwonchoi, and @icyJoseph for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.65",
+      "name": "v16.5.0-canary.65",
+      "published_at": "2026-11-26T10:26:28Z",
+      "body": "### Core Changes\r\n\r\n- Enable lazy dynamic imports by default in development: #101873\r\n\r\n### Misc Changes\r\n\r\n- Turbopack: run loaders with the current source content after an edit: #102288\r\n- turbo-tasks-backend: don't panic reconstructing an error chain into a collected task: #102231\r\n- Deopt durable use cache entries on dynamic process.env access: #102094\r\n- Turbopack: limited escape analysis for dynamic process.env access: #102093\r\n\r\n### Credits \r\n\r\nHuge thanks to @sokra, @jimmyhmiller, @lukesandberg, and @mischnic for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.64",
+      "name": "v16.5.0-canary.64",
+      "published_at": "2026-11-26T10:26:12Z",
+      "body": "### Misc Changes\r\n\r\n- Turbopack: only read the requested entries' assets in server HMR pulls: #102272\r\n\r\n### Credits \r\n\r\nHuge thanks to @lukesandberg for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.63",
+      "name": "v16.5.0-canary.63",
+      "published_at": "2026-11-26T10:25:53Z",
+      "body": "### Core Changes\r\n\r\n- Keep the registry lookup from slowing first dev compiles: #101687\r\n- Upgrade React from `a8342585-20261117` to `89d7b2b4-20261123`: #102309\r\n- Keep the local span recorder out of production server bundles: #102308\r\n- Fix lazy dynamic import reloads and module evaluation: #101937\r\n- Add telemetry for experimental.goRoutes: #102294\r\n- Turbopack: stop replaying the last Fast Refresh log on every navigation: #102291\r\n- Allow OpenTelemetry span completion during prerendering: #102188\r\n- DevTools: remove the empty strip in Preferences and mute read-only menu rows: #102286\r\n- Introduce experimental @next/mcp package with auth and tool primitives: #101268\r\n- Switchyard: reset connections to Node instead of closing them: #102164\r\n- switchyard: reuse the proxy's response copy buffers: #101902\r\n\r\n### Example Changes\r\n\r\n- examples: remove more examples built on abandoned libraries: #102263\r\n\r\n### Misc Changes\r\n\r\n- Turbopack: subscribe to page HMR chunk list after client navigation: #102256\r\n- Turbopack: treat process.env.hasOwnProperty(key) as an env var existence check: #102284\r\n- test: poll use-cache revalidation via HTML: #102175\r\n- [turbopack] Canonicalize chunk item order to avoid duplicate chunks: #101951\r\n- bench: add NFT-heavy large app benchmark: #102236\r\n- fix lint warning: #102276\r\n- turbo-tasks: fail executions that use a cell of a task GC collected mid-execution: #102195\r\n\r\n### Credits \r\n\r\nHuge thanks to @wbinnssmith, @devjiwonchoi, @jimmyhmiller, @icyJoseph, @mischnic, @sokra, @timneutkens, @aurorascharff, @andrewimm, @lukesandberg, and @jamiboym for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.62",
+      "name": "v16.5.0-canary.62",
+      "published_at": "2026-11-23T23:47:20Z",
+      "body": "### Core Changes\n\n- switchyard: name gone workers by token, and test the worker events and route table: #102168\n- switchyard: no guessed Content-Type after 103 Early Hints: #102034\n- switchyard: run Go code on at most 4 threads: #101901\n- Link Node crypto prerender errors to the crypto error page: #102252\n- Fix fast setImmediate running before microtasks queued by nextTick: #102237\n- Turbopack: diff server HMR pulls against a Rust-owned loaded-module set: #102016\n- Fix webpack runtime CSS ordering before first app router commit: #102027\n- Document Next.js DevTools and improve badge controls: #102015\n- Restrict proxy.go to App Router applications: #102011\n\n### Misc Changes\n\n- Turbopack: resolve globalThis.process and global.process in the analyzer: #102240\n- docs: clarify placeholder params for empty data sources: #102149\n- docs: distinguish prefetch = 'partial' from the partialPrefetching flag: #102234\n- fix(next-napi-bindings): enable LSE atomics on Linux arm64: #102243\n- turbopack-core: return chunk group kinds instead of cloned chunk groups from ChunkGroupInfo lookups: #102162\n- docs: document Tailwind Turbopack loader setup in CSS guide: #102235\n- docs: remove non-existent renderType from onRequestError example: #74448\n- docs: clarify use server export rules: #102232\n- Fix nondeterministic usages of turbo-tasks `read_dir()`: #102229\n- chore: Add ast-grep rule to require read_dir determinism comments: #102227\n- docs: Add DETERMINISM comments to all turbo-tasks-fs read_dir calls : #102226\n- test: avoid idle-callback starvation in css-client-nav: #102132\n- test: wait for use-cache recovery reload: #102224\n- docs(agents): add rust-turbopack skill for Rust tests and benchmarks: #102179\n- [ci] Fix staging Proxy routing for deploy tests: #102225\n- docs(agents): add rebase-pr skill for rebasing and restacking PRs: #102178\n- docs(agents): add CI reading guide to pr-status-triage: #102176\n- turbo-tasks: fix reversed TaskInput::is_resolved documentation: #102184\n- turbopac",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.61",
+      "name": "v16.5.0-canary.61",
+      "published_at": "2026-11-22T23:42:54Z",
+      "body": "### Core Changes\n\n- [image-optimizer] Add experimental support for @next/safe-image-optimization: #101254\n\n### Misc Changes\n\n- turbo-tasks-backend: report the caller location for missing-task panics: #102169\n- Turbopack: recover from an unreadable persistent cache at startup: #101954\n- Stop publishing Go endpoint output after its handler is removed: #102166\n\n### Credits \n\nHuge thanks to @lukesandberg and @bgw for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.60",
+      "name": "v16.5.0-canary.60",
+      "published_at": "2026-11-21T23:43:40Z",
+      "body": "### Core Changes\n\n- switchyard: tell Switchyard the app's route.go paths and workers: #102101\n\n### Misc Changes\n\n- Turbopack: resolve app directory entries in a filesystem-independent order: #102186\n- docs: update Route Handler AI SDK streaming examples: #102192\n\n### Credits \n\nHuge thanks to @sokra, @aurorascharff, and @jamiboym for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.59",
+      "name": "v16.5.0-canary.59",
+      "published_at": "2026-11-20T23:42:12Z",
+      "body": "### Core Changes\n\n- switchyard: restore 'in front of' in three test comments: #102082\n- Write Turbopack dist dir metadata from Rust: #101638\n\n### Example Changes\n\n- examples: remove examples built on abandoned libraries: #102092\n- examples: Update storage integrations and remove Grafbase and Xata examples: #100454\n\n### Misc Changes\n\n- Turbopack: take next/dynamic loader availability from chunking for the loadable manifest: #101172\n- Turbopack: keep ?server-data on Pages data endpoint _app/_document modules: #102099\n- Turbopack: report unreadable filesystem cache files clearly: #101980\n- docs: remove generic agent workflow guidance: #102071\n- test: wait for destination render in dynamic-param casing navigation test: #102145\n- turbo-tasks: re-check job counters while stopping: #102142\n- Turbopack: shrink slow tests under Miri: #102135\n- Fix NODE_ENV evaluation through default process imports: #102130\n\n### Credits \n\nHuge thanks to @jamiboym, @lukesandberg, @kassens, @sokra, @icyJoseph, and @mischnic for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.58",
+      "name": "v16.5.0-canary.58",
+      "published_at": "2026-11-20T08:35:54Z",
+      "body": "### Core Changes\n\n- Replace jest-worker with custom worker pool: #100297\n- Skip \"use cache\" timeout errors where they cannot be thrown, format owner stacks lazily: #102032\n\n### Misc Changes\n\n- review: treat long-standing React behavior as contract, not internals: #102096\n\n### Credits \n\nHuge thanks to @sokra, @lukesandberg, and @acdlite for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.57",
+      "name": "v16.5.0-canary.57",
+      "published_at": "2026-11-19T23:46:02Z",
+      "body": "### Core Changes\n\n- Share trace-style truncation and gzip the Request Insights journal: #102018\n- Preserve agent feedback instructions during temporary telemetry opt-out: #102062\n- Rename the experimental next start front server to Switchyard: #102035\n\n### Example Changes\n\n- examples: inclusion criteria: #93300\n\n### Misc Changes\n\n- docs: clarify Turbopack task inputs and module identity: #102090\n- fix pr-auto-label config members: #102067\n- test: skip service-worker-multiple in deploy mode: #102057\n- Add @samselikoff to team members in OWNERS file: #102023\n- Document instant navigation inspection with browser cookies: #102069\n- docs: explain errors thrown inside use cache: #102064\n\n### Credits \n\nHuge thanks to @wbinnssmith, @mischnic, @icyJoseph, @aurorascharff, @samselikoff, @kassens, and @jamiboym for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.56",
+      "name": "v16.5.0-canary.56",
+      "published_at": "2026-11-19T16:14:24Z",
+      "body": "### Core Changes\n\n- Support bot and method-based prerender bypass capabilities: #101911\n- Compute Turbopack route bundle stats in Rust: #101540\n- Avoid full-segment writes without Cache Components: #101832\n- Add an experimental Go front server for next start: #101695\n\n### Misc Changes\n\n- Wait for hydration in external-browser-runtime hydration tests: #102060\n- test: skip instant-testing-api-exposure build-rejection test in deploy mode: #102056\n- turbo-tasks-backend benches: skip keyed_deps setup for benchmarks excluded by the filter: #101933\n- turbopack: replace EcmascriptInputTransforms::extend with new/concat turbo tasks: #102010\n- turbopack-trace-server: support xz compressed trace files: #101956\n- turbo-tasks-malloc: bump mimalloc to v3.7.0: #102029\n- turbo-tasks-backend: deterministic re-execution oracle in recompute_dependency test: #102048\n- test: print running test output when CI cancels run-tests: #101724\n\n### Credits \n\nHuge thanks to @unstubbable, @sokra, @zhengdaodeguL, @jamiboym, @mischnic, and @lukesandberg for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.55",
+      "name": "v16.5.0-canary.55",
+      "published_at": "2026-11-18T23:45:54Z",
+      "body": "### Core Changes\n\n- fix(ts-plugin): accept quoted prefetch segment config values: #101895\n- Fix Navigation Inspector dark mode contrast: #102008\n- Turbopack: add max_chunk_size to production chunking: #100478\n- refactor: Move minimalMode checks earlier in conditionals: #102004\n- Upgrade React from `df6aa4ec-20261112` to `a8342585-20261117`: #101942\n- Refactor durableUseCacheEntries configuration: #101930\n- Remove unused `didStripLocale` request meta: #101999\n- Widen Turbopack maxDuration to u64: #101116\n- turbo-bincode: remove indexmap/indexset helpers and use OrderedAutoMap/OrderedAutoSet in cells: #101520\n\n### Misc Changes\n\n- [test] Stop using async Client Components: #101948\n- Change REVIEW.md instructions to never at-mention owners: #102001\n- chore: add ast-grep untracked() rule: #101994\n- Add INVALIDATION comments to untracked() calls: #101993\n- chore: switch to ident_string() where possible: #101996\n- docs: clarify Route Handler caching config with Cache Components: #101990\n- Turbopack: detect top-level `this` as CommonJS exports: #101727\n- feat(turbopack): Add EmitOption trait for extensible chunking context configuration: #101001\n- pr-status: look up PR runs by head SHA and load job logs on gh 2.97+: #101707\n- Clarify images.path docs and ungate two routing gate tests: #101582\n- pr-status: flag finished runs that didn't pass but have no failed jobs: #101714\n- Add e2e coverage for next start's HTTP and process behavior: #101710\n- docs: note tsconfig include changes with a custom distDir: #101963\n\n### Credits \n\nHuge thanks to @DominikKoniarz, @samselikoff, @sokra, @lubieowoce, @eps1lon, @mischnic, @aurorascharff, @jamiboym, and @lukesandberg for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.54",
+      "name": "v16.5.0-canary.54",
+      "published_at": "2026-11-17T23:46:34Z",
+      "body": "### Core Changes\n\n- Reject the experimental testing API opt-in without Cache Components: #101952\n- Preserve CSP nonces on static fallback bootstrap scripts: #101953\n- Turbopack: separate file tracing from NFT manifest emission, add dev flag: #101941\n- Clarify the agent handoff for worktree upgrades: #101939\n- refactor: Derive whether PPR is enabled from cacheComponents config in base-server: #101936\n- refactor: Derive whether PPR is enabled from cacheComponents config: #101929\n- perf(build): resolve adapter app page entries via a lookup map: #101880\n- turbo-tasks-backend: stop checking keyed dependencies once a dependent is stale: #101736\n- Run the dev Cache Components validation in an OTel trace of its own: #100690\n- turbo-tasks-backend: delay collectible propagation until tasks are clean: #101748\n- Write short client reference manifest chunk lists as array literals: #101846\n- Fix canary lint: remove `as any` casts in load-manifest.test.ts (@next/internal/no-as-any): #101910\n- Evaluate JS manifests with compileFunction instead of a new context: #101787\n\n### Misc Changes\n\n- turbopack-tracing: sync new vercel/nft unit tests: #101973\n- [test] Cover HTTP methods on prerendered App Pages: #101945\n- docs: clarify instant layout opt-out scope: #101944\n- docs: clarify Vitest Link navigation testing limits: #101943\n- docs: document instant testing in the Playwright guide: #101924\n- Wait for hydration in back-before-hydration third-party write test: #101940\n- review: add [team-members] section to review/OWNERS: #101883\n- fix(routing): prefer exact pathnames after rewrites: #101934\n- chore: don't build tracing-napi by default: #101923\n- Bump to swc 84.1.1: #101860\n- Turbopack: keep mangled compact re-exports in import order: #101920\n- docs: clarify Vitest Node.js compatibility: #101908\n- docs: fix import/export mismatches in API reference snippets: #101921\n- docs: fix BlogNavLink imports in active link examples: #101919\n- Turbopack: list ESM namespace keys in code unit order ",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.53",
+      "name": "v16.5.0-canary.53",
+      "published_at": "2026-11-16T23:44:19Z",
+      "body": "### Core Changes\n\n- Lint against new `as any` casts and require a reason to disable it: #101255\n- [no-unsafe-inline] Stop inlining the Turbopack chunk group bootstrap: #97574\n- Omit required-server-files from the Node.js proxy adapter output: #101865\n- Fix duplicate useServerInsertedHTML output in prerendered HTML with cacheComponents: #101147\n- Add experimental native Go proxy support: #101464\n- Point to environment variables in conflicting bundler error: #101826\n- Tolerate dangling symlinks when detecting root convention files: #101827\n\n### Misc Changes\n\n- Fix lint and types CI on uncached @turbopack/nft native builds: #101896\n- turbo-persistence: eagerly open SST files in the background: #101768\n- Fix Rust build regression in bootstrap metadata embedding: #101888\n- test: deflake native-route-go cold Go build tests: #101879\n- turbo-tasks-backend: remove redundant backend field from ExecuteContext: #101849\n- Escalate React internals coupling to the React maintainers: #101878\n- Coalesce Turbopack server component HMR updates reliably: #101877\n- Turbopack: don't read files excluded from output file traces: #101829\n- turbo-tasks: support Vec in keyed cells: #101806\n- docs: align agent PR description guidance with PR template: #101866\n- turbo-tasks-backend: remove keyed dependency edges per task in batches: #101734\n- docs: link cache APIs to distributed tag coordination: #101843\n- docs: clarify view transitions during history navigation: #101863\n- [test] Stabilize cached navigations consistency checks: #101861\n- Turbopack: respect adjustFontFallback: false for next/font/google: #101397\n- Turbopack: skip dangling symlinks when tracing dynamic paths: #101828\n\n### Credits \n\nHuge thanks to @lukesandberg, @wbinnssmith, @sokra, @jamiboym, @eps1lon, @acdlite, @mischnic, @lubieowoce, @timneutkens, @aurorascharff, and @unstubbable for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.52",
+      "name": "v16.5.0-canary.52",
+      "published_at": "2026-11-15T23:49:25Z",
+      "body": "### Core Changes\n\n- Remove stale .next/dev/types in next typegen and next build: #100612\n- Simplify the code gen that adds deployment ids conditionally: #101785\n\n### Misc Changes\n\n- turbo-tasks-backend: store collectibles dependents in an EdgeSet: #101766\n- turbo-persistence: cover block lengths in CRCs: #100322\n- turbo-persistence: keep used keys across intermediate merges: #101796\n\n### Credits \n\nHuge thanks to @lukesandberg and @sokra for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.51",
+      "name": "v16.5.0-canary.51",
+      "published_at": "2026-11-14T23:43:37Z",
+      "body": "### Misc Changes\n\n- turbo-tasks-backend: release the owner task before the reader side of keyed refinement: #101732\n\n### Credits \n\nHuge thanks to @sokra for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.50",
+      "name": "v16.5.0-canary.50",
+      "published_at": "2026-11-14T08:36:50Z",
+      "body": "### Core Changes\n\n- Enable turbopackMinifyBeforeChunking by default on canary releases: #101113\n- Turbopack: write smaller/faster client reference manifests: #101312\n- Generate managed agent instructions on next dev and respect opt-outs: #101746\n- fix(next/image): check the LCP element loading state: #101737\n- Run render error reporting outside the work-unit scope: #101597\n- Fix RSC navigation and runtime prefetches in `next start`: #101357\n- Expose full-route RSC prerender classification to adapters: #101309\n- Distinguish dynamic rendering from required prerendering: #101511\n- turbopack: size chunk items by their minified code when minifying before chunking: #101010\n- Prevent repeated prerenders during fallback shell revalidation: #101756\n- Enable Turbopack GC by default: #101591\n- Exit next dev when the server process is killed by a signal: #101752\n- Store \"use cache\" durability once per entry in server reference manifest: #101674\n- Remove `durability` property from `createServerModuleMap` results: #101730\n- Resolve webpack dev HMR test callback when a build has nothing to apply: #101682\n- turbo-tasks: capture effects on multiple workers: #101514\n- Turbopack: report routes nested inside catch-all segments instead of panicking in dev: #101697\n\n### Example Changes\n\n- docs: standalone env file precedence and with-docker-multi-env secrets: #101728\n- examples: bump Alpine Docker base images to Node 24: #101215\n\n### Misc Changes\n\n- docs: place shell param-order rule with build-time shells: #101680\n- turbo-persistence: don't modify the directory on read-only open: #101779\n- Optimize inline_atom: #101778\n- docs: clarify standalone .env copying and the next-server tracing exclude key: #101699\n- docs: Add more clarification about SVG security policies: #101311\n- Add a 48-hour Cargo dependency cooldown: #101765\n- Update Rust nightly to 2026-11-13: #101764\n- Upgrade React from `df6aa4ec-20261112` to `df6aa4ec-20261112`: #101760\n- turbo-tasks-backend: store task edges in flat ",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.49",
+      "name": "v16.5.0-canary.49",
+      "published_at": "2026-11-12T23:46:11Z",
+      "body": "### Core Changes\n\n- Optimize NFT base path mapping: #101151\n- Fix `ImageResponse` prerendering with `--debug-prerender`: #101678\n- Upgrade React from `1620f7b9-20261111` to `df6aa4ec-20261112`: #101673\n- Fix ESLint link rule for constant and mapped hrefs: #101641\n- Complete metadata references and fix descriptor resolution: #101547\n- docs: clarify dynamicParams with Cache Components: #100249\n- Test Proxy Link headers across cache revalidation: #101620\n- Remove obsolete prerender abort workarounds: #101621\n- Use forward slashes in route bundle stats chunk paths: #101617\n- Preserve build diagnostics during worker shutdown: #101598\n\n### Misc Changes\n\n- turbo-tasks-backend: keep the active count inline: #101486\n- turbopack: use static for shared rcstr! values and hardcode magic identifiers: #101686\n- docs: clarify synchronous IO after request data: #101685\n- turbo-persistence: remove ParallelScheduler::block_in_place: #101544\n- Turbopack: release freed memory right after project shutdown: #101529\n- turbo-tasks-backend: read collectibles and update the reader dependency atomically: #101548\n- [internal-skills] fetch CI status on demand instead of blocking on --wait: #101661\n- Fix pnpm-lock.yaml for bench/large-app-router after React upgrade: #101642\n- bench: add generated large App Router benchmark for Turbopack scaling: #101502\n- test: fix flaky vary-params-base-dynamic prefetch collection: #101531\n- test: fit cold-cache npm install in create-next-app template test timeout: #101625\n- docs: add native DOM examples to Activity guide: #101581\n- turbo-persistence: report batch_get misses from batch_lookup_entry: #101615\n- create-next-app: exit with code 1 when installation fails: #101624\n- Strengthen documentation review criteria: #101622\n- Turbopack: skip unmatched siblings when building app loader trees: #101535\n- docs: explain runtime config removal on the middleware-to-proxy error page: #101616\n- Turbopack: start whole-app client style groups earlier in production builds",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.48",
+      "name": "v16.5.0-canary.48",
+      "published_at": "2026-11-11T23:45:08Z",
+      "body": "### Core Changes\n\n- Prerender route handlers that await immediates: #101593\n- Fix orphaned detached telemetry flush processes: #101588\n- Upgrade React from `e84e1492-20261031` to `1620f7b9-20261111`: #101587\n- docs: clarify tag invalidation client effects: #101504\n- Keep dev overlay errors across no-op webpack hot updates: #101532\n\n### Misc Changes\n\n- Turbopack: don't grow effect vectors inside the analyzer arena: #101480\n- Fix metadata route selection with `--debug-build-paths`: #101585\n- eval: generate the docs pointer from the tested Next.js package: #101558\n- Turbopack: scale default disk write concurrency: #101519\n- eval: correct graders for Proxy, instant navigation, and category prefetching: #101523\n- docs: clarify Server Actions configuration: #101549\n- Turbopack: add build cache portability e2e test and fix location-dependent tasks: #100780\n- Turbopack: replace SwcComments with a lightweight MutableComments store: #101543\n- turbo-tasks-backend: merge aggregated data updates for new followers: #100435\n- test: fix keep-alive socket reuse in CSS HMR race helper: #101530\n- turbo-tasks: count task executions in task statistics: #101025\n- test: fix repeated-slashes router push navigation race: #101528\n- next-core: deserialize next.config env and output file tracing globs into typed maps: #100971\n- turbo-tasks: add OrderedJsonValue/OrderedJsonMap with key-order-sensitive equality: #100964\n- turbo-tasks: use OrderedAutoMap/OrderedAutoSet for order-observing values: #100940\n- auto-hash-map: add positional access and IndexMap/IndexSet conversions for ordered maps: #101497\n- test: close lingering prerender-export server connections: #101527\n- test: fix flaky app-root-params-getters/simple: #101525\n- test: fix flaky dev-validation-worker-source-maps: #101524\n- turbo-tasks-malloc: use official mimalloc Rust bindings (v3.6.1): #101518\n- docs: explain complementary Web Vitals and custom metrics APIs: #98968\n\n### Credits \n\nHuge thanks to @unstubbable, @timneutkens, @jimmyh",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.47",
+      "name": "v16.5.0-canary.47",
+      "published_at": "2026-11-10T23:42:35Z",
+      "body": "### Core Changes\n\n- fix(next/image): detect distortion using intrinsic proportions: #101349\n- Write CPU profiles for next build static workers: #100614\n\n### Misc Changes\n\n- turbo-tasks-backend: process aggregation edge removals after additions and balancing: #100892\n- turbo-tasks-backend: track early aggregation edge removals as follower debt instead of retrying: #100873\n- Skip unused URL effects in web worker constructors: #101297\n- Turbopack: discover snapshot fixtures with custom entries: #101495\n- turbo-tasks: Add AutoSet and OrderedAutoSet benchmarks: #100952\n- turbo-tasks: Support IndexMap backed AutoMap and AutoSet: #100948\n- Turbopack: fix scope-hoisted imports of missing exports: #101482\n- Turbopack: don't suggest already-imported names for missing exports: #101479\n\n### Credits \n\nHuge thanks to @sokra, @jimmyhmiller, and @aurorascharff for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.46",
+      "name": "v16.5.0-canary.46",
+      "published_at": "2026-11-09T23:50:26Z",
+      "body": "### Core Changes\n\n- Resolve parallel route params from the URL when predicting routes: #101477\n- Prevent prerenders from changing foreground response status: #101295\n- Release fetch cache locks when origin fetch throws synchronously: #101461\n- Don't block the dev overlay on the npm registry version check: #100628\n- Fix deployed RSC responses after static-to-partial revalidation: #101454\n- docs: enable the testing API at build and server startup: #101443\n\n### Misc Changes\n\n- turbo-tasks: pack CellKey into one word: #101393\n- Turbopack: use bincode fixint encoding for ids and persisted hashes: #101419\n- [evals] Move fixtures to AI SDK 7: #101470\n- Turbopack: migrate CSS snapshot tests to execution tests: #101232\n- Turbopack: migrate basic snapshot tests to execution tests: #101231\n- Turbopack: migrate tree-shaking and scope-hoisting snapshot tests to execution tests: #101230\n- Turbopack: migrate ESM export optimization snapshot tests to execution tests: #101229\n- Turbopack: migrate CommonJS tree-shaking snapshot tests to execution tests: #101228\n- Turbopack: migrate comptime snapshot tests to execution tests: #101227\n- Turbopack: migrate import and resolution snapshot tests to execution tests: #101211\n- Require real router interactions in navigation tests: #101462\n- [create-next-app] Output next steps commands when creating app from template: #99769\n\n### Credits \n\nHuge thanks to @lukesandberg, @acdlite, @unstubbable, @swarnava, @sokra, @ShakilUrRehman21, and @aurorascharff for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.4.6",
+      "name": "v16.4.6",
+      "published_at": "2026-11-09T20:27:17Z",
+      "body": "> [!NOTE]\r\n> This release is backporting bug fixes. It does **not** include all pending features/changes on canary.\r\n\r\n### Core Changes\r\n\r\n- [lts-active] Pin Tailwind to 4.3.3 in create-next-app and tests (#101061, #101176) (#101307)\r\n- [lts-active] Automatically compress route handler responses if not already compressed (#101280)\r\n- [lts-active] Turbopack GC fixes for dev (#100279, #100370) (#101308)\r\n\r\n### Credits\r\n\r\nHuge thanks to @lukesandberg and @eps1lon for helping!\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v16.5.0-canary.45",
+      "name": "v16.5.0-canary.45",
+      "published_at": "2026-11-08T23:47:13Z",
+      "body": "### Core Changes\n\n- docs: clarify agent feedback workspace context: #101358\n\n### Misc Changes\n\n- Turbopack: support turbopackIgnore on new URL(): #99965\n- turbo-tasks-backend: release unused capacity in task storage: #101344\n- turbopack-ecmascript: store AstPathTrie nodes as parent and kind indices: #101370\n\n### Credits \n\nHuge thanks to @lukesandberg and @aurorascharff for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.44",
+      "name": "v16.5.0-canary.44",
+      "published_at": "2026-11-07T23:41:25Z",
+      "body": "### Core Changes\n\n- docs: clarify refresh client cache behavior: #101160\n- Link Cache Components config errors to the migration guide: #101348\n- Bump `is-animated@3.0.19`: #101173\n\n### Example Changes\n\n- docs: use visible route locators with Cache Components: #101346\n\n### Misc Changes\n\n- docs: fix missing Roboto_Mono import in Pages Router font example: #88849\n- docs: fix crossOrigin wording: #97462\n- fix: update MDN link in route.mdx: #100753\n- docs: fix link reference for child Layout in documentation: #94327\n- docs: fix two links broken by the middleware to proxy rename: #99375\n- docs: clarify Image priority migration and loading choices: #101345\n- docs: clarify metadata image precedence: #101249\n- Upgrade Rust toolchain to nightly-2026-11-06: #101279\n\n### Credits \n\nHuge thanks to @codeandcore, @Rezakarimzadeh98, @robsimmons, @fediev, @adityareddy-dev, @aurorascharff, @styfle, and @mischnic for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.43",
+      "name": "v16.5.0-canary.43",
+      "published_at": "2026-11-06T23:41:56Z",
+      "body": "### Core Changes\n\n- fix(app-render): stop prerendered Link headers from accumulating on revalidation: #100960\n- Align eslint-config-next TypeScript peer with typescript-eslint: #101247\n- Reduce header allocations in NodeNextResponse: #101225\n- [image-optimizer] Move next/image-optimizer-transform under the next/experimental namespace: #101252\n- [image-optimizer] Don't use NextConfigComplete for the imageOptimizerTransform public API: #101184\n- Improve Request Insights context menus and trace interactions: #97796\n- Build and analyze in one pass: #99962\n\n### Misc Changes\n\n- docs: clarify SVG handling in the Image Optimization API: #101301\n- Turbopack: use hash collections for turbo-tasks values whose order is unobserved: #100939\n- Turbopack: don't split page entries into a facade: #101152\n- Turbopack: replace Next.js entry kinds with an opaque entry tag: #101291\n- docs: map BFF proxy example routes to fixed backend endpoints: #101286\n- docs: explain ESLint setup with TypeScript 7: #101246\n- Durable use cache conditional reads: #101283\n- docs: read the URL in history API event handlers instead of calling hooks: #101224\n- review: escalate Next.js concepts in Turbopack code: #101278\n- test: enable HMR dependency acceptance coverage for webpack: #101196\n- test: Replace `itTurbopack` with test gates: #101195\n\n### Credits \n\nHuge thanks to @styfle, @lukesandberg, @linyiru, @icyJoseph, @kassens, @mischnic, @eps1lon, @bgw, @DavidIlie, and @wbinnssmith for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.42",
+      "name": "v16.5.0-canary.42",
+      "published_at": "2026-11-05T23:45:35Z",
+      "body": "### Core Changes\n\n- Persist Request Insights session history: #97795\n- Show route module loading and preparation in Request Insights: #97362\n- Improve Request Insights request and fetch details: #96925\n- Automatically compress route handler responses if not already compressed: #101220\n- experimental_prepare: Don't refetch on commit due to stale inlining hints: #101234\n- Bump to swc v83: #101079\n- [image-optimizer] Remove optimizeImage from the public next/image-optimizer-transform API: #101133\n\n### Misc Changes\n\n- Add a server-router regression gate: pnpm test-routing: #100812\n- [turbopack] Fix GC/eviction race by dropping task resurrection: #100370\n- docs: buffer and re-serialize in the BFF proxy Route Handler example: #101199\n- Turbopack: test strict receivers in minified mixed chunks: #101239\n- Turbopack: retry chunk loads that failed with component chunks: #101179\n- Bump to swc v84: #101194\n- docs: require Cache Components compatibility for new e2e tests: #101222\n- [ci] Resolve the PR to comment on from the workflow run alone: #101090\n- test: capture finished OTel spans from console output in otel-middleware-trace: #100664\n- Turbopack: keep IIFEs with a PURE-annotated callee in production builds: #100477\n- docs: clarify directory-specific test gate guidance: #101200\n- eval: verify independent dashboard streaming: #101155\n- Turbopack: generate import.meta.glob as a synthetic module: #100535\n- Turbopack: report unknown module types at the import: #100534\n- Turbopack: use flat module context ids for dynamic requests: #100681\n- Turbopack: read block-scoping support during codegen: #101157\n- Make Firebase tracing fixture independent of backend connectivity: #101180\n- Pin Tailwind to 4.3.3 in no-double-tailwind-execution test: #101176\n\n### Credits \n\nHuge thanks to @jamiboym, @lukesandberg, @DavidIlie, @icyJoseph, @eps1lon, @timneutkens, @mischnic, @acdlite, @sokra, @aurorascharff, @bgw, and @wbinnssmith for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.41",
+      "name": "v16.5.0-canary.41",
+      "published_at": "2026-11-04T23:42:03Z",
+      "body": "### Core Changes\n\n- feat(next/image): add internal image redirects (to match existing external image redirects): #98271\n- Turbopack: show the source-mapped file in issue headers: #101161\n- Add Request Insights filters and pause controls: #96924\n- Avoid instrumenting Next.js telemetry requests: #97182\n- Classify framework request activity: #96914\n- Move optional lockfile parameters into options object: #101132\n- Record Instant Insights validation worker spans: #98677\n- Share local tracing across development runtimes: #98676\n- [image-optimizer] Replace handleDevOutput with an 'optimized' flag in ImageOptimizerResult, make the caller responsible for blur svg placeholder generation: #101167\n- [image-optimizer] Move previous cache entry reuse out of `next/image-optimizer-transform`: #101126\n- Deeply freeze the loaded config in test mode: #99943\n- fix: do not run onStage listeners for stages that were aborted: #95684\n- Update font data: #101129\n- Remove the experimental.lockDistDir opt-out option: #100747\n- Keep loaded config from sharing objects with defaults and callers: #99942\n\n### Misc Changes\n\n- Fix effects applying when they didn't need to because expression was replaced: #101166\n- fix: server actions entrypoint erroring build with `type: commonjs`: #101164\n- skills: improve cache-aware navigation workflows: #101169\n- docs: document experimental flags removed in Next.js 16: #101165\n- docs: useServerInsertedHTML: #98671\n- Turbopack: narrow async-module emptiness dependencies: #101154\n- eval: measure Next Dev Loop on Pok\u00e9dex: #100962\n- Turbopack: internalize evaluation pool plumbing: #101143\n- Turbopack: generate require.context as a synthetic module: #100526\n- turbopack-node: linear IPC frame parsing with eager UTF-8 decoding: #99968\n- turbo-tasks-backend: keep recorded GC roots until their TTL expires: #100279\n- Turbopack: only read conditionally needed values where they are used: #101072\n\n### Credits \n\nHuge thanks to @styfle, @lukesandberg, @DavidIlie, @bgw, @jimmy",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.40",
+      "name": "v16.5.0-canary.40",
+      "published_at": "2026-11-03T23:44:31Z",
+      "body": "### Core Changes\n\n- Add instrumentationInject for adapter-supplied instrumentation: #100658\n- test(codemod): fix flaky agents-md e2e cascade on slow GitHub clones: #101122\n- perf(build): use nft's cached readlink when collecting build traces: #99678\n- [experiment] support App Router route.go handlers: #100130\n\n### Misc Changes\n\n- server actions: read cache kinds lazily: #101071\n- turbo-tasks-backend: fix lost idle wakeup in the snapshot loop: #100290\n- eval: clarify React transitions and prefetch shell grading: #101056\n\n### Credits \n\nHuge thanks to @lukesandberg, @kakadiadarpan, @kassens, @shootaroo, @aurorascharff, and @timneutkens for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.39",
+      "name": "v16.5.0-canary.39",
+      "published_at": "2026-11-03T19:43:27Z",
+      "body": "### Core Changes\n\n- Strip internal middleware cookie headers from edge responses: #101109\n- Fix stale compressed framing for forwarded fetch responses: #101108\n- [use cache] Fix cache key when binary args are used: #101107\n- Fix shared shell poisoning from request-supplied placeholder params: #101106\n- [next/image] Fix false-positive AVIF/HEIC detection: #101105\n- Fix `unstable_cache` leaking cold `'use cache'` fills across root params: #101104\n- Fix outer 'use cache' entries reused across root param values: #101103\n\n### Misc Changes\n\n- Turbopack: keep CSS Modules when a loader rule's `as` adds an existing extension: #101065\n- Add segment config parity regression tests: #100881\n- Turbopack: cleanup ReferencedAssetIdent: #101095\n- [test] Fix flaky resume data cache tests: #101088\n- docs: fix import.meta.glob base docs: #101085\n- create-next-app: remove unused webpack bundler option: #101081\n- [experiment] [turbopack-cli] compile .go files: #99980\n\n### Credits \n\nHuge thanks to @eps1lon, @lukesandberg, @mischnic, @unstubbable, @icyJoseph, and @timneutkens for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.38",
+      "name": "v16.5.0-canary.38",
+      "published_at": "2026-11-03T09:09:22Z",
+      "body": "### Core Changes\n\n- Fix blocking revalidation for `fetch` and `unstable_cache`: #101077\n\n### Misc Changes\n\n- Turbopack: avoid invalidating per-module analysis when the encryption key changes: #100950\n- turbo-tasks: add cancelable cell reads via Vc::lazy_reader(): #101008\n- Turbopack: use simd-utf16-len for source position column counting: #100973\n- Fix layout client chunk leakage across async server imports: #101040\n- Pin Tailwind to 4.3.3 in create-next-app: #101061\n\n### Credits \n\nHuge thanks to @unstubbable, @sokra, @lukesandberg, @mischnic, and @jamiboym for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.4.5",
+      "name": "v16.4.5",
+      "published_at": "2026-11-03T18:38:39Z",
+      "body": "This release contains security fixes for the following advisories:\r\n\r\n## Moderate\r\n\r\n- [Cross-tenant sensitive information disclosure in Next.js 'use cache' when called through unstable_cache](https://github.com/vercel/next.js/security/advisories/GHSA-mfr8-8qww-v76h)\r\n- [Cache leak across root param values in nested 'use cache' functions (follow-up)](https://github.com/vercel/next.js/security/advisories/GHSA-vc7v-qv4w-wrv8)\r\n- [Cache poisoning of shared fallback shells in Cache Components via request-supplied placeholder route params](https://github.com/vercel/next.js/security/advisories/GHSA-vvgp-ww4w-46vf)\r\n- [Cross-user cache disclosure and poisoning in Next.js use cache with binary arguments](https://github.com/vercel/next.js/security/advisories/GHSA-rhh4-g77r-r9qj)\r\n- [Cross-client response injection and disclosure in self-hosted Next.js applications forwarding fetched responses](https://github.com/vercel/next.js/security/advisories/GHSA-pc58-hwjq-p385)\r\n- [SVG rejection bypass in Next.js image optimization](https://github.com/vercel/next.js/security/advisories/GHSA-7qx7-33qx-rqx2)\r\n- [HttpOnly cookie exposure through internal response header on Next.js Edge runtime routes](https://github.com/vercel/next.js/security/advisories/GHSA-f3mh-rxg3-f5g2)\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v15.5.29",
+      "name": "v15.5.29",
+      "published_at": "2026-11-03T18:38:27Z",
+      "body": "This release contains security fixes for the following advisories:\r\n\r\n## Moderate\r\n\r\n- [Cross-client response injection and disclosure in self-hosted Next.js applications forwarding fetched responses](https://github.com/vercel/next.js/security/advisories/GHSA-pc58-hwjq-p385)\r\n- [SVG rejection bypass in Next.js image optimization](https://github.com/vercel/next.js/security/advisories/GHSA-7qx7-33qx-rqx2)\r\n- [HttpOnly cookie exposure through internal response header on Next.js Edge runtime routes](https://github.com/vercel/next.js/security/advisories/GHSA-f3mh-rxg3-f5g2)\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v16.5.0-canary.37",
+      "name": "v16.5.0-canary.37",
+      "published_at": "2026-11-02T23:49:32Z",
+      "body": "### Core Changes\n\n- Add router.experimental_prepare(): #101050\n- Handle registries not serving JSON when checking the version: #95062\n- Fix navigations rerendering fully static ISR pages in `next start`: #100854\n- [refactor] Remove obsolete RDC and PPR feature guards: #100827\n- [no-unsafe-inline] Carry the Flight payload as data instead of inline scripts: #97573\n- [no-unsafe-inline] Add an experimental flag for React's external browser runtime: #97570\n- Fix revalidation for caches with short stale times: #101037\n- Consistently use headersToExcludeInCacheKey: #101035\n- turbopack: experimental minify-before-chunking feature: #98760\n\n### Misc Changes\n\n- fix(turbopack): invalidate lazy compilation state across sessions: #98867\n- docs: improve turbo_tasks consistency guidance for agents: #101055\n- Revert 'Turbopack: ignore fully dynamic alternatives when tracing file paths (#100651)': #101053\n- Don't count features behind a new experimental flag as public API: #101051\n- docs: add turbo_tasks consistency guidance for agents: #100986\n- docs: correct io() prefetch behavior vs connection(): #101031\n- perf: use keyed invalidation for get_chunk_groups_for_module: #101034\n- test: fail e2e tests on Rust panics: #100922\n- turbo-tasks: add batched keyed reads via KeyedReadRef: #100884\n\n### Credits \n\nHuge thanks to @fireairforce, @mischnic, @acdlite, @vctqs1, @unstubbable, @eps1lon, @icyJoseph, @sokra, and @andrewimm for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.4.4",
+      "name": "v16.4.4",
+      "published_at": "2026-11-02T16:41:08Z",
+      "body": "> [!NOTE]\r\n> This release is backporting bug fixes. It does **not** include all pending features/changes on canary. The [announced security released for November](https://nextjs.org/blog/upcoming-nextjs-security-release-november-2026) will be published tomorrow. \r\n\r\n### Core Changes\r\n\r\n- [lts-active] test: disable the `reads fallback params after a client navigation` deployment test (#100668)\r\n- [lts-active] Reload on missed Turbopack startup CSS updates (#100619)\r\n- [lts-active] Revert \"Optimize strict module factory chunks (#98421)\" (#100866)\r\n- [lts-active] Emit the Turbopack shared-runtime bootstrap in the PPR resume so it gets the CSP nonce (#100907)\r\n- [lts-active] [ci] Pin deploy test deployments to Node.js 22.x (#100886)\r\n- [lts-active] fix(analyze): use route summaries as the analyzer route index (#100974)\r\n- [lts-active] Use fast-jwt instead of jsonwebtoken (#100885)\r\n\r\n### Credits\r\n\r\nHuge thanks to @icyJoseph, @mischnic, @wbinnssmith, @lukesandberg, and @eps1lon for helping!",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v16.5.0-canary.36",
+      "name": "v16.5.0-canary.36",
+      "published_at": "2026-10-31T23:42:35Z",
+      "body": "### Core Changes\n\n- Upgrade React from `a703ca64-20261030` to `e84e1492-20261031`: #100999\n- Upgrade React from `dc9aed36-20261027` to `a703ca64-20261030`: #100965\n\n### Misc Changes\n\n- Turbopack: resolve per-module data once during module graph construction: #94842\n\n### Credits \n\nHuge thanks to @lukesandberg for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.35",
+      "name": "v16.5.0-canary.35",
+      "published_at": "2026-10-31T08:01:08Z",
+      "body": "### Core Changes\n\n- Handle cancellation errors during response clone cleanup: #100961\n- Revert \"Revert \"Fix App Router locale path matching with Pages i18n\"\": #98726\n- Fix prerendering of caught `'use cache'` errors: #100956\n\n### Misc Changes\n\n- docs: clarify blocking route response status: #100191\n- docs: note per-route cost of boundary files, cached Route Handler checks, and per-instance rate limits: #100985\n- docs: clarify unstable_cache cross-deployment persistence: #100983\n- eval: allow static headings in prefetch-stage results: #100984\n- turbopack: only add the Pages client entry when Pages routes exist: #100896\n- turbopack: drop ASTs of tree-shaken modules: #100871\n- [test] Cover cache reuse after failed handler writes: #100976\n- Bundle Analyzer Agent Skill: Add Lodash deduplication eval: #99180\n- Bundle Analyzer Agent Skill: Add server Markdown eval: #99179\n- Bundle Analyzer Agent Skill: Add browser initial-load eval: #99178\n- Turbopack: use memchr3 for source position scanning and count astral chars as two UTF-16 columns: #100919\n- test: properly gate some cache-component tests: #100828\n- next-napi-bindings: keep issue-backed client update errors recoverable: #100924\n- turbopack: report chunk group consistency errors instead of panicking: #100923\n- [test] Cover cache handler validation during concurrent reads: #100908\n\n### Credits \n\nHuge thanks to @aurorascharff, @icyJoseph, @lukesandberg, @unstubbable, @wbinnssmith, @mischnic, @smaeda-ks, @sokra, and @timneutkens for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.34",
+      "name": "v16.5.0-canary.34",
+      "published_at": "2026-10-30T11:04:05Z",
+      "body": "### Misc Changes\n\n- fix(turbopack): fix canary build after chunk_groups became a Vec: #100949\n- Reland \"perf(turbopack): canonicalize async loader availability\": #100947\n- fix(turbopack): avoid panics from transient chunk group indices: #100928\n\n### Credits \n\nHuge thanks to @sokra and @mischnic for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.33",
+      "name": "v16.5.0-canary.33",
+      "published_at": "2026-10-30T10:08:01Z",
+      "body": "### Core Changes\n\n- Stop patching error inspection if source maps are disabled: #93364\n\n### Misc Changes\n\n- Turbopack: store ChunkGroupInfo::chunk_groups as a Vec: #100935\n- [test] Fix flaky file-system-cache-clock tests: #100946\n- [ci] Fix test axis fixtures never running their off state in CI: #100912\n- Define the review agent's team as the owners in review/OWNERS: #100927\n\n### Credits \n\nHuge thanks to @lukesandberg, @unstubbable, @eps1lon, and @acdlite for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.32",
+      "name": "v16.5.0-canary.32",
+      "published_at": "2026-10-29T23:44:27Z",
+      "body": "### Core Changes\n\n- Fix hangs and crashes for 204 responses from route handlers and deduped fetches: #100159\n- fix(adapter): preserve revalidation for metadata prerenders: #100861\n- next-custom-transforms: Optimize server-reference transform output: #100637\n- Show dev overlay errors before the indicator state is known: #100629\n- Update font data: #100863\n\n### Misc Changes\n\n- Improve common errors in turbo-trace-server: #100862\n- docs: clarify use cache is unsupported in Proxy: #100842\n- Revert \"perf(turbopack): canonicalize async loader availability\": #100898\n- [test] Cover cache reuse after revalidation and failed writes: #100652\n- Turbopack: use analyzed references for fragment facades: #100852\n- [ci] Pin deploy test deployments to Node.js 22.x: #100879\n- create-next-app: remove App Router prompt and always use App Router: #100850\n- Turbopack: fix trailing-slash package root resolution: #100726\n\n### Credits \n\nHuge thanks to @lukesandberg, @aurorascharff, @sokra, @unstubbable, @jimmyhmiller, @samselikoff, @eps1lon, @timneutkens, and @mischnic for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.31",
+      "name": "v16.5.0-canary.31",
+      "published_at": "2026-10-29T09:12:25Z",
+      "body": "### Core Changes\n\n- perf(build): lazily require page-data helpers in build/utils: #100822\n\n### Misc Changes\n\n- perf(turbopack): canonicalize async loader availability: #100705\n\n### Credits \n\nHuge thanks to @sokra for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.30",
+      "name": "v16.5.0-canary.30",
+      "published_at": "2026-10-28T23:43:14Z",
+      "body": "### Core Changes\n\n- Ignore expected upgrade nudges in Agent Feedback: #100840\n- Add model metadata to Agent Feedback: #100806\n- Use fast-jwt instead of jsonwebtoken: #100818\n- Update font data: #100813\n- Turbopack: wait for trace file changes after format errors: #99847\n- Add a CLI for reviewing agent feedback: #100739\n\n### Misc Changes\n\n- Add criteria for Vercel Agent code review: #100846\n- Add experimental.hydrationChangeEvent flag: #99610\n- Turbopack: Move reference to bincode's virtue dependency into a vercel-labs owned fork repository: #100847\n- bench: fix nested-deps-app-router-many-pages build harness: #100820\n- Fix `export const foo = function bar(){}` in server reference transform: #100830\n- turbo-persistence: use partition_point for batch lookup bounds: #100821\n- ci: don't run non-adapter + cache components deploy tests in PRs: #100824\n- Enforce strict rustdoc (incl. private items) across the Rust workspace: #100768\n- Drain the maintainer auto-close queue in one run: #100733\n- test: fix native addon compilation on Node.js 26: #100819\n- turbo-persistence: parallelize large batch_get reads: #100620\n- Turbopack: ignore fully dynamic alternatives when tracing file paths: #100651\n- docs: scope whole-route dynamic rendering claim for cookies to the previous model: #100811\n- docs: note Suspense requirement for connection() with Cache Components: #100810\n- docs: forward allow-listed headers and catch fetch errors in BFF proxy example: #100808\n\n### Credits \n\nHuge thanks to @acdlite, @bgw, @aurorascharff, @sokra, @mischnic, @devjiwonchoi, @lukesandberg, and @icyJoseph for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.29",
+      "name": "v16.5.0-canary.29",
+      "published_at": "2026-10-27T23:46:43Z",
+      "body": "### Core Changes\n\n- Create cache directory before persisting Chrome DevTools workspace UUID: #100802\n- Upgrade React from `ab0d927f-20261020` to `dc9aed36-20261027`: #100791\n- [testmode] Fix compressed HTTP responses with test proxy: #100805\n- chore(deps): bump sharp@0.35.5: #99714\n- Turbopack: Auto-detect pnpm GVS and configure an additional root for it: #99758\n- Persist storage cache in Docker environments: #100790\n- Persist fully static PPR payloads in filesystem cache: #100759\n- Stamp FileSystemCache revalidations and entries with the monotonic clock: #100357\n\n### Example Changes\n\n- examples: add eve example: #100758\n\n### Misc Changes\n\n- turbo-bitset: make block storage pluggable: #100779\n- Use fixed encoding for our 'id' types: #100764\n- [RFC] Remove worktree guidance from AGENTS.md: #100659\n- eval: resolve and classify the audit suite: #100748\n- turbo-tasks-backend: resolve task priority when creating child contexts: #100767\n- Add server-only leak pass to next-bundle-optimizer: #100330\n- Turbopack: Fix webpack loaders if source file exists in an additional root: #100744\n- [CI] fix incorrect VERCEL_TEST_PROJECT in non-cache-components deploy\u2026: #100788\n- ci: run changed deploy tests with both builders: #100591\n- Turbopack: compute client reference manifest parts once per reference, not per page: #100443\n- turbo-bitset: remove FixedBitSet and RoaringBitmap comparisons: #100724\n- turbopack: use Bitset for persisted chunk group sets: #100630\n- turbopack: use Bitset in compute_merged_modules: #100568\n- turbopack: use Bitset in collect_graph: #100567\n- turbopack: use Bitset in compute_chunk_group_info: #100643\n- turbo-bitset: add Bitset, a fast bitset over a bounded bit range: #100566\n- turbopack: speed up and share reverse postorder ranks: #100452\n- test: remove some more dev/prod gating: #100717\n- ci: Only run upload-adapter-test-results on release: #100595\n- Optimize persistence CPU: #100737\n- eval: split Next.js evals by purpose: #100742\n\n### Credits \n\nHuge thank",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.28",
+      "name": "v16.5.0-canary.28",
+      "published_at": "2026-10-26T23:51:12Z",
+      "body": "### Core Changes\n\n- Fix draft mode rendering with Cache Components: #100728\n- Render complete HTML documents after MPA Server Actions: #100740\n- Turbopack: add minServerChunkSize and maxMergeServerChunkSize options: #100712\n- test: read isNextDev/isNextDeploy/isNextStart from e2e-utils: #100419\n- perf(build): avoid O(pages\u00b2) original app path scan in static check: #100615\n- [PPF] Fix hanging HTML response after a `'use cache'` error: #100673\n- export: only send each static generation batch its own resume data cache seeds: #100048\n\n### Misc Changes\n\n- docs: note that non-function exports of a use cache file are not available to Client Components: #100594\n- Mark docs diagrams skill as internal: #100743\n- [test] Isolate deploy e2e revalidation scope per suite: #100718\n- test: migrate more conditions to gates: #100422\n- Support fs.stat in Turbopack webpack loaders: #100272\n- test: document deploy exclusions for suites that need a local server: #100483\n- Turbopack: ensure tests are dropping turbo tasks correctly: #99601\n- turbopack: skip redundant work in merged modules reconciliation: #100238\n- turbopack: merge chunk group lists in parallel in compute_merged_modules: #100237\n- bench: add warm cached build benchmark to nested-deps-app-router-many-pages: #100570\n- turbo-tasks: update reader leaf distance inline when adding output dependency: #99764\n\n### Credits \n\nHuge thanks to @icyJoseph, @unstubbable, @aurorascharff, @eps1lon, @mischnic, @jimmyhmiller, @sokra, @jamiboym, @arnaud-coral, and @lukesandberg for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.27",
+      "name": "v16.5.0-canary.27",
+      "published_at": "2026-10-24T23:47:46Z",
+      "body": "### Core Changes\n\n- Build the inline Flight script from React's strings instead of re-encoding them: #100142\n- Fix dist dir lockfile on filesystems with no or limited lockfile implementations (e.g. NFS): #100684\n\n### Misc Changes\n\n- perf(turbopack): look up chunk group indices through a keyed cell: #99050\n- Turbopack: track availability by chunk group: #98685\n- refactor(turbopack): chunk chunk groups by key: #99750\n- Turbopack: consume graph-derived chunk groups: #98734\n- turbo-tasks-backend: stripe SnapshotCoordinator's operation count and poll for the drain: #100280\n- turbo-tasks-backend: parallelize decoding of large batch lookups: #100453\n- turbo-persistence: don't shrink the shard count before the first bottom merge: #100424\n\n### Credits \n\nHuge thanks to @sokra, @lukesandberg, @gaearon, and @bgw for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.26",
+      "name": "v16.5.0-canary.26",
+      "published_at": "2026-10-23T23:46:33Z",
+      "body": "### Core Changes\n\n- Turbopack: bump trace format header to TRACEv1: #99781\n- Pass staged fallback params directly to adapter renders: #100456\n- Fix navigation from global-not-found to app routes: #100592\n- End the cache-signal read when `encryptActionBoundArgs` hits the RDC: #100622\n- Ignore flaky turbo-tasks-fs watcher tests in CI: #100627\n\n### Misc Changes\n\n- test: enable build-error suites in deploy mode: #100482\n- test: enable deploy-excluded suites verified against deployments: #100484\n- Turbopack: fix trace crates after concurrent trace format changes: #100656\n- [cd] Document that Turbopack team can also approve releases: #100650\n- Turbopack: delta-encode trace timestamps: #99809\n- docs: add turbo_tasks development guidance for agents: #100581\n- Fix `pnpm new-test` unit type generating no test file: #100641\n- [test] Reproduce two cache-sharing bugs: #100510\n- [test] Cover cache sharing after handler failures: #100519\n\n### Credits \n\nHuge thanks to @jamiboym, @sokra, @eps1lon, @mischnic, @unstubbable, @kassens, @huozhi, and @digasic for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.25",
+      "name": "v16.5.0-canary.25",
+      "published_at": "2026-10-23T08:47:59Z",
+      "body": "### Misc Changes\n\n- Revert \"More parity for webpack loader build dependencies (#99549)\": #100634\n- Cache bundle analysis per output file: #100475\n\n### Credits \n\nHuge thanks to @mischnic and @wbinnssmith for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.4.3",
+      "name": "v16.4.3",
+      "published_at": "2026-10-23T13:32:31Z",
+      "body": "> [!NOTE]\r\n> This release is backporting bug fixes. It does **not** include all pending features/changes on canary.\r\n\r\n### Core Changes\r\n\r\n- [lts-active] Fix extensionless Google font URLs in both bundlers (#100277)\r\n- [lts-active] Don't load the app-page runtime in proxy.ts (#100423)\r\n- [lts-active] Revert \"Turbopack: loader change invalidation (#95732)\" (#100438)\r\n- [lts-active][cd] Gate release bot credentials behind GitHub environments (#100123)\r\n- [lts-active] test: Pin react-virtualized (#100545)\r\n- [lts-active][cd] Move release un-draft to a follow-up job in bot-autonomous (#100572)\r\n- [lts-active] Keep OpenTelemetry request traces together (#100349, #100294, #100324, #100350, #100552, #100583) (#100542)\r\n- [lts-active] Avoid loading standalone React in server bootstrap (#100610)\r\n\r\n### Credits\r\n\r\nHuge thanks to @mischnic, @lukesandberg, @acdlite, @eps1lon, and @sokra for helping!\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v16.5.0-canary.24",
+      "name": "v16.5.0-canary.24",
+      "published_at": "2026-10-22T23:53:52Z",
+      "body": "### Core Changes\n\n- Cap bot user-agent matching at 1KB: #100604\n- Pass lazy response lifecycle capabilities into App rendering: #100395\n- Upgrade testmode interceptors to 0.45.9: #100585\n- Defer React loading until fetch dedupe construction: #100401\n- Avoid loading standalone React by separating render validation: #100467\n\n### Misc Changes\n\n- fix(turbopack): evaluate pure constructor callees: #100588\n- Add webpack utils: #99826\n- Stop requiring build-all when bootstrapping a fresh clone or worktree: #100600\n- Fix webpack build dependency cell creation order: #100597\n- More parity for webpack loader build dependencies: #99549\n- Extend lazy server imports to route handlers and Pages: #99541\n- test: enable log-file and worker-react-refresh in deploy mode: #100480\n- ci: only declare a Vercel deploy target for webpack runs without a custom script: #100479\n- Turbopack: Honor PURE annotations for callback arguments: #100577\n- test: add non-adapter deploy snapshots to otel-middleware-trace: #100583\n- Update Rspack development test manifest: #100557\n- Update Rspack production test manifest: #100558\n- ci: Fix ast-grep CI step: #100569\n\n### Credits \n\nHuge thanks to @mischnic, @jimmyhmiller, @eps1lon, @kassens, @jamiboym, and @sokra for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.23",
+      "name": "v16.5.0-canary.23",
+      "published_at": "2026-10-22T11:48:09Z",
+      "body": "### Core Changes\r\n\r\n- Upgrade React from `a6792708-20261019` to `ab0d927f-20261020`: #100527\r\n- Preserve deferred middleware instrumentation spans when the adapter throws: #100552\r\n- Fix cache revalidation queued during streaming: #100448\r\n- Remove unnecessary `as any` casts: #100418\r\n- Update font data: #100490\r\n- Turbopack: preserve chunk load promise identity: #100421\r\n- Emit instrumentation lifecycle spans in the request that registered it: #100350\r\n- docs: note that instrumentation-time spans don't join request traces: #100324\r\n- Keep middleware and render in one OpenTelemetry trace as siblings: #100294\r\n- Start the request span before route module preparation: #100349\r\n- Fix prerender manifest update race in dev: #100521\r\n- Report process memory footprint (RSS) in TurboMalloc and trace samples: #99527\r\n- Preserve cached values for the final runtime prerender: #100447\r\n- Calling server actions in GSP fails `__next_require__ is not a function`: #99912\r\n- fix: persist cacheControl for Pages Router ISR entries in FileSystemC\u2026: #100495\r\n- Remove unnecessary `as any` casts: #100418\r\n- Update font data: #100490\r\n- Turbopack: preserve chunk load promise identity: #100421\r\n- Emit instrumentation lifecycle spans in the request that registered it: #100350\r\n- docs: note that instrumentation-time spans don't join request traces: #100324\r\n- Keep middleware and render in one OpenTelemetry trace as siblings: #100294\r\n- Start the request span before route module preparation: #100349\r\n- Fix prerender manifest update race in dev: #100521\r\n- Report process memory footprint (RSS) in TurboMalloc and trace samples: #99527\r\n- Preserve cached values for the final runtime prerender: #100447\r\n- Calling server actions in GSP fails `__next_require__ is not a function`: #99912\r\n- fix: persist cacheControl for Pages Router ISR entries in FileSystemC\u2026: #100495\r\n\r\n### Misc Changes\r\n\r\n- [cd] Move release un-draft to a follow-up job: #100571\r\n- Fix analyzer cell creation order: #100562\r\n- [ci] ",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.21",
+      "name": "v16.5.0-canary.21",
+      "published_at": "2026-10-20T23:51:32Z",
+      "body": "### Core Changes\n\n- Defer app router HMR refresh until the router is initialized: #100113\n\n### Misc Changes\n\n- test: extend webpack timeout for dynamic-params-retained-cache: #100382\n\n### Credits \n\nHuge thanks to @sokra for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.20",
+      "name": "v16.5.0-canary.20",
+      "published_at": "2026-10-20T18:05:33Z",
+      "body": "### Core Changes\n\n- Upgrade React from `ba39b32a-20261019` to `a6792708-20261019`: #100459\n- Pass request headers explicitly into App request stores: #100333\n- Remove request from App page prerender entry point: #100331\n- Use render lifecycle callback for fetch metrics cleanup: #100323\n- Upgrade React from `99c106c4-20261014` to `ba39b32a-20261019`: #100403\n- Pass interception capability into App rendering: #100409\n\n### Misc Changes\n\n- [cd] Gate release bot credentials behind GitHub environments: #100121\n- test: retry vercel deploy on transient pre-deployment network errors: #100070\n- turbo-tasks: batch schedule invalidated tasks and cell dependents: #100446\n- turbopack: use reverse postorder priority in compute_merged_modules: #100430\n- turbopack: use reverse postorder priority in collect_graph: #100429\n- turbopack: use reverse postorder priority in compute_chunk_group_info: #100428\n- Turbopack: propagate late partial namespace provenance to passthrough targets: #100444\n- turbopack: store unused reference edges in a keyed Vc: #100441\n- AGENTS.md: prefer e2e/execution tests over implementation-mapped unit tests: #100451\n- docs: document useRouter push/replace void return and useTransition migration: #100420\n- docs: type proxy examples with NextRequest and fix cookie check: #100417\n- Turbopack: keep env and preview props invalidations key-granular on warm start: #100425\n- test: unflake prefetch-fallback-static in deploy: #99366\n- Fix Activity testing guide claim about label and placeholder locators: #100445\n- [ci] Upload adapter test results via GitHub Actions OIDC: #100400\n- turbo-persistence: read compaction inputs with pread instead of mmap: #100336\n- test: explain why deploy build-log markers are missing: #100069\n- test: bound deploy build-log polling with backoff and per-call timeouts: #100068\n- turbo-tasks-backend: remove racy ungated collectibles_outdated_dependency test: #100377\n\n### Credits \n\nHuge thanks to @eps1lon, @sokra, @Aryan9891, @deveshasawa28, @luke",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.19",
+      "name": "v16.5.0-canary.19",
+      "published_at": "2026-10-19T23:54:40Z",
+      "body": "### Core Changes\n\n- Show compiling status alongside DevTools issues: #100178\n- Pass staged fallback params into App rendering: #100408\n- Capture initial HMR version in dev render context: #100407\n\n### Credits \n\nHuge thanks to @aurorascharff and @kassens for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.18",
+      "name": "v16.5.0-canary.18",
+      "published_at": "2026-10-19T20:04:13Z",
+      "body": "### Core Changes\n\n- Revert \"Turbopack: loader change invalidation (#95732)\": #100414\n- Add <Link prefetch=\"navigation\">: #99871\n- remove Static render stage: #100388\n- Don't load the app-page runtime in proxy.ts: #100384\n- Format all READMEs with Prettier: #100310\n- Fix Pages Router HMR crash when the ISR manifest arrives before the router: #100095\n- Use os.availableParallelism() instead of os.cpus().length: #100258\n\n### Misc Changes\n\n- test: fix flakiness in segment-cache-stale-time: #100404\n- docs: Clarify when useSearchParams boundaries render on the server with Cache Components: #100276\n- Clarify which pathname usePathname reads under rewrites: #100393\n- test: avoid useTempDir cleanup hang on Windows (fs-extra fixWinEPERM): #100088\n- test: run custom install commands async with a hard timeout: #100057\n- Clarify lazy SST opening in turbo-persistence docs: #100311\n- Bump to swc v82: #100270\n- test: disable the `reads fallback params after a client navigation` deployment test: #100371\n- test: Pin react-virtualized: #100383\n- turbo-persistence: read SST metadata blocks once with pread: #100288\n- turbopack: intern merge bitmaps in compute_merged_modules: #100236\n- Turbopack: don't scope hoist modules using direct eval: #100308\n\n### Credits \n\nHuge thanks to @mischnic, @acdlite, @lubieowoce, @icyJoseph, @tobiaslins, @sokra, and @lukesandberg for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.17",
+      "name": "v16.5.0-canary.17",
+      "published_at": "2026-10-17T23:46:40Z",
+      "body": "### Misc Changes\n\n- turbo-persistence: prefetch multi-page SST blocks with MADV_WILLNEED: #100283\n\n### Credits \n\nHuge thanks to @lukesandberg for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.16",
+      "name": "v16.5.0-canary.16",
+      "published_at": "2026-10-16T23:47:57Z",
+      "body": "### Core Changes\n\n- Refactor fetchStrategy -> stage and completeness: #99706\n- Remove dead NextNodeServer.renderHTML: #100284\n- Pass Server Action request metadata into App rendering: #100274\n- Revert \"Keep requests through middleware in a single OpenTelemetry trace\": #100302\n- Respect release age when pinning the upgrade CLI: #100256\n\n### Misc Changes\n\n- test: remove stale deploy gate on cold RSC navigation param caching test: #100285\n- Fix upgrade eval worktree dependency links: #100257\n\n### Credits \n\nHuge thanks to @lukesandberg, @acdlite, @kassens, @devjiwonchoi, and @sokra for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.15",
+      "name": "v16.5.0-canary.15",
+      "published_at": "2026-10-15T23:44:24Z",
+      "body": "### Core Changes\n\n- Hoist app page request URL into render context: #99269\n- Hide overlay editor button labels on smaller screens: #100266\n- Prefer non-partial entries regardless of FetchStrategy: #99705\n- [Partial Prefetching] Don't report vary params in responses that include dynamic data: #99700\n- [Partial Prefetching] Small optimizations and fixes: #99695\n- [Cached Navs] Extract the shell from a fully cached response: #99619\n- Refactor the navigation fetch and decode layering: #99618\n- [Cached Navs] Don't extract static stage: #99617\n- Make error overlay editor actions easier to discover: #100206\n\n### Misc Changes\n\n- Turbopack: don't inherit API route config from parent layouts: #100243\n- test: Add more segment config tests: #100242\n- Add more test coverage for non-Partial Prefetching behavior: #100133\n- chore: Remove package.json#workspaces: #100234\n- docs: Add Pages Router upgrade guides for versions 15 and 16: #100247\n- docs: note that 'use cache: private' results persist across requests in dev: #100252\n- test: unskip tests for Turbopack: #100185\n\n### Credits \n\nHuge thanks to @gnoff, @samselikoff, @mischnic, @acdlite, and @icyJoseph for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.14",
+      "name": "v16.5.0-canary.14",
+      "published_at": "2026-10-15T13:52:48Z",
+      "body": "### Core Changes\n\n- Upgrade React from `07dde64d-20261013` to `99c106c4-20261014`: #100215\n\n### Example Changes\n\n- docs: type error.js error prop as unknown: #100232\n\n### Misc Changes\n\n- chore: fix turborepo cache for miri unit test job: #100241\n- Fix binary trace self-time on same-span re-entry: #100205\n- docs: add instant navigation testing to Playwright guide: #100003\n\n### Credits \n\nHuge thanks to @mischnic, @yousefdawood7, and @icyJoseph for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.13",
+      "name": "v16.5.0-canary.13",
+      "published_at": "2026-10-15T10:00:06Z",
+      "body": "### Core Changes\n\n- Fix extensionless Google font URLs in both bundlers: #100158\n- Emit the Turbopack shared-runtime bootstrap in the PPR resume so it gets the CSP nonce: #100102\n- Keep requests through middleware in a single OpenTelemetry trace: #100136\n- Write webpack dev manifests atomically: #100112\n\n### Misc Changes\n\n- next-api: isolate dropped entrypoint collectibles in an inner operation: #100187\n- turbo-tasks-backend: optimize aggregated updates outside of the lock: #100165\n- docs: Add turborepo agents rules: #100214\n\n### Credits \n\nHuge thanks to @sokra, @andrewimm, and @bgw for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.4.2",
+      "name": "v16.4.2",
+      "published_at": "2026-10-15T20:44:37Z",
+      "body": "## What's Changed\r\n* [lts-active] turbo-tasks snapshot consistency fixes (#99644, #99732, #99649) by @lukesandberg in https://github.com/vercel/next.js/pull/100002\r\n* [lts-active] Turbopack: backport Pages Router dev module graph chaining (#98823, #99910, #100091) by @sokra in https://github.com/vercel/next.js/pull/100008\r\n* [lts-active] fix(next-code-frame): snap visible window to char boundaries by @lukesandberg in https://github.com/vercel/next.js/pull/100212\r\n* [lts-active] [turbopack] Fix two GC paths that leave half-torn-down dependency edges by @lukesandberg in https://github.com/vercel/next.js/pull/100209\r\n* [lts-active] Turbopack: Ignore realpath errors during module resolution, matching node's behavior by @lukesandberg in https://github.com/vercel/next.js/pull/100217\r\n* [lts-active] Backport docs fixes since v16.4.0 by @icyJoseph in https://github.com/vercel/next.js/pull/100246\r\n* [lts-active] Fix Turbopack lazy dynamic-import chunk-list collisions by @lukesandberg in https://github.com/vercel/next.js/pull/100211\r\n* [lts-active] Backport additional documentation fixes since v16.4.0 by @aurorascharff in https://github.com/vercel/next.js/pull/100262\r\n\r\n\r\n**Full Changelog**: https://github.com/vercel/next.js/compare/v16.4.1...v16.4.2",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v16.5.0-canary.12",
+      "name": "v16.5.0-canary.12",
+      "published_at": "2026-10-14T23:49:31Z",
+      "body": "### Core Changes\n\n- Upgrade from pnpm v10 to v12: #99827\n\n### Example Changes\n\n- docs(examples): fix typo and update HTTP links to HTTPS in example READMEs: #99924\n\n### Misc Changes\n\n- Turbopack: Avoid `serde_json::RawValue` conversions in a few places: #97713\n- docs: replace unbounded cacheHandler snippets and fix tag handling in examples: #100186\n- Turbopack: don't treat events as relevant because their parent dir is in the watcher batch: #99782\n- Fix CI for react 18.3: #100202\n- docs: clarify ESLint 10 support: #100198\n- ci: remove release eval dispatcher: #100200\n- Copy pnpm store to tmpfs for test fixtures: #99960\n\n### Credits \n\nHuge thanks to @bgw, @karan5028ji, @icyJoseph, @sokra, @lukesandberg, and @aurorascharff for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.11",
+      "name": "v16.5.0-canary.11",
+      "published_at": "2026-10-14T18:52:59Z",
+      "body": "### Core Changes\n\n- Upgrade React from `b618bbb4-20261007` to `07dde64d-20261013`: #100194\n- Remove staticInfo.rsc: #100172\n- fix(analyze): use route summaries as the analyzer route index: #100081\n- Reload on missed Turbopack startup CSS updates: #99963\n- Remove unused getParams matcher cache: #100078\n- fix: mark HTTP fetch failures as span errors: #99877\n- docs: explain router.prefetch stages: #99786\n\n### Misc Changes\n\n- docs: fix \"a HTTP\"/\"a SSR\" grammar and Node.js casing: #99542\n- docs: narrow catchError ErrorInfo.error, typed as unknown: #100196\n- docs: update links for newly transferred demos: #100197\n- ci: update release eval workflow pin: #100189\n- ci: run evals for releases and canaries: #100126\n- test: speed up use-cache-cross-deployment even more: #100181\n- Turbopack: only search <head> for existing chunk tags: #100175\n- docs: clarify Server Action dispatch across Mutating Data and the guide: #100144\n- test: speed up use-cache-cross-deployment: #100138\n- Turbopack: avoid document-wide selector scans when probing for chunk tags: #100047\n- Don't optimize the aggregation graph during `connect_child`: #100147\n- Simplify aggregation update queue control flow: #100146\n- [ci] Fix Rspack test manifest update workflow: #100052\n- docs: fix example path regexr: #100084\n\n### Credits \n\nHuge thanks to @deveshasawa28, @icyJoseph, @aurorascharff, @mischnic, @wbinnssmith, @sokra, @kakadiadarpan, @lukesandberg, and @sabrinaluo for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.4.1",
+      "name": "v16.4.1",
+      "published_at": "2026-10-14T17:47:59Z",
+      "body": "This release contains security fixes for the following advisories:\r\n\r\nCritical:\r\n- [Unauthenticated Remote Code Execution in `use cache` functions returning typed arrays](https://github.com/vercel/next.js/security/advisories/GHSA-673q-mjm6-r5xr)\r\n- [Unauthenticated Remote Code Execution in Image Optimization API when SVG files are used](https://github.com/vercel/next.js/security/advisories/GHSA-2464-fhr4-w9xw)\r\n\r\nHigh:\r\n- [Denial of Service in App Router using Server Actions](https://github.com/vercel/next.js/security/advisories/GHSA-p3m5-59mp-jv5r)\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v15.5.28",
+      "name": "v15.5.28",
+      "published_at": "2026-10-14T17:47:49Z",
+      "body": "This release contains security fixes for the following advisories:\r\n\r\nCritical:\r\n- [Unauthenticated Remote Code Execution in Image Optimization API when SVG files are used](https://github.com/vercel/next.js/security/advisories/GHSA-2464-fhr4-w9xw)\r\n\r\nHigh:\r\n- [Denial of Service in App Router using Server Actions](https://github.com/vercel/next.js/security/advisories/GHSA-p3m5-59mp-jv5r)\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v16.5.0-canary.10",
+      "name": "v16.5.0-canary.10",
+      "published_at": "2026-10-13T23:50:28Z",
+      "body": "### Core Changes\n\n- docs: make agent feedback command work in npm workspaces: #100135\n- test: install local Next.js sibling packages in CNA tests: #100062\n- Don't blame the Pages Router for next/headers imported through a Client Component: #100087\n- Resolve relative imports in `next.config.ts` from the config directory: #99743\n\n### Misc Changes\n\n- Update evals for stabilized navigation APIs: #100145\n- Turbopack: improve segment config parsing: #98641\n- docs(cache-handlers): explain updateTags durations, fix Redis EX for Infinity: #96517\n- Turbopack: Use the imagesize crate to correctly size AVIF images (still no optimization or encoding): #99966\n- Fix Turbopack lazy dynamic-import chunk-list collisions: #99940\n- Turbopack: de-flake the active Tokio worker count test: #100120\n- Turbopack: preload _app's next/dynamic chunks with _app's own availability: #100091\n- test: deflake app-basepath external redirect test: #100096\n- turbopack-ecmascript-runtime: simplify the shared HMR module instantiation: #99671\n- chore: Make Rust warnings non-fatal unless on CI: #99939\n- Fix rustdoc warnings: #100036\n- Durable use cache: ignore binding usage when traversing: #100128\n- chore: Fix agents instruction about rebuilding test changes: #100116\n- chore: Prevent concurrent pack-for-isolated-tests: #100118\n- Split filesystem-cache e2e test into multiple suites: #100111\n- docs: update links to demos moved to the nextjs org: #100119\n- test: allow custom webpack deployments to complete: #100054\n- Turbopack: fix edge route handlers when cacheHandlers is configured: #100046\n- fix(next-code-frame): snap visible window to char boundaries: #92646\n\n### Credits \n\nHuge thanks to @aurorascharff, @mischnic, @leejpsd, @bgw, @jimmyhmiller, @devjiwonchoi, @sokra, @lukesandberg, @icyJoseph, @mugi-uno, and @dxdc for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.9",
+      "name": "v16.5.0-canary.9",
+      "published_at": "2026-10-12T23:53:03Z",
+      "body": "### Core Changes\n\n- Gate upgrade reminder rules with agentUpgrade: #99990\n- Enable network access for Codex upgrades: #100074\n- Make it possible to disable `turbopackGc`: #100067\n- fix: use EntryKeySide in EntryKey side field: #100053\n- fix: use removePathPrefix instead of regex: #100063\n- Fix root params detection on Windows: #100065\n- Durable use cache: exclude context for path and code hashes: #99898\n- Ensure `workStore.page` is unnormalized for generateStaticParams: #99881\n- fix(codemod): find bundled docs via workspace packages in agents-md: #100017\n- fix(codemod): make agents-md docs root relative to the output file: #100016\n- docs: link ensureStatic TypeScript hints to its API reference: #100033\n- fix: scope managed agent-feedback wording so it limits feedback, not verification: #100020\n- Keep dev code frames sized to the terminal after a resize: #99916\n\n### Example Changes\n\n- Add cache-handler-redis-turbo example (Next.js 16 Cache Components + Redis): #96622\n\n### Misc Changes\n\n- Narrow upgrade eval triggers: #100075\n- docs: update links for transferred demo repositories: #100041\n- Expand durable use cache cross-deployment test coverage: #99900\n- [cd] Support non-LTS releases: #99948\n- docs: clarify Cache Components runtime config: #99820\n- fix(next/image): annotate Image export so deprecated props show as deprecated: #98597\n- turbo-tasks: lock-free priority queue for lowest-priority tasks, skip heap lock when empty: #99773\n\n### Credits \n\nHuge thanks to @devjiwonchoi, @aurorascharff, @lukesandberg, @mischnic, @sokra, @eps1lon, @JannikZed, @awss1i, and @franpeza for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.8",
+      "name": "v16.5.0-canary.8",
+      "published_at": "2026-10-10T23:47:51Z",
+      "body": "### Core Changes\n\n- Don't parse error message lines as stack frames in the server error inspector: #99888\n- Turbopack: Remove webp feature flag, always build with webp enabled: #99964\n\n### Misc Changes\n\n- [turbopack] Remove per-shard modified counts from snapshots: #99955\n- Enable GC by default on canary: #99596\n- [turbopack] Fix two GC paths that leave half-torn-down dependency edges: #99902\n\n### Credits \n\nHuge thanks to @lukesandberg and @bgw for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.7",
+      "name": "v16.5.0-canary.7",
+      "published_at": "2026-10-09T23:48:05Z",
+      "body": "### Core Changes\n\n- Reland experimental custom webpack support: #99234\n\n### Misc Changes\n\n- Add CI for upgrade evals with shared preparation: #99908\n- Rebuild upgrade evals around delivered apps: #99880\n- Upgrade Corepack to 0.34.7: #99959\n- Upgrade Turborepo to 2.11.7: #99958\n- Normalize pnpm store cache keys: #99957\n- test: cover Pages Router _app availability in Turbopack dev (#99789): #99910\n- Turbopack: chain the Pages Router development client module graph: #98823\n- turbopack: report an actionable error when Node.js child processes cannot connect: #99887\n- Turbopack: Ignore realpath errors during module resolution, matching node's behavior: #99951\n- test: add a `vercel` gate condition for Vercel-specific deploy tests: #99837\n- test: remove per-test Corepack overrides now that deploy mode enables it: #99945\n\n### Credits \n\nHuge thanks to @devjiwonchoi, @bgw, @sokra, @lukesandberg, and @jamiboym for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.6",
+      "name": "v16.5.0-canary.6",
+      "published_at": "2026-10-09T16:11:53Z",
+      "body": "### Core Changes\n\n- Add more metadata to agent upgrade telemetry: #99925\n- perf: reduce build tree view allocations: #99930\n- fix: classify collapsed generated paths from child routes: #99864\n- Upgrade React from `d75b0697-20261006` to `b618bbb4-20261007`: #99879\n\n### Misc Changes\n\n- docs(skills): use agent-agnostic branch prefix in create-pr: #99934\n- [test] Regression test for XSS-safe `GoogleTagManager#dataLayer`: #99464\n- [image-optimization] Expose `next/image-optimizer-transform` as a public subpath: #99312\n- fix(next): register the chunk groups that are chunked: #99749\n- refactor(turbopack): chunk several chunk groups in one chunk_group call: #99686\n- Turbopack: canonicalize chunk group identity: #98733\n- Turbopack: add zstd compression flags for NEXT_TURBOPACK_TRACING: #99808\n- Turbopack: omit Exit+Enter trace row pairs with (almost) no gap: #99780\n- Turbopack: delta-encode trace allocation counters and skip unchanged ones: #99779\n- Turbopack: merge allocation counters into trace Enter/Exit rows: #99778\n- [cd] Replace versioned release branches with fixed `releases/lts/*` refs: #99807\n- test: Really use pnpm on deploy tests: #95360\n- test: compare cache-control directives as a set in deploy tests: #99892\n\n### Credits \n\nHuge thanks to @devjiwonchoi, @aurorascharff, @sokra, @eps1lon, and @mischnic for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.5",
+      "name": "v16.5.0-canary.5",
+      "published_at": "2026-10-08T23:55:20Z",
+      "body": "### Misc Changes\n\n- Update error strings for a few deployment tests: #99886\n- Increase timeout on module-scope deployment test: #99891\n- Fix google tag manager e2e test, assume GTM 200s instead of 404ing: #99896\n\n### Credits \n\nHuge thanks to @bgw for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.4",
+      "name": "v16.5.0-canary.4",
+      "published_at": "2026-10-08T16:11:37Z",
+      "body": "### Misc Changes\n\n- docs: align function sidebar titles: #99858\n- Fix telemetry delivery on Node.js 24: #99842\n- [test] Authenticate deploy tests via VERCEL_TOKEN instead of shared auth.json: #99846\n- Replace deprecated React.FormEvent with SubmitEvent: #99821\n- turbo-tasks-fs: Don't print NotFound watcher errors: #99794\n- Revert \"[ci] Increase deploy test concurrency to 8\": #99840\n- Bump next in upgrade eval fixtures for CVE-2026-94483: #99838\n- turbopack: don't report unactionable 'stopping failed' warnings: #99823\n\n### Credits \n\nHuge thanks to @aurorascharff, @devjiwonchoi, @eps1lon, @kassens, @sokra, @bgw, and @lukesandberg for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.3",
+      "name": "v16.5.0-canary.3",
+      "published_at": "2026-10-07T23:50:30Z",
+      "body": "### Misc Changes\n\n- Document `next analyze export` and skill are added in 16.4: #99738\n- create-next-app: write agent feedback block to AGENTS.md when enabled: #99813\n- [turbopack] fix some unused dependencies: #99825\n- Fix next-bundle-optimizer skill handoffs: #99818\n- [ci] Increase deploy test concurrency to 8: #99770\n- Upgrade React from `278794d7-20261002` to `d75b0697-20261006`: #99819\n- Turbopack: fix turbo-trace-size test after MemorySample gained active_worker_threads: #99824\n- Turbopack: batch EsmBinding codegen: #99722\n- Turbopack: add no-memory flag to NEXT_TURBOPACK_TRACING: #99777\n- Turbopack: add turbo-trace-size CLI to inspect trace file size: #99765\n- Use ESLint 10 in new create-next-app projects: #99814\n- Fix instant codemod matching colocated test files: #99795\n- turbo-trace-server: speed up loading compressed traces: #99775\n- Upgrade rustc to nightly-2026-10-04: #99682\n- Bump to swc v81: #99720\n\n### Credits \n\nHuge thanks to @wbinnssmith, @aurorascharff, @kassens, @eps1lon, @sokra, @mischnic, and @devjiwonchoi for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.2",
+      "name": "v16.5.0-canary.2",
+      "published_at": "2026-10-07T07:40:30Z",
+      "body": "### Misc Changes\n\n- [cd] Use pnpm to manage the version: #99041\n- fix: Bump vendored @mswjs/interceptors from 0.42.5 to 0.42.6: #99485\n- Turbopack: Minor cleanup from review of #99711: #99748\n- Exclude blocking spans from trace work accounting: #99685\n- Sample global trace concurrency across span ranges: #99254\n- Trace active Tokio worker threads with memory samples: #99233\n- Turbopack: report next/font/google font file fetch failures instead of Module not found: #99574\n- Update font data and fix no-subsets font fixture: #99753\n\n### Credits \n\nHuge thanks to @eps1lon, @blz-ea, @bgw, @sokra, @abhayymishraa, and @wbinnssmith for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.1",
+      "name": "v16.5.0-canary.1",
+      "published_at": "2026-10-06T23:52:54Z",
+      "body": "### Misc Changes\n\n- [turbo-tasks] Experiment: capture snapshot pending bits under exclusion: #99747\n- Keep custom-route metadata outside configuration: #99508\n- turbo-tasks: copy tasks on their first modification during a snapshot: #99649\n- turbo-tasks: disable persisting after a failed snapshot: #99732\n- turbo-tasks: bincode-encode copy-on-write snapshots instead of cloning: #99644\n\n### Credits \n\nHuge thanks to @lukesandberg, @gnoff, and @sokra for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.5.0-canary.0",
+      "name": "v16.5.0-canary.0",
+      "published_at": "2026-10-06T18:52:27Z",
+      "body": "Initial release",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.4.0",
+      "name": "",
+      "published_at": "2026-10-07T10:03:29Z",
+      "body": "Check out the [16.4 announcement post](https://nextjs.org/blog/next-16-4) to get an overview of the changes.\r\n\r\n### Core Changes\r\n\r\n- Show compiler plugin warning in more situations: #75682\r\n- fix(scripts): correct typo in rm.mjs error message: #87015\r\n- docs: improve clarity and punctuation in README: #86096\r\n- Fix debug build paths Pages Router support entries: #93529\r\n- bundle-analyzer: record historical snapshots on each analyze run: #93520\r\n- fix: detect proxy.ts correctly with compound pageExtensions: #93246\r\n- feat(turbopack): support `false` values for `resolveAlias` config: #93331\r\n\r\n### Misc Changes\r\n\r\n- docs: correction to dynamicParams migration: #96624\r\n- docs: proxy event argument: #96435\r\n- docs: remove experimental note from runtime prefetching: #96615\r\n- Preserve per-segment prefetching after dynamic navigation: #96583\r\n- Rename static generation stream option to waitForAllReady: #96564\r\n- Remove obsolete static generation plumbing: #96563\r\n- [turbopack] Drop dead writes to `exports`: #96381\r\n- [turbopack] Ignore writes to `exports` after a `module.exports = {}` writes: #96380\r\n- [turbopack] Add test for sideEffects with optimizePackageImports: #96549\r\n- [turbopack] Strip leading BOM before parsing CSS: #96678\r\n- Upgrade React from `cbb046ab-20260731` to `7dfc7ccd-20260803`: #96550\r\n- docs: use relative doc links in instant-navigation error pages: #96672\r\n- Turbopack: terminate failed plugin worker threads: #96592\r\n- Fix HTML-limited bot matching in prerender bypass rules: #96584\r\n- [ci] Fix create_release_branch for new repo permissions: #96641\r\n- test: skip action module instance deploy test: #96629\r\n- docs: quote the dynamicParams build error in a blockquote: #96633\r\n- [react-sync] Open pull requests as the bot that authors the commits: #96682\r\n- [Bench] Fixes for pure Fizz bench: #96771\r\n- Derive foreground cache revalidation from the consumer: #96731\r\n- Fix race when navigating Back before hydration: #96252\r\n- docs: present each Skill as steps ",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v16.4.0-canary.63",
+      "name": "v16.4.0-canary.63",
+      "published_at": "2026-10-06T17:29:39Z",
+      "body": "### Misc Changes\n\n- Document next analyze export in the package bundling guide: #99735\n- Revert stabilization of `forbidden()` and `unauthorized()`: #99734\n- Preserve configured output directories during static export: #99507\n- Rename skill to next-bundle-optimizer and document its usage: #99731\n- [turbo-tasks-backend] Clean up task state before publishing execution completion: #99729\n\n### Credits \n\nHuge thanks to @wbinnssmith, @acdlite, @gnoff, and @sokra for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.4.0-canary.62",
+      "name": "v16.4.0-canary.62",
+      "published_at": "2026-10-06T15:22:43Z",
+      "body": "### Misc Changes\n\n- Improve static route error guidance: #99724\n- docs: add Turbopack experimental config references: #99723\n- Show choices for agent upgrade prompt: #99727\n- docs: add Keeping pages static guide and align the navigation stage docs: #99493\n- Turbopack: Check the invalidator map before adding a path to a batch: #99711\n- docs: add guide for optimizing the static shell: #97737\n- Keep dev and build running during upgrade prompts: #99702\n- docs: use auth interruption APIs in examples: #99698\n- docs: recommend auth interruption APIs in error handling: #99696\n- [test] Update snapshots: #99713\n- Bundle Analyzer Agent Skill: Trace conditional async and worker chunk loading: #99174\n- Bundle Analyzer Agent Skill: Show route chunk groups: #99170\n- Bundle Analyzer Agent Skill: Show modules in generated JS/CSS files: #99173\n- Bundle Analyzer Agent Skill: Expose more route details in analyze data: #99172\n- turbo-tasks-backend: stop dirtying dependents of GC-collected tasks: #99647\n- turbo-tasks-backend: treat reads and connects of collected tasks as errors: #99646\n- turbo-tasks-backend: stop pinning tasks during restores and always discard missing tasks: #99645\n- Bundle Analyzer Agent Skill: Add analyzer skill: #99169\n\n### Credits \n\nHuge thanks to @aurorascharff, @devjiwonchoi, @bgw, @wbinnssmith, and @lukesandberg for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.4.0-canary.61",
+      "name": "v16.4.0-canary.61",
+      "published_at": "2026-10-05T23:47:21Z",
+      "body": "### Misc Changes\n\n- Turbopack: Cache canonicalized paths without turbo-tasks, try to find the longest cached prefix first: #99270\n- Record parameter matching usage in build metadata: #99594\n- Bundle Analyzer Agent Skill: Stream versioned analyzer graph as JSON Lines: #99387\n-  Revert \"Optimize esm exports by shifting the protocol burden to getters (#98932)\": #99704\n- [PPF] Log Sync IO errors in runtime prerenders: #99688\n- docs: clarify use client directive as a file level directive: #99703\n- Stabilize `forbidden()` and `unauthorized()`: #99689\n- turbopack-ecmascript-runtime: type-check every runtime file: #99670\n- test: unflake use-cache-search-params: #99691\n- Avoid mutating config for default export paths: #99496\n- Keep compile-mode metadata outside configuration: #99491\n- Keep dynamic asset prefixes outside configuration: #99490\n- eslint-config-next: support ESLint 10: #99628\n- Add Instant Insights for prefetch() and navigation(): #97801\n- rename `RenderStage.Runtime` to `PrefetchRuntime`: #99679\n- Collect root param dependencies for `'use cache'` at build time: #99274\n- Add client fixes for fully static route errors: #99659\n- docs: clarify hover prefetching with Partial Prefetching: #99665\n- Durable use cache entries: sort env var list: #99657\n- next-swc: rebuild native when embedded js/src files change: #99669\n\n### Credits \n\nHuge thanks to @bgw, @gnoff, @wbinnssmith, @lubieowoce, @kassens, @acdlite, @lukesandberg, @jamiboym, @aurorascharff, @unstubbable, and @mischnic for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.4.0-canary.60",
+      "name": "v16.4.0-canary.60",
+      "published_at": "2026-10-04T23:45:10Z",
+      "body": "### Misc Changes\n\n- Unify bundle analyzer delta colors: #99607\n\n### Credits \n\nHuge thanks to @wbinnssmith for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.4.0-canary.59",
+      "name": "v16.4.0-canary.59",
+      "published_at": "2026-10-04T00:23:29Z",
+      "body": "### Misc Changes\n\n- Followup from #99249  remove some redundant tests and enable missing assertions all the time: #99605\n- Simplify turbo-tasks-backend guards and execution contexts: #99599\n- Add allocation and memory data to the trace-server MCP protocol: #98546\n- turbo-tasks-backend: check access in track_modification and only track Data on serialization invalidation: #99581\n- Fix CI break caused by #98932: #99621\n- Fix: Unnecessary Suspense fallback triggered by URL update: #99612\n- Don't suspend client params on shallow URL updates: #99611\n- Add React Compiler memoization preservation option: #98589\n\n### Credits \n\nHuge thanks to @lukesandberg, @sokra, @acdlite, and @wbinnssmith for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.4.0-canary.58",
+      "name": "v16.4.0-canary.58",
+      "published_at": "2026-10-02T23:49:43Z",
+      "body": "### Misc Changes\n\n- Optimize esm exports by shifting the protocol burden to getters: #98932\n- fix: fix pnpm builds in Docker examples: #97352\n- Assert transient task references are not serialized: #99300\n- Reorganize bundle analyzer toolbar: #98920\n- Show async module scope in bundle analyzer: #98918\n- Show bundle changes in compare treemap: #98837\n- improve disk read semantics around MustExist and AllowMissing: #99249\n- Allow opt-in facade-backed export mangling: #99309\n- Add bundle analyzer route summary: #98787\n- [turbo-tasks-backend] Correctly maintain outdated_collectibles to prevent unnecessary stale executions: #99386\n- Upgrade React from `8b0da1c6-20260922` to `278794d7-20261002`: #99600\n- Warn when Partial Prefetching is not configured: #99452\n- Store the Turbopack module cache in a Map: #98947\n- Improve agent feedback reporting reliability: #99591\n- Enable empty generateStaticParams deploy diagnostics: #99406\n- test: enable Nx deployment coverage: #99407\n- test: enable deployment coverage for monorepo fixtures: #99395\n- test: capture deployment experimental flags in config: #99534\n- test: extract a shared helper for deployment feature flags: #99533\n- Move App Page header parsing to handler entrypoints: #99506\n- docs: clarify ensureStatic levels from dogfooding: #99590\n- Gate param-matching deploy tests on the adapter: #99582\n- docs: update the MCP guide for next-devtools-mcp 0.4: #99583\n- Document agent upgrades across Next.js: #99293\n- [test] Fix the legacy image preload order assertion for React 18: #99572\n- docs: Remove task decomposition and validation boilerplate from AGENTS.md: #99558\n- Turbopack: Use a FrozenMap for DiskFileSystemMap: #99569\n- [test] Expose first-run e2e test failures in CI: #99528\n- Turbopack: `resolveFileUrl`/`placeholderFileUrl` is always called with a module path: #99560\n- Turbopack: Remove implicit mismatched root fallthrough for AfterResolvePluginCondition, accept None as a root: #99556\n- Turbopack: Allow ResolveMap entries to",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.4.0-canary.57",
+      "name": "v16.4.0-canary.57",
+      "published_at": "2026-10-02T03:44:18Z",
+      "body": "### Misc Changes\n\n- Resolve React dependency warnings from the target app: #99536\n- Move upgrade workflows out of public docs: #99546\n- Use Agent terminology throughout upgrades: #99545\n- Turbopack: Commit updated generated-native file: #99561\n- test: enable Relay multi-project deployment coverage: #99403\n- test: migrate independent App Router deploy exclusions to force gates: #99431\n- test: migrate mode-specific deploy exclusions to force gates: #98160\n\n### Credits \n\nHuge thanks to @devjiwonchoi, @bgw, @jamiboym, and @gnoff for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.4.0-canary.56",
+      "name": "v16.4.0-canary.56",
+      "published_at": "2026-10-02T00:07:46Z",
+      "body": "### Misc Changes\n\n- Measure AI upgrade nudges, handoffs, and completion: #99465\n- turbo-persistence: 32 bit fingerprints for the used keys AMQFs: #99333\n- Remove suspend during operations: #99383\n- test: migrate runtime deploy exclusions to force gates: #98159\n- test: migrate asset deploy exclusions to force gates: #98158\n- test: migrate Pages Router deploy exclusions to force gates: #98157\n- fix: stale usages of unstable_ensureStatic: #99540\n- Add unstable parameter matching APIs: #97393\n- docs: point next package security disclosure to HackerOne: #99459\n- docs: add ensureStatic reference and validation guidance: #99355\n- Enable Turbopack export name mangling by default for builds: #99362\n- Allow skipping React and ESLint upgrades: #99468\n- Prefer the declared package manager during upgrades: #99471\n- Use Next.js conventions in bundle analyzer UI: #98780\n- Pass App Page HMR state through a dev render context: #99487\n- Remove request forwarding from App Router error reporting: #99488\n- docs: self hosting immutable static assets: #97008\n- test: enable deployment fixtures with Corepack and portable tarballs: #99192\n\n### Credits \n\nHuge thanks to @devjiwonchoi, @lukesandberg, @jimmyhmiller, @gnoff, @lubieowoce, @swarnava, @aurorascharff, @sokra, @wbinnssmith, @mischnic, and @jamiboym for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.4.0-canary.55",
+      "name": "v16.4.0-canary.55",
+      "published_at": "2026-10-01T14:30:36Z",
+      "body": "### Misc Changes\n\n- Always use generateBuildId if set explicitly: #99147\n- Set tracer library version: #98262\n- fix: propagate repeated tag revalidation from after(): #99499\n- Stabilize `ensureStatic`: #99513\n- Turbopack: Enable experimental.turbopackSharedRuntime by default: #99504\n\n### Credits \n\nHuge thanks to @mischnic, @lukahartwig, @uaoa, @lubieowoce, and @bgw for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.4.0-canary.54",
+      "name": "v16.4.0-canary.54",
+      "published_at": "2026-09-30T23:46:44Z",
+      "body": "### Misc Changes\n\n- Scope response cache keys to their source route: #99482\n- Match Next data paths case-sensitively: #99481\n- Fix MCP middleware DNS rebinding: #99480\n- Fix draft mode leaks through cross-request `'use cache'` deduplication: #99479\n- [webpack] Ensure `dynamicParams` is respected in `opengraph-image.ts`: #99478\n- fix(next/image): Pin DNS resolution when fetching external images : #99477\n- turbo-persistence: intermediate merges take the newest files of similar size: #99433\n- turbo-persistence: space-amplification driven compaction with adaptive hash shards: #99268\n- test: enable basePath redirect deployment coverage: #99401\n- fix(incremental-cache): keep an ISR entry's cache lifetime across instances and restarts: #99289\n- Avoid mutating image qualities during validation: #99476\n- Remove the Cache Components deployment-test alias: #99446\n- Finalize the App Router dev indicator on output completion: #99384\n- [test] Cover external `next/image` in adapter deployments: #99466\n- Prepare image options without mutating configuration: #99394\n- [PPF] Use RDC in runtime prerenders: #98025\n- [PPF] Use RDC in cachedNavigations codepaths: #98005\n- test: add PPF coverage to use-cache and RDC tests: #99417\n- Restore static metadata prerendering for dynamic routes: #99463\n- Exclude metadata files from route handler type validation: #99377\n- Remove `true` from `agentUpgrade` option: #99461\n- fix: revalidateTag not reaching custom cache handlers when profiles differ : #99359\n- Enable agent upgrade reminders by default: #99311\n- Enable deploy tests for reusable fixture variants: #99404\n- test: enable compatible body-size cases in deploy: #98911\n- test: retain deploy exclusions for local process control: #99392\n- Enable nullish config tests in deploy mode: #99397\n\n### Credits \n\nHuge thanks to @eps1lon, @lukesandberg, @jamiboym, @orzazade, @gnoff, @unstubbable, @lubieowoce, @devjiwonchoi, @aurorascharff, and @Samiislam851 for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.3.8",
+      "name": "v16.3.8",
+      "published_at": "2026-09-30T16:13:46Z",
+      "body": "This release contains security fixes for the following advisories:\r\n\r\nHigh:\r\n- [Server-Side Request Forgery in Image Optimization](https://github.com/vercel/next.js/security/advisories/GHSA-cjq9-62q9-8jv4)\r\n\r\nMedium:\r\n- [Information disclosure in Next.js App Router metadata image routes via dynamicParams bypass](https://github.com/vercel/next.js/security/advisories/GHSA-f87g-xv8r-7p7x)\r\n- [Cache poisoning of SSG and ISR pages in self-hosted Next.js applications](https://github.com/vercel/next.js/security/advisories/GHSA-4jqv-mc3x-m676)\r\n- [Cache poisoning in Next.js SSG/ISR rendering leads to cross-user content substitution and persistent denial of service](https://github.com/vercel/next.js/security/advisories/GHSA-mcj8-r9mp-w47p)\r\n- [Pending `use cache` fill can leak Draft Mode content into regular responses and persisted pages](https://github.com/vercel/next.js/security/advisories/GHSA-3w37-wq28-93x7)\r\n- [Cache leak across root param values in nested 'use cache' functions](https://github.com/vercel/next.js/security/advisories/GHSA-h694-7cp9-m8p3)\r\n\r\nLow:\r\n- [Information disclosure in the Next.js development server's Model Context Protocol endpoint](https://github.com/vercel/next.js/security/advisories/GHSA-39w2-rjm5-chcv)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v15.5.27",
+      "name": "v15.5.27",
+      "published_at": "2026-09-30T16:13:42Z",
+      "body": "This release contains security fixes for the following advisories:\r\n\r\nMedium:\r\n- [Information disclosure in Next.js App Router metadata image routes via dynamicParams bypass](https://github.com/vercel/next.js/security/advisories/GHSA-f87g-xv8r-7p7x)\r\n- [Cache poisoning of SSG and ISR pages in self-hosted Next.js applications](https://github.com/vercel/next.js/security/advisories/GHSA-4jqv-mc3x-m676)\r\n- [Cache poisoning in Next.js SSG/ISR rendering leads to cross-user content substitution and persistent denial of service](https://github.com/vercel/next.js/security/advisories/GHSA-mcj8-r9mp-w47p)\r\n\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v16.4.0-canary.53",
+      "name": "v16.4.0-canary.53",
+      "published_at": "2026-09-29T23:51:45Z",
+      "body": "### Misc Changes\n\n- [create-next-app] Enable Cache Components by default in create-next-app: #99436\n- Include async module evaluation in client loading metrics: #99427\n- turbo-tasks-backend: fix leaf distance tracing compilation: #99443\n- Enable proxy export tests in deploy mode: #99400\n- docs: record API stabilization across Next.js 16 releases: #99420\n- test: migrate and explain custom server deploy exclusions: #98994\n- test: migrate and explain root-inference deploy exclusions: #99012\n- Enable build diagnostic suites in deploy mode: #99402\n- test(turbopack): remove filesystem fuzzer unit tests: #99089\n- [turbopack] Support webpack loader build dependency requests: #99071\n- [turbopack] Track webpack loader build dependency directories: #98838\n- [ci] Wire preview builds variables consistently: #99323\n- [ci] Enable PR comment in any repo: #99315\n- Fix bundle analyzer route selector: #98702\n- bundle-analyzer: use Rust React compiler: #98695\n- Link bundle analyzer empty states to source mode: #98542\n- Consolidate HTML render completion cleanup: #99426\n- Scope client component loading metrics to HTML renders: #99322\n- fix: preserve HTTP status codes during prerendering: #99078\n- test: enable deploy coverage for five verified suites: #99193\n- Document agent feedback field limits: #99415\n- test: migrate tooling deploy exclusions to force gates: #98156\n- Turbopack: Don't force non-recursive watcher for additional roots: #99396\n\n### Credits \n\nHuge thanks to @kassens, @gnoff, @jimmyhmiller, @jamiboym, @aurorascharff, @sokra, @eps1lon, @wbinnssmith, and @bgw for helping!",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v16.3.7",
+      "name": "v16.3.7",
+      "published_at": "2026-09-29T08:54:51Z",
+      "body": "> [!NOTE]\r\n> This release is backporting bug fixes. It does **not** include all pending features/changes on canary.\r\n\r\n### Core Changes\r\n\r\n- turbo-tasks-backend: fix strongly consistent read hanging on a canceled task (#98931)\r\n\r\n### Credits\r\n\r\nHuge thanks to @lukesandberg for helping!\r\n",
+      "draft": false,
+      "prerelease": false
+    }
+  ],
+  "releases_returned": 100,
+  "flagship_status": "verified"
+}

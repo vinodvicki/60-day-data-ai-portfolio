@@ -1,0 +1,822 @@
+{
+  "full_name": "vuejs/vue",
+  "description": "This is the repo for Vue 2. For Vue 3, go to https://github.com/vuejs/core",
+  "topics": [
+    "framework",
+    "frontend",
+    "javascript",
+    "vue"
+  ],
+  "stargazers_count": 212564,
+  "forks_count": 33650,
+  "open_issues_count": 641,
+  "pushed_at": "2024-10-10T07:24:15Z",
+  "language": "TypeScript",
+  "archived": false,
+  "html_url": "https://github.com/vuejs/vue",
+  "owner_login": "vuejs",
+  "releases": [
+    {
+      "tag_name": "v2.7.16",
+      "name": "v2.7.16 \"Swan Song\"",
+      "published_at": "2023-12-24T15:02:39Z",
+      "body": "**This is the final release for Vue 2.**\r\n\r\nVue 2 will reach End of Life on December 31st, 2023. For more details, please read this [blog post](https://blog.vuejs.org/posts/vue-2-eol).\r\n\r\nPlease refer to [CHANGELOG.md](https://github.com/vuejs/vue/blob/main/CHANGELOG.md) for details.",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.7.16-beta.2",
+      "name": "v2.7.16-beta.2",
+      "published_at": "2023-12-14T01:28:37Z",
+      "body": "Please refer to [CHANGELOG.md](https://github.com/vuejs/vue/blob/main/CHANGELOG.md) for details.",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v2.7.16-beta.1",
+      "name": "v2.7.16-beta.1",
+      "published_at": "2023-12-08T01:42:34Z",
+      "body": "Please refer to [CHANGELOG.md](https://github.com/vuejs/vue/blob/main/CHANGELOG.md) for details.",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v2.7.15",
+      "name": "v2.7.15",
+      "published_at": "2023-10-23T07:56:24Z",
+      "body": "Please refer to [CHANGELOG.md](https://github.com/vuejs/vue/blob/main/CHANGELOG.md) for details.",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.7.14",
+      "name": "v2.7.14",
+      "published_at": "2022-11-09T12:40:33Z",
+      "body": "Please refer to [CHANGELOG.md](https://github.com/vuejs/vue/blob/main/CHANGELOG.md) for details.",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.7.13",
+      "name": "v2.7.13",
+      "published_at": "2022-10-14T03:42:24Z",
+      "body": "Please refer to [CHANGELOG.md](https://github.com/vuejs/vue/blob/main/CHANGELOG.md) for details.",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.7.12",
+      "name": "v2.7.12",
+      "published_at": "2022-10-12T13:42:05Z",
+      "body": "Please refer to [CHANGELOG.md](https://github.com/vuejs/vue/blob/main/CHANGELOG.md) for details.",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.7.11",
+      "name": "v2.7.11",
+      "published_at": "2022-10-11T11:13:40Z",
+      "body": "Please refer to [CHANGELOG.md](https://github.com/vuejs/vue/blob/main/CHANGELOG.md) for details.",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.7.10",
+      "name": "v2.7.10",
+      "published_at": "2022-08-23T01:30:18Z",
+      "body": "Please refer to [CHANGELOG.md](https://github.com/vuejs/vue/blob/main/CHANGELOG.md) for details.",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.7.9",
+      "name": "v2.7.9",
+      "published_at": "2022-08-19T04:27:50Z",
+      "body": "Please refer to [CHANGELOG.md](https://github.com/vuejs/vue/blob/main/CHANGELOG.md) for details.",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.7.8",
+      "name": "v2.7.8",
+      "published_at": "2022-07-22T03:25:19Z",
+      "body": "Please refer to [CHANGELOG.md](https://github.com/vuejs/vue/blob/main/CHANGELOG.md) for details.",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.7.7",
+      "name": "v2.7.7",
+      "published_at": "2022-07-16T14:46:17Z",
+      "body": "Please refer to [CHANGELOG.md](https://github.com/vuejs/vue/blob/main/CHANGELOG.md) for details.",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.7.6",
+      "name": "v2.7.6",
+      "published_at": "2022-07-15T09:13:06Z",
+      "body": "Please refer to [CHANGELOG.md](https://github.com/vuejs/vue/blob/main/CHANGELOG.md) for details.",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.7.5",
+      "name": "v2.7.5",
+      "published_at": "2022-07-13T03:09:17Z",
+      "body": "Please refer to [CHANGELOG.md](https://github.com/vuejs/vue/blob/main/CHANGELOG.md) for details.",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.7.4",
+      "name": "v2.7.4",
+      "published_at": "2022-07-08T07:47:15Z",
+      "body": "Please refer to [CHANGELOG.md](https://github.com/vuejs/vue/blob/main/CHANGELOG.md) for details.",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.7.3",
+      "name": "v2.7.3",
+      "published_at": "2022-07-06T05:17:07Z",
+      "body": "Please refer to [CHANGELOG.md](https://github.com/vuejs/vue/blob/main/CHANGELOG.md) for details.",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.7.2",
+      "name": "v2.7.2",
+      "published_at": "2022-07-05T02:55:28Z",
+      "body": "Please refer to [CHANGELOG.md](https://github.com/vuejs/vue/blob/main/CHANGELOG.md) for details.",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.7.1",
+      "name": "v2.7.1",
+      "published_at": "2022-07-04T10:39:20Z",
+      "body": "Please refer to [CHANGELOG.md](https://github.com/vuejs/vue/blob/main/CHANGELOG.md) for details.",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.7.0",
+      "name": "v2.7.0 \"Naruto\"",
+      "published_at": "2022-07-01T04:23:21Z",
+      "body": "![naturo](https://user-images.githubusercontent.com/499550/176823239-f59d75de-1d24-4b2d-b04b-fcc95db2903e.png)\r\n\r\nPlease refer to [CHANGELOG.md](https://github.com/vuejs/vue/blob/main/CHANGELOG.md#270-2022-07-01) for details.",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.7.0-beta.8",
+      "name": "v2.7.0-beta.8",
+      "published_at": "2022-06-28T02:00:39Z",
+      "body": "Please refer to [CHANGELOG.md](https://github.com/vuejs/vue/blob/main/CHANGELOG.md) for details.",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v2.7.0-beta.7",
+      "name": "v2.7.0-beta.7",
+      "published_at": "2022-06-27T07:01:10Z",
+      "body": "Please refer to [CHANGELOG.md](https://github.com/vuejs/vue/blob/main/CHANGELOG.md) for details.",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v2.7.0-beta.6",
+      "name": "v2.7.0-beta.6",
+      "published_at": "2022-06-26T08:42:27Z",
+      "body": "Please refer to [CHANGELOG.md](https://github.com/vuejs/vue/blob/main/CHANGELOG.md) for details.",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v2.7.0-beta.5",
+      "name": "v2.7.0-beta.5",
+      "published_at": "2022-06-22T02:23:19Z",
+      "body": "Please refer to [CHANGELOG.md](https://github.com/vuejs/vue/blob/main/CHANGELOG.md) for details.",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v2.7.0-beta.4",
+      "name": "v2.7.0-beta.4",
+      "published_at": "2022-06-21T02:52:15Z",
+      "body": "Please refer to [CHANGELOG.md](https://github.com/vuejs/vue/blob/main/CHANGELOG.md) for details.",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v2.7.0-beta.3",
+      "name": "v2.7.0-beta.3",
+      "published_at": "2022-06-20T08:35:21Z",
+      "body": "Please refer to [CHANGELOG.md](https://github.com/vuejs/vue/blob/main/CHANGELOG.md) for details.",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v2.7.0-beta.2",
+      "name": "v2.7.0-beta.2",
+      "published_at": "2022-06-17T02:58:09Z",
+      "body": "Please refer to [CHANGELOG.md](https://github.com/vuejs/vue/blob/main/CHANGELOG.md) for details.",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v2.7.0-beta.1",
+      "name": "v2.7.0-beta.1",
+      "published_at": "2022-06-17T01:58:41Z",
+      "body": "Please refer to [CHANGELOG.md](https://github.com/vuejs/vue/blob/main/CHANGELOG.md) for details.",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v2.7.0-alpha.9",
+      "name": "v2.7.0-alpha.9",
+      "published_at": "2022-06-16T02:36:54Z",
+      "body": "Please refer to [CHANGELOG.md](https://github.com/vuejs/vue/blob/main/CHANGELOG.md) for details.",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v2.7.0-alpha.12",
+      "name": "v2.7.0-alpha.12",
+      "published_at": "2022-06-16T13:53:38Z",
+      "body": "Please refer to [CHANGELOG.md](https://github.com/vuejs/vue/blob/main/CHANGELOG.md) for details.",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v2.7.0-alpha.11",
+      "name": "v2.7.0-alpha.11",
+      "published_at": "2022-06-16T09:54:57Z",
+      "body": "Please refer to [CHANGELOG.md](https://github.com/vuejs/vue/blob/main/CHANGELOG.md) for details.",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v2.7.0-alpha.10",
+      "name": "v2.7.0-alpha.10",
+      "published_at": "2022-06-16T09:19:24Z",
+      "body": "Please refer to [CHANGELOG.md](https://github.com/vuejs/vue/blob/main/CHANGELOG.md) for details.",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v2.7.0-alpha.8",
+      "name": "v2.7.0-alpha.8",
+      "published_at": "2022-06-14T15:47:40Z",
+      "body": "Please refer to [CHANGELOG.md](https://github.com/vuejs/vue/blob/main/CHANGELOG.md) for details.",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v2.7.0-alpha.7",
+      "name": "v2.7.0-alpha.7",
+      "published_at": "2022-06-14T15:29:46Z",
+      "body": "Please refer to [CHANGELOG.md](https://github.com/vuejs/vue/blob/main/CHANGELOG.md) for details.",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v2.7.0-alpha.6",
+      "name": "v2.7.0-alpha.6",
+      "published_at": "2022-06-09T06:48:02Z",
+      "body": "Please refer to [CHANGELOG.md](https://github.com/vuejs/vue/blob/main/CHANGELOG.md) for details.",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v2.7.0-alpha.5",
+      "name": "v2.7.0-alpha.5",
+      "published_at": "2022-06-06T07:34:00Z",
+      "body": "Please refer to [CHANGELOG.md](https://github.com/vuejs/vue/blob/main/CHANGELOG.md) for details.",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v2.7.0-alpha.4",
+      "name": "v2.7.0-alpha.4",
+      "published_at": "2022-06-01T14:20:12Z",
+      "body": "Please refer to [CHANGELOG.md](https://github.com/vuejs/vue/blob/main/CHANGELOG.md) for details.",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v2.7.0-alpha.3",
+      "name": "v2.7.0-alpha.3",
+      "published_at": "2022-06-01T03:14:05Z",
+      "body": "Please refer to [CHANGELOG.md](https://github.com/vuejs/vue/blob/main/CHANGELOG.md) for details.",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v2.7.0-alpha.2",
+      "name": "v2.7.0-alpha.2",
+      "published_at": "2022-06-01T02:37:53Z",
+      "body": "Please refer to [CHANGELOG.md](https://github.com/vuejs/vue/blob/main/CHANGELOG.md) for details.",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v2.7.0-alpha.1",
+      "name": "v2.7.0-alpha.1",
+      "published_at": "2022-05-31T09:58:11Z",
+      "body": "Please refer to [CHANGELOG.md](https://github.com/vuejs/vue/blob/main/CHANGELOG.md) for details.",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v2.6.14",
+      "name": "",
+      "published_at": "2021-06-07T09:56:25Z",
+      "body": "### Bug Fixes\r\n\r\n* **types:** async Component types (#11906) c52427b, closes #11990\r\n* **v-slot:** fix scoped slot normalization combined with v-if (#12104) 38f71de, closes #12102\r\n\r\n\r\n### Features\r\n\r\n* **ssr:** vue-ssr-webpack-plugin compatible with webpack 5 (#12002) 80e7730, closes #11718\r\n\r\n\r\n\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.6.13",
+      "name": "",
+      "published_at": "2021-06-01T14:30:20Z",
+      "body": "### Bug Fixes\r\n\r\n* **attrs:** do not consider translate attribute as boolean (#11392) cd57393, closes #11392 #11391\r\n* **compiler:** Allow BigInt usage in templates (#11152) c42b706, closes #11152\r\n* **compiler:** avoid converting &nbsp; to spaces (#11065) 55a30cf, closes #11065\r\n* **compiler:** event handlers with modifiers swallowing arguments (fix #10867) (#10958) 8620706, closes #10867 #10958\r\n* **core:** fix sameVnode for async component (#11107) 5260830, closes #11107\r\n* **core:** remove trailing comma in function signature (#10845) 579e1ff, closes #10845 #10843\r\n* **errorHandler:** async error handling for watchers (#9484) e4dea59, closes #9484\r\n* **keep-alive:** cache what is really needed not the whole VNode data (#12015) e7baaa1, closes #12015\r\n* **parser:** allow multiple slots with new syntax (#9785) 67825c2, closes #9785 #9781\r\n* **props:** correctly warn when a provided prop is Symbol (#10529) abb5ef3, closes #10529 #10519\r\n* **props:** support BigInt in props type validation (#11191) fa1f81e, closes #11191\r\n* **slot:** add a function to return the slot fallback content (#12014) ce457f9, closes #12014\r\n* **ssr:** avoid missing files in manifest (#11609) b97606c, closes #11609\r\n* **ssr:** inheritAttrs false adds attributes to html (#11706) 7e5dc6b, closes #11706\r\n* **ssr:** textarea keeps undefined/null values (#11121) b8bd149, closes #11121\r\n* **types:** add types for Vue.util.warn function (#11964) e0274e4, closes #11964 /github.com/vuejs/vue/blob/v2.6.12/src/core/util/debug.js#L18-L26\r\n* **types:** allow string for watch handlers in options (#10396) 668e1e6, closes #10396\r\n* **types:** allow symbol &  boolean for vnode key (#11914) 5c459f0, closes #11914\r\n* **types:** changed expression type to optional string (#11189) 7c75462, closes #11189 #10871\r\n* **types:** make $refs undefined possible (#11112) 2b93e86, closes #11112\r\n* **v-on:** avoid events with empty keyCode (autocomplete) (#11326) c6d7a6f, closes #11326\r\n* force update between two component",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.6.11",
+      "name": "",
+      "published_at": "2019-12-13T20:00:22Z",
+      "body": "### Security Fixes\r\n\r\n- Bump `vue-server-renderer`'s dependency of `serialize-javascript` to 2.1.2\r\n\r\n### Bug Fixes\r\n\r\n* **types:** fix prop constructor type inference (#10779) 4821149, closes #10779\r\n* fix function expression regex (#9922) 569b728, closes #9922 #9920\r\n* **compiler:** Remove the warning for valid v-slot value (#9917) 085d188, closes #9917\r\n* **types:** fix global namespace declaration for UMD bundle (#9912) ab50e8e, closes #9912",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.6.10",
+      "name": "",
+      "published_at": "2019-03-20T06:45:23Z",
+      "body": "### Bug Fixes\r\n\r\n* **codegen:** support named function expression in v-on (#9709) 3433ba5, closes #9709 #9707\r\n* **core:** cleanup timeouts for async components (#9649) 02d21c2, closes #9649 #9648\r\n* **core:** only unset dom prop when not present f11449d, closes #9650\r\n* **core:** use window.performance for compatibility in JSDOM (#9700) 653c74e, closes #9700 #9698\r\n* **scheduler:** revert timeStamp check 22790b2, closes #9729 #9632\r\n* **slots:** fix slots not updating when passing down normal slots as $scopedSlots ebc1893, closes #9699\r\n* **types:** allow using functions on the PropTypes (#9733) df4af4b, closes #9733 #9692\r\n* **types:** support string type for style in VNode data (#9728) 982d5a4, closes #9728 #9727",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.6.9",
+      "name": "",
+      "published_at": "2019-03-20T06:45:02Z",
+      "body": "### Bug Fixes\r\n\r\n* event timeStamp check for Qt 7591b9d, closes #9681\r\n* should consider presence of normal slots when caching normalized scoped slots 9313cf9, closes #9644\r\n* should not swallow user catch on rejected promise in methods 7186940, closes #9694\r\n* should use fallback for scoped slots with single falsy v-if 781c705, closes #9658\r\n* **ssr:** not push non-async css files into map (#9677) d282400, closes #9677\r\n* v-bind object should be overridable by single bindings (#9653) 0b57380, closes #9653 #9641\r\n* **compiler:** whitespace: 'condense' should honor pre tag as well (#9660) f1bdd7f, closes #9660\r\n* **scheduler:** fix getNow check in IE9 (#9647) da77d6a, closes #9647 #9632\r\n* **scheduler:** getNow detection can randomly fail (#9667) ef2a380, closes #9667\r\n* **ssr:** fix nested async functional componet rendering (#9673) 8082d2f, closes #9673 #9643\r\n* **transition:** fix appear check for transition wrapper components (#9668) 4de4649, closes #9668",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.6.8",
+      "name": "",
+      "published_at": "2019-03-01T15:04:23Z",
+      "body": "### Bug Fixes\r\n\r\n* avoid compression of unicode sequences by using regexps (#9595) 7912f75, closes #9595 #9456\r\n* fix modifier parsing for dynamic argument with deep path (#9585) 060c3b9, closes #9585 #9577\r\n* further adjust max stack size 571a488, closes #9562\r\n* handle async component when parent is toggled before resolve (#9572) ed34113, closes #9572 #9571\r\n* scoped slots dynamic check should include v-for on element itself 2277b23, closes #9596\r\n* **compiler:** set end location for incomplete elements (#9598) cbad54a, closes #9598\r\n* **types:** allow scoped slots to return a single VNode (#9563) 241eea1, closes #9563\r\n* **types:** update this for nextTick api (#9541) f333016, closes #9541\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.6.7",
+      "name": "",
+      "published_at": "2019-02-21T22:08:57Z",
+      "body": "### Bug Fixes\r\n\r\n* avoid errors thrown during dom props update 8a80a23, closes #9459\r\n* avoid possible infinite loop by accessing observables in error handler (#9489) ee29e41, closes #9489\r\n* ensure generated scoped slot code is compatible with 2.5 7ec4627, closes #9545\r\n* ensure scoped slots update in conditional branches d9b27a9, closes #9534\r\n* scoped slots should update when inside v-for 8f004ea, closes #9506\r\n* **#9511:** avoid promise catch multiple times (#9526) 2f3020e, closes #9511 #9526 #9511 #9511 #9511\r\n* **compiler:** handle negative length in codeframe repeat 7a8de91\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.6.6",
+      "name": "",
+      "published_at": "2019-02-12T04:21:23Z",
+      "body": "### Bug Fixes\r\n\r\n* ensure scoped slot containing passed down slot content updates properly 21fca2f\r\n* fix keyCode check for Chrome autofill fake key events 29c348f, closes #9441",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.6.5",
+      "name": "",
+      "published_at": "2019-02-11T05:18:30Z",
+      "body": "### Bug Fixes\r\n\r\n* allow passing multiple arguments to scoped slot e7d49cd, closes #9468\r\n* bail out of event blocking for iOS bug 0bad7e2, closes #9462\r\n* do not cache scoped slots when mixed with normal slots 060686d",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.6.4",
+      "name": "",
+      "published_at": "2019-02-08T21:48:31Z",
+      "body": "### Performance Improvements\r\n\r\n* cache result from functional ctx.slots() calls 7a0dfd0\r\n* skip scoped slots normalization when possible 099f3ba\r\n\r\n### Bug Fixes\r\n\r\n* avoid breaking avoriaz edge case 9011b83\r\n* avoid logging same error twice when thrown by user in global handler ca57920, closes #9445\r\n* empty scoped slot should return undefined 57bc80a, closes #9452\r\n* expose v-slot slots without scope on this.$slots 0e8560d, closes #9421 #9458\r\n* new syntax slots without scope should also be exposed on functional slots() 8a80086",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.6.3",
+      "name": "",
+      "published_at": "2019-02-06T21:53:10Z",
+      "body": "### Bug Fixes\r\n\r\n* async component should use render owner as force update context b9de23b, closes #9432\r\n* avoid exposing internal flags on $scopedSlots 24b4640, closes #9443\r\n* bail out scoped slot optimization when there are nested scopes 4d4d22a, closes #9438\r\n* **compiler:** fix v-bind dynamic arguments on slot outlets 96a09aa, closes #9444\r\n* **types:** add Vue.version to types (#9431) 54e6a12, closes #9431\r\n* skip microtask fix if event is fired from different document dae7e41, closes #9448\r\n* skip microtask fix in Firefix <= 53 7bc88f3, closes #9446\r\n\r\n\r\n### Reverts\r\n\r\n* revert: expose all scoped slots on this.$slots d5ade28",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.6.2",
+      "name": "",
+      "published_at": "2019-02-05T03:54:03Z",
+      "body": "### Improvements\r\n\r\n* **Reverted in 2.6.3** ~~expose all scoped slots on `this.$slots`. 0129b0e, closes #9421~~\r\n\r\n### Bug Fixes\r\n\r\n* always set transformed model value on attrs b034abf (Fixes `v-select` issue in Vuetify)\r\n* restore slot-scope + v-if behavior 44a4ca3, closes #9422 ",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.6.1",
+      "name": "",
+      "published_at": "2019-02-04T22:52:56Z",
+      "body": "### Bug Fixes\r\n\r\n* **regression:** avoid isPromise check when handler return value is Vue instance b6b42ca, closes #9418\r\n* **compiler:** fix inline-template crashing (#9365) 55bfb94, closes #9365 #9361\r\n* **compiler:** allow comments on the root node in templates (#9408) 1922e7d, closes #9408 #9407\r\n* **compiler:** decode single quotes in html attributes (#9341) c27fe24, closes #9341\r\n* **v-model:** add value to $attrs if not defined in props (#9331) 66fd3c8, closes #9331 #9330\r\n* **ie:** avoid blocking first input event in IE when it shouldn't (#9297) 0fb03b7, closes #9297 #7138 #9042 #9383",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.6.0",
+      "name": "v2.6.0 Macross",
+      "published_at": "2019-02-04T15:57:56Z",
+      "body": "<p align=\"center\">\r\n  <img src=\"https://i.imgur.com/6VE8Ike.jpg\">\r\n</p>\r\n\r\n### [Announcement Blog Post](https://medium.com/the-vue-point/vue-2-6-released-66aa6c8e785e)\r\n\r\n### Contributors\r\n\r\n@gzzhanghao, @mathieutu, @Justineo, @shortdiv, @imzyf, @youngrok, @enkot, @posva, @utatti, @Akryum, @ferdaber, @ktsn, @mymyoux, @sodatea, @hikerpig, @hirokiosame, @AlexMaguey\r\n\r\n### Features\r\n\r\n* **core/slots:** implement new v-slot syntax 4fca045 [[RFC-0001](https://github.com/vuejs/rfcs/blob/master/active-rfcs/0001-new-slot-syntax.md)] [[RFC-0002](https://github.com/vuejs/rfcs/blob/master/active-rfcs/0002-slot-syntax-shorthand.md)] [[Updated documentation](https://vuejs.org/v2/guide/components-slots.html)]\r\n* **core/slots:** add scopedSlots to context in functional components (#7941) fb6aa06, closes #7941\r\n* **core/error-handling:** sync/async error handling for lifecycle hooks and v-on handlers (#8395) 6e9fcfc, closes #8395 #6953 #7653\r\n* **core/template:** support dynamic directive arguments for v-on, v-bind and custom directives (#9373) dbc0582 [[RFC-0003](https://github.com/vuejs/rfcs/blob/master/active-rfcs/0003-dynamic-directive-arguments.md)]\r\n* **core/global-api:** add Vue.observable() for explicitly creating observable objects c50bbde\r\n* **core/slots:** expose all normal slots on $scopedSlots as functions 5d52262\r\n* **core/v-html:** support v-html for SVG elements (#8652) a981c80, closes #8652\r\n* **core/v-bind:** v-bind.sync also listens for kebab-case update event (#8297) 3fca527, closes #8297 #6428\r\n* **core/v-for:** support iterables in v-for (#8179) d40eb9c, closes #8179\r\n* **core/template:** support custom toString() in text interpolation and v-html (#8217) 0e4e45e, closes #8217 #8093\r\n* **core/misc:** expose performance measures 9ae80ac, closes #7570\r\n* **compiler:** output source range for compiler errors (#7127) b31a1aa, closes #7127 #6338\r\n* **compiler:** add whitespace option, deprecate preserveWhitespace option e1abedb, closes #9208\r\n* **compiler:** expose ",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.6.0-beta.3",
+      "name": "",
+      "published_at": "2019-01-30T15:01:04Z",
+      "body": "### Features\r\n\r\n* Enable new `v-slot` syntax by default (it was hidden behind a flag for bundler builds in 2.6.0-beta.2) 2afa1d05\r\n* detect and warn invalid dynamic argument expressions c9e3a5d",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v2.6.0-beta.2",
+      "name": "",
+      "published_at": "2019-01-26T04:42:02Z",
+      "body": "### Features\r\n\r\n* implement new v-slot syntax 4fca045 [[RFC-0001](https://github.com/vuejs/rfcs/blob/master/active-rfcs/0001-new-slot-syntax.md)] [[RFC-0002](https://github.com/vuejs/rfcs/blob/master/active-rfcs/0002-slot-syntax-shorthand.md)]\r\n\r\n  - Note: if using bundlers, the new syntax is only enabled when `process.env.NEW_SLOT_SYNTAX` is set to `true` via bundler's config. In the case of webpack, it should be webpack's `DefinePlugin`.\r\n\r\n* support dynamic directive arguments for v-on, v-bind and custom directives (#9373) dbc0582 [[RFC-0003](https://github.com/vuejs/rfcs/blob/master/active-rfcs/0003-dynamic-directive-arguments.md)]\r\n\r\n* **ssr:** allow template option to be function in renderToString (#9324) b65f6d7\r\n\r\n### Performance Improvements\r\n\r\n* improve scoped slots change detection accuracy (#9371) f219bed\r\n\r\n### Bug Fixes\r\n\r\n* async edge case fix should apply to more browsers ba0ebd4\r\n* fix checkbox event edge case in Firefox 1868561\r\n",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v2.6.0-beta.1",
+      "name": "",
+      "published_at": "2019-01-16T16:25:33Z",
+      "body": "### Features\r\n\r\n* **compiler:** output source range for compiler errors (#7127) b31a1aa, closes #7127 #6338\r\n* **build:** add browser ESM build 861abf4\r\n* add Vue.observable() for explicitly creating observable objects c50bbde\r\n* expose performance measures 9ae80ac, closes #7570\r\n* support .property shorthand syntax for v-bind.prop modifier d2902ca, closes #7582\r\n* support custom toString() in text interpolation and v-html (#8217) 0e4e45e, closes #8217 #8093\r\n* support v-html for SVG elements (#8652) a981c80, closes #8652\r\n* v-bind.sync also listens for kebab-case update event (#8297) 3fca527, closes #8297 #6428\r\n* **compiler:** add whitespace option, deprecate preserveWhitespace option e1abedb, closes #9208\r\n* **compiler:** expose generateCodeFrame method a4ed58c\r\n* **compiler:** output codeframe in browser compiler 325fc76\r\n* **compiler:** support deindent: false in vue-template-compiler (#7215) bf0efb0, closes #7215 #7054\r\n* **compiler/watch:** allow unicode characters in component names and watch paths (#8666) 9c71852, closes #8666 #8564\r\n* **core:** expose all slots on $scopedSlots as functions 5d52262\r\n* **errors:** sync/async error handling for lifecycle hooks and v-on handlers (#8395) 6e9fcfc, closes #8395 #6953 #7653\r\n* **functional:** add scopedSlots to context in functional components (#7941) fb6aa06, closes #7941\r\n* **ssr:** Add 'nonce' option to context for ssr outlet script (#8047) f036cce, closes #8047 #7479\r\n* **ssr:** add custom state serializer option 4494012, closes #6614\r\n* **ssr:** allow opting-out of caching by returning false in serverCacheKey ab24285, closes #8790\r\n* **ssr:** ssrPrefetch option + context.rendered hook (#9017) d7a533d, closes #9017\r\n* **types:** add Prop to main type declaration file (#6856) 5791072, closes #6856 #6850\r\n* **types:** add types for vue-template-compiler (#7918) ced774b, closes #7918\r\n* **v-for:** support iterables in v-for (#8179) d40eb9c, closes #8179\r\n\r\n### Bug Fixes\r\n\r\n* allow _ in watch paths (element compat",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v2.5.22",
+      "name": "",
+      "published_at": "2019-01-11T23:19:24Z",
+      "body": "### Bug Fixes\r\n\r\n* **async component:** memory leak after synchronous async loading (#9275) d21e931, closes #9275 #9229\r\n* **core:** dedupe lifecycle hooks during options merge 0d2e9c4, closes #9199\r\n* **core:** fix merged twice bug when passing extended constructor to mixins (#9199) 743edac, closes #9199 #9198\r\n* **ssr:** support rendering comment (#9128) b06c784, closes #9128",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.5.21",
+      "name": "",
+      "published_at": "2018-12-11T22:53:59Z",
+      "body": "### Bug Fixes\r\n\r\n* **lifecycle:** beforeUpdated should not be called if component is destroyed (#9171) 87bad80, closes #9171 #8076\r\n* **types:** accept primatives and falsy values in createElement children (#9154) d780dd2, closes #9154 #8498\r\n* **v-model:** properly handle multiline v-model expressions (#9184) 3d44937, closes #9184 #9183\r\n* **weex:** support data class type that is string (#9139) d8285c5, closes #9139 #9124\r\n* fix single v-for child optimization 847e493\r\n* fix v-for component with undefined value 4748760, closes #9181\r\n\r\n\r\n### Performance Improvements\r\n\r\n* skip normalization on single child element v-for 4074104",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.5.20",
+      "name": "",
+      "published_at": "2018-12-11T22:53:49Z",
+      "body": "### Bug Fixes\r\n\r\n* **types:** avoid `this` in VueConstructor signature (#9173) e06d2af2",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.5.19",
+      "name": "",
+      "published_at": "2018-12-09T21:26:44Z",
+      "body": "### Bug Fixes\r\n\r\n* **ssr:** should not warn for custom directives that do not have ssr implementation 780dac5, closes #9167\r\n* **vdom:** remove unnecessary sameVnode condition 0d4b35f, closes #9168\r\n\r\n\r\n### Reverts\r\n\r\n* fix(sfc): avoid deindent when pad option is specified (#7647) 5d721a4, closes #7647\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.5.18",
+      "name": "",
+      "published_at": "2018-12-07T21:10:32Z",
+      "body": "### Includes everything in [2.5.18-beta.0](https://github.com/vuejs/vue/releases/tag/v2.5.18-beta.0)\r\n\r\n### Bug Fixes\r\n\r\n* **compiler:** fix codegen for v-for component inside template 1b4a8a0, closes #9142\r\n* **ssr:** fix ssr template publicPath generation f077ed1, closes #9145\r\n* fix keyName checking for space and delete in IE11 (#9150) 0ed0aad, closes #9150 #9112\r\n* **transition-group:** fix activeInstance regression 8a2dbf5, closes #9151\r\n* **types:** correct scopedSlot types (#9131) 448ba65, closes #9131 #8946\r\n* **types:** type support for advanced async components (#8438) dfaf9e2, closes #8438\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.5.18-beta.0",
+      "name": "",
+      "published_at": "2018-12-02T21:15:02Z",
+      "body": "### Bug Fixes\r\n\r\n* **compiler:**  wrap scoped slots v-if conditions in parens (#9119) ef8524a, closes #9119 #9114\r\n* **compiler:** maybeComponent should return true when \"is\" attribute exists (#8114) aef2a5f, closes #8114 #8101\r\n* **compiler:** normalize potential functional component children in v-for (#8558) d483a49, closes #8558 #8468\r\n* **compiler:** should keep newline after unary tags in `<pre>` (#8965) 05001e6, closes #8965 #8950\r\n* **compiler:** templates inside v-pre should be rendered to HTML (#8146) ecac831, closes #8146 #8041\r\n* **component:** clean up memory leak after loading async component completes (fix #8740) (#8755) 2e472c5, closes #8740 #8755\r\n* **core:** avoid mutating original children when cloning vnode 097f622, closes #7975\r\n* **core:** properly handle reused vnodes 530ca1b, closes #7913\r\n* **core:** skip mixins and extends if child is already merged (#8870) 80f17fa, closes #8870 #8865\r\n* **data:** skip recursive call if values are identical (#8967) a7658e0, closes #8967\r\n* **error handling:** handle errors on immediate watcher execution (#8581) 2686818, closes #8581 #8567\r\n* **for:** use IE compatible regex in v-for regex (#8048) ecc239e, closes #8048 #7946\r\n* **lifecycle:** updated should not be called after component being destroyed (#8381) a64ff19, closes #8381 #8076\r\n* **parser:** allow CRLFs in string interpolations (#8408) 8f04135, closes #8408 #8103\r\n* **server:** use path.posix.join to generate public path (#8177) 46b8d2c, closes #8177 #8167\r\n* **sfc:** avoid deindent when pad option is specified (#7647) 9d2f9a0, closes #7647\r\n* **shared:** check dates in looseEqual (#7940) db7287c, closes #7940 #7928\r\n* **ssr:** adjust call stack size defer threshold e4b1b57, closes #8545\r\n* **ssr:** check js assets more accurate in ssr webpack plugin (#8639) 5624278, closes #8639\r\n* **ssr:** computed properties should pass vm as first argument in ssr (#9090) 33e669b, closes #9090 #8977\r\n* **ssr:** fix double escaping of staticClass values (#7859) (",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v2.5.17",
+      "name": "",
+      "published_at": "2018-08-01T19:32:08Z",
+      "body": "> **NOTE**: this is a hot fix that contains the following changes only, and does NOT include any changes from 2.5.17-beta.0.\r\n\r\n### Bug Fixes\r\n\r\n* fix potential xss vulnerability in ssr when using `v-bind` c28f792",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.5.17-beta.0",
+      "name": "",
+      "published_at": "2018-03-23T23:32:07Z",
+      "body": "This release contains a number of \"risky\" changes (specifically #7822 , #7823, #7824). Although they do not alter the public API, they do alter internal behavior and may cause breakage if your code relies on some of these specific behaviors. This is therefore released under the `beta` dist tag so that users can test this release in development environments to ensure compatibility.\r\n\r\n### Bug Fixes\r\n\r\n* **codegen:** support IE11 and Edge use of \"Esc\" key (#7887) 1bd6196, closes #7887 #7880\r\n* **observer:** invoke getters on initial observation if setter defined (#7828) 7a145d8, closes #7828\r\n* add missing `asyncMeta` during VNode cloning (#7861) 8227fb3, closes #7861\r\n* beforeUpdate should be called before render and allow state mutation (#7822) b7445a2, closes #7822 #7481\r\n* correct the `has` implementation in the `_renderProxy` (#7878) 7b38739, closes #7878\r\n* ensure init/prepatch hooks are still repsected de42278, closes vue-router#1338\r\n* invoke component node create hooks before insertion (#7823) f43ce3a, closes #7823 #7531\r\n\r\n\r\n### Performance Improvements\r\n\r\n* avoid unnecessary re-renders when computed property value did not change (#7824) 653aac2, closes #7824 #7767",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v2.5.16",
+      "name": "",
+      "published_at": "2018-03-13T22:15:05Z",
+      "body": "### Bug Fixes\r\n\r\n* allow multiline expression in v-for 71b4b25, closes #7792\r\n* fix keyName checking for arrow keys in IE11 4378fc5, closes #7806\r\n* fix regression on duplicate component init when using shared data objects 984927a, closes #7805\r\n* **core:** Make set/delete warning condition for undefined, null and (#7818) 9084747, closes #7818 #7452\r\n* **keep-alive:** run prune after render for correct active component check 215f877, closes #7566\r\n* **model:** fix static input type being overwritten by v-bind object (#7819) a6169d1, closes #7819 #7811\r\n* **ssr:** fix SSR for async functional components 882e719, closes #7784\r\n* **ssr:** fix v-show inline style rendering when style binding is array (#7814) 1a979c4, closes #7814 #7813\r\n* fix wrongly matched named slots in functional components 62a922e, closes #7817\r\n* named slots for nested functional components 6dd73e9, closes #7710\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.5.15",
+      "name": "",
+      "published_at": "2018-03-10T23:37:02Z",
+      "body": "### Bug Fixes\r\n\r\n* do not traverse VNodes when regsitering dependencies 84a9a9d, closes #7786",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.5.14",
+      "name": "",
+      "published_at": "2018-03-09T21:42:56Z",
+      "body": "### Bug Fixes\r\n\r\n* **codegen:** support filters with () in older browsers (#7545) dc97a39, closes #7545 #7544\r\n* **core:** disable dependency collection in lifecycle hooks and data getter (#7596) 318f29f, closes #7596 #7573\r\n* **core:** handle edge cases for functional component returning arrays 8335217, closes #7282\r\n* **inject:** use hasOwn instead of 'in' for provideKey check (#7460) 733c1be, closes #7460 #7284\r\n* **model:** fix array index binding for v-model checkbox (#7671) 550c3c0, closes #7671 #7670\r\n* **observer:** do not invoke getters on initial observation  (#7302) 7392dfc, closes #7302 #7280\r\n* **ref:** allow ref key to be zero (#7676) e396eb3, closes #7676 #7669\r\n* **show:** prevent transitions from starting on change truthy values (#7524) 013d980, closes #7524 #7523\r\n* **types:** contravariant generic default in ComponentOption (#7369) 6ee6849, closes #7369\r\n* fix ssr env detection in weex (#7375) 3eb37ac, closes #7375\r\n* **transition:** should not add transition class when cancelled (#7391) 5191f13, closes #7391 #7390\r\n* **types:** add missing `listeners` type on RenderContext (#7584) db1b18c, closes #7584\r\n* **types:** fix wrong errorCaptured type (#7712) 6b8516b, closes #7712\r\n* **types:** make render option in functional components to optional (#7663) b2092db, closes #7663\r\n* **types:** make VNodeChildrenArrayContents type more accurate (#7287) 49aae6b, closes #7287\r\n* **types:** prefer normal component over functional one (#7687) 144bf5a, closes #7687\r\n* **v-model:** handle trailing whitespaces in expression (#7737) db58493, closes #7737\r\n* **v-on:** return handler value when using modifiers (#7704) 6bc75ca, closes #7704\r\n* **vdom:** svg inside foreignObject should be rendered with correct namespace (fix #7330) (#7350) 0529961, closes #7330 #7350\r\n* **weex:** default value for editor, fix #7165 (#7286) e055df8, closes #7165 #7286 #7165\r\n* address potential regex backtrack cd33407\r\n* allow codebase to be inlined directly in HTML (#7314) dccd182, c",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.5.13",
+      "name": "",
+      "published_at": "2017-12-19T19:07:57Z",
+      "body": "### Bug Fixes\r\n\r\n- revert auto cache for inline prop literals, fix regressions (#7283)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.5.12",
+      "name": "",
+      "published_at": "2017-12-19T14:56:06Z",
+      "body": "### Bug Fixes\r\n\r\n* **core:** revert prop object validation 01c0750, closes #7279\r\n\r\n### Improvements\r\n\r\n* **core:** allow symbol as vdom key bacb911, closes #7271\r\n\r\n* **core:** prop bindings with inline Object/Array literal values no longer cause the child component to always re-render:\r\n\r\n  ``` vue\r\n  <foo :bar=\"[1, 2, 3]\"/>\r\n  ```\r\n\r\n  The compiler now automatically wraps the literal value as an inline computed property to avoid creating new values on each render (unless data it depends on has changed).\r\n\r\n* **types:** extract VueConfiguration type for easy expansion (#7274) c0d516c, closes #7273\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.5.11",
+      "name": "",
+      "published_at": "2017-12-14T16:59:45Z",
+      "body": "### Bug Fixes\r\n\r\n* avoid unnecessary lowercase coersion in component name validation 3f0c628, closes #7237\r\n\r\n### Improvements\r\n\r\n* warn misspelled keys on prop validation object (#7198) d02bb37, closes #7198",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.5.10",
+      "name": "",
+      "published_at": "2017-12-12T23:18:14Z",
+      "body": "### Bug Fixes\r\n\r\n* **core:** data() should be called with vm as first argument in mixins bd4819e, closes #7191\r\n* **core:** more consistent component naming warnings across the API 644274c, closes #7212\r\n* **core:** revert shared static tree cache to avoid memory leak 5875c7c, closes #7184\r\n* **core:** warn duplicate keys in all cases (#7200) 023f171, closes #7199\r\n* **v-for:** support array and nested destructuring in v-for f5ce6b5\r\n* **v-model:** should not update in-focus input value with lazy modifier 60da366, closes #7153\r\n* **ssr:** fix double escaping of ssrNode attribute values (#7224) 73a89bf, closes #7224 #7223\r\n* **ssr:** properly handle errors in async component 8936b8d, closes #6778\r\n* **weex:** send createFinish signal after root component mounted (#7154) 0da8bce",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.5.9",
+      "name": "",
+      "published_at": "2017-11-27T17:45:39Z",
+      "body": "### Bug Fixes\r\n\r\n* **core:** ensure functionalContext is cloned during slot clones 604e081, closes #7106\r\n* **core:** fix async component resolving in sibling mounted hook dd21eac, closes #7107\r\n* **compiler:** fix v-for iterator parsing destructuring + parens without index aa82625\r\n* **keep-alive:** should not destroy active instance when pruning cache 3932a45, closes #7105\r\n* **types:** add missing ssr renderToString signature 14e9908\r\n* **types:** add Promise signature for bundleRenderer.renderToString (#7098) 3554eb2\r\n* **types:** bump ts version and fix typing bugs (#7135) a71e653, closes #7135\r\n* **types:** improve and test bundleRenderer.renderToString Promise types fcc1229\r\n* **types:** use object and string instead of Object and String (#7126) d2e1d49\r\n* **browser quirks:** block unnecessary input event on textarea placeholder in IE 0f7c443, closes #7138",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.5.8",
+      "name": "",
+      "published_at": "2017-11-21T14:57:25Z",
+      "body": "### Bug Fixes\r\n\r\n* fix v-for alias deconstruct regression ebcef58, closes #7096",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.5.7",
+      "name": "",
+      "published_at": "2017-11-20T19:51:12Z",
+      "body": "### Bug Fixes\r\n\r\n* **ssr:** fix bundle renderer require path on windows (#7085) 063acb7, closes #7085\r\n* **keep-alive:** fix `<keep-alive>` include/exclude logic for anonymous components a23b913\r\n\r\n### Improvements\r\n\r\n* **core:** allow deep tracking of reactive objects which are sealed (#7080) 4c22d1d\r\n* **compiler:** improve error detector v-for identifier check to handle arbitrary unicode d891cd1, closes #6971",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.5.6",
+      "name": "",
+      "published_at": "2017-11-18T19:44:25Z",
+      "body": "### Bug Fixes\r\n\r\n* fix v-model :value warning on custom component 59dea37, closes #7084",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.5.5",
+      "name": "",
+      "published_at": "2017-11-17T16:38:06Z",
+      "body": "### Bug Fixes\r\n\r\n* init `_staticTrees` to avoid runtime reference warning f5cd29e, closes #7075\r\n* `<keep-alive>` should not cache anonymous components 4d8226f, closes #6938\r\n* should warn unknown components inside `<keep-alive>` 6d6b373\r\n\r\n### Improvements\r\n\r\n* warn if both `v-model` and `v-bind:value` are used on same element (#7056) 1e14603",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.5.4",
+      "name": "",
+      "published_at": "2017-11-16T19:55:45Z",
+      "body": "### Bug Fixes\r\n\r\n* **core:** clone slot nodes for render function usage as well 13196b2, closes #7041\r\n* **v-on:** normlaize `@click.right` and `@click.middle` daed1e7, closes #7020\r\n* **ssr:** should warn unknown components during hydration df82aeb, closes #6998\r\n* **ssr:** ensure hydrated class & style bindings are reactive 5db86b4, closes #7063\r\n* **transition:** fix out-in transition getting stuck with v-if (#7023) 45d7ba8, closes #7023 #6687\r\n* **types:** expose VueConstructor (#7002) 267ada0\r\n* **weex:** donot rethrow the captured error on weex platform (#7024) c2b1cfe",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.5.3",
+      "name": "",
+      "published_at": "2017-11-03T21:13:14Z",
+      "body": "> Notable update: Type compatibility with TS 2.6\r\n\r\n### Bug Fixes\r\n\r\n* **core:** static trees should be cached on options (#6826) (#6837) b6c384d\r\n* **core:** $set should respect properties on prototype chain 83ed926, closes #6845\r\n* **core:** also clone component slot children during deepClone 1cf02ef, closes #6891 #6915\r\n* **core:** properly mark slot rendered flag in production mode 4fe1a95, closes #6997\r\n* **core:** clean up target variables to avoid memory leaks (#6932) c355319, closes #6931\r\n* **core:** properly handle nested named slot passing 5a9da95, closes #6996\r\n* **core:** properly $off array of events (#6949) c24f3e4\r\n* **ssr:** properly render `<select v-model>` initial state e1657fd, closes #6986\r\n* **ssr:** properly render textarea value 79c0d7b, closes #6986\r\n* **ssr:** should not optimize root if conditions 4ad9a56, closes #6907\r\n* **types:** improve typing for better completion (#6886) 98ea0a3\r\n* **types:** relax $options type for TS2.6+ (#6819) 9caed00\r\n* **keep-alive:** higher priority for exclude than include (#6905) 604230f\r\n* **v-model:** correctly set select v-model initial value on patch (#6910) 58a39df\r\n* **v-model:** v-if / v-else not working with :type + v-model (#6955) 0c703e3, closes #6918\r\n* **weex:** stop trim css units in richtext component (#6927) 8a784d8\r\n* **quirks:** special case for static muted attribute in firefox f2e00f7, closes #6887\r\n* **quirks:** handle encoded tabs and newlines in attributes for Chrome a[href] and IE/Edge cfd73c2, closes #6828 #6916\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.5.2",
+      "name": "",
+      "published_at": "2017-10-13T20:29:02Z",
+      "body": "### Bug Fixes\r\n\r\n- adjust `nextTick` implementation for more consistent behavior with earlier versions 4e0c4851, closes #6813",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.5.1",
+      "name": "",
+      "published_at": "2017-10-13T14:15:42Z",
+      "body": "### Bug Fixes\r\n\r\n* **ssr:** add semicolon before self-removal script (#6794) 5a15a8d\r\n* **transition-group:** work around rollup tree shaking (#6796) 60b1af9, closes #6792\r\n* **v-model:** allow arbitrary names for type binding (#6802) 15031b8, closes #6800\r\n* backwards compat with checkbox code generated in < 2.5 5665eaf, closes #6803\r\n* fix empty array edge case in normalizeChildren 1f84dd1, closes #6790\r\n* v-on=\"object\" listeners should fire after high-priority ones 08a7fb5, closes #6805\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.5.0",
+      "name": "v2.5.0 Level E",
+      "published_at": "2017-10-13T03:08:15Z",
+      "body": "## Features & Improvements\r\n\r\n### Error Handling and Reporting\r\n\r\n* improve error handling with new `errorCaptured` hook b3cd9bc [[Details](https://gist.github.com/yyx990803/9bdff05e5468a60ced06c29c39114c6b#error-handling-with-errorcaptured-hook)]\r\n* improve template expression error message e38d006, closes #6771\r\n* improve option type checks b7105ae\r\n\r\n### TypeScript Declaration Improvements\r\n\r\n* further improve Vue type declarations for canonical usage (#6391) db138e2\r\n\r\n  **This change requires upgrade actions for TypeScript users using 2.4 types.** Thanks to the work by @danielrosenwasser, @HerringtonDarkholme and @ktsn. For more details, please read [this blog post](https://medium.com/the-vue-point/upcoming-typescript-changes-in-vue-2-5-e9bd7e2ecf08).\r\n\r\n### Functional Components\r\n\r\n* compiled templates for functional component support ea0d227\r\n* scoped CSS support for functional components 050bb33\r\n\r\n  These features require `vue-loader>=13.3.0`. Thanks to the work by @blake-newman.  [[Details](https://gist.github.com/yyx990803/9bdff05e5468a60ced06c29c39114c6b#functional-component-support-in-sfcs)]\r\n\r\n### Server Side Rendering\r\n\r\n* `renderToString` now returns a Promise if no callback is passed f881dd1, closes #6160\r\n* add `shouldPrefetch` option (same signature as `shouldPreload`) 7bc899c, closes #5964\r\n* auto-remove initial state embed script if in production (#6763) 2d32b5d, closes #6761\r\n* now ships an environment-agnostic build of the server renderer in `vue-server-renderer/basic.js` c5d0fa0 [[Details](https://gist.github.com/yyx990803/9bdff05e5468a60ced06c29c39114c6b#environment-agnostic-ssr)]\r\n\r\n### `v-model`\r\n\r\n* support dynamic `type` binding on `<input>` f3fe012\r\n* now creates non-existent properties as reactive (non-recursive) e1da0d5, closes #5932 (See [reasoning behind this change](https://github.com/vuejs/vue/issues/5932#issuecomment-334040085))\r\n\r\n### `v-on`\r\n\r\n* automatic key modifier inference 4987eeb [[Details](https://gist.github.com/yyx9908",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.4.4",
+      "name": "",
+      "published_at": "2017-09-14T15:33:10Z",
+      "body": "### Bug Fixes\r\n\r\n* **ssr:** fix bundleRenderer Promise rejection regression 0c9534f\r\n* **ssr:** fix style injection regression a2f73f2, closes #6603 #6353",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.4.3",
+      "name": "",
+      "published_at": "2017-09-13T08:00:25Z",
+      "body": "### Bug Fixes\r\n\r\n* **directive:** should invoke unbind & inserted on inner component root element change 538ad20, closes #6513\r\n* **inject:** exclude not enumerable keys of inject object (#6346) 3ee62fd, closes #6574\r\n* **provide:** provide should default to parentVal during merging (#6473) 3c21675, closes #6436\r\n* **ssr:** address possible xss vector 5091e2c\r\n* **vdom:** avoid diff de-opt when both head/tail are different 230c6ae, closes #6502\r\n* $off should ignore undefined handler argument fa6a729, closes #6591\r\n* **ssr:** better handle v-html hydration 0f00f8f, closes #6519\r\n* **ssr:** expose context.styles when no lifecycle styles are injected 1f52a2a, closes #6353\r\n* **ssr:** fix cachedEscape memory issue 02f8b80, closes #6332\r\n* **ssr:** handle v-text/v-html with non-string value 09106f0, closes #6572\r\n* **ssr:** should also escape static text content 172dbf9, closes #6345\r\n* **transition:** consider async placeholder as valid child to return (#6369) a43d667, closes #6256\r\n* **types:** add `inject` option in functional component options type (#6530) 1baa0a7\r\n* **types:** allow variadic plugin use (#6363) 38d5218, closes #6357\r\n* **v-model:** Allow using array value with array v-model in checkboxes (#6220) d6e6f1d, closes #6219\r\n* **v-model:** avoid unnecessary change event on select options change d4d553c, closes #6193\r\n* **v-model:** fix input listener with modifier blocking v-model update 6f312d6, closes #6552\r\n* **vdom:** Don't replace input for text-like type change (#6344) f76d16e, closes #6313\r\n* computed properties should not be cached during SSR 06741f3\r\n* deep clone slot vnodes on re-render 0529040, closes #6372\r\n* do not use MutationObserver in IE11 844a540, closes #6466\r\n* ensure $attrs and $listeners are always objects (#6441) 59dbd4a, closes #6263\r\n* ensure outer bindings on nested HOC are properly re-applied on inner root element change a744497\r\n* handle special case for allowfullscreen on <embed> d77b953, closes #6202\r\n* inherit SVG ns on compo",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.4.2",
+      "name": "",
+      "published_at": "2017-07-21T04:29:20Z",
+      "body": "### Bug Fixes\r\n\r\n* **v-on:** revert component root data.on/data.nativeOn behavior for 1713061, closes #6109\r\n* checkbox v-model=\"array\" ignore false-value ([#6180](https://github.com/vuejs/vue/issues/6180)) 3d14e85, closes #6178\r\n* **compile:** properly generate comments with special character ([#6156](https://github.com/vuejs/vue/issues/6156)) d03fa26, closes #6150\r\n* **parser:** only ignore the first newline in `<pre>` 082fc39, closes #6146\r\n* **provide/inject:** merge provide properly from mixins 3036551, closes #6175\r\n* **provide/inject:** resolve inject properly from mixins ([#6107](https://github.com/vuejs/vue/issues/6107)) b0f00e3, closes #6093\r\n* **transition:** should trigger transition hooks for v-show in ie9 9b4dbba, closes #5525\r\n* **v-bind:** respect .prop modifier on components ([#6159](https://github.com/vuejs/vue/issues/6159)) 06b9b0b\r\n* **v-model:** use stricter check for `<select>` option update c70addf, closes #6112\r\n* ensure looseEqual is not dependant on key enumeration order a8ac129, closes #5908\r\n* include boolean in isPrimitive check ([#6127](https://github.com/vuejs/vue/issues/6127)) be3dc9c, closes #6126\r\n* work around IE/Edge bug when accessing document.activeElement from iframe fc3d7cd, closes #6157\r\n\r\n### Improvements\r\n\r\n* warn when assigning to computed property with no setter eb9168c, closes #6078\r\n\r\n### Reverts\r\n\r\n* perf: remove src directory from npm module ([#6072](https://github.com/vuejs/vue/issues/6072)) ec4b1be",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.4.1",
+      "name": "",
+      "published_at": "2017-07-13T06:48:32Z",
+      "body": "- Fixed `postinstall` script error when installing Vue from npm.",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.4.0",
+      "name": "v2.4.0 Kill la Kill",
+      "published_at": "2017-07-13T06:02:52Z",
+      "body": "> \"Fear is freedom! Subjugation is liberation! Contradiction is truth!\"\r\n\r\n### Features\r\n\r\n* **Full SSR + async component support in core:** SSR now supports rendering async components used anywhere and the client also supports async components during the hydration phase. This means async components / code-splitting now **just works** during SSR and is no longer limited at the route level. ([9cf6646](https://github.com/vuejs/vue/commit/9cf6646) & [7404091](https://github.com/vuejs/vue/commit/7404091))\r\n\r\n* **Easier creation of wrapper components:** ([6118759](https://github.com/vuejs/vue/commit/6118759))\r\n\r\n  - New component option: `inheritAttrs`. Turns off the default behavior where\r\n  parent scope non-prop bindings are automatically inherited on component root\r\n  as attributes.\r\n\r\n  - New instance properties: `$attrs` & `$listeners`. `$attrs` contains the parent-scope attribute bindings that were not recognized as props, and `$listeners` contains the `v-on` listeners registered in the parent scope (without the `.native` modifier). These are essentially aliases of `$vnode.data.attrs` and `$vnode.data.on`, but are reactive.\r\n\r\n  Combining these allows us to simplify a component like [this](https://github.com/almino/semantic-ui-vue2/blob/master/src/elements/Input.vue) down into this:\r\n\r\n  ``` html\r\n  <div>\r\n    <input v-bind=\"$attrs\" v-on=\"$listeners\">\r\n  </div>\r\n  ```\r\n\r\n  Based on discussion in [#5983](https://github.com/vuejs/vue/issues/5983).\r\n\r\n* **v-on:** support `v-on` object syntax with no arguments. This pairs well with the new `$listeners` instance property when creating higher-order components. Note this syntax does **not** support modifiers. ([11614d6](https://github.com/vuejs/vue/commit/11614d6))\r\n\r\n* Now auto-resolves ES module `default` export when resolving async components. This enables keeping using the simpler `const Foo = () => import('./Foo.vue')` syntax when declaring async components with the changes introduced in [vue-loader@13.0.0](https://g",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.3.4",
+      "name": "",
+      "published_at": "2017-06-08T04:55:52Z",
+      "body": "### Fixed\r\n\r\n- #5839 fix memory leak caused by reference to removed vnodes on `data.pendingInsert`",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.3.3",
+      "name": "",
+      "published_at": "2017-05-09T17:01:33Z",
+      "body": "### Fixed\r\n\r\n- #5586 fix unecessary input trigger with v-model on change event (@posva via #5589)\r\n- #5591 ssr template interpolation should be whitespace-insensitive (@HerringtonDarkholme via ##5597)\r\n- #5592 fix regression where text nodes are merged into comment placeholder nodes (@maggiehe via #5593)\r\n- #5610 fix `Vue.use` not chainable when plugin has already been installed, also makes `Vue.mixin` chainable. (@lzxb via #5610)\r\n- #5615 fix scoped slots when used together with `v-for`\r\n- #5618 fix slot elements after `v-for` being unnecessarily recreated (@gebilaoxiong via #5627)\r\n- #5633 fix comment nodes not cloned properly (@pengchongfu via #5633)\r\n- #5635 fix async components timeout triggered when already resolved\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.3.2",
+      "name": "",
+      "published_at": "2017-05-02T10:32:27Z",
+      "body": "- Components can now access the SSR context as `this.$ssrContext`\r\n- Internal improvements for handling functional `*.vue` components style SSR injections",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.3.1",
+      "name": "",
+      "published_at": "2017-05-02T07:59:40Z",
+      "body": "### Fixed\r\n\r\n- #5536 fix regression when render function returns `null` (@gebilaoxiong via #5539)\r\n- #5540 `vue-server-renderer/server-plugin`: ensure assets are unique (@pi0 via #5540)\r\n- #5553 `vue-server-renderer/server-plugin`: avoid swallowing webpack error when entry is not found\r\n- #5559 `vue-server-renderer`: with `runInNewContext: false`, the bundle is now indeed executed in the same context. The 2.3.0 behavior is still available behind a new option value `runInNewContext: 'once'`. See [docs](https://ssr.vuejs.org/en/api.html#runinnewcontext) for more details.\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.3.0",
+      "name": "v2.3.0 JoJo's Bizarre Adventure",
+      "published_at": "2017-04-27T06:22:55Z",
+      "body": "> \"It was me, Dio!\"\r\n\r\n### \ud83d\ude80 New\r\n\r\n#### Server-Side Rendering Improvements\r\n\r\n**Note:** We have created a [brand-new standalone guide](https://ssr.vuejs.org) for server-side rendering in Vue, it's a recommended read for all users. Also, the [HackerNews demo](https://github.com/vuejs/vue-hackernews-2.0/) has been updated to reflect the latest best practices.\r\n\r\n- Now uses the `data-server-rendered` attribute to indicate server-rendered markup, making the output valid HTML.\r\n\r\n- `template` option now supports simple interpolation using the render context. This allows the template to be dynamic based on the data attached to the context by rendered components.\r\n\r\n  See [docs](http://ssr.vuejs.org/en/api.html#template) for more details.\r\n\r\n- New `bundleRenderer` option: `runInNewContext`\r\n\r\n  Defaults to `true`, which preserves the original behavior.\r\n\r\n  When set to `false`, the renderer will no longer re-execute the entire bundle in a new vm context for each render. Instead, only the function exported by the bundle will be called again. This greatly improves performance, but requires some changes in source code structure.\r\n\r\n  See [docs](http://ssr.vuejs.org/en/api.html#runinnewcontext) for more details.\r\n\r\n- New `bundleRenderer` option: `clientManifest`\r\n\r\n  By passing the `bundleRender` a client webpack build manifest generated by `vue-server-renderer/client-plugin`, the renderer can infer the proper build assets that need to be preloaded (e.g. code-split async chunks, images, and fonts). When using together with the `template` option, `<link rel=\"preload/prefetch\">` and appropriate `<script>` tags will be injected automatically.\r\n\r\n  See [docs](http://ssr.vuejs.org/en/build-config.html#generating-clientmanifest) for more details.\r\n\r\n- `vue-ssr-webpack-plugin` is now deprecated, instead, it is now part of `vue-server-renderer`. It now also exposes two plugins - one for the server build and one for the client build.\r\n\r\n  ``` js\r\n  var VueSSRServerPlugin = require('vu",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.2.6",
+      "name": "",
+      "published_at": "2017-03-27T02:48:01Z",
+      "body": "### Fixed\r\n\r\n- Fixed a memory leak issue when used with `vue-router` (https://github.com/vuejs/vue-router/issues/1279)\r\n- #5265 Warn when no getter is provided to a computed property (@kmc059000 via #5267)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.2.5",
+      "name": "",
+      "published_at": "2017-03-24T04:56:51Z",
+      "body": "### Fixed\r\n\r\n- #5191 fix events emitted from `updated` hook not triggering update (@Kingwl via #5233)\r\n- #5209 fix performance tracing issue\r\n- #5216 fix `Vue.set` crashing when used on Arrays with non-number key (@pkaminski via #5216)\r\n- #5224 fix `v-show` not setting inline display property in SSR (@defcc via #5224)\r\n- #5223 fix Array values injected via `inject` option not reactive (@Kingwl via #5229)\r\n- #5243 trigger warning when mutating injected bindings (@rayrutjes via #5243)\r\n- #5250 fix `input[type=password]` behavior in IE9 (@ktsn via #5253)\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.2.4",
+      "name": "",
+      "published_at": "2017-03-13T15:14:50Z",
+      "body": "### Fixed\r\n\r\n- #5181 fixed 2.2.3 performance tracing regression for nested components with the same name.",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.2.3",
+      "name": "",
+      "published_at": "2017-03-13T08:08:57Z",
+      "body": "### Notable Changes\r\n\r\n- `Vue.config.performance` now defaults to `false` due to its impact on dev mode performance. Only turn it on when you need it.\r\n\r\n### Improvements\r\n\r\n- Now warns usage of camelCase props when using in-DOM templates. (@CodinCat via #5161)\r\n- Now warns when template contains text outside of root element. (@xujiongbo via #5164)\r\n\r\n### Fixed\r\n\r\n- #5121 parse content in textarea as plaintext (@HerringtonDarkholme via #5143)\r\n- #5146, #5169, #5171 fix v-on `.prevent` modifier regression when combined with other key modifiers (@Kingwl via #5147)\r\n- #5150 `v-bind` object should have lower priority than explicit bindings\r\n- #5162 fix custom directive argument fallthrough\r\n- #5174 fix ever-increasing component render time caused by calls to `performance.measure` in dev mode.\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.2.2",
+      "name": "",
+      "published_at": "2017-03-09T02:40:27Z",
+      "body": "### Fixed\r\n\r\n- #5037 ssr: fix JSON file path detection in `createBundleRenderer`\r\n- #5043 fix `provide/inject` for falsy values (@znck via #5044)\r\n- #5046 fix `v-on` .left .right modifiers conflict between keyboard and mouse events\r\n- #5055 handle values with circular reference in `v-model` bindings\r\n- #5097 default slot should use fallback content when it contains all whitespace nodes\r\n- #5120 fix v-on inline function expression with modifiers\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.2.1",
+      "name": "",
+      "published_at": "2017-02-26T14:46:50Z",
+      "body": "- Fixed npm package missing `.esm` dist files.\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.2.0",
+      "name": "v2.2.0 Initial D",
+      "published_at": "2017-02-26T04:34:49Z",
+      "body": "> \"Fill'er up. High Octane.\"\r\n\r\nThis release contains 31 pull requests from 22 different contributors - thank you!\r\n\r\n## Upgrade Note\r\n- In addition to `vue`, make sure to also upgrade `vue-template-compiler` and `vue-loader`.\r\n\r\n## Notable Changes\r\n\r\n> There are no breaking changes to the public API in this release. However, some internal changes may require adjustments on your part if your code relies on some undocumented behavior in previous versions.\r\n- When using `v-for` with a component, a `key` is now required. You will likely see a bunch of \"soft warnings\" when you upgrade, but this does not affect the current behavior of your app.\r\n- The template parser will now raise errors for tags that are missing matching closing tags. Although a tag without matching closing tag is vaild in HTML5, it is most of the time an unintentional mistake, and can lead to subtle bugs. This check does not work for in-DOM templates because the HTML string is already normalized by the browser before being passed to Vue's parser.\r\n- Props and computed properties are now defined on a component's prototype instead of as self properties on each instance. This avoids many calls to `Object.defineProperty` and improves component initialization performance. This will only affect you if you rely on `hasOwnProperty` checks on props and computed properties, which should be extremely rare, but we are documenting it here to be explicit about the change. (relevant commits: 406352baba459288473915218b0ee81cf8066898, e870e6c6afd31aac94e21573eb5522a1c4d8cc8a)\r\n- If you previously relied on `try...catch` for handling possible errors in component lifecycle hooks, the errors will no longer be thrown directly. However, you can use the global `Vue.config.errorHandler` to intercept and handle those errors.\r\n- Many exposed methods and properties on `Vue.util` have been removed. If you previously relied on them, you should migrate off of them since this object is intended for internal use only - it is not (an",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.1.10",
+      "name": "",
+      "published_at": "2017-01-17T17:20:30Z",
+      "body": "### Fixed\n- fix `<transition>` render error when the wrapped component uses a non-string key.\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v2.1.9",
+      "name": "",
+      "published_at": "2017-01-16T23:50:30Z",
+      "body": "### Fixed\n- #3433, #4445, #4511 avoid parsing error when being bundled via Browserify (@arielpachara via #4646)\n- #4590 handle component root patch edge case\n- #4599 ensure updated hook is called after child components are updated\n- #4620 fix checkboxes that are in-focus not updating on data change (@defcc via #4639)\n- #4633 fix keep-alive with dynamic include/exclude patterns\n- #4650 fix single -> array & array -> single event handler patching\n- #4655 fix v-on .once on multiple elements\n- #4658 fix input with static `value` bindings being reset on component update\n- #4693 support calling `$mount` in `created` again\n- #4702 fix leave transition ending early when multiple custom transition components are used together\n",
+      "draft": false,
+      "prerelease": false
+    }
+  ],
+  "releases_returned": 100,
+  "flagship_status": "verified"
+}

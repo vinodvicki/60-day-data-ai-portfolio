@@ -1,0 +1,52 @@
+item,group,year,new_repos,query,fetched_at
+JavaScript,language,2023,5841749,language:javascript created:2023-01-01..2023-12-31,2026-12-01T14:26:33Z
+JavaScript,language,2024,6144950,language:javascript created:2024-01-01..2024-12-31,2026-12-01T14:26:40Z
+JavaScript,language,2025,7322546,language:javascript created:2025-01-01..2025-12-31,2026-12-01T14:26:48Z
+Python,language,2023,3213654,language:python created:2023-01-01..2023-12-31,2026-12-01T14:26:55Z
+Python,language,2024,4035331,language:python created:2024-01-01..2024-12-31,2026-12-01T14:27:02Z
+Python,language,2025,6865420,language:python created:2025-01-01..2025-12-31,2026-12-01T14:27:10Z
+TypeScript,language,2023,1638119,language:typescript created:2023-01-01..2023-12-31,2026-12-01T14:27:18Z
+TypeScript,language,2024,2251202,language:typescript created:2024-01-01..2024-12-31,2026-12-01T14:27:25Z
+TypeScript,language,2025,4500427,language:typescript created:2025-01-01..2025-12-31,2026-12-01T14:27:33Z
+Java,language,2023,2374549,language:java created:2023-01-01..2023-12-31,2026-12-01T14:27:40Z
+Java,language,2024,2347401,language:java created:2024-01-01..2024-12-31,2026-12-01T14:27:48Z
+Java,language,2025,2630660,language:java created:2025-01-01..2025-12-31,2026-12-01T14:27:55Z
+C#,language,2023,931644,language:c# created:2023-01-01..2023-12-31,2026-12-01T14:28:02Z
+C#,language,2024,939759,language:c# created:2024-01-01..2024-12-31,2026-12-01T14:28:10Z
+C#,language,2025,1080086,language:c# created:2025-01-01..2025-12-31,2026-12-01T14:28:17Z
+Go,language,2023,270044,language:go created:2023-01-01..2023-12-31,2026-12-01T14:28:25Z
+Go,language,2024,319577,language:go created:2024-01-01..2024-12-31,2026-12-01T14:28:32Z
+Go,language,2025,389465,language:go created:2025-01-01..2025-12-31,2026-12-01T14:28:39Z
+Kotlin,language,2023,318183,language:kotlin created:2023-01-01..2023-12-31,2026-12-01T14:28:47Z
+Kotlin,language,2024,324469,language:kotlin created:2024-01-01..2024-12-31,2026-12-01T14:28:54Z
+Kotlin,language,2025,355771,language:kotlin created:2025-01-01..2025-12-31,2026-12-01T14:29:02Z
+Rust,language,2023,163466,language:rust created:2023-01-01..2023-12-31,2026-12-01T14:29:09Z
+Rust,language,2024,190654,language:rust created:2024-01-01..2024-12-31,2026-12-01T14:29:17Z
+Rust,language,2025,243504,language:rust created:2025-01-01..2025-12-31,2026-12-01T14:29:24Z
+Swift,language,2023,166730,language:swift created:2023-01-01..2023-12-31,2026-12-01T14:29:31Z
+Swift,language,2024,147919,language:swift created:2024-01-01..2024-12-31,2026-12-01T14:29:39Z
+Swift,language,2025,152988,language:swift created:2025-01-01..2025-12-31,2026-12-01T14:29:46Z
+React,framework,2023,68150,topic:react created:2023-01-01..2023-12-31,2026-12-01T14:29:54Z
+React,framework,2024,52120,topic:react created:2024-01-01..2024-12-31,2026-12-01T14:30:01Z
+React,framework,2025,65705,topic:react created:2025-01-01..2025-12-31,2026-12-01T14:30:09Z
+Next.js,framework,2023,25516,topic:nextjs created:2023-01-01..2023-12-31,2026-12-01T14:30:16Z
+Next.js,framework,2024,25970,topic:nextjs created:2024-01-01..2024-12-31,2026-12-01T14:30:23Z
+Next.js,framework,2025,35362,topic:nextjs created:2025-01-01..2025-12-31,2026-12-01T14:30:31Z
+Spring Boot,framework,2023,11066,topic:spring-boot created:2023-01-01..2023-12-31,2026-12-01T14:30:38Z
+Spring Boot,framework,2024,11157,topic:spring-boot created:2024-01-01..2024-12-31,2026-12-01T14:30:46Z
+Spring Boot,framework,2025,13766,topic:spring-boot created:2025-01-01..2025-12-31,2026-12-01T14:30:53Z
+Flask,framework,2023,7830,topic:flask created:2023-01-01..2023-12-31,2026-12-01T14:31:00Z
+Flask,framework,2024,8334,topic:flask created:2024-01-01..2024-12-31,2026-12-01T14:31:08Z
+Flask,framework,2025,12057,topic:flask created:2025-01-01..2025-12-31,2026-12-01T14:31:15Z
+Django,framework,2023,10542,topic:django created:2023-01-01..2023-12-31,2026-12-01T14:31:22Z
+Django,framework,2024,8942,topic:django created:2024-01-01..2024-12-31,2026-12-01T14:31:30Z
+Django,framework,2025,8366,topic:django created:2025-01-01..2025-12-31,2026-12-01T14:31:37Z
+Laravel,framework,2023,6365,topic:laravel created:2023-01-01..2023-12-31,2026-12-01T14:31:45Z
+Laravel,framework,2024,5773,topic:laravel created:2024-01-01..2024-12-31,2026-12-01T14:31:52Z
+Laravel,framework,2025,6747,topic:laravel created:2025-01-01..2025-12-31,2026-12-01T14:32:00Z
+Angular,framework,2023,7886,topic:angular created:2023-01-01..2023-12-31,2026-12-01T14:32:08Z
+Angular,framework,2024,6217,topic:angular created:2024-01-01..2024-12-31,2026-12-01T14:32:15Z
+Angular,framework,2025,5887,topic:angular created:2025-01-01..2025-12-31,2026-12-01T14:32:23Z
+Vue,framework,2023,5654,topic:vue created:2023-01-01..2023-12-31,2026-12-01T14:32:30Z
+Vue,framework,2024,4023,topic:vue created:2024-01-01..2024-12-31,2026-12-01T14:32:37Z
+Vue,framework,2025,4321,topic:vue created:2025-01-01..2025-12-31,2026-12-01T14:32:45Z

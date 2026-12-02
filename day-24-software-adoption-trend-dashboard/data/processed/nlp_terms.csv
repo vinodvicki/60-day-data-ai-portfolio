@@ -1,0 +1,175 @@
+item,group,term,term_type,count,corpus_documents,corpus_tokens
+JavaScript,language,node,unigram,1623,108,14598
+JavaScript,language,nodejs,unigram,1449,108,14598
+JavaScript,language,https,unigram,1434,108,14598
+JavaScript,language,com,unigram,1400,108,14598
+JavaScript,language,https com,bigram,1397,108,14598
+JavaScript,language,com nodejs,bigram,1388,108,14598
+JavaScript,language,nodejs node,bigram,1310,108,14598
+JavaScript,language,node https,bigram,388,108,14598
+JavaScript,language,semver,unigram,280,108,14598
+JavaScript,language,private,unigram,260,108,14598
+Python,language,language,unigram,1,1,3
+Python,language,programming,unigram,1,1,3
+Python,language,programming language,bigram,1,1,3
+Python,language,python,unigram,1,1,3
+Python,language,python programming,bigram,1,1,3
+TypeScript,language,typescript,unigram,875,67,4566
+TypeScript,language,issues,unigram,422,67,4566
+TypeScript,language,https,unigram,368,67,4566
+TypeScript,language,com,unigram,331,67,4566
+TypeScript,language,microsoft,unigram,309,67,4566
+TypeScript,language,microsoft typescript,bigram,262,67,4566
+TypeScript,language,typescript issues,bigram,257,67,4566
+TypeScript,language,com microsoft,bigram,224,67,4566
+TypeScript,language,https com,bigram,223,67,4566
+TypeScript,language,milestone,unigram,186,67,4566
+Java,language,jdk,unigram,2,4,12
+Java,language,openjdk,unigram,2,4,12
+Java,language,development,unigram,1,4,12
+Java,language,development https,bigram,1,4,12
+Java,language,https,unigram,1,4,12
+Java,language,https openjdk,bigram,1,4,12
+Java,language,java,unigram,1,4,12
+Java,language,jdk main,bigram,1,4,12
+Java,language,jvm,unigram,1,4,12
+Java,language,line,unigram,1,4,12
+C#,language,dotnet,unigram,1244,90,8215
+C#,language,https,unigram,805,90,8215
+C#,language,com,unigram,802,90,8215
+C#,language,https com,bigram,801,90,8215
+C#,language,com dotnet,bigram,798,90,8215
+C#,language,runtime,unigram,748,90,8215
+C#,language,dotnet runtime,bigram,738,90,8215
+C#,language,staging,unigram,383,90,8215
+C#,language,runtime staging,bigram,306,90,8215
+C#,language,bot,unigram,280,90,8215
+Go,language,language,unigram,3,5,6
+Go,language,programming,unigram,2,5,6
+Go,language,programming language,bigram,2,5,6
+Go,language,golang,unigram,1,5,6
+Kotlin,language,https,unigram,333,36,4277
+Kotlin,language,com,unigram,327,36,4277
+Kotlin,language,https youtrack,bigram,327,36,4277
+Kotlin,language,youtrack,unigram,327,36,4277
+Kotlin,language,jetbrains,unigram,326,36,4277
+Kotlin,language,com issue,bigram,323,36,4277
+Kotlin,language,issue,unigram,323,36,4277
+Kotlin,language,jetbrains com,bigram,323,36,4277
+Kotlin,language,youtrack jetbrains,bigram,323,36,4277
+Kotlin,language,kotlin,unigram,77,36,4277
+Rust,language,rust,unigram,2182,104,14271
+Rust,language,https,unigram,1064,104,14271
+Rust,language,lang,unigram,1042,104,14271
+Rust,language,rust lang,bigram,1042,104,14271
+Rust,language,com,unigram,942,104,14271
+Rust,language,https com,bigram,939,104,14271
+Rust,language,com rust,bigram,938,104,14271
+Rust,language,lang rust,bigram,919,104,14271
+Rust,language,platform,unigram,123,104,14271
+Rust,language,compiler,unigram,109,104,14271
+Swift,language,swift,unigram,77,64,136
+Swift,language,https,unigram,7,64,136
+Swift,language,blog,unigram,6,64,136
+Swift,language,org,unigram,5,64,136
+Swift,language,swift org,bigram,5,64,136
+Swift,language,blog swift,bigram,4,64,136
+Swift,language,com,unigram,4,64,136
+Swift,language,docker,unigram,4,64,136
+Swift,language,org blog,bigram,4,64,136
+Swift,language,released,unigram,4,64,136
+React,framework,https,unigram,1022,105,8325
+React,framework,com,unigram,1003,105,8325
+React,framework,react,unigram,964,105,8325
+React,framework,https com,bigram,911,105,8325
+React,framework,facebook,unigram,517,105,8325
+React,framework,facebook react,bigram,517,105,8325
+React,framework,com facebook,bigram,514,105,8325
+React,framework,gaearon,unigram,144,105,8325
+React,framework,gaearon https,bigram,139,105,8325
+React,framework,dom,unigram,114,105,8325
+Next.js,framework,https,unigram,36,27,923
+Next.js,framework,vercel,unigram,35,27,923
+Next.js,framework,com,unigram,34,27,923
+Next.js,framework,com vercel,bigram,34,27,923
+Next.js,framework,https com,bigram,34,27,923
+Next.js,framework,security,unigram,33,27,923
+Next.js,framework,advisories,unigram,31,27,923
+Next.js,framework,active,unigram,26,27,923
+Next.js,framework,lts,unigram,26,27,923
+Next.js,framework,lts active,bigram,26,27,923
+Spring Boot,framework,spring,unigram,1937,80,13287
+Spring Boot,framework,boot,unigram,964,80,13287
+Spring Boot,framework,spring boot,bigram,960,80,13287
+Spring Boot,framework,https,unigram,901,80,13287
+Spring Boot,framework,com,unigram,892,80,13287
+Spring Boot,framework,https com,bigram,890,80,13287
+Spring Boot,framework,com spring,bigram,888,80,13287
+Spring Boot,framework,projects,unigram,887,80,13287
+Spring Boot,framework,spring projects,bigram,887,80,13287
+Spring Boot,framework,projects spring,bigram,883,80,13287
+Flask,framework,flask,unigram,106,44,1199
+Flask,framework,https,unigram,88,44,1199
+Flask,framework,com,unigram,71,44,1199
+Flask,framework,milestone,unigram,44,44,1199
+Flask,framework,palletsprojects,unigram,40,44,1199
+Flask,framework,palletsprojects com,bigram,40,44,1199
+Flask,framework,pallets,unigram,34,44,1199
+Flask,framework,flask palletsprojects,bigram,31,44,1199
+Flask,framework,https flask,bigram,31,44,1199
+Flask,framework,com pallets,bigram,30,44,1199
+Django,framework,framework,unigram,2,10,13
+Django,framework,web,unigram,2,10,13
+Django,framework,apps,unigram,1,10,13
+Django,framework,deadlines,unigram,1,10,13
+Django,framework,django,unigram,1,10,13
+Django,framework,framework perfectionists,bigram,1,10,13
+Django,framework,models,unigram,1,10,13
+Django,framework,orm,unigram,1,10,13
+Django,framework,perfectionists,unigram,1,10,13
+Django,framework,perfectionists deadlines,bigram,1,10,13
+Laravel,framework,laravel,unigram,426,104,1847
+Laravel,framework,laravel laravel,bigram,207,104,1847
+Laravel,framework,com,unigram,206,104,1847
+Laravel,framework,com laravel,bigram,206,104,1847
+Laravel,framework,https,unigram,206,104,1847
+Laravel,framework,https com,bigram,206,104,1847
+Laravel,framework,config,unigram,19,104,1847
+Laravel,framework,nunomaduro,unigram,17,104,1847
+Laravel,framework,nunomaduro https,bigram,16,104,1847
+Laravel,framework,php,unigram,16,104,1847
+Angular,framework,angular,unigram,731,77,6303
+Angular,framework,https,unigram,719,77,6303
+Angular,framework,com,unigram,364,77,6303
+Angular,framework,angular angular,bigram,363,77,6303
+Angular,framework,com angular,bigram,363,77,6303
+Angular,framework,https com,bigram,363,77,6303
+Angular,framework,img,unigram,354,77,6303
+Angular,framework,https img,bigram,353,77,6303
+Angular,framework,img shields,bigram,353,77,6303
+Angular,framework,shields,unigram,353,77,6303
+Vue,framework,closes,unigram,223,78,3209
+Vue,framework,vue,unigram,77,78,3209
+Vue,framework,ssr,unigram,51,78,3209
+Vue,framework,https,unigram,50,78,3209
+Vue,framework,com,unigram,46,78,3209
+Vue,framework,vuejs,unigram,44,78,3209
+Vue,framework,core,unigram,42,78,3209
+Vue,framework,bug,unigram,41,78,3209
+Vue,framework,types,unigram,40,78,3209
+Vue,framework,component,unigram,39,78,3209
+ALL,all,https,unigram,7034,1004,81190
+ALL,all,com,unigram,6422,1004,81190
+ALL,all,https com,bigram,5833,1004,81190
+ALL,all,rust,unigram,2182,1004,81190
+ALL,all,spring,unigram,1937,1004,81190
+ALL,all,node,unigram,1639,1004,81190
+ALL,all,nodejs,unigram,1450,1004,81190
+ALL,all,com nodejs,bigram,1388,1004,81190
+ALL,all,nodejs node,bigram,1310,1004,81190
+ALL,all,dotnet,unigram,1244,1004,81190
+ALL,all,issues,unigram,1198,1004,81190
+ALL,all,lang,unigram,1050,1004,81190
+ALL,all,rust lang,bigram,1042,1004,81190
+ALL,all,react,unigram,970,1004,81190
+ALL,all,boot,unigram,966,1004,81190

@@ -1,0 +1,821 @@
+{
+  "full_name": "laravel/laravel",
+  "description": "Laravel is a web application framework with expressive, elegant syntax. We\u2019ve already laid the foundation for your next big idea \u2014 freeing you to create without sweating the small things.",
+  "topics": [
+    "framework",
+    "laravel",
+    "php"
+  ],
+  "stargazers_count": 85429,
+  "forks_count": 25315,
+  "open_issues_count": 31,
+  "pushed_at": "2026-11-25T15:43:55Z",
+  "language": "Blade",
+  "archived": false,
+  "html_url": "https://github.com/laravel/laravel",
+  "owner_login": "laravel",
+  "releases": [
+    {
+      "tag_name": "v13.11.0",
+      "name": "v13.11.0",
+      "published_at": "2026-10-06T14:27:21Z",
+      "body": "* Use a different default lock directory for the file cache driver by @CasEbb in https://github.com/laravel/laravel/pull/6871",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v13.10.1",
+      "name": "v13.10.1",
+      "published_at": "2026-08-25T16:27:17Z",
+      "body": "**Full Changelog**: https://github.com/laravel/laravel/compare/v13.10.0...v13.10.1",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v13.10.0",
+      "name": "v13.10.0",
+      "published_at": "2026-08-18T13:44:56Z",
+      "body": "* Add \"monthly\" to the available log drivers comment by @csemazharul in https://github.com/laravel/laravel/pull/6855\r\n* Ignore temporary LSP script files in `storage/framework` by @imKenjo18 in https://github.com/laravel/laravel/pull/6856",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v13.9.0",
+      "name": "v13.9.0",
+      "published_at": "2026-08-12T04:30:57Z",
+      "body": "* GitHub Actions hardening by @nunomaduro in https://github.com/laravel/laravel/pull/6829\r\n* Bump actions/checkout from 6.0.2 to 6.0.3 in the github-actions group by @dependabot[bot] in https://github.com/laravel/laravel/pull/6830\r\n* Pin pull requests and issues workflows to least-privilege reusable workflows by @nunomaduro in https://github.com/laravel/laravel/pull/6831\r\n* Pin pull requests and issues workflows to latest laravel/.github by @nunomaduro in https://github.com/laravel/laravel/pull/6832\r\n* Add Dependabot cooldown of 5 days by @nunomaduro in https://github.com/laravel/laravel/pull/6833\r\n* Enable Dependabot auto-merge by @nunomaduro in https://github.com/laravel/laravel/pull/6834\r\n* Restore expectsJson fallback when rendering JSON exceptions by @jasonvarga in https://github.com/laravel/laravel/pull/6837\r\n* Bump shivammathur/setup-php from 2.37.1 to 2.37.2 in the github-actions group by @dependabot[bot] in https://github.com/laravel/laravel/pull/6838\r\n* Add 'array' as a supported maintenance mode driver doc block by @jackbayliss in https://github.com/laravel/laravel/pull/6840\r\n* Bump actions/checkout from 6.0.3 to 7.0.0 in the github-actions group by @dependabot[bot] in https://github.com/laravel/laravel/pull/6841\r\n* Bump Concurrently to v10 by @u01jmg3 in https://github.com/laravel/laravel/pull/6845\r\n* Update APP_URL to use port 8000 by @dipesh79 in https://github.com/laravel/laravel/pull/6846\r\n* Add monthly log driver to `config/logging.php` by @SjorsO in https://github.com/laravel/laravel/pull/6847\r\n* Bump actions/checkout from 7.0.0 to 7.0.1 in the github-actions group by @dependabot[bot] in https://github.com/laravel/laravel/pull/6848\r\n* Use new `artisan dev` command in `composer dev` script by @WendellAdriel in https://github.com/laravel/laravel/pull/6849\r\n* Add `@laravel/multiplex` by @joetannenbaum in https://github.com/laravel/laravel/pull/6854",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v13.8.0",
+      "name": "v13.8.0",
+      "published_at": "2026-05-27T04:02:35Z",
+      "body": "* [13.x] remove Tailwind `@source` calls that are already covered by default by @browner12 in https://github.com/laravel/laravel/pull/6823\r\n* [13.x] Render JSON exceptions for API routes by default by @LucasCavalheri in https://github.com/laravel/laravel/pull/6824",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v13.7.0",
+      "name": "v13.7.0",
+      "published_at": "2026-05-19T18:44:37Z",
+      "body": "**Full Changelog**: https://github.com/laravel/laravel/compare/v13.6.0...v13.7.0",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v13.6.0",
+      "name": "v13.6.0",
+      "published_at": "2026-05-13T15:50:50Z",
+      "body": "* Remove Pdo/Mysql const workaround by @jnoordsij in https://github.com/laravel/laravel/pull/6810",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v13.5.0",
+      "name": "v13.5.0",
+      "published_at": "2026-05-05T21:20:54Z",
+      "body": "* Use the Vite font plugin for application fonts by @WendellAdriel in https://github.com/laravel/laravel/pull/6806",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v13.4.0",
+      "name": "v13.4.0",
+      "published_at": "2026-04-28T17:28:15Z",
+      "body": "* Add @no_additional_args to composer test script config clear by @jnoordsij in https://github.com/laravel/laravel/pull/6799\r\n* [13.x] Adds pao by default by @nunomaduro in https://github.com/laravel/laravel/pull/6802",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v13.3.0",
+      "name": "v13.3.0",
+      "published_at": "2026-04-21T14:20:01Z",
+      "body": "* [13.x] enable npm audit by default by @leo95batista in https://github.com/laravel/laravel/pull/6788\r\n* Update changelog link to Laravel framework repo by @Rattone in https://github.com/laravel/laravel/pull/6790\r\n* [13x] Add .codex to .gitignore by @amdad121 in https://github.com/laravel/laravel/pull/6793",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v13.2.0",
+      "name": "v13.2.0",
+      "published_at": "2026-04-14T14:39:19Z",
+      "body": "* Remove axios and enable ignore-scripts by @WendellAdriel in https://github.com/laravel/laravel/pull/6778\r\n* Add /.cursor/ to .gitignore by @workwithbinu in https://github.com/laravel/laravel/pull/6782\r\n* Remove '.fleet' from .gitignore by @dominiq007 in https://github.com/laravel/laravel/pull/6783\r\n* Support all compose file naming conventions in editorconfig by @mmachatschek in https://github.com/laravel/laravel/pull/6786",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v13.1.2",
+      "name": "v13.1.2",
+      "published_at": "2026-03-31T20:43:16Z",
+      "body": "* Prevents installed package from executing malicious code via `postinstall` by @crynobone in https://github.com/laravel/laravel/pull/6777\r\n* Add missing comma in axios by @aziyan99 in https://github.com/laravel/laravel/pull/6779\r\n",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v13.1.1",
+      "name": "v13.1.1",
+      "published_at": "2026-03-31T13:50:03Z",
+      "body": "* Update .gitignore by @Cegem-360 in https://github.com/laravel/laravel/pull/6774\r\n* [security] pin axios version by @NickSdot in https://github.com/laravel/laravel/pull/6776",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v13.1.0",
+      "name": "v13.1.0",
+      "published_at": "2026-03-18T16:32:57Z",
+      "body": "* Change back minimum-stability to stable by @jnoordsij in https://github.com/laravel/laravel/pull/6766\r\n* Vite 8 support",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v13.0.0",
+      "name": "v13.0.0",
+      "published_at": "2026-03-17T15:04:41Z",
+      "body": "* update README.md by @MoZayedSaeid in https://github.com/laravel/laravel/pull/6680\r\n* [13.x] Fixes PHP version used on CI by @nunomaduro in https://github.com/laravel/laravel/pull/6754\r\n* [13.x] Uses PHPUnit 12 by @nunomaduro in https://github.com/laravel/laravel/pull/6753\r\n* [13.x] Update welcome page by @TWilson023 in https://github.com/laravel/laravel/pull/6758\r\n* Sync `13.x` branch from `12.x` by @crynobone in https://github.com/laravel/laravel/pull/6765",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v12.12.2",
+      "name": "v12.12.2",
+      "published_at": "2026-03-14T16:54:27Z",
+      "body": "* [12.x] Add `APP_NAME` fallback in Slack log channel username by @hamedelasma in https://github.com/laravel/laravel/pull/6762",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v12.12.1",
+      "name": "v12.12.1",
+      "published_at": "2026-03-10T20:25:08Z",
+      "body": "* [12.x] Makes imports consistent by @nunomaduro in https://github.com/laravel/laravel/pull/6760",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v12.12.0",
+      "name": "v12.12.0",
+      "published_at": "2026-03-10T16:17:31Z",
+      "body": "* Update phpunit version to ^11.5.50 to address CVE by @PerryvanderMeer in https://github.com/laravel/laravel/pull/6746\r\n* [12.x] Add `APP_NAME` fallback in mail config by @apoorvdarshan in https://github.com/laravel/laravel/pull/6755\r\n* [12.x] Neutralize DB_URL in default phpunit.xml by @Husseinadq in https://github.com/laravel/laravel/pull/6761",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v12.11.2",
+      "name": "v12.11.2",
+      "published_at": "2026-01-20T17:30:33Z",
+      "body": "* [12.x] Update composer dev script to ensure no timeout by @jackbayliss in https://github.com/laravel/laravel/pull/6735\r\n* [12.x] Update jobs/cache migrations by @jackbayliss in https://github.com/laravel/laravel/pull/6736\r\n* [12.x] Remove failed jobs indexes by @jackbayliss in https://github.com/laravel/laravel/pull/6739\r\n* [12.x] Add `APP_URL` fallback in filesystems config by @KentarouTakeda in https://github.com/laravel/laravel/pull/6742\r\n* chore: Update outdated GitHub Actions version by @pgoslatara in https://github.com/laravel/laravel/pull/6743",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v12.11.1",
+      "name": "v12.11.1",
+      "published_at": "2026-01-06T16:32:57Z",
+      "body": "* Use environment variable for `DB_SSLMODE` - Postgres by @robsontenorio in https://github.com/laravel/laravel/pull/6727\r\n* fix: ensure APP_URL does not have trailing slash in filesystem by @msamgan in https://github.com/laravel/laravel/pull/6728",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v12.11.0",
+      "name": "v12.11.0",
+      "published_at": "2025-12-09T16:03:08Z",
+      "body": "* fix: cookies are not available for subdomains by default by @joostdebruijn in https://github.com/laravel/laravel/pull/6705\r\n* Fix PHP 8.5 PDO Driver Specific Constant Deprecation by @RyanSchaefer in https://github.com/laravel/laravel/pull/6710\r\n* Ignore Laravel compiled views for Vite  by @QistiAmal1212 in https://github.com/laravel/laravel/pull/6714",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v12.10.1",
+      "name": "v12.10.1",
+      "published_at": "2025-11-12T17:01:30Z",
+      "body": "* Update schema URL in package.json by @robinmiau in https://github.com/laravel/laravel/pull/6701",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v12.10.0",
+      "name": "v12.10.0",
+      "published_at": "2025-11-04T15:48:59Z",
+      "body": "* Add background driver by @barryvdh in https://github.com/laravel/laravel/pull/6699",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v12.9.1",
+      "name": "v12.9.1",
+      "published_at": "2025-10-28T15:32:34Z",
+      "body": "* [12.x] Replace Bootcamp with Laravel Learn by @AhmedAlaa4611 in https://github.com/laravel/laravel/pull/6692\r\n* [12.x] Comment out CLI workers for fresh applications by @timacdonald in https://github.com/laravel/laravel/pull/6693",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v12.9.0",
+      "name": "v12.9.0",
+      "published_at": "2025-10-21T15:28:02Z",
+      "body": "**Full Changelog**: https://github.com/laravel/laravel/compare/v12.8.0...v12.9.0",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v12.8.0",
+      "name": "v12.8.0",
+      "published_at": "2025-10-21T15:24:35Z",
+      "body": "* [12.x] Makes test suite using broadcast's `null` driver by @nunomaduro in https://github.com/laravel/laravel/pull/6691",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v12.7.1",
+      "name": "v12.7.1",
+      "published_at": "2025-10-15T12:57:40Z",
+      "body": "* Added `failover` driver to the `queue` config comment.  by @sajjadhossainshohag in https://github.com/laravel/laravel/pull/6688",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v12.7.0",
+      "name": "v12.7.0",
+      "published_at": "2025-10-14T14:11:38Z",
+      "body": "**Full Changelog**: https://github.com/laravel/laravel/compare/v12.6.0...v12.7.0",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v12.6.0",
+      "name": "v12.6.0",
+      "published_at": "2025-10-07T14:49:04Z",
+      "body": "* Fix setup script by @goldmont in https://github.com/laravel/laravel/pull/6682",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v12.5.0",
+      "name": "v12.5.0",
+      "published_at": "2025-09-30T10:36:35Z",
+      "body": "* [12.x] Fix type casting for environment variables in config files by @AhmedAlaa4611 in https://github.com/laravel/laravel/pull/6670\r\n* Fix CVEs affecting vite by @faissaloux in https://github.com/laravel/laravel/pull/6672\r\n* Update .editorconfig to target compose.yaml by @fredikaputra in https://github.com/laravel/laravel/pull/6679\r\n* Add pre-package-uninstall script to composer.json by @cosmastech in https://github.com/laravel/laravel/pull/6681",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v12.4.0",
+      "name": "v12.4.0",
+      "published_at": "2025-09-02T15:49:50Z",
+      "body": "* [12.x] Add default Redis retry configuration by @mateusjatenee in https://github.com/laravel/laravel/pull/6666",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v12.3.1",
+      "name": "v12.3.1",
+      "published_at": "2025-08-21T14:55:11Z",
+      "body": "* [12.x] Bump Pint version by @AhmedAlaa4611 in https://github.com/laravel/laravel/pull/6653\r\n* [12.x] Making sure all related processed are closed when terminating the currently command by @AhmedAlaa4611 in https://github.com/laravel/laravel/pull/6654\r\n* [12.x] Use application name from configuration by @AhmedAlaa4611 in https://github.com/laravel/laravel/pull/6655\r\n* Bring back postAutoloadDump script by @jasonvarga in https://github.com/laravel/laravel/pull/6662",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v12.3.0",
+      "name": "v12.3.0",
+      "published_at": "2025-08-07T17:46:25Z",
+      "body": "* Fix Critical Security Vulnerability in form-data Dependency by @izzygld in https://github.com/laravel/laravel/pull/6645\r\n* Revert \"fix\" by @RobertBoes in https://github.com/laravel/laravel/pull/6646\r\n* Change composer post-autoload-dump script to Artisan command by @lmjhs in https://github.com/laravel/laravel/pull/6647",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v12.2.0",
+      "name": "v12.2.0",
+      "published_at": "2025-07-22T15:56:49Z",
+      "body": "* Add Vite 7 support by @timacdonald in https://github.com/laravel/laravel/pull/6639",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v12.1.0",
+      "name": "v12.1.0",
+      "published_at": "2025-07-08T15:10:44Z",
+      "body": "* [12.x] Disable nightwatch in testing by @laserhybiz in https://github.com/laravel/laravel/pull/6632\r\n* [12.x] Reorder environment variables in phpunit.xml for logical grouping by @AhmedAlaa4611 in https://github.com/laravel/laravel/pull/6634\r\n* Change to hyphenate prefixes and cookie names by @u01jmg3 in https://github.com/laravel/laravel/pull/6636\r\n* [12.x] Fix type casting for environment variables in config files by @AhmedAlaa4611 in https://github.com/laravel/laravel/pull/6637",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v12.0.11",
+      "name": "v12.0.11",
+      "published_at": "2025-06-17T17:12:56Z",
+      "body": "**Full Changelog**: https://github.com/laravel/laravel/compare/v12.0.10...v12.0.11",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v12.0.10",
+      "name": "v12.0.10",
+      "published_at": "2025-06-10T15:09:47Z",
+      "body": "* fix alphabetical order by @Khuthaily in https://github.com/laravel/laravel/pull/6627\r\n* [12.x] Reduce redundancy and keeps the .gitignore file cleaner by @AhmedAlaa4611 in https://github.com/laravel/laravel/pull/6629\r\n* [12.x] Fix: Add void return type to satisfy Rector analysis by @Aluisio-Pires in https://github.com/laravel/laravel/pull/6628",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v12.0.9",
+      "name": "v12.0.9",
+      "published_at": "2025-05-27T16:03:46Z",
+      "body": "* [12.x] Remove apc by @AhmedAlaa4611 in https://github.com/laravel/laravel/pull/6611\r\n* [12.x] Add JSON Schema to package.json by @martinbean in https://github.com/laravel/laravel/pull/6613\r\n* Minor language update by @woganmay in https://github.com/laravel/laravel/pull/6615\r\n* Enhance .gitignore to exclude common OS and log files by @mohammadRezaei1380 in https://github.com/laravel/laravel/pull/6619",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v12.0.8",
+      "name": "v12.0.8",
+      "published_at": "2025-05-13T14:47:05Z",
+      "body": "* [12.x] Clean up URL formatting in README by @AhmedAlaa4611 in https://github.com/laravel/laravel/pull/6601",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v12.0.7",
+      "name": "v12.0.7",
+      "published_at": "2025-04-15T15:45:46Z",
+      "body": "* Add `composer run test` command by @crynobone in https://github.com/laravel/laravel/pull/6598\r\n* Partner Directory Changes in ReadME by @joshcirre in https://github.com/laravel/laravel/pull/6599",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v12.0.6",
+      "name": "v12.0.6",
+      "published_at": "2025-04-08T18:50:26Z",
+      "body": "**Full Changelog**: https://github.com/laravel/laravel/compare/v12.0.5...v12.0.6",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v12.0.5",
+      "name": "v12.0.5",
+      "published_at": "2025-04-08T18:47:13Z",
+      "body": "* [12.x] Update `config/mail.php` to match the latest core configuration by @AhmedAlaa4611 in https://github.com/laravel/laravel/pull/6594",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v12.0.4",
+      "name": "v12.0.4",
+      "published_at": "2025-04-01T14:58:45Z",
+      "body": "* Bump vite from 6.0.11 to 6.2.3 - Vulnerability patch by @abdel-aouby in https://github.com/laravel/laravel/pull/6586\r\n* Bump vite from 6.2.3 to 6.2.4 by @thinkverse in https://github.com/laravel/laravel/pull/6590",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v12.0.3",
+      "name": "v12.0.3",
+      "published_at": "2025-03-18T14:01:36Z",
+      "body": "* Remove reverted change from CHANGELOG.md by @AJenbo in https://github.com/laravel/laravel/pull/6565\r\n* Improves clarity in app.css file by @AhmedAlaa4611 in https://github.com/laravel/laravel/pull/6569\r\n* [12.x] Refactor: Structural improvement for clarity by @AhmedAlaa4611 in https://github.com/laravel/laravel/pull/6574\r\n* Bump axios from 1.7.9 to 1.8.2 - Vulnerability patch by @abdel-aouby in https://github.com/laravel/laravel/pull/6572\r\n* [12.x] Remove Unnecessarily @source by @AhmedAlaa4611 in https://github.com/laravel/laravel/pull/6584",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v12.0.2",
+      "name": "v12.0.2",
+      "published_at": "2025-03-04T16:28:24Z",
+      "body": "* Make the github test action run out of the box independent of the choice of testing framework by @ndeblauw in https://github.com/laravel/laravel/pull/6555\r\n* feat: add type hints for $this in routes/console.php by @AJenbo in https://github.com/laravel/laravel/pull/6559",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v12.0.1",
+      "name": "v12.0.1",
+      "published_at": "2025-02-24T15:41:06Z",
+      "body": "* [12.x] prefer stable stability by @pataar in https://github.com/laravel/laravel/pull/6548",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v12.0.0",
+      "name": "v12.0.0",
+      "published_at": "2025-02-24T13:20:13Z",
+      "body": "* [12.x] Prep Laravel v12 by @driesvints in https://github.com/laravel/laravel/pull/6357\r\n* Upgrade to Tailwind CSS v4.0 by @datlechin in https://github.com/laravel/laravel/pull/6523\r\n* [12.x] Update skeleton dependencies by @crynobone in https://github.com/laravel/laravel/pull/6532\r\n* Improve static analysis by adding type hints for $app in artisan and public/index.php by @AJenbo in https://github.com/laravel/laravel/pull/6531\r\n* [11.x] remove `APP_TIMEZONE` environment variable by @browner12 in https://github.com/laravel/laravel/pull/6536\r\n* Re-add nunomaduro/collision by @jasonmccreary in https://github.com/laravel/laravel/pull/6539\r\n* Don't set CACHE_PREFIX to empty string by default by @Jamesking56 in https://github.com/laravel/laravel/pull/6542\r\n* Adding new laravel welcome by @tnylea in https://github.com/laravel/laravel/pull/6546",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v11.6.1",
+      "name": "v11.6.1",
+      "published_at": "2025-01-28T16:01:07Z",
+      "body": "* Update vite dependencies by @laserhybiz in https://github.com/laravel/laravel/pull/6521\r\n* [11.x] Sync `session.lifetime` configuration by @crynobone in https://github.com/laravel/laravel/pull/6522\r\n* Remove extra hourly() method in console.php by @scajanus in https://github.com/laravel/laravel/pull/6525",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v11.6.0",
+      "name": "v11.6.0",
+      "published_at": "2025-01-21T15:08:24Z",
+      "body": "* Preserve X-Xsrf-Token header from .htaccess by @thecodeholic in https://github.com/laravel/laravel/pull/6520",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v11.5.1",
+      "name": "v11.5.1",
+      "published_at": "2025-01-14T15:59:31Z",
+      "body": "* Update .gitignore to not ignore auth.json in the lang directory. by @Tjoosten in https://github.com/laravel/laravel/pull/6515\r\n* Adding PHP 8.4 to the tests matrix by @mathiasgrimm in https://github.com/laravel/laravel/pull/6516\r\n* fix css whitespace invalid-calc by @tvarwig in https://github.com/laravel/laravel/pull/6517\r\n* [11.x] Fix invalid tailwindcss class by @Jubeki in https://github.com/laravel/laravel/pull/6518",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v11.5.0",
+      "name": "v11.5.0",
+      "published_at": "2024-12-17T18:27:17Z",
+      "body": "* [11.x] Update `config/mail.php` with supported configuration by @crynobone in https://github.com/laravel/laravel/pull/6506",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v11.4.0",
+      "name": "v11.4.0",
+      "published_at": "2024-12-10T16:20:23Z",
+      "body": "* [11.x] Narrow down array types to lists by @DvDty in https://github.com/laravel/laravel/pull/6497\r\n* Upgrade to Vite 6 by @timacdonald in https://github.com/laravel/laravel/pull/6498",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v11.3.3",
+      "name": "v11.3.3",
+      "published_at": "2024-11-19T20:51:40Z",
+      "body": "* Inconsistency in Github action names by @amirbabaeii in https://github.com/laravel/laravel/pull/6478\r\n* Add schema property to enhance autocompletion for composer.json by @octoper in https://github.com/laravel/laravel/pull/6484\r\n* Update .gitignore by @EmranMR in https://github.com/laravel/laravel/pull/6486\r\n* [11.x] Bump framework version by @PerryvanderMeer in https://github.com/laravel/laravel/pull/6490\r\n* [11.x] match `HidesAttributes` docblocks by @browner12 in https://github.com/laravel/laravel/pull/6495",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v11.3.2",
+      "name": "v11.3.2",
+      "published_at": "2024-10-22T14:22:46Z",
+      "body": "* Fixes pail timing out after an hour by @nunomaduro in https://github.com/laravel/laravel/pull/6473",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v11.3.1",
+      "name": "v11.3.1",
+      "published_at": "2024-10-15T20:04:09Z",
+      "body": "**Full Changelog**: https://github.com/laravel/laravel/compare/v11.3.0...v11.3.1",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v11.3.0",
+      "name": "v11.3.0",
+      "published_at": "2024-10-15T14:28:46Z",
+      "body": "* Add Tailwind, \"composer run dev\" by @taylorotwell in https://github.com/laravel/laravel/pull/6463",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v11.2.1",
+      "name": "v11.2.1",
+      "published_at": "2024-10-08T16:08:24Z",
+      "body": "* [11.x] Collision Version Upgrade by @amdad121 in https://github.com/laravel/laravel/pull/6454\r\n* [11.x] factory-generics-in-user-model by @MrPunyapal in https://github.com/laravel/laravel/pull/6453\r\n* Update welcome.blade.php to add missing alt tag by @mezotv in https://github.com/laravel/laravel/pull/6462",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v11.2.0",
+      "name": "v11.2.0",
+      "published_at": "2024-09-11T21:34:02Z",
+      "body": "* Update .gitignore with Zed Editor by @fahadkhan1740 in https://github.com/laravel/laravel/pull/6449\r\n* Laracon 2024 feature update by @taylorotwell in https://github.com/laravel/laravel/pull/6450",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v11.1.5",
+      "name": "v11.1.5",
+      "published_at": "2024-09-03T15:32:06Z",
+      "body": "* Update axios by @laserhybiz in https://github.com/laravel/laravel/pull/6440",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v11.1.4",
+      "name": "v11.1.4",
+      "published_at": "2024-07-16T14:40:30Z",
+      "body": "**Full Changelog**: https://github.com/laravel/laravel/compare/v11.1.3...v11.1.4",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v11.1.3",
+      "name": "v11.1.3",
+      "published_at": "2024-07-09T16:00:44Z",
+      "body": "* [11.x] Comment maintenance store by @timacdonald in https://github.com/laravel/laravel/pull/6429",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v11.1.2",
+      "name": "v11.1.2",
+      "published_at": "2024-07-02T18:11:59Z",
+      "body": "* Expose lock table name by @nhedger in https://github.com/laravel/laravel/pull/6423",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v11.1.1",
+      "name": "v11.1.1",
+      "published_at": "2024-06-04T13:56:29Z",
+      "body": "* Format the first letter of `drivers`  to lowercase by @maru0914 in https://github.com/laravel/laravel/pull/6413",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v11.1.0",
+      "name": "v11.1.0",
+      "published_at": "2024-05-28T16:01:33Z",
+      "body": "* [11.x] Removes `--dev` dependencies by @nunomaduro in https://github.com/laravel/laravel/pull/6406",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v11.0.9",
+      "name": "v11.0.9",
+      "published_at": "2024-05-21T18:12:02Z",
+      "body": "* Updated SMTP mail config to use a valid EHLO domain by @rcerljenko in https://github.com/laravel/laravel/pull/6402",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v11.0.8",
+      "name": "v11.0.8",
+      "published_at": "2024-05-14T15:39:58Z",
+      "body": "* Add .phpactor.json to .gitignore by @princejohnsantillan in https://github.com/laravel/laravel/pull/6400",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v11.0.7",
+      "name": "v11.0.7",
+      "published_at": "2024-05-07T14:18:09Z",
+      "body": "* Remove obsolete driver option by @u01jmg3 in https://github.com/laravel/laravel/pull/6395",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v11.0.6",
+      "name": "v11.0.6",
+      "published_at": "2024-04-09T15:49:53Z",
+      "body": "* Fix PHPUnit constraint by @szepeviktor in https://github.com/laravel/laravel/pull/6389\r\n* [11.x] Add missing roundrobin transport driver config by @u01jmg3 in https://github.com/laravel/laravel/pull/6392",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v11.0.5",
+      "name": "v11.0.5",
+      "published_at": "2024-04-02T14:37:43Z",
+      "body": "* [11.x] Use PHPUnit v11 by @philbates35 in https://github.com/laravel/laravel/pull/6385",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v11.0.4",
+      "name": "v11.0.4",
+      "published_at": "2024-03-26T16:47:57Z",
+      "body": "* [11.x] Removed useless null parameter for env helper (cache.php) by @siarheipashkevich in https://github.com/laravel/laravel/pull/6374\r\n* [11.x] Removed useless null parameter for env helper (queue.php) by @siarheipashkevich in https://github.com/laravel/laravel/pull/6373\r\n* [11.x] Fix retry_after to be an integer by @driesvints in https://github.com/laravel/laravel/pull/6377\r\n* [11.x] Fix on hover animation and ring by @michaelnabil230 in https://github.com/laravel/laravel/pull/6376",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v11.0.3",
+      "name": "v11.0.3",
+      "published_at": "2024-03-14T13:51:49Z",
+      "body": "* [11.x] Revert collation change by @driesvints in https://github.com/laravel/laravel/pull/6372",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v11.0.2",
+      "name": "v11.0.2",
+      "published_at": "2024-03-13T16:43:46Z",
+      "body": "* [11.x] Remove branch alias from composer.json by @zepfietje in https://github.com/laravel/laravel/pull/6366\r\n* [11.x] Fixes typo in welcome page by @jrd-lewis in https://github.com/laravel/laravel/pull/6363\r\n* change mariadb default by @taylorotwell in https://github.com/laravel/laravel/commit/79969c99c6456a6d6edfbe78d241575fe1f65594",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v11.0.1",
+      "name": "v11.0.1",
+      "published_at": "2024-03-13T16:42:46Z",
+      "body": "* [11.x] Fixes SQLite driver missing by @nunomaduro in https://github.com/laravel/laravel/pull/6361",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v11.0.0",
+      "name": "v11.0.0",
+      "published_at": "2024-03-12T14:47:29Z",
+      "body": "Laravel 11. Beautiful simplicity is back.",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v10.3.3",
+      "name": "v10.3.3",
+      "published_at": "2024-02-13T17:08:42Z",
+      "body": "- Update welcome template by @taylorotwell in https://github.com/laravel/laravel/commit/d3287461e15862d1c7a8f10925988b4f1640d92b",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v10.3.2",
+      "name": "v10.3.2",
+      "published_at": "2024-01-09T18:22:22Z",
+      "body": "* [10.x] Reverts `assertOk` change by @nunomaduro in https://github.com/laravel/laravel/pull/6303\r\n* Update Axios to latest version by @u01jmg3 in https://github.com/laravel/laravel/pull/6306\r\n* [10.x] Update Axios to latest version by @u01jmg3 in https://github.com/laravel/laravel/pull/6313",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v10.3.1",
+      "name": "v10.3.1",
+      "published_at": "2023-12-27T14:41:38Z",
+      "body": "* [10.x] Add roundrobin transport driver config by @me-shaon in https://github.com/laravel/laravel/pull/6301",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v10.3.0",
+      "name": "v10.3.0",
+      "published_at": "2023-12-19T15:17:59Z",
+      "body": "* [10.x] Use `assertOk()` instead of `assertStatus(200)` in tests by @TENIOS in https://github.com/laravel/laravel/pull/6287\r\n* [10.x] Vite 5 by @timacdonald in https://github.com/laravel/laravel/pull/6292",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v10.2.10",
+      "name": "v10.2.10",
+      "published_at": "2023-12-05T19:45:36Z",
+      "body": "* [10.x] Fixes missing property description by @nunomaduro in https://github.com/laravel/laravel/pull/6275\r\n* [10.x] Add partitioned cookie config key by @fabricecw in https://github.com/laravel/laravel/pull/6257",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v10.2.9",
+      "name": "v10.2.9",
+      "published_at": "2023-11-14T18:49:52Z",
+      "body": "* Update axios to latest version by @emargareten in https://github.com/laravel/laravel/pull/6272",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v10.2.8",
+      "name": "v10.2.8",
+      "published_at": "2023-11-02T13:48:57Z",
+      "body": "* Revert \"[10.x] Let database handle default collation\" by @taylorotwell in https://github.com/laravel/laravel/pull/6266",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v10.2.7",
+      "name": "v10.2.7",
+      "published_at": "2023-10-31T15:25:20Z",
+      "body": "* Postmark mailer configuration update by @ninjaparade in https://github.com/laravel/laravel/pull/6228\r\n* [10.x] Update sanctum config file by @ahmed-aliraqi in https://github.com/laravel/laravel/pull/6234\r\n* [10.x] Let database handle default collation by @Jubeki in https://github.com/laravel/laravel/pull/6241\r\n* [10.x] Increase bcrypt rounds to 12 by @valorin in https://github.com/laravel/laravel/pull/6245\r\n* [10.x] Use 12 bcrypt rounds for password in UserFactory by @Jubeki in https://github.com/laravel/laravel/pull/6247\r\n* [10.x] Fix typo in the comment for token prefix (sanctum config) by @yuters in https://github.com/laravel/laravel/pull/6248\r\n* [10.x] Update fixture hash to match testing cost by @timacdonald in https://github.com/laravel/laravel/pull/6259\r\n* [10.x] Update minimum `laravel/sanctum` by @crynobone in https://github.com/laravel/laravel/pull/6261\r\n* [10.x] Hash improvements by @timacdonald in https://github.com/laravel/laravel/pull/6258\r\n* Redis maintenance store config example contains an excess space by @hedge-freek in https://github.com/laravel/laravel/pull/6264",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v10.2.6",
+      "name": "v10.2.6",
+      "published_at": "2023-08-15T15:27:16Z",
+      "body": "* Bump `laravel-vite-plugin` to latest version by @adevade in https://github.com/laravel/laravel/pull/6224",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v10.2.5",
+      "name": "v10.2.5",
+      "published_at": "2023-07-11T14:38:19Z",
+      "body": "* Allow accessing APP_NAME in Vite scope by @domnantas in https://github.com/laravel/laravel/pull/6204\r\n* Omit default values for suffix in phpunit.xml by @spawnia in https://github.com/laravel/laravel/pull/6210",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v10.2.4",
+      "name": "v10.2.4",
+      "published_at": "2023-06-20T15:53:30Z",
+      "body": "* Add `precognitive` key to $middlewareAliases by @emargareten in https://github.com/laravel/laravel/pull/6193",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v10.2.3",
+      "name": "",
+      "published_at": "2023-06-06T14:53:41Z",
+      "body": "* Update description by @taylorotwell in https://github.com/laravel/laravel/commit/85203d687ebba72b2805b89bba7d18dfae8f95c8",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v10.2.2",
+      "name": "",
+      "published_at": "2023-05-24T13:24:08Z",
+      "body": "* Add lock path by @taylorotwell in https://github.com/laravel/laravel/commit/a6bfbc7f90e33fd6cae3cb23f106c9689858c3b5",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v10.2.1",
+      "name": "v10.2.1",
+      "published_at": "2023-05-16T15:38:32Z",
+      "body": "* Add hashed cast to user password by @emargareten in https://github.com/laravel/laravel/pull/6171\r\n* Bring back pusher cluster config option by @jesseleite in https://github.com/laravel/laravel/pull/6174",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v10.2.0",
+      "name": "v10.2.0",
+      "published_at": "2023-05-09T14:24:28Z",
+      "body": "* Update welcome.blade.php by @aymanatmeh in https://github.com/laravel/laravel/pull/6163\r\n* Sets package.json type to module by @timacdonald in https://github.com/laravel/laravel/pull/6090\r\n* Add url support for mail config by @chu121su12 in https://github.com/laravel/laravel/pull/6170",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v10.1.1",
+      "name": "v10.1.1",
+      "published_at": "2023-04-18T16:21:45Z",
+      "body": "* Fix laravel/framework constraints for Default Service Providers by @Jubeki in https://github.com/laravel/laravel/pull/6160",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v10.1.0",
+      "name": "v10.1.0",
+      "published_at": "2023-04-18T14:05:03Z",
+      "body": "* Minor skeleton slimming by @taylorotwell in https://github.com/laravel/laravel/pull/6159",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v10.0.7",
+      "name": "v10.0.7",
+      "published_at": "2023-04-18T14:05:27Z",
+      "body": "* Adds `phpunit/phpunit@10.1` support by @nunomaduro in https://github.com/laravel/laravel/pull/6155",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v10.0.6",
+      "name": "v10.0.6",
+      "published_at": "2023-04-11T16:36:02Z",
+      "body": "* Add job batching options to Queue configuration file by @AnOlsen in https://github.com/laravel/laravel/pull/6149",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v10.0.5",
+      "name": "v10.0.5",
+      "published_at": "2023-03-28T18:05:05Z",
+      "body": "* Add replace_placeholders to log channels by @alanpoulain in https://github.com/laravel/laravel/pull/6139",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v10.0.4",
+      "name": "v10.0.4",
+      "published_at": "2023-03-02T16:19:12Z",
+      "body": "* Fix typo by @izzudin96 in https://github.com/laravel/laravel/pull/6128\r\n* Specify facility in the syslog driver config by @nicolus in https://github.com/laravel/laravel/pull/6130",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v10.0.3",
+      "name": "v10.0.3",
+      "published_at": "2023-02-21T15:34:58Z",
+      "body": "* Remove redundant `@return` docblock in UserFactory by @datlechin in https://github.com/laravel/laravel/pull/6119\r\n* Reverts change in asset helper by @timacdonald in https://github.com/laravel/laravel/pull/6122",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v10.0.2",
+      "name": "v10.0.2",
+      "published_at": "2023-02-16T19:39:52Z",
+      "body": "- Remove unneeded call by @taylorotwell in https://github.com/laravel/laravel/commit/3986d4c54041fd27af36f96cf11bd79ce7b1ee4e",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v10.0.1",
+      "name": "v10.0.1",
+      "published_at": "2023-02-16T10:03:37Z",
+      "body": "* Add PHPUnit result cache to gitignore by @itxshakil in https://github.com/laravel/laravel/pull/6105\r\n* Allow php-http/discovery as a composer plugin by @nicolas-grekas in https://github.com/laravel/laravel/pull/6106",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v10.0.0",
+      "name": "",
+      "published_at": "2023-02-14T15:35:06Z",
+      "body": "Laravel 10 comes with a lot of changes to the base skeleton. Please consult the diff to see what's changed.",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v9.5.2",
+      "name": "v9.5.2",
+      "published_at": "2023-01-31T15:10:31Z",
+      "body": "### Changed\r\n* Adds \"missing\" validation rule translations by @timacdonald in https://github.com/laravel/laravel/pull/6078",
+      "draft": false,
+      "prerelease": false
+    }
+  ],
+  "releases_returned": 100,
+  "flagship_status": "verified"
+}

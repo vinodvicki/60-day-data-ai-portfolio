@@ -1,0 +1,821 @@
+{
+  "full_name": "dotnet/runtime",
+  "description": ".NET is a cross-platform runtime for cloud, mobile, desktop, and IoT apps.",
+  "topics": [
+    "dotnet",
+    "hacktoberfest",
+    "help-wanted"
+  ],
+  "stargazers_count": 18478,
+  "forks_count": 5782,
+  "open_issues_count": 8508,
+  "pushed_at": "2026-12-01T13:56:17Z",
+  "language": "C#",
+  "archived": false,
+  "html_url": "https://github.com/dotnet/runtime",
+  "owner_login": "dotnet",
+  "releases": [
+    {
+      "tag_name": "v9.0.23",
+      "name": ".NET 9.0.23",
+      "published_at": "2026-11-10T17:12:01Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v9.0.23)\n\n## What's Changed\n* [release/9.0-staging] Disable RSA SHA1/384 signature tests on Android by @github-actions[bot] in https://github.com/dotnet/runtime/pull/134096\n* [release/9.0-staging] Fix assembly labels on MacOS X64 to be LOCAL_LABEL by @davidwrighton in https://github.com/dotnet/runtime/pull/129535\n* [release/9.0-staging] Update dependencies from dotnet/icu by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/133772\n* [release/9.0-staging] Avoid publishing additional files from IntermediateArtifacts by @akoeplinger in https://github.com/dotnet/runtime/pull/134404\n* [release/9.0-staging] Fix Linux FileSystemWatcher silent stop after unpaired IN_MOVED_FROM by @adamsitnik with @Copilot in https://github.com/dotnet/runtime/pull/134335\n* [release/9.0] Update branding to 9.0.22 by @dotnet-release-bot[bot] in https://github.com/dotnet/runtime/pull/135303\n* [release/9.0-staging] Fix Duplicate ownership state machine under concurrency for NCrypt handles by @github-actions[bot] in https://github.com/dotnet/runtime/pull/135437\n* [automated] Merge branch 'release/9.0' => 'release/9.0-staging' by @github-actions[bot] in https://github.com/dotnet/runtime/pull/134013\n* [release/9.0] Update dependencies from dotnet/emsdk by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/134132\n* [release/9.0] Update dependencies from dotnet/arcade by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/134020\n* [release/9.0-staging] Update dependencies from dotnet/icu by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/134563\n* [release/9.0-staging] Update dependencies from dotnet/runtime-assets by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/133387\n* [release/9.0-staging] Give the nested process chain in ProcessWaitingTests depth-proportional wait budgets by @github-actions[bot] in https://github.com/dotnet/runtime/pull/135632\n* [manual] Merge release/9.0-stag",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v9.0.22",
+      "name": ".NET 9.0.22",
+      "published_at": "2026-11-10T16:46:24Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v9.0.22)\n\n**Full Changelog**: https://github.com/dotnet/runtime/compare/v9.0.21...v9.0.22",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v8.0.34",
+      "name": ".NET 8.0.34",
+      "published_at": "2026-11-10T17:01:35Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v8.0.34)\n\n## What's Changed\n* [release/8.0-staging] Disable RSA SHA1/384 signature tests on Android by @vcsjones with @Copilot in https://github.com/dotnet/runtime/pull/134070\n* [release/8.0-staging] Fix assembly labels on MacOS X64 to be LOCAL_LABEL by @davidwrighton in https://github.com/dotnet/runtime/pull/129534\n* [release/8.0-staging] Update dependencies from dotnet/xharness by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/134320\n* [release/8.0-staging] Avoid publishing additional files from IntermediateArtifacts by @akoeplinger in https://github.com/dotnet/runtime/pull/134405\n* [release/8.0] Remove mobile queues from runtime-extra-platforms CI test runs by @rzikm in https://github.com/dotnet/runtime/pull/134046\n* [release/8.0-staging] Update dependencies from dotnet/runtime-assets by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/133839\n* [release/8.0-staging] Fix flaky TestWindowStyle: check only STARTF_USESHOWWINDOW bit, remove ShellExecute cases by @github-actions[bot] in https://github.com/dotnet/runtime/pull/134458\n* [release/8.0-staging] Make TestKeyRing.CreateECDsa resilient to transient macOS OSStatus -50 failures by @ViveliDuCh in https://github.com/dotnet/runtime/pull/134461\n* [release/8.0-staging] Disable mobile tests while preserving builds by @matouskozak in https://github.com/dotnet/runtime/pull/134547\n* [release/8.0] Update branding to 8.0.33 by @dotnet-release-bot[bot] in https://github.com/dotnet/runtime/pull/135305\n* [release/8.0-staging] Fix Duplicate ownership state machine under concurrency for NCrypt handles by @bartonjs in https://github.com/dotnet/runtime/pull/135454\n* [automated] Merge branch 'release/8.0' => 'release/8.0-staging' by @github-actions[bot] in https://github.com/dotnet/runtime/pull/134023\n* [release/8.0] Update dependencies from dotnet/emsdk by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/135243\n* [release/8.0] Update ",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v8.0.33",
+      "name": ".NET 8.0.33",
+      "published_at": "2026-11-10T16:37:21Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v8.0.33)\n\n**Full Changelog**: https://github.com/dotnet/runtime/compare/v8.0.32...v8.0.33",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v10.0.15",
+      "name": ".NET 10.0.15",
+      "published_at": "2026-11-10T17:15:38Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v10.0.15)\n\n## What's Changed\n* [release/10.0] Unify native API availability probes by @akoeplinger in https://github.com/dotnet/runtime/pull/134329\n* [release/10.0][browser][mono] Make sure we treat the 4GB ptrs as unsigned by @lewing in https://github.com/dotnet/runtime/pull/131361\n* [release/10.0] Ensure type loader templates for interface dispatch cells by @github-actions[bot] in https://github.com/dotnet/runtime/pull/134821\n* [release/10.0] Fix NoopLimiter disposal in DefaultPartitionedRateLimiter Heartbeat by @github-actions[bot] in https://github.com/dotnet/runtime/pull/133647\n* [release/10.0] Fix NativeAOT EventPipe use-after-free by waiting for active writers by @MichalStrehovsky with @Copilot in https://github.com/dotnet/runtime/pull/134999\n* [release/10.0] Allow variable page sizes in codesign output in Microsoft.NET.HostModel.Tests by @github-actions[bot] in https://github.com/dotnet/runtime/pull/134599\n* [release/10.0] Fix build error with latest MSVC by @github-actions[bot] in https://github.com/dotnet/runtime/pull/135053\n* [release/10.0] Fix Linux FileSystemWatcher silent stop after unpaired IN_MOVED_FROM by @adamsitnik with @Copilot in https://github.com/dotnet/runtime/pull/133487\n* [release/10.0] [CreateDump] Use _exit after createdump launch failures by @mdh1418 in https://github.com/dotnet/runtime/pull/135123\n* [release/10.0] Fix msl wait time extraction in GC by @janvorli in https://github.com/dotnet/runtime/pull/135228\n* [release/10.0] JIT: handle redefined enumerators in conditional escape analysis by @github-actions[bot] in https://github.com/dotnet/runtime/pull/134710\n* [release/10.0] Fix negative tmp-buffer size in vxsort align_vectorized by @janvorli in https://github.com/dotnet/runtime/pull/135230\n* [release/10.0] OpenSSL 4 support by @vcsjones in https://github.com/dotnet/runtime/pull/135534\n* Update MsQuic to 2.5.11 to unblock release/10.0 builds by @bartonjs in https://github.com/dotn",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v9.0.21",
+      "name": ".NET 9.0.21",
+      "published_at": "2026-10-13T21:57:00Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v9.0.21)\n\n## What's Changed\n* [release/9.0-staging] Disable timing out EncryptedXml encoded-DTD tests by @github-actions[bot] in https://github.com/dotnet/runtime/pull/132118\n* [release/9.0-staging] Update dependencies from dotnet/icu by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/132195\n* [release/9.0-staging] Update dependencies from dotnet/cecil by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/132196\n* [release/9.0-staging] Update dependencies from dotnet/xharness by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/132384\n* [release/9.0-staging] Update dependencies from dotnet/roslyn by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/132447\n* [release/9.0-staging] Update dependencies from dotnet/icu by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/132547\n* [release/9.0-staging] Update dependencies from dotnet/arcade by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/132110\n* [automated] Merge branch 'release/9.0' => 'release/9.0-staging' by @github-actions[bot] in https://github.com/dotnet/runtime/pull/132254\n* [release/9.0-staging] Fix hang in InvalidClientRequestTests by guarding oversized Content-Length cases to managed implementation by @github-actions[bot] in https://github.com/dotnet/runtime/pull/132652\n* [release/9.0-staging] Update dependencies from dotnet/roslyn by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/132649\n* [release/9.0-staging] Update dependencies from dotnet/arcade by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/132679\n* [release/9.0-staging] Update dependencies from dotnet/xharness by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/132683\n* [release/9.0-staging] Update dependencies from dotnet/arcade by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/132872\n* [release/9.0] Update branding to 9.0.21 by @vseanreesermsft in https:",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v8.0.32",
+      "name": ".NET 8.0.32",
+      "published_at": "2026-10-13T21:49:28Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v8.0.32)\n\n## What's Changed\n* [release/8.0-staging] Skip empty iOS NativeAOT Helix submission by @davidnguyen-tech in https://github.com/dotnet/runtime/pull/131209\n* [release/8.0-staging] Disable timing out EncryptedXml encoded-DTD tests by @github-actions[bot] in https://github.com/dotnet/runtime/pull/132119\n* [automated] Merge branch 'release/8.0' => 'release/8.0-staging' by @github-actions[bot] in https://github.com/dotnet/runtime/pull/132255\n* [release/8.0-staging] Fix hang in InvalidClientRequestTests by guarding oversized Content-Length cases to managed implementation by @github-actions[bot] in https://github.com/dotnet/runtime/pull/132651\n* [release/8.0-staging] Update dependencies from dotnet/xharness by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/132383\n* [release/8.0-staging] Update dependencies from dotnet/xharness by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/132959\n* [release/8.0] Update branding to 8.0.32 by @vseanreesermsft in https://github.com/dotnet/runtime/pull/133036\n* [release/8.0] Don't pass empty string as SNI to QUIC by @rzikm in https://github.com/dotnet/runtime/pull/133160\n* [release/8.0] Update dependencies from dotnet/emsdk by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/133055\n* [release/8.0-staging] Update dependencies from dotnet/arcade by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/132995\n* [release/8.0] Detect ephemeral client cert key via SEC_E_UNKNOWN_CREDENTIALS in QUIC by @rzikm with @Copilot in https://github.com/dotnet/runtime/pull/133090\n* [automated] Merge branch 'release/8.0' => 'release/8.0-staging' by @github-actions[bot] in https://github.com/dotnet/runtime/pull/133114\n* Merging internal commits for release/8.0 by @dotnet-bot in https://github.com/dotnet/runtime/pull/133512\n* [release/8.0-staging] Update dependencies from dotnet/runtime-assets by @dotnet-maestro[bot] in https://github.com/dotne",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v10.0.14",
+      "name": ".NET 10.0.14",
+      "published_at": "2026-11-10T16:51:49Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v10.0.14)\n\n## What's Changed\n* [release/10.0] Fix InlinedCallFrameMarker bit-0 check on 64-bit platforms in DAC stack walk by @jkotas in https://github.com/dotnet/runtime/pull/131961\n* [release/10.0] Fix transition from monomorphic to polymorphic VSD by @AndyAyersMS in https://github.com/dotnet/runtime/pull/132626\n* [release/10.0] Source code updates from dotnet/dotnet by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/132653\n* [release/10.0] Fix sporadic AccessViolation in compressed single-file apps on Apple Silicon by @elinor-fung in https://github.com/dotnet/runtime/pull/132710\n* [release/10.0] Source code updates from dotnet/dotnet by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/132790\n* [release/10.0] Update dependencies from dotnet/xharness by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/132684\n* [release/10.0] Fix internal Helix queue selection by @jozkee in https://github.com/dotnet/runtime/pull/132907\n* [release/10.0] JIT: only imply non-null assertions from exact-type assertions by @EgorBo in https://github.com/dotnet/runtime/pull/132628\n* [release/10.0] JIT: don't use a jump-threaded block's sharpened predicate for dominator-based inference by @EgorBo in https://github.com/dotnet/runtime/pull/132629\n* [release/10.0] JIT: fix switch peeling stealing the wrong operand of its compare by @EgorBo in https://github.com/dotnet/runtime/pull/132631\n* [release/10.0] Source code updates from dotnet/dotnet by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/132881\n* [release/10.0] Update dependencies from dotnet/xharness by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/132961\n* [release/10.0] Avoid writing jitdump code for block data by @steveisok in https://github.com/dotnet/runtime/pull/133048\n* [Release/10.0] Initialize debugger sequence map before binding patches by @hoyosjs in https://github.com/dotnet/runtime/pull/133073\n* [re",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v10.0.13",
+      "name": ".NET 10.0.13",
+      "published_at": "2026-10-13T22:30:11Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v10.0.13)\n\n## What's Changed\n* [release/10.0] Fix InlinedCallFrameMarker bit-0 check on 64-bit platforms in DAC stack walk by @jkotas in https://github.com/dotnet/runtime/pull/131961\n* [release/10.0] Fix transition from monomorphic to polymorphic VSD by @AndyAyersMS in https://github.com/dotnet/runtime/pull/132626\n* [release/10.0] Source code updates from dotnet/dotnet by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/132653\n* [release/10.0] Fix sporadic AccessViolation in compressed single-file apps on Apple Silicon by @elinor-fung in https://github.com/dotnet/runtime/pull/132710\n* [release/10.0] Source code updates from dotnet/dotnet by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/132790\n* [release/10.0] Update dependencies from dotnet/xharness by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/132684\n* [release/10.0] Fix internal Helix queue selection by @jozkee in https://github.com/dotnet/runtime/pull/132907\n* [release/10.0] JIT: only imply non-null assertions from exact-type assertions by @EgorBo in https://github.com/dotnet/runtime/pull/132628\n* [release/10.0] JIT: don't use a jump-threaded block's sharpened predicate for dominator-based inference by @EgorBo in https://github.com/dotnet/runtime/pull/132629\n* [release/10.0] JIT: fix switch peeling stealing the wrong operand of its compare by @EgorBo in https://github.com/dotnet/runtime/pull/132631\n* [release/10.0] Source code updates from dotnet/dotnet by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/132881\n* [release/10.0] Update dependencies from dotnet/xharness by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/132961\n* [release/10.0] Avoid writing jitdump code for block data by @steveisok in https://github.com/dotnet/runtime/pull/133048\n* [Release/10.0] Initialize debugger sequence map before binding patches by @hoyosjs in https://github.com/dotnet/runtime/pull/133073\n* [re",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v10.0.12",
+      "name": ".NET 10.0.12",
+      "published_at": "2026-09-08T22:11:06Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v10.0.12)\n\n## What's Changed\n* [release/10.0] Source code updates from dotnet/dotnet by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/131201\n* [release/10.0] Fix EH - throw from catch in UnmanagedCallersOnly by @janvorli in https://github.com/dotnet/runtime/pull/131467\n* [release/10.0] Fix g_gc_lowest_address updating by @janvorli in https://github.com/dotnet/runtime/pull/131432\n* [release/10.0] Update dependencies from dotnet/xharness by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/130599\n* [release/10.0] Source code updates from dotnet/dotnet by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/131415\n* [release/10.0] Fix GC hole when method return is hijacked for GC suspension by @steveisok in https://github.com/dotnet/runtime/pull/131708\n* [release/10.0] Fix flaky MalformedPacketsDuringHandshake test by @rzikm in https://github.com/dotnet/runtime/pull/131757\n* [release/10.0] JIT: fix bit-test switch lowering when the bit table is inverted by @EgorBo in https://github.com/dotnet/runtime/pull/131781\n* [release/10.0] Update dependencies from dotnet/hotreload-utils, dotnet/runtime-assets by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/131795\n* [release/10.0] JIT: bail out of CEA cloning if alloc block has multiple successors by @github-actions[bot] in https://github.com/dotnet/runtime/pull/131810\n* [release/10.0] [mono][interp] Add missing intrinsic for Volatile.ReadBarrier/WriteBarrier by @github-actions[bot] in https://github.com/dotnet/runtime/pull/130303\n* [release/10.0] bump azure.storage.blob and azure.identity versions by @github-actions[bot] in https://github.com/dotnet/runtime/pull/131912\n* [release/10.0] [mono][AOT] gsharedvt - stop validating generic constraints by @github-actions[bot] in https://github.com/dotnet/runtime/pull/131735\n* [Release 10.0] Support hardware with more than 1024 CPUs by @janvorli in https://github.com/dotnet/runt",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v8.0.31",
+      "name": ".NET 8.0.31",
+      "published_at": "2026-09-08T21:57:28Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v8.0.31)\n\n## What's Changed\n* [release/8.0-staging] Migrate devdiv/dotnet-core-internal-tooling to WIF service connection by @github-actions[bot] in https://github.com/dotnet/runtime/pull/130915\n* [automated] Merge branch 'release/8.0' => 'release/8.0-staging' by @github-actions[bot] in https://github.com/dotnet/runtime/pull/130862\n* [release/8.0-staging] Update dependencies from dotnet/xharness by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/130787\n* [release/8.0-staging] Fix flaky MalformedPacketsDuringHandshake test by @rzikm in https://github.com/dotnet/runtime/pull/131148\n* Fix exception check by @alinpahontu2912 in https://github.com/dotnet/runtime/pull/131078\n* [release/8.0-staging] Reduce EncryptedXml encoded DTD test workload by @github-actions[bot] in https://github.com/dotnet/runtime/pull/131214\n* [release/8.0-staging] Update dependencies from dotnet/xharness by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/131409\n* [release/8.0] Update branding to 8.0.31 by @dotnet-bot in https://github.com/dotnet/runtime/pull/131888\n* [release/8.0] Update dependencies from dotnet/cecil by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/131126\n* [release/8.0] Update dependencies from dotnet/arcade by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/131692\n* [release/8.0-staging] Update dependencies from dotnet/runtime-assets by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/131848\n* [release/8.0-staging] Update dependencies from dotnet/arcade by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/131691\n* [release/8.0-staging] Update dependencies from dotnet/icu by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/131847\n* [automated] Merge branch 'release/8.0' => 'release/8.0-staging' by @github-actions[bot] in https://github.com/dotnet/runtime/pull/131941\n* Merging internal commits for release/8.0 by @dotnet-bot i",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v9.0.20",
+      "name": ".NET 9.0.20",
+      "published_at": "2026-09-08T22:00:45Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v9.0.20)\n\n## What's Changed\n* [release/9.0-staging] Migrate devdiv/dotnet-core-internal-tooling to WIF service connection by @github-actions[bot] in https://github.com/dotnet/runtime/pull/130917\n* [automated] Merge branch 'release/9.0' => 'release/9.0-staging' by @github-actions[bot] in https://github.com/dotnet/runtime/pull/130861\n* [release/9.0-staging] Update dependencies from dotnet/arcade by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/130944\n* [release/9.0-staging] Update dependencies from dotnet/cecil by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/131128\n* [release/9.0-staging] Update dependencies from dotnet/icu by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/131127\n* [release/9.0-staging] Fix flaky MalformedPacketsDuringHandshake test by @rzikm in https://github.com/dotnet/runtime/pull/131149\n* Fix exception check .NET 9 by @alinpahontu2912 in https://github.com/dotnet/runtime/pull/131079\n* [release/9.0-staging] Update dependencies from dotnet/arcade by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/131179\n* [release/9.0-staging] Update dependencies from dotnet/icu by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/131180\n* [release/9.0-staging] Reduce EncryptedXml encoded DTD test workload by @github-actions[bot] in https://github.com/dotnet/runtime/pull/131211\n* [release/9.0-staging] Update dependencies from dotnet/xharness by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/130598\n* [release/9.0-staging] Update dependencies from dotnet/arcade by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/131247\n* [release/9.0-staging] Update dependencies from dotnet/icu by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/131567\n* [release/9.0-staging] Update dependencies from dotnet/cecil by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/131568\n* [release/9.0] Update bra",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v10.0.11",
+      "name": ".NET 10.0.11",
+      "published_at": "2026-08-11T21:42:01Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v10.0.11)\r\n\r\n## What's Changed\n* [release/10.0] Fix TypeLoadException in GetMarshalAs when SafeArray has zero-length user-defined type name by @AaronRobinsonMSFT in https://github.com/dotnet/runtime/pull/129899\n* [release/10.0] Pass correct search path to DllImportResolver for default flags on Mono by @github-actions[bot] in https://github.com/dotnet/runtime/pull/129862\n* [release/10.0] Source code updates from dotnet/dotnet by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/129875\n* [release/10.0] Surface scheduled outerloop Helix work item failures (backport of #129049, #129629) by @mmitche in https://github.com/dotnet/runtime/pull/129909\n* [release/10.0] Source code updates from dotnet/dotnet by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/129988\n* [release/10.0] Handle QueueUserAPC2 failure during thread suspension by @github-actions[bot] in https://github.com/dotnet/runtime/pull/130147\n* [release/10.0] Publish GCHandle assignments with release semantics by @github-actions[bot] in https://github.com/dotnet/runtime/pull/130224\n* [release/10.0] Update dependencies from dotnet/xharness by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/130236\n* [release/10.0] Update dependencies from dotnet/icu by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/130193\n* [release/10.0] Source code updates from dotnet/dotnet by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/130273\n* [release/10.0] Fix cgroup v2 memory max extraction by @github-actions[bot] in https://github.com/dotnet/runtime/pull/130404\n* [release/10.0] Handle STATUS_OBJECT_NAME_NOT_FOUND in Windows directory enumeration by @github-actions[bot] in https://github.com/dotnet/runtime/pull/130327\n* [release/10.0] Disable failing iOS device tests by @vitek-karas in https://github.com/dotnet/runtime/pull/130472\n* [release/10.0] [QUIC] Update MsQuic to the latest 2.5 version by @ManickaP in h",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v9.0.19",
+      "name": ".NET 9.0.19",
+      "published_at": "2026-08-11T21:16:24Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v9.0.19)\r\n\r\n## What's Changed\n* [release/9.0-staging] Wait to complete the test before releasing the agile reference. by @github-actions[bot] in https://github.com/dotnet/runtime/pull/129430\n* [release/9.0-staging] Update dependencies from dotnet/runtime-assets by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/129208\n* [release/9.0-staging] Update dependencies from dotnet/xharness by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/129407\n* [release/9.0-staging] Update dependencies from dotnet/icu by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/129377\n* [release/9.0-staging] Update dependencies from dotnet/cecil by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/129453\n* [release/9.0-staging] Update dependencies from dotnet/source-build-assets by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/129620\n* [release/9.0-staging] Sve: Fix Gather/Scatter tests by @github-actions[bot] in https://github.com/dotnet/runtime/pull/129870\n* [release/9.0] Surface scheduled outerloop Helix work item failures (backport of #129049, #129629) by @mmitche in https://github.com/dotnet/runtime/pull/129908\n* [automated] Merge branch 'release/9.0' => 'release/9.0-staging' by @github-actions[bot] in https://github.com/dotnet/runtime/pull/129441\n* [release/9.0] Update branding to 9.0.19 by @dotnet-bot in https://github.com/dotnet/runtime/pull/130262\n* [release/9.0-staging] Update dependencies from dotnet/xharness by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/130235\n* [release/9.0-staging] Update dependencies from dotnet/icu by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/130194\n* [release/9.0-staging] Update dependencies from dotnet/runtime-assets by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/130063\n* [release/9.0] Update dependencies from dotnet/emsdk by @dotnet-maestro[bot] in https://github.com/dotnet/r",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v8.0.30",
+      "name": ".NET 8.0.30",
+      "published_at": "2026-08-11T19:46:43Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v8.0.30)\r\n\r\n## What's Changed\n* [release/8.0-staging] Update dependencies from dotnet/icu by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/129375\n* Surface scheduled outerloop Helix work item failures as warnings by @mmitche in https://github.com/dotnet/runtime/pull/129629\n* [automated] Merge branch 'release/8.0' => 'release/8.0-staging' by @github-actions[bot] in https://github.com/dotnet/runtime/pull/129440\n* [release/8.0] Update branding to 8.0.30 by @dotnet-bot in https://github.com/dotnet/runtime/pull/130259\n* [release/8.0] Update dependencies from dotnet/emsdk by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/129355\n* [release/8.0-staging] Disable failing iOS device tests by @vitek-karas in https://github.com/dotnet/runtime/pull/130473\n* [release/8.0-staging] [QUIC] Update MsQuic to the latest 2.5 version by @ManickaP in https://github.com/dotnet/runtime/pull/130356\n* Fix failing symlink tests by @alinpahontu2912 in https://github.com/dotnet/runtime/pull/130342\n* [automated] Merge branch 'release/8.0' => 'release/8.0-staging' by @github-actions[bot] in https://github.com/dotnet/runtime/pull/130346\n* [manual] Merge release/8.0-staging into release/8.0 by @mrek-msft in https://github.com/dotnet/runtime/pull/130651\n* Merging internal commits for release/8.0 by @dotnet-bot in https://github.com/dotnet/runtime/pull/130724\n\n\n**Full Changelog**: https://github.com/dotnet/runtime/compare/v8.0.29...v8.0.30",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v10.0.10",
+      "name": ".NET 10.0.10",
+      "published_at": "2026-07-15T00:37:51Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v10.0.10)\n\n## What's Changed\n* [release/10.0] Source code updates from dotnet/dotnet by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/128197\n* [release/10.0] Fix assertions generated by optCreateJumpTableImpliedAssertions by @github-actions[bot] in https://github.com/dotnet/runtime/pull/127003\n* [release/10.0] Redo GC heap size fix in heavily pinning scenarios by @janvorli in https://github.com/dotnet/runtime/pull/127573\n* [release/10.0] Downgrade dotnet-optimization dependencies to LKG by @hoyosjs in https://github.com/dotnet/runtime/pull/128345\n* [release/10.0] Fix heap_segment_used watermark after compaction by @janvorli in https://github.com/dotnet/runtime/pull/128342\n* [release/10.0] Source code updates from dotnet/dotnet by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/128427\n* [release/10.0] Release Android X509 chain certificate GREFs by @github-actions[bot] in https://github.com/dotnet/runtime/pull/128385\n* [release/10.0] Fix EncodeUnsignedInteger for test DSA signer by @vcsjones in https://github.com/dotnet/runtime/pull/128005\n* [release/10.0] Fix Linux madvise() advice values by @janvorli in https://github.com/dotnet/runtime/pull/128605\n* [Release/10.0] JIT: Fix bug in GenTree::Equals (#128654) by @AndyAyersMS in https://github.com/dotnet/runtime/pull/128724\n* [release/10.0] Update dependencies from dotnet/icu by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/128240\n* [release/10.0] Update dependencies from dotnet/xharness by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/126570\n* [release/10.0] Source code updates from dotnet/dotnet by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/128516\n* [release/10.0] Add LOCKREADIFFAILRET to unlocked MDInternalRW read methods by @github-actions[bot] in https://github.com/dotnet/runtime/pull/128671\n* [release/10.0] Fix UnsafeAccessor signature for byref struct this by @github-actions",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v8.0.29",
+      "name": ".NET 8.0.29",
+      "published_at": "2026-07-14T22:36:05Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v8.0.29)\n\n## What's Changed\n* [release/8.0-staging] Fix loop hoist memory-dependence tracking by @AndyAyersMS in https://github.com/dotnet/runtime/pull/128381\n* [release/8.0-staging] Update dependencies from dotnet/runtime-assets by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/126495\n* [release/8.0-staging] Disable WASI CI by @maraf with @Copilot in https://github.com/dotnet/runtime/pull/128858\n* Update branding to 8.0.29 by @vseanreesermsft in https://github.com/dotnet/runtime/pull/128914\n* [release/8.0] Bump to OSX.15 helix queues by @akoeplinger in https://github.com/dotnet/runtime/pull/128896\n* [release/8.0-staging] Update dependencies from dotnet/arcade by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/128831\n* [release/8.0-staging] Update dependencies from dotnet/runtime-assets by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/128933\n* [release/8.0-staging] [TestOnly] Fix NumberFormatInfoGroupSize test by @svick in https://github.com/dotnet/runtime/pull/128579\n* [release/8.0] Update dependencies from dotnet/cecil by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/126004\n* Merging internal commits for release/8.0 by @vseanreesermsft in https://github.com/dotnet/runtime/pull/129195\n* [release/8.0] Update dependencies from dotnet/arcade by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/126394\n* [release/8.0] Update dependencies from dotnet/emsdk by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/128223\n* [automated] Merge branch 'release/8.0' => 'release/8.0-staging' by @github-actions[bot] in https://github.com/dotnet/runtime/pull/128218\n* Merge release/8.0-staging into release/8.0 by @steveisok in https://github.com/dotnet/runtime/pull/129250\n* Make scheduled outerloop builds succeed when only Helix tests fail by @mmitche in https://github.com/dotnet/runtime/pull/129049\n\n\n**Full Changelog**: https://github.com/dot",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v9.0.18",
+      "name": ".NET 9.0.18",
+      "published_at": "2026-07-15T00:14:10Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v9.0.18)\n\n## What's Changed\n* [release/9.0-staging] Update dependencies from dotnet/cecil by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/125099\n* [release/9.0-staging] Update dependencies from dotnet/runtime-assets by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/125410\n* [release/9.0-staging] Update dependencies from dotnet/roslyn by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/125816\n* [release/9.0-staging] Update dependencies from dotnet/hotreload-utils by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/126200\n* [backport/9.0-staging] Disable WASI CI by @maraf with @Copilot in https://github.com/dotnet/runtime/pull/128775\n* Replace OSX.14.Arm64.Open with OSX.15.Arm64.Open queues by @akoeplinger in https://github.com/dotnet/runtime/pull/128853\n* [release/9.0-staging] Update dependencies from dotnet/xharness by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/128312\n* [release/9.0-staging] Update dependencies from dotnet/arcade by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/128618\n* [release/9.0-staging] Update dependencies from dotnet/icu by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/128794\n* Update branding to 9.0.18 by @vseanreesermsft in https://github.com/dotnet/runtime/pull/128915\n* [release/9.0-staging] Update dependencies from dotnet/cecil by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/128880\n* [release/9.0-staging] Update dependencies from dotnet/runtime-assets by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/128934\n* [release/9.0-staging] [TestOnly] Fix NumberFormatInfoGroupSize test by @svick in https://github.com/dotnet/runtime/pull/128578\n* [release/9.0] Update dependencies from dotnet/arcade by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/126341\n* Merging internal commits for release/9.0 by @vseanreesermsft in https://github.",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v9.0.17",
+      "name": ".NET 9.0.17",
+      "published_at": "2026-06-09T19:11:33Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v9.0.17)\r\n\r\n## What's Changed\r\n* [release/9.0-staging] Deny unmasked frame receive for WebSocket Server by @github-actions[bot] in https://github.com/dotnet/runtime/pull/123661\r\n* [release/9.0-staging] Update dependencies from dotnet/xharness by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/125603\r\n* [release/9.0-staging] use AZL3 instead of Ubuntu for builds by @github-actions[bot] in https://github.com/dotnet/runtime/pull/125715\r\n* [automated] Merge branch 'release/9.0' => 'release/9.0-staging' by @github-actions[bot] in https://github.com/dotnet/runtime/pull/125151\r\n* [release/9.0-staging] JIT: fix bug in loop cloning with down-counting loops by @github-actions[bot] in https://github.com/dotnet/runtime/pull/126913\r\n* [release/9.0-staging] [QUIC] Update MsQuic by @ManickaP in https://github.com/dotnet/runtime/pull/126999\r\n* [release/9.0-staging] Update dependencies from dotnet/roslyn-analyzers by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/123609\r\n* [release/9.0-staging] Update dependencies from dotnet/icu by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/124027\r\n* Use source-build-assets repo by @NikolaMilosavljevic in https://github.com/dotnet/runtime/pull/126804\r\n* [release/9.0-staging] Add an in-memory cache for CRLs on Linux by @bartonjs in https://github.com/dotnet/runtime/pull/127625\r\n* Update branding to 9.0.17 by @vseanreesermsft in https://github.com/dotnet/runtime/pull/127833\r\n* [release/9.0-staging] Update dependencies from dotnet/arcade by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/125097\r\n* [release/9.0] Update dependencies from dotnet/emsdk by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/127837\r\n* [release/9.0-staging] Update dependencies from dotnet/icu by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/127901\r\n* [release/9.0-staging] Update dependencies from dotnet/xharness by @dotnet-maestr",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v8.0.28",
+      "name": ".NET 8.0.28",
+      "published_at": "2026-06-09T18:55:52Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v8.0.28)\r\n\r\n## What's Changed\r\n* [release/8.0-staging] Deny unmasked frame receive for WebSocket Server by @liveans in https://github.com/dotnet/runtime/pull/123662\r\n* [release/8.0-staging] Update dependencies from dotnet/runtime-assets by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/125096\r\n* [release/8.0-staging] Update dependencies from dotnet/icu by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/125095\r\n* [automated] Merge branch 'release/8.0' => 'release/8.0-staging' by @github-actions[bot] in https://github.com/dotnet/runtime/pull/124328\r\n* [release/8.0-staging] use AZL3 instead of Ubuntu for builds by @wfurt in https://github.com/dotnet/runtime/pull/125544\r\n* [release/8.0] Partial backport #118329 - disable and modify Android timezone test by @matouskozak in https://github.com/dotnet/runtime/pull/125985\r\n* [release/8.0-staging] JIT: fix bug in loop cloning with down-counting loops by @github-actions[bot] in https://github.com/dotnet/runtime/pull/126914\r\n* [release/8.0-staging] Update dependencies from dotnet/xharness by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/126322\r\n* [release/8.0-staging] [QUIC] Update MsQuic by @ManickaP in https://github.com/dotnet/runtime/pull/127000\r\n* Use source-build-assets repo by @NikolaMilosavljevic in https://github.com/dotnet/runtime/pull/126792\r\n* [release/8.0-staging] Update dependencies from dotnet/arcade by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/125023\r\n* [release/8.0-staging] Add an in-memory cache for CRLs on Linux by @bartonjs in https://github.com/dotnet/runtime/pull/127626\r\n* Update branding to 8.0.28 by @vseanreesermsft in https://github.com/dotnet/runtime/pull/127832\r\n* [release/8.0-staging] Update dependencies from dotnet/hotreload-utils by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/125061\r\n* [release/8.0] Port dump collection perf improvements by @hoyosjs in https:",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v10.0.9",
+      "name": ".NET 10.0.9",
+      "published_at": "2026-06-09T20:01:00Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v10.0.9)\r\n\r\n## What's Changed\r\n* [release/10.0] [NET] Fix docker compose. by @ManickaP in https://github.com/dotnet/runtime/pull/126473\r\n* [release/10.0] Force MetaDataGetDispenser to be linked into singlefilehost by @github-actions[bot] in https://github.com/dotnet/runtime/pull/127237\r\n* [release/10.0] Fix IJW OverflowException with 17+ by-ref parameters by @github-actions[bot] in https://github.com/dotnet/runtime/pull/127342\r\n* Port 126929 to 10.0 by @mangod9 in https://github.com/dotnet/runtime/pull/126977\r\n* [release/10.0] [QUIC] Update MsQuic by @ManickaP in https://github.com/dotnet/runtime/pull/126998\r\n* [release/10.0] Fix SIGILL crash on ARM64 platforms with SME but no SVE  by @github-actions[bot] in https://github.com/dotnet/runtime/pull/127518\r\n* [release/10.0] Add an in-memory cache for CRLs on Linux by @github-actions[bot] in https://github.com/dotnet/runtime/pull/127574\r\n* [release/10.0] Fix off-by-one error in TypePreinit switch instruction handling by @github-actions[bot] in https://github.com/dotnet/runtime/pull/127587\r\n* [release/10.0] Optimize Directory.GetFiles by passing safe patterns to NtQueryDirectoryFile by @jeffhandley in https://github.com/dotnet/runtime/pull/127974\r\n* [release/10.0] Port dump collection perf improvements by @hoyosjs in https://github.com/dotnet/runtime/pull/128023\r\n* [release/10.0] Update dependencies from dotnet/icu by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/125098\r\n\r\n\r\n**Full Changelog**: https://github.com/dotnet/runtime/compare/v10.0.8...v10.0.9",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v9.0.16",
+      "name": ".NET 9.0.16",
+      "published_at": "2026-05-12T18:42:10Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v9.0.16)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v8.0.27",
+      "name": ".NET 8.0.27",
+      "published_at": "2026-05-12T18:41:38Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v8.0.27)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v11.0.0-preview.4.26230.115",
+      "name": ".NET 11 Preview 4",
+      "published_at": "2026-05-12T20:59:22Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v11.0.0-preview.4)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v10.0.8",
+      "name": ".NET 10.0.8",
+      "published_at": "2026-05-12T18:41:29Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v10.0.8)\n\n## What's Changed\n* [release/10.0] Defer DOTNET_DbgEnableMiniDump error message until dump creation by @github-actions[bot] in https://github.com/dotnet/runtime/pull/126055\n* [release/10.0] Source code updates from dotnet/dotnet by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/126001\n* [release/10.0] clang-21 on macos fixes by @github-actions[bot] in https://github.com/dotnet/runtime/pull/126319\n* [release/10.0] Update dependencies from dotnet/xharness by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/126290\n* [release/10.0] Update WebAssembly Helix image versions by @richlander in https://github.com/dotnet/runtime/pull/126526\n* Move shared Linux build pool defaults from Ubuntu 22.04 to Azure Linux 3 by @Copilot in https://github.com/dotnet/runtime/pull/126045\n* [release/10.0] Fix missing call to write barrier in static constructors of ref structs by @janvorli in https://github.com/dotnet/runtime/pull/125613\n* [release/10.0] Fix CLR->COM RCW ownership tracking on the slow path by @github-actions[bot] in https://github.com/dotnet/runtime/pull/126757\n* [release/10.0] Source code updates from dotnet/dotnet by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/126184\n* [release/10.0] JIT: fix bug in loop cloning with down-counting loops by @github-actions[bot] in https://github.com/dotnet/runtime/pull/126885\n* [release/10.0] JIT: Handle writes to promoted locals in `AliasSet::AddNode` by @github-actions[bot] in https://github.com/dotnet/runtime/pull/126939\n* [release/10.0] [browser] Generate boot config with hash field instead of integrity by @maraf in https://github.com/dotnet/runtime/pull/122391\n* [release/10.0] Fix native AOT outerloops by @github-actions[bot] in https://github.com/dotnet/runtime/pull/126824\n* [release/10.0] Fix native AOT outerloops by @github-actions[bot] in https://github.com/dotnet/runtime/pull/126815\n* [release/10.0] Fix Native AOT-incomp",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v10.0.6",
+      "name": ".NET 10.0.6",
+      "published_at": "2026-04-20T18:51:20Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v10.0.6)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v9.0.15",
+      "name": ".NET 9.0.15",
+      "published_at": "2026-04-14T20:59:13Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v9.0.15)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v8.0.26",
+      "name": ".NET 8.0.26",
+      "published_at": "2026-04-14T20:58:45Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v8.0.26)\r\n\r\n## What's Changed\r\n* Merge branch 'release/8.0' => 'release/8.0-staging' by @jozkee in https://github.com/dotnet/runtime/pull/124314\r\n* [release/8.0-staging] Update dependencies from dotnet/hotreload-utils by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/124456\r\n* [release/8.0-staging] Update dependencies from dotnet/arcade by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/122396\r\n* [release/8.0] Disable ResolveLinkTarget_Succeeds returnFinalTarget=true for UNC paths by @github-actions[bot] in https://github.com/dotnet/runtime/pull/124906\r\n* [release/8.0] Update branding to 8.0.26 by @vseanreesermsft in https://github.com/dotnet/runtime/pull/125133\r\n* Disable ProxySetViaEnvironmentVariable_DefaultProxyCredentialsUsed on macOS by @rzikm in https://github.com/dotnet/runtime/pull/125170\r\n* [release/8.0] Update dependencies from dotnet/emsdk by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/124756\r\n* Merging internal commits for release/8.0 by @vseanreesermsft in https://github.com/dotnet/runtime/pull/125400\r\n* [manual] Merge release/8.0-staging to release/8.0 by @jozkee in https://github.com/dotnet/runtime/pull/125466\r\n* [release/8.0] Update dependencies from dotnet/cecil by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/124777\r\n* [release/8.0] Update dependencies from dotnet/emsdk by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/125701\r\n* [release/8.0] Remove Homebrew LLVM during macOS CI setup by @steveisok in https://github.com/dotnet/runtime/pull/125783\r\n* [release/8.0] Remove Homebrew LLVM during macOS CI setup - Part 2 by @steveisok in https://github.com/dotnet/runtime/pull/125790\r\n\r\n\r\n**Full Changelog**: https://github.com/dotnet/runtime/compare/v8.0.25...v8.0.26",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v11.0.0-preview.2.26159.112",
+      "name": ".NET 11 Preview 2",
+      "published_at": "2026-04-14T20:48:10Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v11.0.0-preview.2)",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v9.0.14",
+      "name": ".NET 9.0.14",
+      "published_at": "2026-03-10T20:19:23Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v9.0.14)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v10.0.4",
+      "name": ".NET 10.0.4",
+      "published_at": "2026-03-10T20:24:33Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v10.0.4)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v8.0.25",
+      "name": ".NET 8.0.25",
+      "published_at": "2026-03-10T20:04:42Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v8.0.25)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v11.0.0-preview.1.26104.118",
+      "name": ".NET 11.0 Preview 1",
+      "published_at": "2026-02-10T23:35:19Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v11.0.0-preview.1)",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v8.0.24",
+      "name": ".NET 8.0.24",
+      "published_at": "2026-02-10T19:41:42Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v8.0.24)\r\n\r\n## What's Changed\r\n* [release/8.0] Update dependencies from dotnet/arcade by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/122558\r\n* [release/8.0] Update dependencies from dotnet/cecil by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/122089\r\n* [release/8.0] Update dependencies from dotnet/emsdk by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/122507\r\n* Update branding to 8.0.24 by @vseanreesermsft in https://github.com/dotnet/runtime/pull/122887\r\n* Revert \"[release/8.0] Update dependencies from dotnet/arcade\" by @jozkee in https://github.com/dotnet/runtime/pull/122943\r\n* [release/8.0] Update dependencies from dotnet/emsdk by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/122746\r\n* Merging internal commits for release/8.0 by @vseanreesermsft in https://github.com/dotnet/runtime/pull/123150\r\n* [manual] Merge release/8.0-staging into release/8.0 by @jeffhandley in https://github.com/dotnet/runtime/pull/123114\r\n* [release/8.0] Update dependencies from dotnet/emsdk by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/123185\r\n\r\n\r\n**Full Changelog**: https://github.com/dotnet/runtime/compare/v8.0.23...v8.0.24",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v9.0.13",
+      "name": "v9.0.13",
+      "published_at": "2026-02-10T19:48:55Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v9.0.13)\r\n\r\n## What's Changed\r\n* [release/9.0] Update dependencies from dotnet/emsdk by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/122508\r\n* [release/9.0] Update dependencies from dotnet/emsdk by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/122747\r\n* Update branding to 9.0.13 by @vseanreesermsft in https://github.com/dotnet/runtime/pull/122888\r\n* [release/9.0] Update dependencies from dotnet/emsdk by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/122941\r\n* [manual] Merge release/9.0-staging into release/9.0 by @jeffhandley in https://github.com/dotnet/runtime/pull/123113\r\n\r\n\r\n**Full Changelog**: https://github.com/dotnet/runtime/compare/v9.0.12...v9.0.13",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v10.0.3",
+      "name": ".NET 10.0.3",
+      "published_at": "2026-02-10T23:27:31Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v10.0.3)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v10.0.2",
+      "name": ".NET 10.0.2",
+      "published_at": "2026-01-14T20:47:10Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v10.0.2)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v9.0.12",
+      "name": ".NET 9.0.12",
+      "published_at": "2026-01-13T21:40:04Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v9.0.12)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v8.0.23",
+      "name": ".NET 8.0.23",
+      "published_at": "2026-01-13T21:28:59Z",
+      "body": "[Release](https://github.com/dotnet/core/tree/v8.0.23)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v10.0.1",
+      "name": ".NET 10.0.1",
+      "published_at": "2025-12-09T20:34:28Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v10.0.1)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v8.0.22",
+      "name": ".NET 8.0.22",
+      "published_at": "2025-11-11T15:53:31Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v8.0.22)\r\n\r\n\r\n## What's Changed\r\n* [release/8.0-staging] Update dependencies from dotnet/source-build-reference-packages by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/120023\r\n* [automated] Merge branch 'release/8.0' => 'release/8.0-staging' by @github-actions[bot] in https://github.com/dotnet/runtime/pull/119894\r\n* [release/8.0] Bump STJ and MSBuild Version by @steveisok in https://github.com/dotnet/runtime/pull/119859\r\n* [release/8.0] Update dependencies from dotnet/cecil by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/120239\r\n* [release/8.0-staging] Remove an STJ deep nested object test causing occasional failures by @github-actions[bot] in https://github.com/dotnet/runtime/pull/120266\r\n* [release/8.0] Bump OSX.12 helix queues to OSX.13 by @steveisok in https://github.com/dotnet/runtime/pull/119815\r\n* [release/8.0-staging] Update dependencies from dotnet/hotreload-utils by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/119803\r\n* [release/8.0-staging] Detect if RSA-384 is supported on the platform by @vcsjones in https://github.com/dotnet/runtime/pull/120383\r\n* [release/8.0-staging] Update dependencies from dotnet/icu by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/120348\r\n* [release/8.0-staging] Update dependencies from dotnet/arcade by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/120401\r\n* [release/8.0-staging] Update dependencies from dotnet/runtime-assets by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/120416\r\n* [release/8.0-staging] Update dependencies from dotnet/hotreload-utils by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/120403\r\n* Update branding to 8.0.22 by @vseanreesermsft in https://github.com/dotnet/runtime/pull/120473\r\n* [release/8.0] Update dependencies from dotnet/cecil by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/120415\r\n* [release/8.0] Update depe",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v10.0.0",
+      "name": ".NET 10.0.0",
+      "published_at": "2025-11-11T15:56:06Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v10.0.0)\r\n\r\n## What's Changed\r\n* [release/10.0] Fix DefaultIfEmptyIterator.TryGetElementAt returning default value for out-of-bounds indices by @github-actions[bot] in https://github.com/dotnet/runtime/pull/119845\r\n* [release/10.0] Add DateOnly and TimeOnly serializer primitives with restrictions by @github-actions[bot] in https://github.com/dotnet/runtime/pull/119915\r\n* [release/10.0] Ignore re-typed lcl in optAssertionPropLocal_RelOp by @github-actions[bot] in https://github.com/dotnet/runtime/pull/119813\r\n* [release/10.0] [NativeAOT] Fix resetting apartment state by @github-actions[bot] in https://github.com/dotnet/runtime/pull/119993\r\n* [release/10.0] Fix race condition when createdump tries to read /proc/pid/mem before prctl(PR_SET_PTRACER, childpid) is set by @github-actions[bot] in https://github.com/dotnet/runtime/pull/120071\r\n* [release/10.0] `UnsafeAccessor` - ambiguous name and signature match by @github-actions[bot] in https://github.com/dotnet/runtime/pull/119974\r\n* [release/10.0] Revert unhandled exception logic to prevent multiple calls. by @github-actions[bot] in https://github.com/dotnet/runtime/pull/120103\r\n* [release/10.0] Add test for issue #114813 by @github-actions[bot] in https://github.com/dotnet/runtime/pull/120088\r\n* [release/10.0] Add test coverage for issue #99193 by @github-actions[bot] in https://github.com/dotnet/runtime/pull/120089\r\n* [release/10.0] Fix RoundTrip_Export_Import_SPKI and fix typos for SPKI by @github-actions[bot] in https://github.com/dotnet/runtime/pull/120102\r\n* [release/10.0] Update Composite ML-DSA to draft 8 by @github-actions[bot] in https://github.com/dotnet/runtime/pull/120117\r\n* [release/10.0] [PERF] Remove hybrid globalization from iOS perf scenarios by @github-actions[bot] in https://github.com/dotnet/runtime/pull/120123\r\n* [release/10.0] Test for unloadable ALC frees file lock by @github-actions[bot] in https://github.com/dotnet/runtime/pull/120122\r\n* [re",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v9.0.11",
+      "name": ".NET 9.0.11",
+      "published_at": "2025-11-11T15:54:30Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v9.0.11)\r\n\r\n## What's Changed\r\n* [release/9.0-staging] Fix DefaultIfEmptyIterator.TryGetElementAt returning default value for out-of-bounds indices by @github-actions[bot] in https://github.com/dotnet/runtime/pull/119844\r\n* [release/9.0-staging] Update dependencies from dotnet/cecil by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/119981\r\n* [automated] Merge branch 'release/9.0' => 'release/9.0-staging' by @github-actions[bot] in https://github.com/dotnet/runtime/pull/119978\r\n* [release/9.0-staging] Add acquire barrier to populate bit reading by @github-actions[bot] in https://github.com/dotnet/runtime/pull/119967\r\n* [release/9.0-staging] Bump System.Text.Json toolset version by @github-actions[bot] in https://github.com/dotnet/runtime/pull/113385\r\n* [release/9.0-staging] Update dependencies from dotnet/arcade by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/120034\r\n* [release/9.0-staging] Update dependencies from dotnet/cecil by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/120033\r\n* [release/9.0-staging] Update dependencies from dotnet/source-build-reference-packages by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/120020\r\n* [release/9.0-staging] `UnsafeAccessor` - ambiguous name and signature match by @AaronRobinsonMSFT in https://github.com/dotnet/runtime/pull/120011\r\n* [release/9.0] Bump OSX.12 helix queues to OSX.13 by @steveisok in https://github.com/dotnet/runtime/pull/119814\r\n* [release/9.0-staging] Update dependencies from dotnet/arcade by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/120128\r\n* [release/9.0-staging] Update dependencies from dotnet/cecil by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/120129\r\n* [release/9.0-staging] Update dependencies from dotnet/source-build-reference-packages by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/120106\r\n* [automated] Merge branch 'release",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v10.0.0-rc.2.25502.107",
+      "name": ".NET 10.0 RC 2",
+      "published_at": "2025-10-14T21:09:13Z",
+      "body": "[Release](https://github.com/dotnet/runtime/releases/tag/v10.0.0-rc.2.25502.107)\r\n\r\n## What's Changed\r\n* [release/10.0] Disable release assert on disallowed thread re-initialization for managed C++ by @github-actions[bot] in https://github.com/dotnet/runtime/pull/118964\r\n* [release/10.0][Android] Avoid calling membarrier on older Android versions by @simonrozsival in https://github.com/dotnet/runtime/pull/119054\r\n* [release/10.0] [Android] Normalize RSA no-padding output to modulus size to fix VerifyHash by @github-actions[bot] in https://github.com/dotnet/runtime/pull/118950\r\n* [release/10.0] [mono][aot] Fix minor gsharedvt leaks by @github-actions[bot] in https://github.com/dotnet/runtime/pull/119057\r\n* [release/10.0] [browser][ws] fix race condition during message and close events by @github-actions[bot] in https://github.com/dotnet/runtime/pull/119085\r\n* [release/10.0] Fix deadlock when creating threads from ModuleInitializer in a shared library by @github-actions[bot] in https://github.com/dotnet/runtime/pull/119082\r\n* [release/10.0] Fixup some Vector<T> function lookups to use the right name/type by @github-actions[bot] in https://github.com/dotnet/runtime/pull/119080\r\n* [release/10.0] Avoid marking types as reflected on in CreateSpan by @github-actions[bot] in https://github.com/dotnet/runtime/pull/118908\r\n* [release/10.0] Add cast to ComAwareWeakReference rehydrate path by @github-actions[bot] in https://github.com/dotnet/runtime/pull/119141\r\n* [release/10.0] [NativeAOT] Fix floating pointer register unwinding on Arm32 by @github-actions[bot] in https://github.com/dotnet/runtime/pull/119150\r\n* [release/10.0] JIT: Use native sized indices in the backend for GetElement and WithElement by @jakobbotsch in https://github.com/dotnet/runtime/pull/119172\r\n* [release/10.0] Clear TS_GCSuspendRedirected at the end of thread redirection by @github-actions[bot] in https://github.com/dotnet/runtime/pull/119168\r\n* [release/10.0] JIT: Consistently DNER promoted parameters o",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v9.0.10",
+      "name": ".NET 9.0.10",
+      "published_at": "2025-10-14T21:04:00Z",
+      "body": "[Release](https://github.com/dotnet/runtime/releases/tag/v9.0.9)\r\n\r\n## What's Changed\r\n* [release/9.0-staging] Disable release assert on disallowed thread re-initialization for managed C++ by @github-actions[bot] in https://github.com/dotnet/runtime/pull/118842\r\n* [release/9.0-staging] [wasm][AOT] fix codegen for small structs on stack by @github-actions[bot] in https://github.com/dotnet/runtime/pull/118416\r\n* Update branding to 9.0.10 by @vseanreesermsft in https://github.com/dotnet/runtime/pull/119280\r\n* [release/9.0-staging] Don't use vfork on android by @github-actions[bot] in https://github.com/dotnet/runtime/pull/118331\r\n* [release/9.0-staging] [mono][debugger] Fix assertion when stepping by @github-actions[bot] in https://github.com/dotnet/runtime/pull/118459\r\n* [release/9.0-staging][maccatalyst] Check for -Wno-overriding-option for compatibility with clang in Xcode 16.3+  by @akoeplinger in https://github.com/dotnet/runtime/pull/119301\r\n* [release/9.0-staging][HTTP] Stress fix for docker compose by @ManickaP in https://github.com/dotnet/runtime/pull/119455\r\n* Merging internal commits for release/9.0 by @vseanreesermsft in https://github.com/dotnet/runtime/pull/119505\r\n* [9.0] Preserve Lock ID Members by @jkoritzinsky in https://github.com/dotnet/runtime/pull/119281\r\n* [release/9.0] Update dependencies from dotnet/emsdk by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/118940\r\n* [release/9.0-staging] Update dependencies from dotnet/hotreload-utils by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/118151\r\n* [release/9.0-staging] Update dependencies from dotnet/cecil by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/118372\r\n* [release/9.0-staging] Update dependencies from dotnet/icu by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/118423\r\n* [release/9.0-staging] Update dependencies from dotnet/roslyn by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/118193\r\n* [release/9.0-staging] ",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v8.0.21",
+      "name": ".NET 8.0.21",
+      "published_at": "2025-10-14T21:03:01Z",
+      "body": "[Release](https://github.com/dotnet/runtime/releases/tag/v8.0.21)\r\n\r\n## What's Changed\r\n* [release/8.0] Bump usages of MicroBuild task to v4 by @hoyosjs in https://github.com/dotnet/runtime/pull/119027\r\n* [release/8.0-staging] make Http2_RequestFailsWithAppropriateHttpProtocolException test more deterministic by @github-actions[bot] in https://github.com/dotnet/runtime/pull/119103\r\n* Update branding to 8.0.21 by @vseanreesermsft in https://github.com/dotnet/runtime/pull/119279\r\n* [release/8.0-staging][maccatalyst] Check for -Wno-overriding-option for compatibility with clang in Xcode 16.3+ by @akoeplinger in https://github.com/dotnet/runtime/pull/119303\r\n* [release/8.0-staging] Reapply distribute free regions by @mangod9 in https://github.com/dotnet/runtime/pull/117736\r\n* [release/8.0-staging][HTTP] Stress fix for docker compose by @ManickaP in https://github.com/dotnet/runtime/pull/119454\r\n* Merging internal commits for release/8.0 by @vseanreesermsft in https://github.com/dotnet/runtime/pull/119504\r\n* [release/8.0] Update dependencies from dotnet/emsdk by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/119065\r\n* [release/8.0-staging] Update dependencies from dotnet/hotreload-utils by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/118591\r\n* [release/8.0-staging] Update dependencies from dotnet/runtime-assets by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/118757\r\n* [release/8.0-staging] Update dependencies from dotnet/icu by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/118537\r\n* [release/8.0] Update dependencies from dotnet/cecil by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/119618\r\n* [release/8.0-staging] Update dependencies from dotnet/source-build-reference-packages by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/119668\r\n* [release/8.0-staging] Update dependencies from dotnet/xharness by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/118535\r\n*",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v10.0.0-rc.1.25451.107",
+      "name": ".NET 10.0 RC 1",
+      "published_at": "2025-09-09T20:20:47Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v10.0.0-rc.1)\r\n\r\n## What's Changed\r\n* Update DBG_MAX_EXECUTABLE_ALLOC_SIZE and EXPECTED_CHUNKSIZE by @tommcdon in https://github.com/dotnet/runtime/pull/117843\r\n* Serialize unhandled exception for crash dump analysis when ExceptionHandler.RaiseUnhandledExceptionEvent is called by @tommcdon in https://github.com/dotnet/runtime/pull/117832\r\n* Switch to Azure Linux Arm64 Helix VM hosts by @richlander in https://github.com/dotnet/runtime/pull/117790\r\n* Couple of small cryptography refactorings by @PranavSenthilnathan in https://github.com/dotnet/runtime/pull/117850\r\n* Use C# 14's field keyword in more places by @stephentoub in https://github.com/dotnet/runtime/pull/117817\r\n* Cleanup uses of Interlocked.CompareExchange<object> by @jkotas in https://github.com/dotnet/runtime/pull/117858\r\n* adding GetAppDomainStoreData cDAC API by @rcj1 in https://github.com/dotnet/runtime/pull/117633\r\n* Delete AppDomain::m_Stage by @jkotas in https://github.com/dotnet/runtime/pull/117857\r\n* Fix using your build instructions by @jkotas in https://github.com/dotnet/runtime/pull/117874\r\n* [mono] fallback to scalar operation for ExtractMostSignificantBits by @saitama951 in https://github.com/dotnet/runtime/pull/117276\r\n* [Android] Improve InvariantGlobalization support for CoreCLR Android by @davidnguyen-tech in https://github.com/dotnet/runtime/pull/117748\r\n* Fix ILLink ref assembly build breaks by @MichalStrehovsky in https://github.com/dotnet/runtime/pull/117875\r\n* cleanup memory after UnflushedBytes_HandlesLargeValues test by @pedrobsaila in https://github.com/dotnet/runtime/pull/117115\r\n* [browser] Remove placeholder for docs link from warning by @maraf in https://github.com/dotnet/runtime/pull/117810\r\n* Teach regex about more disjoint sets by @stephentoub in https://github.com/dotnet/runtime/pull/117869\r\n* Disable IL offset mapping validation by @jakobbotsch in https://github.com/dotnet/runtime/pull/117809\r\n* Add searched .NET instal",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v9.0.9",
+      "name": ".NET 9.0.9",
+      "published_at": "2025-09-09T20:18:10Z",
+      "body": "[Release](https://github.com/dotnet/runtime/releases/tag/v9.0.9)\r\n\r\n## What's Changed\r\n* [automated] Merge branch 'release/9.0' => 'release/9.0-staging' by @github-actions[bot] in https://github.com/dotnet/runtime/pull/117671\r\n* [release/9.0-staging] [Test Only] Fix BuildChainCustomTrustStore test by @github-actions[bot] in https://github.com/dotnet/runtime/pull/117761\r\n* [release/9.0-staging] Update dependencies from dotnet/arcade by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/117742\r\n* [release/9.0-staging] Update dependencies from dotnet/xharness by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/117872\r\n* [release/9.0-staging] Update dependencies from dotnet/sdk by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/117873\r\n* Revert \"[release/9.0-staging] Update dependencies from dotnet/sdk\" by @lewing in https://github.com/dotnet/runtime/pull/118001\r\n* [release/9.0-staging] Update dependencies from dotnet/cecil by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/117910\r\n* [release/9.0-staging] Update dependencies from dotnet/icu by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/117962\r\n* [release/9.0-staging] Update dependencies from dotnet/roslyn by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/118080\r\n* [release/9.0-staging] Update dependencies from dotnet/xharness by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/118114\r\n* [release/9.0-staging] Fix broken debugger/debuggee startup handshake protocol on macOS26. by @github-actions[bot] in https://github.com/dotnet/runtime/pull/118212\r\n* [release/9.0-staging] [NRBF] Allow the users to decode System.Nullable<UserStruct> by @github-actions[bot] in https://github.com/dotnet/runtime/pull/118328\r\n* [release/9.0-staging] [Test Only] Disable/modify some TimeZoneInfoTests on Android by @github-actions[bot] in https://github.com/dotnet/runtime/pull/118455\r\n* Update branding to 9.0.9 by @vseanreesermsft in https:/",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v8.0.20",
+      "name": ".NET 8.0.20",
+      "published_at": "2025-09-09T20:15:11Z",
+      "body": "[Release](https://github.com/dotnet/runtime/releases/tag/v8.0.20)\r\n\r\n## What's Changed\r\n* [release/8.0-staging] [Test Only] Disable the UTFStringConversionFailures test on CI runs by @github-actions[bot] in https://github.com/dotnet/runtime/pull/117489\r\n* [automated] Merge branch 'release/8.0' => 'release/8.0-staging' by @github-actions[bot] in https://github.com/dotnet/runtime/pull/117672\r\n* [release/8.0-staging] [Test Only] Fix BuildChainCustomTrustStore test by @github-actions[bot] in https://github.com/dotnet/runtime/pull/117762\r\n* [release/8.0-staging] Update dependencies from dotnet/hotreload-utils by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/118128\r\n* [release/8.0-staging] fixing a bug in card mark stealing by @github-actions[bot] in https://github.com/dotnet/runtime/pull/118009\r\n* [release/8.0-staging] Fix broken debugger/debuggee startup handshake protocol on macOS26. by @github-actions[bot] in https://github.com/dotnet/runtime/pull/118213\r\n* Update branding to 8.0.20 by @vseanreesermsft in https://github.com/dotnet/runtime/pull/118348\r\n* Merging internal commits for release/8.0 by @vseanreesermsft in https://github.com/dotnet/runtime/pull/118452\r\n* [release/8.0] Merge release/8.0-staging changes by @krwq in https://github.com/dotnet/runtime/pull/118763\r\n* [release/8.0] Update dependencies from dotnet/emsdk by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/117878\r\n\r\n\r\n**Full Changelog**: https://github.com/dotnet/runtime/compare/v8.0.19...v8.0.20",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v10.0.0-preview.7.25380.108",
+      "name": ".NET 10.0 Preview 7",
+      "published_at": "2025-08-13T16:46:27Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v10.0.0-preview.7)\r\n\r\n## What's Changed\r\n* Unwrap RCWs that are passed to Marshal.GetIUnknownForObject when using the global marshalling ComWrappers instance by @jkoritzinsky in https://github.com/dotnet/runtime/pull/115436\r\n* Harden CancelSendPingAsync tests by @antonfirsov in https://github.com/dotnet/runtime/pull/116588\r\n* Add few interpreter bringup diagnostic improvements by @janvorli in https://github.com/dotnet/runtime/pull/116699\r\n* Virtual stub indirect call profiling by @AndyAyersMS in https://github.com/dotnet/runtime/pull/116453\r\n* Generalize HTTP/2 trailer tests to cover HTTP/3 by @antonfirsov in https://github.com/dotnet/runtime/pull/116113\r\n* JIT: Properly check spilling around fat pointer calls by @jakobbotsch in https://github.com/dotnet/runtime/pull/116692\r\n* [cDAC] Move AMD64 Unwinder to managed code by @max-charlamb in https://github.com/dotnet/runtime/pull/116488\r\n* Add constrained support for calls by @BrzVlad in https://github.com/dotnet/runtime/pull/116702\r\n* Bump main to .NET 10 Preview 7 by @jozkee in https://github.com/dotnet/runtime/pull/116724\r\n* Add CollectionsMarshal.AsBytes(BitArray) by @stephentoub in https://github.com/dotnet/runtime/pull/116308\r\n* Add an entry on the coding style for primary constructors by @jkoritzinsky in https://github.com/dotnet/runtime/pull/116723\r\n* Fix the compiler toolset override for runtime-async by @agocke in https://github.com/dotnet/runtime/pull/116722\r\n* Folds CCW VTables for root COM interfaces by @dongle-the-gadget in https://github.com/dotnet/runtime/pull/116289\r\n* Implement SVE2 ShiftLeftLogical Intrinsics by @snickolls-arm in https://github.com/dotnet/runtime/pull/116380\r\n* Fix remaining uses of hccall by @davidwrighton in https://github.com/dotnet/runtime/pull/116561\r\n* JIT: Propagate GC safe point flag in `fgSplitBlockAtBeginning` by @amanasifkhalid in https://github.com/dotnet/runtime/pull/116718\r\n* Fix HttpClientHandler.CreateNativeHandler",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v9.0.8",
+      "name": ".NET 9.0.8",
+      "published_at": "2025-08-05T20:39:39Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v9.0.8)\r\n\r\n## What's Changed\r\n* [automated] Merge branch 'release/9.0' => 'release/9.0-staging' by @github-actions[bot] in https://github.com/dotnet/runtime/pull/116514\r\n* [release/9.0] Disable all MT tests on CI by @ilonatommy in https://github.com/dotnet/runtime/pull/116747\r\n* [9.0] Revert squash commit and pulls release/9.0 again by @jozkee in https://github.com/dotnet/runtime/pull/116764\r\n* [release/9.0-staging] Backport \"Dispose Xunit ToolCommand\" by @ilonatommy in https://github.com/dotnet/runtime/pull/116685\r\n* [release/9.0-staging] Skip SSL key log test for OpenSSL 3.5+ by @github-actions[bot] in https://github.com/dotnet/runtime/pull/116687\r\n* [release/9.0-staging] Fix absolute path check when loading hostfxr/hostpolicy/coreclr by @elinor-fung in https://github.com/dotnet/runtime/pull/116775\r\n* Update openssl dependency for SLES by @NikolaMilosavljevic in https://github.com/dotnet/runtime/pull/116922\r\n* [9.0] Backport 115546 FLS initialization fix to 9.  by @mangod9 in https://github.com/dotnet/runtime/pull/116872\r\n* [release/9.0-staging] Update dependencies from dotnet/roslyn by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/117137\r\n* [release/9.0-staging] Update dependencies from dotnet/icu by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/116681\r\n* [release/9.0-staging] Update dependencies from dotnet/cecil by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/116455\r\n* [release/9.0-staging] Update dependencies from dotnet/arcade by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/116948\r\n* [release/9.0-staging] Update dependencies from dotnet/hotreload-utils by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/115596\r\n* [release/9.0-staging] Update dependencies from dotnet/source-build-reference-packages by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/115588\r\n* [release/9.0-staging] Map version for Tahoe compatib",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v8.0.19",
+      "name": ".NET 8.0.19",
+      "published_at": "2025-08-05T20:38:34Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v8.0.19)\r\n\r\n## What's Changed\r\n* [release/8.0-staging] Fix return in zlib-intel when window allocation fails by @ericstj in https://github.com/dotnet/runtime/pull/116550\r\n* [release/8.0-staging] Move DNS EventSource tests to RemoteExecutor by @github-actions[bot] in https://github.com/dotnet/runtime/pull/116609\r\n* [automated] Merge branch 'release/8.0' => 'release/8.0-staging' by @github-actions[bot] in https://github.com/dotnet/runtime/pull/115577\r\n* [release/8.0-staging] Fix absolute path check when loading hostfxr/hostpolicy/coreclr by @elinor-fung in https://github.com/dotnet/runtime/pull/116776\r\n* [release/8.0-staging] Remove invalid `GCPROTECT` for duplicate slot by @github-actions[bot] in https://github.com/dotnet/runtime/pull/117030\r\n* [release/8.0-staging] Map version for Tahoe compatibility. by @github-actions[bot] in https://github.com/dotnet/runtime/pull/116642\r\n* Update branding to 8.0.19 by @vseanreesermsft in https://github.com/dotnet/runtime/pull/117282\r\n* [release/8.0-staging] Update dependencies from dotnet/source-build-reference-packages by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/116533\r\n* [release/8.0-staging] Update dependencies from dotnet/hotreload-utils by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/116551\r\n* [release/8.0-staging] Update dependencies from dotnet/runtime-assets by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/pull/116572\r\n* [release/8.0-staging] Harden `Ping_TimedOut_*` tests by @github-actions[bot] in https://github.com/dotnet/runtime/pull/116631\r\n* Merging internal commits for release/8.0 by @vseanreesermsft in https://github.com/dotnet/runtime/pull/117440\r\n* [automated] Merge branch 'release/8.0' => 'release/8.0-staging' by @github-actions[bot] in https://github.com/dotnet/runtime/pull/117311\r\n* [release/8.0-staging] Update dependencies from dotnet/xharness by @dotnet-maestro[bot] in https://github.com/dotnet/runtime/",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v10.0.0-preview.6.25358.103",
+      "name": ".NET 10.0 Preview 6",
+      "published_at": "2025-07-22T15:44:28Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v10.0.0-preview.6)\r\n\r\n## What's Changed\r\n* Reapply \"Create a single copy of stub templates by @davidwrighton in https://github.com/dotnet/runtime/pull/115749\r\n* Correct XML doc of Volatile.WriteBarrier() by @tfenise in https://github.com/dotnet/runtime/pull/115803\r\n* JIT: Don't clone or unroll cold loops by @amanasifkhalid in https://github.com/dotnet/runtime/pull/115744\r\n* Do not shortcut `CompilerComparer` by @MichalStrehovsky in https://github.com/dotnet/runtime/pull/115807\r\n* [LoongArch64] Fix the pointer load in asmhelper.S:`ThisPtrRetBufPrecodeWorker` with PR#112548. by @LuckyXu-HF in https://github.com/dotnet/runtime/pull/115814\r\n* JIT: Fix handling for SIMD types in async transformation by @jakobbotsch in https://github.com/dotnet/runtime/pull/115652\r\n* JIT: Spill value before byref address in stsfld by @jakobbotsch in https://github.com/dotnet/runtime/pull/115772\r\n* [browser] don't set js_handle for js prototypes by @pavelsavara in https://github.com/dotnet/runtime/pull/115773\r\n* Don't include LICENSE.TXT in nuget packages by @ViktorHofer in https://github.com/dotnet/runtime/pull/115518\r\n* JIT: Remove early `fgOptimizeBranch` pass by @amanasifkhalid in https://github.com/dotnet/runtime/pull/115734\r\n* Update area owners by @VSadov in https://github.com/dotnet/runtime/pull/115751\r\n* Move FLS init before EventPipeAdapter::FinishInitialize and the first SetupThread() by @VSadov in https://github.com/dotnet/runtime/pull/115546\r\n* JIT: arrays are now not always TYP_REF by @AndyAyersMS in https://github.com/dotnet/runtime/pull/115801\r\n* JIT: another bit of refactoring in escape analysis by @AndyAyersMS in https://github.com/dotnet/runtime/pull/115812\r\n* Bump main to .NET 10 Preview 6 by @jozkee in https://github.com/dotnet/runtime/pull/115808\r\n* Add a helper utility to clear the environment variables for tests by @AndyAyersMS in https://github.com/dotnet/runtime/pull/115752\r\n* Implement SVE2 ShiftLeftAndInsert ",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v9.0.7",
+      "name": ".NET 9.0.7",
+      "published_at": "2025-07-08T19:17:14Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v9.0.7)\r\n\r\n## What's Changed\r\n* [release/9.0-staging] Fix crash during Async Break when APC and CET are enabled by @thaystg in https://github.com/dotnet/runtime/pull/114932\r\n* [release/9.0-staging] [STJ] Account for F# CompilationMappingAttribute now supporting multiple declarations. by @github-actions in https://github.com/dotnet/runtime/pull/115076\r\n* [release/9.0-staging][wasm][interpreter] Fix PackedSimd interpreter intrinsics by @lewing in https://github.com/dotnet/runtime/pull/114218\r\n* [release/9.0-staging] JIT: Fix invalid removal of explicit zeroing in methods without .localsinit by @jakobbotsch in https://github.com/dotnet/runtime/pull/115568\r\n* [release/9.0-staging] throw an exception instead of infinite loop in `sort_mark_list` by @github-actions in https://github.com/dotnet/runtime/pull/115529\r\n* [release/9.0-staging] [DNS] Ignore ObjectDisposedException on CancellationToken Callback by @github-actions in https://github.com/dotnet/runtime/pull/115840\r\n* Revert \"[release/9.0-staging] Fix crash during Async Break when APC and CET are enabled\" by @thaystg in https://github.com/dotnet/runtime/pull/116015\r\n* [release/9.0-staging] Fix SysV first/second return register GC info mismatch by @jakobbotsch in https://github.com/dotnet/runtime/pull/116206\r\n* [release/9.0-staging] Fix PipeStream leak on Windows when pipe is disposed with a pending operation by @github-actions in https://github.com/dotnet/runtime/pull/116188\r\n* [release/9.0] Fix edge cases in Tarjan GC bridge (Android) by @filipnavara in https://github.com/dotnet/runtime/pull/114682\r\n* [release/9.0-staging] Revert change to follow symlinks of dotnet host  by @github-actions in https://github.com/dotnet/runtime/pull/116244\r\n* Update branding to 9.0.7 by @vseanreesermsft in https://github.com/dotnet/runtime/pull/116312\r\n* [release/9.0-staging] Fix generation of minidump by @github-actions in https://github.com/dotnet/runtime/pull/115738\r\n* [release/9",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v8.0.18",
+      "name": ".NET 8.0.18",
+      "published_at": "2025-07-08T19:16:43Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v8.0.18)\r\n\r\n## What's Changed\r\n* [release/8.0-staging] [STJ] Account for F# CompilationMappingAttribute now supporting multiple declarations. by @github-actions in https://github.com/dotnet/runtime/pull/115077\r\n* [release/8.0-staging] throw an exception instead of infinite loop in `sort_mark_list` by @github-actions in https://github.com/dotnet/runtime/pull/115528\r\n* [release/8.0-staging] [DNS] Ignore ObjectDisposedException on CancellationToken Callback by @github-actions in https://github.com/dotnet/runtime/pull/115841\r\n* [release/8.0-staging] Fix SysV first/second return register GC info mismatch by @jakobbotsch in https://github.com/dotnet/runtime/pull/116208\r\n* [release/8.0-staging] Add a parent check to the forward substitution tree walk by @github-actions in https://github.com/dotnet/runtime/pull/116240\r\n* [release/8.0-staging] Fix shutdown on foreign thread by @github-actions in https://github.com/dotnet/runtime/pull/116233\r\n* [release/8.0-staging] fix: in rsa signatures, configure digest before padding mode by @github-actions in https://github.com/dotnet/runtime/pull/115696\r\n* [release/8.0-staging] Fix PipeStream leak on Windows when pipe is disposed with a pending operation by @github-actions in https://github.com/dotnet/runtime/pull/116189\r\n* Update branding to 8.0.18 by @vseanreesermsft in https://github.com/dotnet/runtime/pull/116311\r\n* [release/8.0-staging] Fix generation of minidump by @github-actions in https://github.com/dotnet/runtime/pull/115739\r\n* [release/8.0-staging] Update dependencies from dotnet/runtime-assets by @dotnet-maestro in https://github.com/dotnet/runtime/pull/115676\r\n* [release/8.0-staging] Update dependencies from dotnet/hotreload-utils by @dotnet-maestro in https://github.com/dotnet/runtime/pull/115623\r\n* [release/8.0-staging] Update dependencies from dotnet/source-build-reference-packages by @dotnet-maestro in https://github.com/dotnet/runtime/pull/115586\r\n* [release/8.0] Up",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v10.0.0-preview.5.25277.114",
+      "name": "v10.0.0-preview.5.25277.114",
+      "published_at": "2025-06-11T16:30:37Z",
+      "body": "## What's Changed\r\n* Add NIST ACVP 3rd Party Notice by @bartonjs in https://github.com/dotnet/runtime/pull/114931\r\n* Bump main to .NET 10 Preview 5 by @carlossanlop in https://github.com/dotnet/runtime/pull/114938\r\n* JIT: Do not report duplicate EH clauses to VM by @filipnavara in https://github.com/dotnet/runtime/pull/114895\r\n* [browser] Use OverrideHtmlAssetPlaceholders=true in browser template by @maraf in https://github.com/dotnet/runtime/pull/113654\r\n* Delete dead code in the interpreter by @MichalStrehovsky in https://github.com/dotnet/runtime/pull/114890\r\n* JIT: Avoid overriding argument register with 'jmp' epilog by @jakobbotsch in https://github.com/dotnet/runtime/pull/114899\r\n* [browser] Use regex to match boot config placeholder by @maraf in https://github.com/dotnet/runtime/pull/114897\r\n* [main] Update dependencies from dotnet/hotreload-utils, dotnet/icu, dotnet/runtime-assets, dotnet/sdk by @dotnet-maestro in https://github.com/dotnet/runtime/pull/114852\r\n* Remove `WasmFingerprintDotnetJs` tests and add `OverrideHtmlAssetPlaceholders` tests by @ilonatommy in https://github.com/dotnet/runtime/pull/112859\r\n* [cDAC] Handle non-mapped images correctly by @max-charlamb in https://github.com/dotnet/runtime/pull/114688\r\n* [browser] Ensure compression targets run after preloading by @maraf in https://github.com/dotnet/runtime/pull/114953\r\n* Fix non-portable CI builds. by @tmds in https://github.com/dotnet/runtime/pull/114949\r\n* Fix SPMI realworld collection output file naming by @BruceForstall in https://github.com/dotnet/runtime/pull/114937\r\n* Fix side effect handling for certain TernaryLogic cases by @BruceForstall in https://github.com/dotnet/runtime/pull/114848\r\n* JIT: Optimize bit-wise and operation and compare with same constant value by @varelen in https://github.com/dotnet/runtime/pull/111933\r\n* WebSocket: observe exceptions in WaitForServerToCloseConnectionAsync by @antonfirsov in https://github.com/dotnet/runtime/pull/114689\r\n* [main] Update dependenc",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v9.0.6",
+      "name": "v9.0.6",
+      "published_at": "2025-06-11T16:13:01Z",
+      "body": "## Bug Fixes\r\n\r\n- **Read messages from binlog if process output is missing build finished message ([#114676](https://github.com/dotnet/runtime/pull/114676))**  \r\n  Improves reliability of the WebAssembly build process by reading messages from the binlog when the process output does not contain the expected build finished message, preventing build failures in certain scenarios.\r\n\r\n- **Fix debugger app hangs related to thread exit ([#114917](https://github.com/dotnet/runtime/pull/114917))**  \r\n  Resolves an issue where applications could hang during debugging when threads exit, ensuring smoother debugging experiences and preventing deadlocks.\r\n\r\n- **[Mono] Workaround MSVC miscompiling sgen_clz ([#114903](https://github.com/dotnet/runtime/pull/114903))**  \r\n  Addresses a compiler miscompilation issue in MSVC affecting the Mono garbage collector, improving runtime stability and correctness on affected platforms.\r\n\r\n- **Do not set the salt or info if they are NULL for OpenSSL HKDF ([#114877](https://github.com/dotnet/runtime/pull/114877))**  \r\n  Fixes a cryptographic issue by ensuring that the salt or info parameters are not set when they are NULL in OpenSSL HKDF, preventing potential errors or unexpected behavior in key derivation.\r\n\r\n- **[Test Only] Fix Idn tests ([#115032](https://github.com/dotnet/runtime/pull/115032))**  \r\n  Corrects issues in Internationalized Domain Name (Idn) tests, ensuring accurate and reliable test results for domain name handling.\r\n\r\n- **JIT: revised fix for fp division issue in profile synthesis ([#115026](https://github.com/dotnet/runtime/pull/115026))**  \r\n  Provides a more robust fix for floating-point division issues in JIT profile synthesis, improving numerical accuracy and preventing incorrect calculations.\r\n\r\n- **Handle OSSL 3.4 change to SAN:othername formatting ([#115361](https://github.com/dotnet/runtime/pull/115361))**  \r\n  Updates certificate handling to accommodate changes in Subject Alternative Name (SAN) formatting introduced ",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v8.0.17",
+      "name": "v8.0.17",
+      "published_at": "2025-06-11T16:34:20Z",
+      "body": "## Bug Fixes\r\n\r\n- **Work around MSVC miscompiling sgen_clz** ([#114904](https://github.com/dotnet/runtime/pull/114904))  \r\n  Addresses an issue where the Microsoft Visual C++ (MSVC) compiler was miscompiling the `sgen_clz` function in Mono. This workaround ensures correct behavior and stability for affected builds.\r\n\r\n- **Fix Idn tests** ([#115030](https://github.com/dotnet/runtime/pull/115030))  \r\n  Resolves issues in the Internationalized Domain Name (Idn) tests, improving test reliability and ensuring accurate validation of related functionality.\r\n\r\n- **Handle OSSL 3.4 change to SAN:othername formatting** ([#115367](https://github.com/dotnet/runtime/pull/115367))  \r\n  Updates the handling of Subject Alternative Name (SAN) formatting to accommodate changes introduced in OpenSSL 3.4. This ensures compatibility and correct certificate processing.\r\n\r\n- **Don't expose TrustedCertificatesDirectory() and StartNewTlsSessionContext() to NetFx** ([#115008](https://github.com/dotnet/runtime/pull/115008))  \r\n  Prevents certain internal APIs from being exposed to .NET Framework (NetFx), reducing the risk of unintended usage and improving API surface consistency.\r\n\r\n- **Fix line endings** ([#115414](https://github.com/dotnet/runtime/pull/115414))  \r\n  Corrects line ending inconsistencies in the codebase, which helps prevent cross-platform issues and improves code readability.\r\n\r\n## Performance Improvements\r\n\r\n- **Improve distribute_free_regions** ([#115023](https://github.com/dotnet/runtime/pull/115023))  \r\n  Optimizes the algorithm for distributing free memory regions, leading to better memory management and potentially improved application performance.\r\n\r\n## Technical Improvements\r\n\r\n- **Strip trailing slash from source dir for cmake4** ([#114906](https://github.com/dotnet/runtime/pull/114906))  \r\n  Refines the build process by removing unnecessary trailing slashes from source directory paths when using CMake 4, reducing potential build errors and improving consistency.\r\n\r\n-",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v10.0.0-preview.3.25171.5",
+      "name": ".NET 10.0 Preview 3",
+      "published_at": "2025-04-29T19:06:58Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v10.0.0-preview.3)\r\n\r\n## What's Changed\r\n* Implement ExportPkcs12 by @vcsjones in https://github.com/dotnet/runtime/pull/112569\r\n* Bump main to preview3 by @carlossanlop in https://github.com/dotnet/runtime/pull/112718\r\n* JIT: Replace `fgMoveHotJumps` with 3-opt utility by @amanasifkhalid in https://github.com/dotnet/runtime/pull/112016\r\n* JIT: Clean up and optimize `StackLevelSetter` by @jakobbotsch in https://github.com/dotnet/runtime/pull/112561\r\n* Don't emit unchecked write barrier for stack-allocated arrays by @EgorBo in https://github.com/dotnet/runtime/pull/112711\r\n* JIT: Delete old `GenTreeCall` ABI information by @jakobbotsch in https://github.com/dotnet/runtime/pull/112665\r\n* [browser] single threaded diagnostic server by @pavelsavara in https://github.com/dotnet/runtime/pull/111910\r\n* [browser] remove EXPORT_EXCEPTION_HANDLING_HELPERS by @pavelsavara in https://github.com/dotnet/runtime/pull/111033\r\n* Fix flags in EarlyProp after nullcheck is removed by @EgorBo in https://github.com/dotnet/runtime/pull/112717\r\n* Reapply \"[browser][MT] move wasm MT CI legs to extra-platforms (#112712)\" by @akoeplinger in https://github.com/dotnet/runtime/pull/112716\r\n* Handle overlapped groups of bounds checks by @EgorBo in https://github.com/dotnet/runtime/pull/112660\r\n* Specialize Contains for Iterators in LINQ by @stephentoub in https://github.com/dotnet/runtime/pull/112684\r\n* [WinHTTP] Remove unnecessary recursion by @ManickaP in https://github.com/dotnet/runtime/pull/112698\r\n* M.E.C.M. Add TryGetValue(ReadOnlySpan<char>) API by @mgravell in https://github.com/dotnet/runtime/pull/112695\r\n* Flow DotNetBuildTests by @ViktorHofer in https://github.com/dotnet/runtime/pull/112732\r\n* Host: log exception if a service factory fails by @mus65 in https://github.com/dotnet/runtime/pull/112534\r\n* Update HelloAndroid App output path and PerfBDN dotnet-install.sh url. by @LoopedBard3 in https://github.com/dotnet/runtime/pull/1127",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v9.0.5",
+      "name": ".NET 9.0.5",
+      "published_at": "2025-05-13T21:29:26Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v9.0.5)\r\n\r\n## What's Changed\r\n* [release/9.0-staging] [HttpStress] [SslStress] Run stress tests nightly against staging branches by @github-actions in https://github.com/dotnet/runtime/pull/113476\r\n* [release/9.0] [browser][http] mute JS exceptions about network errors + HEAD verb by @github-actions in https://github.com/dotnet/runtime/pull/113261\r\n* [release/9.0-staging] Fix double dispose of GCHandle in BrowserWebSocket by @github-actions in https://github.com/dotnet/runtime/pull/113541\r\n* [release/9.0-staging] [HttpStress] Fix Linux HttpStress build by @antonfirsov in https://github.com/dotnet/runtime/pull/113617\r\n* [release/9.0-staging] Use minipal_getcpufeatures to detect for AVX (#113032) by @cshung in https://github.com/dotnet/runtime/pull/113489\r\n* [release/9.0-staging] Backport \"Use FLS detach callback as a thread termination notification. Another try.\" by @VSadov in https://github.com/dotnet/runtime/pull/113055\r\n* [release/9.0-staging] [Json] Avoid writing to PipeWriter if IAsyncEnumerable throws before first item by @github-actions in https://github.com/dotnet/runtime/pull/113699\r\n* [browser] Remove experimental args from NodeJS WBT runner (part2) by @maraf in https://github.com/dotnet/runtime/pull/113753\r\n* [9.0] Update openssl dependency for openSUSE by @NikolaMilosavljevic in https://github.com/dotnet/runtime/pull/113548\r\n* [release/9.0-staging] JIT: avoid fp divide by zero in profile synthesis by @github-actions in https://github.com/dotnet/runtime/pull/113418\r\n* [release/9.0-staging] Do not substitute return values of constrained calls by @github-actions in https://github.com/dotnet/runtime/pull/113462\r\n* [release/9.0] Test failure - SendAsync_RequestVersion20_ResponseVersion20 by @github-actions in https://github.com/dotnet/runtime/pull/113649\r\n* [release/9.0-staging] [mono] Missing memory barrier leads to crash in multi-threaded scenarios by @github-actions in https://github.com/dotnet/runtime/p",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v8.0.16",
+      "name": ".NET 8.0.16",
+      "published_at": "2025-05-13T21:30:38Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v8.0.16)\r\n\r\n## What's Changed\r\n* [release/8.0-staging] [HttpStress] [SslStress] Run stress tests nightly against staging branches  by @antonfirsov in https://github.com/dotnet/runtime/pull/113479\r\n* [release/8.0][browser][http] mute JS exceptions about network errors + HEAD verb by @pavelsavara in https://github.com/dotnet/runtime/pull/113271\r\n* [8.0] Update Ubuntu pipelines from 18.04 to 22.04 by @carlossanlop in https://github.com/dotnet/runtime/pull/113441\r\n* [release/8.0-staging] Support setting ACLs on file paths longer than `MAX_PATH` by @github-actions in https://github.com/dotnet/runtime/pull/113801\r\n* [release/8.0-staging] remove extra assert from WinHttp handler by @github-actions in https://github.com/dotnet/runtime/pull/112861\r\n* [release/8.0-staging] Send connection WINDOW_UPDATE before RTT PING by @antonfirsov in https://github.com/dotnet/runtime/pull/113702\r\n* [release/8.0] Test failure - SendAsync_RequestVersion20_ResponseVersion20 by @github-actions in https://github.com/dotnet/runtime/pull/113648\r\n* [release/8.0] Turn off packages for April by @carlossanlop in https://github.com/dotnet/runtime/pull/113718\r\n* [automated] Merge branch 'release/8.0' => 'release/8.0-staging' by @github-actions in https://github.com/dotnet/runtime/pull/113448\r\n* [release/8.0-staging] Update dependencies from dotnet/xharness by @dotnet-maestro in https://github.com/dotnet/runtime/pull/113445\r\n* [8.0] Bring back yml necessary change types in label checkers by @carlossanlop in https://github.com/dotnet/runtime/pull/114167\r\n* [release/8.0-staging] Update dependencies from dotnet/hotreload-utils by @dotnet-maestro in https://github.com/dotnet/runtime/pull/113475\r\n* [release/8.0-staging] Update dependencies from dotnet/runtime-assets by @dotnet-maestro in https://github.com/dotnet/runtime/pull/113515\r\n* Update branding to 8.0.16 by @vseanreesermsft in https://github.com/dotnet/runtime/pull/114161\r\n* [release/8.0] Update de",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v8.0.15",
+      "name": ".NET 8.0.15",
+      "published_at": "2025-04-08T20:21:49Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v8.0.15)\r\n\r\n## What's Changed\r\n* [automated] Merge branch 'release/8.0' => 'release/8.0-staging' by @github-actions in https://github.com/dotnet/runtime/pull/112437\r\n* [release/8.0] Fix init race in mono_class_try_get_[shortname]_class. by @github-actions in https://github.com/dotnet/runtime/pull/112297\r\n* [release/8.0] Internal monitor impl not using coop mutex causing deadlocks on Android. by @github-actions in https://github.com/dotnet/runtime/pull/112374\r\n* [automated] Merge branch 'release/8.0' => 'release/8.0-staging' by @github-actions in https://github.com/dotnet/runtime/pull/112467\r\n* [release/8.0] Skip NegotiateStream_StreamToStream_Authentication_EmptyCredentials_Fails on WinSrv 2025 by @rzikm in https://github.com/dotnet/runtime/pull/112472\r\n* [release/8.0-staging] Move generation of SuggestedBindingRedirects.targets to inner build by @ericstj in https://github.com/dotnet/runtime/pull/112494\r\n* [release/8.0-staging] [mono][interp] Fix execution of delegate invoke wrapper with interpreter by @BrzVlad in https://github.com/dotnet/runtime/pull/112008\r\n* [release/8.0-staging] Add support for LDAPTLS_CACERTDIR \\ TrustedCertificateDirectory by @steveharter in https://github.com/dotnet/runtime/pull/112530\r\n* [8.0] Make CPU utilization checks in the thread pool configurable by @kouvel in https://github.com/dotnet/runtime/pull/112790\r\n* [release/8.0-staging] Use invariant culture when formatting transfer capture in regex source generator by @stephentoub in https://github.com/dotnet/runtime/pull/113151\r\n* [release/8.0-staging] Include PDB for all TfmRuntimeSpecificPackageFile by @github-actions in https://github.com/dotnet/runtime/pull/112140\r\n* Update branding to 8.0.15 by @vseanreesermsft in https://github.com/dotnet/runtime/pull/113225\r\n* [8.0] Make counting of IO completion work items more precise on Windows by @kouvel in https://github.com/dotnet/runtime/pull/112795\r\n* [release/8.0-staging] Remove --no-loc",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v10.0.0-preview.2.25163.2",
+      "name": ".NET 10.0 Preview 2",
+      "published_at": "2025-03-18T18:32:33Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v10.0.0-preview.2)\r\n\r\n## What's Changed\r\n* Avoid generic virtual dispatch for frozen collections alternate lookup by @andrewjsaid in https://github.com/dotnet/runtime/pull/108732\r\n* Bump main to preview2 by @carlossanlop in https://github.com/dotnet/runtime/pull/111882\r\n* Localized file check-in by OneLocBuild Task: Build definition ID 679: Build ID 2629821 by @dotnet-bot in https://github.com/dotnet/runtime/pull/111884\r\n* Add debugging checks for stack overflow tests failure by @janvorli in https://github.com/dotnet/runtime/pull/111867\r\n* [browser] reduce msbuild memory footprint by @pavelsavara in https://github.com/dotnet/runtime/pull/111751\r\n* new trimmer feature System.TimeZoneInfo.Invariant by @pavelsavara in https://github.com/dotnet/runtime/pull/111215\r\n* [main] Update dependencies from dotnet/roslyn by @dotnet-maestro in https://github.com/dotnet/runtime/pull/111691\r\n* Remove `RequiresProcessIsolation` from mcc tests by @MichalStrehovsky in https://github.com/dotnet/runtime/pull/111887\r\n* Handle unicode in absolute URI path for combine. by @rokonec in https://github.com/dotnet/runtime/pull/111710\r\n* Cross Product for Vector2 and Vector4 by @AlexRadch in https://github.com/dotnet/runtime/pull/111265\r\n* Removing Entry2MethodDesc as it is unnecessary by @davidwrighton in https://github.com/dotnet/runtime/pull/111756\r\n* Sign the DAC and DBI during the build process instead of in separate steps by @jkoritzinsky in https://github.com/dotnet/runtime/pull/111416\r\n* [SRM] Refactor reading from streams. by @teo-tsirpanis in https://github.com/dotnet/runtime/pull/111323\r\n* Add FrozenDictionary specialization for integers / enums by @stephentoub in https://github.com/dotnet/runtime/pull/111886\r\n* Fix linux-x86 build by @filipnavara in https://github.com/dotnet/runtime/pull/111861\r\n* Fix shimmed implementation of TryGetHashAndReset to handle HMAC. by @vcsjones in https://github.com/dotnet/runtime/pull/111929\r\n* Remov",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v9.0.4",
+      "name": ".NET 9.0.4",
+      "published_at": "2025-04-08T21:10:03Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v9.0.4)\r\n\r\n## What's Changed\r\n* [automated] Merge branch 'release/9.0' => 'release/9.0-staging' by @github-actions in https://github.com/dotnet/runtime/pull/112424\r\n* [release/9.0] Fix init race in mono_class_try_get_[shortname]_class. by @github-actions in https://github.com/dotnet/runtime/pull/112296\r\n* [release/9.0] Internal monitor impl not using coop mutex causing deadlocks on Android. by @github-actions in https://github.com/dotnet/runtime/pull/112373\r\n* [release/9.0-staging][iOS][globalization] Fix IndexOf on empty strings on iOS to return -1 by @matouskozak in https://github.com/dotnet/runtime/pull/112012\r\n* [release/9.0] Skip NegotiateStream_StreamToStream_Authentication_EmptyCredentials_Fails on WinSrv 2025 by @rzikm in https://github.com/dotnet/runtime/pull/112473\r\n* [release/9.0-staging] Fix case-insensitive JSON deserialization of enum member names by @github-actions in https://github.com/dotnet/runtime/pull/112057\r\n* [release/9.0-staging] Move generation of SuggestedBindingRedirects.targets to inner build by @github-actions in https://github.com/dotnet/runtime/pull/112487\r\n* [release/9.0-staging] Remove unneeded DiagnosticSource content by @github-actions in https://github.com/dotnet/runtime/pull/112708\r\n* [release/9.0-staging] Fix LINQ handling of iterator.Take(...).Last(...) by @stephentoub in https://github.com/dotnet/runtime/pull/112714\r\n* [release/9.0-staging] [mono][mini] Disable inlining if we encounter class initialization failure by @github-actions in https://github.com/dotnet/runtime/pull/112005\r\n* [release/9.0-staging] [mono][interp] Fix execution of delegate invoke wrapper with interpreter by @github-actions in https://github.com/dotnet/runtime/pull/111700\r\n* [release/9.0-staging] Include PDB for all TfmRuntimeSpecificPackageFile by @github-actions in https://github.com/dotnet/runtime/pull/112139\r\n* [release/9.0-staging] Add support for LDAPTLS_CACERTDIR \\ TrustedCertificateDirectory by ",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v8.0.14",
+      "name": ".NET 8.0.14",
+      "published_at": "2025-03-11T17:37:36Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v8.0.14)\r\n\r\n## What's Changed\r\n* [release/8.0] Disable tests targetting http://corefx-net-http11.azurewebsites.net by @rzikm in https://github.com/dotnet/runtime/pull/111401\r\n* [release/8.0-staging] Don't make web requests in HttpClient trimming test by @MihaZupan in https://github.com/dotnet/runtime/pull/111488\r\n* [release/8.0] Update dependencies from dotnet/emsdk by @dotnet-maestro in https://github.com/dotnet/runtime/pull/111712\r\n* [automated] Merge branch 'release/8.0' => 'release/8.0-staging' by @github-actions in https://github.com/dotnet/runtime/pull/111421\r\n* [release/8.0-staging] [mono] Run runtime-llvm and runtime-ioslike on Mono LLVM PRs  by @matouskozak in https://github.com/dotnet/runtime/pull/111744\r\n* [release/8.0-staging] Add workflow to prevent merging a PR when the `NO-MERGE` label is applied by @github-actions in https://github.com/dotnet/runtime/pull/111962\r\n* [release/8.0] Fix compilation of runtime with Xcode 16 by @filipnavara in https://github.com/dotnet/runtime/pull/112208\r\n* Update branding to 8.0.14 by @vseanreesermsft in https://github.com/dotnet/runtime/pull/112143\r\n* [release/8.0-staging] Update dependencies from dotnet/source-build-reference-packages by @dotnet-maestro in https://github.com/dotnet/runtime/pull/111605\r\n* [release/8.0-staging] Update dependencies from dotnet/xharness by @dotnet-maestro in https://github.com/dotnet/runtime/pull/111411\r\n* [release/8.0-staging] Update dependencies from dotnet/arcade by @dotnet-maestro in https://github.com/dotnet/runtime/pull/111412\r\n* [release/8.0-staging] Update dependencies from dotnet/runtime-assets by @dotnet-maestro in https://github.com/dotnet/runtime/pull/111445\r\n* [release/8.0-staging] Update .NET 8 build images to use Azure Linux by @sbomer in https://github.com/dotnet/runtime/pull/110199\r\n* [release/8.0-staging] Don't call EnsureInstanceActive under StaticBoxInitLock by @EgorBo in https://github.com/dotnet/runtime/pull/108736",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v9.0.3",
+      "name": ".NET 9.0.3",
+      "published_at": "2025-03-11T17:44:47Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v9.0.3)\r\n\r\n## What's Changed\r\n* [release/9.0-staging] Fix wrong alias-to for tvos AOT packs in net8 workload manifest by @akoeplinger in https://github.com/dotnet/runtime/pull/110871\r\n* [release/9.0] Disable tests targetting http://corefx-net-http11.azurewebsites.net by @rzikm in https://github.com/dotnet/runtime/pull/111402\r\n* [release/9.0-staging] Support generic fields in PersistedAssemblyBuilder by @github-actions in https://github.com/dotnet/runtime/pull/110839\r\n* [release/9.0-staging] Re-enable skiasharp WBT tests (#109232) by @radekdoulik in https://github.com/dotnet/runtime/pull/110734\r\n* [release/9.0-staging] Backport test fixes related to BinaryFormatter removal by @adamsitnik in https://github.com/dotnet/runtime/pull/111508\r\n* [manual] Merge branch 'release/9.0' => 'release/9.0-staging' by @carlossanlop in https://github.com/dotnet/runtime/pull/111565\r\n* [release/9.0] [wasi] Disable build in .NET 9 by @maraf in https://github.com/dotnet/runtime/pull/108877\r\n* [release/9.0-staging] [mono] Disable UnitTest_GVM_TypeLoadException for fullAOT jobs by @github-actions in https://github.com/dotnet/runtime/pull/111394\r\n* [release/9.0-staging] Fix UnsafeAccessor scenario for modopts/modreqs when comparing field sigs. by @AaronRobinsonMSFT in https://github.com/dotnet/runtime/pull/111675\r\n* [release/9.0-staging] [mono] Run runtime-llvm and runtime-ioslike on Mono LLVM PRs by @github-actions in https://github.com/dotnet/runtime/pull/111739\r\n* [release/9.0-staging] fix stack 2x2 tensor along dimension 1 by @github-actions in https://github.com/dotnet/runtime/pull/110053\r\n* [release/9.0-staging] Fix race condition in cleanup of collectible thread static variables by @github-actions in https://github.com/dotnet/runtime/pull/111275\r\n* [release/9.0-staging] [iOS] Retrieve device locale in full (specific) format from ObjectiveC APIs by @github-actions in https://github.com/dotnet/runtime/pull/111612\r\n* [release/9.0-stag",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v10.0.0-preview.1.25080.5",
+      "name": ".NET 10.0 Preview 1",
+      "published_at": "2025-02-25T19:29:44Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v10.0.0-preview.1)\r\n\r\n## What's Changed\r\n* Add support for AES-GCM and ChaCha20Poly1305 on iOS/tvOS/MacCatalyst via CryptoKit by @akoeplinger in https://github.com/dotnet/runtime/pull/104383\r\n* [mono] Exit early to prevent endless loop when crashing by @akoeplinger in https://github.com/dotnet/runtime/pull/105249\r\n* Caching: migrate HybridCache api surface from asp.net into runtime by @mgravell in https://github.com/dotnet/runtime/pull/103103\r\n* Fix Deadlock Inside Metrics Code by @tarekgh in https://github.com/dotnet/runtime/pull/105259\r\n* [browser][MT] longer timeout for VFS heavy tests by @pavelsavara in https://github.com/dotnet/runtime/pull/105258\r\n* `Guid(Int32, Int16, Int16, Byte[])` changes by @xtqqczze in https://github.com/dotnet/runtime/pull/105208\r\n* Revert \"Migrate to zlib-ng, part 3: Remove zlib and zlib-intel source code and license mentions\" by @carlossanlop in https://github.com/dotnet/runtime/pull/105284\r\n* Bump LLVM to 19.x branch by @radekdoulik in https://github.com/dotnet/runtime/pull/103585\r\n* Update assert and enable tests for CoreCLR by @AaronRobinsonMSFT in https://github.com/dotnet/runtime/pull/105266\r\n* Improve the handling of SVE state as part of threadsuspend by @tannergooding in https://github.com/dotnet/runtime/pull/105059\r\n* Enable generic function pointer tests on mono by @hez2010 in https://github.com/dotnet/runtime/pull/103534\r\n* Take process lock earlier by @AaronRobinsonMSFT in https://github.com/dotnet/runtime/pull/105280\r\n* [mono][aot] Emit marhsalling exception when dealing with MONO_MARSHAL_CONV_OBJECT_IUNKNOWN by @steveisok in https://github.com/dotnet/runtime/pull/105156\r\n* [main] Update dependencies from 8 repositories by @dotnet-maestro in https://github.com/dotnet/runtime/pull/104856\r\n* [browser] Use StaticWebAssets fingerprinting in Wasm SDK by @maraf in https://github.com/dotnet/runtime/pull/103755\r\n* Remove unused members on runtime Thread by @elinor-fung in https",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v9.0.2",
+      "name": ".NET 9.0.2",
+      "published_at": "2025-02-11T21:49:14Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v9.0.2)\r\n\r\n## What's Changed\r\n* [release/9.0-staging] Ensure Vector.Create is properly recognized as intrinsic by @github-actions in https://github.com/dotnet/runtime/pull/109322\r\n* [release/9.0-staging] Fix return address hijacking with CET by @github-actions in https://github.com/dotnet/runtime/pull/109548\r\n* [release/9.0] Fix FP state restore on macOS exception forwarding by @github-actions in https://github.com/dotnet/runtime/pull/110163\r\n* [release/9.0-staging] [debugger] Fix a step that becomes a go by @github-actions in https://github.com/dotnet/runtime/pull/110533\r\n* [release/9.0-staging] [debugger] Support step into a tail call by @github-actions in https://github.com/dotnet/runtime/pull/110438\r\n* [release/9.0-staging] Fix Tizen linux-armel build by @github-actions in https://github.com/dotnet/runtime/pull/110614\r\n* release/9.0-staging -- Update Alpine, Debian, and Fedora versions  by @richlander in https://github.com/dotnet/runtime/pull/110493\r\n* [release/9.0-staging] JIT: Read back all replacements before statements with implicit EH control flow by @github-actions in https://github.com/dotnet/runtime/pull/109143\r\n* [release/9.0-staging] Fix crash when pTargetMD is null by @github-actions in https://github.com/dotnet/runtime/pull/110652\r\n* [release/9.0-staging] Avoid exception when parsing AD path for port number by @github-actions in https://github.com/dotnet/runtime/pull/110224\r\n* [release/9.0-staging] Fix System.Reflection.Emit `SetChecksum` creating invalid pdb by @github-actions in https://github.com/dotnet/runtime/pull/110205\r\n* [release/9.0] Use floating tag for webassembly image by @github-actions in https://github.com/dotnet/runtime/pull/109374\r\n* [release/9.0-staging] [Profiler] Avoid Recursive ThreadStoreLock in Profiling Thread Enumerator by @github-actions in https://github.com/dotnet/runtime/pull/110665\r\n* [release/9.0-staging] JIT: Include more edges in `BlockDominancePreds` to avoid a JI",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v8.0.13",
+      "name": ".NET 8.0.13",
+      "published_at": "2025-02-11T21:46:36Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v8.0.13\r\n\r\n## What's Changed\r\n* Add support for building with Clang 19 by @MichaelSimons in https://github.com/dotnet/runtime/pull/109198\r\n* [Release/8.0] Fix FP state restore on macOS exception forwarding by @janvorli in https://github.com/dotnet/runtime/pull/109579\r\n* [release/8.0-staging] [browser] Bump serialize-javascript by @maraf in https://github.com/dotnet/runtime/pull/108883\r\n* [release/8.0-staging] [debugger] Support step into a tail call by @github-actions in https://github.com/dotnet/runtime/pull/110440\r\n* release/8.0-staging -- Update Alpine and Fedora versions by @richlander in https://github.com/dotnet/runtime/pull/110492\r\n* [Test Only] Port the Idna test fixes to support Unicode 15 by @tarekgh in https://github.com/dotnet/runtime/pull/110705\r\n* [release/8.0-staging] Fix crash when pTargetMD is null by @github-actions in https://github.com/dotnet/runtime/pull/110651\r\n* [release/8.0] Remove DiagnosticSource reference from Microsoft.Extensions.Logging.Abstractions by @ericstj in https://github.com/dotnet/runtime/pull/110458\r\n* [release/8.0-staging] Fix Tizen linux-armel build by @akoeplinger in https://github.com/dotnet/runtime/pull/110792\r\n* [release/8.0-staging] [mono] Chain `SIGSEGV` native crashes to the default `SIGSEGV` handler by @github-actions in https://github.com/dotnet/runtime/pull/110866\r\n* [release/8.0-staging] Fix race condition when cancelling pending HTTP connection attempts by @MihaZupan in https://github.com/dotnet/runtime/pull/110765\r\n* [release/8.0-staging] Remove HttpMetricsEnrichmentContext caching by @github-actions in https://github.com/dotnet/runtime/pull/110628\r\n* [release/8.0-staging] ILC: Allow OOB reference to upgrade framework assembly by @github-actions in https://github.com/dotnet/runtime/pull/110059\r\n* [release/8.0] Fix nativeaot outerloop by @github-actions in https://github.com/dotnet/runtime/pull/109010\r\n* [release/8.0-staging] [mono][sgen] Add separate card mark",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v9.0.1",
+      "name": ".NET 9.0.1",
+      "published_at": "2025-01-14T18:42:59Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v9.0.1)\r\n\r\n## What's Changed\r\n* [release/9.0-staging] Upgrade our macOS build machines to the latest non-beta x64 image by @github-actions in https://github.com/dotnet/runtime/pull/109455\r\n* [release/9.0-staging] Remove thread contention from Activity Start/Stop by @github-actions in https://github.com/dotnet/runtime/pull/109359\r\n* [release/9.0-staging] handle case of Proc Index > MAX_SUPPORTED_CPUS by @github-actions in https://github.com/dotnet/runtime/pull/109385\r\n* Update branding to 9.0.1 by @vseanreesermsft in https://github.com/dotnet/runtime/pull/109563\r\n* [release/9.0-staging] [android] Fix crash in method_to_ir by @github-actions in https://github.com/dotnet/runtime/pull/109510\r\n* [release/9.0-staging] Switch to non-incremental servicing by @carlossanlop in https://github.com/dotnet/runtime/pull/109316\r\n* [release/9.0] [wasm] Use correct current runtime pack version for Wasm.Build.Tests by @maraf in https://github.com/dotnet/runtime/pull/109820\r\n* [release/9.0-staging] Update ApiCompatNetCoreAppBaselineVersion to 9.0.0 by @carlossanlop in https://github.com/dotnet/runtime/pull/109789\r\n* [release/9.0] [wasm] Run downlevel tests only on main by @maraf in https://github.com/dotnet/runtime/pull/109723\r\n* [release/9.0-staging] Fix regression in constructor parameter binding logic. by @github-actions in https://github.com/dotnet/runtime/pull/109813\r\n* [release/9.0-staging] `TensorPrimitives` XML docs: `MinNumber`/`ReciprocalSqrt`/`ReciprocalSqrtEstimate` oversights by @github-actions in https://github.com/dotnet/runtime/pull/109922\r\n* [release/9.0-staging] Add a missing = in BigInteger.cs by @github-actions in https://github.com/dotnet/runtime/pull/109732\r\n* [release/9.0-staging] Ignore modopts/modreqs for `UnsafeAccessor` field targets by @github-actions in https://github.com/dotnet/runtime/pull/109709\r\n* Fix an issue with sysconf returning the wrong last level cache values on Linux running on certain AMD Pr",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v8.0.12",
+      "name": ".NET 8.0.12",
+      "published_at": "2025-01-14T18:46:47Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v8.0.12)\r\n\r\n## What's Changed\r\n* [release/8.0-staging] Fix a set of minor DAC bugs I encountered recently by @github-actions in https://github.com/dotnet/runtime/pull/104919\r\n* [automated] Merge branch 'release/8.0' => 'release/8.0-staging' by @github-actions in https://github.com/dotnet/runtime/pull/108871\r\n* [release/8.0] Fix stress-http pipeline by @rzikm in https://github.com/dotnet/runtime/pull/109140\r\n* [release/8.0] Delete accidentally checked in file: src/libraries/System.IO.Ports/tests/file.pp by @akoeplinger in https://github.com/dotnet/runtime/pull/109290\r\n* [release/8.0-staging] Fix Version.Details.xml SHA typo by @carlossanlop in https://github.com/dotnet/runtime/pull/109389\r\n* [release/8.0-staging] Upgrade our macOS build machines to the latest non-beta x64 image by @github-actions in https://github.com/dotnet/runtime/pull/109456\r\n* Update branding to 8.0.12 by @vseanreesermsft in https://github.com/dotnet/runtime/pull/109562\r\n* [release/8.0-staging] handle case of Proc Index > MAX_SUPPORTED_CPUS by @github-actions in https://github.com/dotnet/runtime/pull/109386\r\n* [release/8.0-staging] [android] Fix crash in method_to_ir by @github-actions in https://github.com/dotnet/runtime/pull/109511\r\n* [release/8.0] fix redundant CRLF response during SMTP negotiate by @github-actions in https://github.com/dotnet/runtime/pull/109112\r\n* [release/8.0] Disable user mapper for SslStream on Windows (TLS 1.3) (#100833) by @rzikm in https://github.com/dotnet/runtime/pull/109116\r\n* [release/8.0] Use Fedora 38 helix queue instead of 39, like in main by @akoeplinger in https://github.com/dotnet/runtime/pull/109964\r\n* [release/8.0] Suppress IL3000 in MsQuicApi constructor by @rzikm in https://github.com/dotnet/runtime/pull/109965\r\n* [release/8.0-staging] Ensure proper cleanup of key files when not persisting them by @github-actions in https://github.com/dotnet/runtime/pull/109845\r\n* Fix an issue with sysconf returning th",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v9.0.0",
+      "name": ".NET 9.0.0",
+      "published_at": "2024-11-12T20:41:56Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v9.0.0)\r\n\r\n## What's Changed\r\n* [release/9.0] BinaryFormatter tests improvements by @adamsitnik in https://github.com/dotnet/runtime/pull/107540\r\n* [release/9.0] Update dependencies from dotnet/source-build-reference-packages by @dotnet-maestro in https://github.com/dotnet/runtime/pull/107474\r\n* [release/9.0] Branding for GA by @carlossanlop in https://github.com/dotnet/runtime/pull/107879\r\n* [release/9.0] Update dependencies from dotnet/source-build-externals by @dotnet-maestro in https://github.com/dotnet/runtime/pull/107914\r\n* [release/9.0] Update dependencies from dotnet/icu by @dotnet-maestro in https://github.com/dotnet/runtime/pull/107918\r\n* [release/9.0] Update dependencies from dotnet/hotreload-utils by @dotnet-maestro in https://github.com/dotnet/runtime/pull/107916\r\n* [release/9.0] Update dependencies from dotnet/cecil by @dotnet-maestro in https://github.com/dotnet/runtime/pull/107915\r\n* [release/9.0] Update dependencies from dotnet/source-build-reference-packages by @dotnet-maestro in https://github.com/dotnet/runtime/pull/107938\r\n* [release/9.0] Update dependencies from dotnet/source-build-externals by @dotnet-maestro in https://github.com/dotnet/runtime/pull/107982\r\n* [release/9.0] Update dependencies from dotnet/cecil by @dotnet-maestro in https://github.com/dotnet/runtime/pull/107983\r\n* [release/9.0] Remove invalid assert in RSAOpenSsl by @github-actions in https://github.com/dotnet/runtime/pull/107952\r\n* [automated] Merge branch 'release/9.0-rc2' => 'release/9.0' by @github-actions in https://github.com/dotnet/runtime/pull/107928\r\n* [release/9.0] Update dependencies from dotnet/arcade by @dotnet-maestro in https://github.com/dotnet/runtime/pull/107937\r\n* [release/9.0] Update dependencies from dotnet/roslyn by @dotnet-maestro in https://github.com/dotnet/runtime/pull/107984\r\n* [release/9.0] Mitigate JsonObject performance regression. by @github-actions in https://github.com/dotnet/runtime/pull/10",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v8.0.11",
+      "name": ".NET 8.0.11",
+      "published_at": "2024-11-12T19:53:13Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v8.0.11)\r\n\r\n## What's Changed\r\n* [release/8.0] Fix a possible infinite wait for GC completion at process shutdown. by @VSadov in https://github.com/dotnet/runtime/pull/107844\r\n* [release/8.0] Fix compilation on ARM64 hosts by @eiriktsarpalis in https://github.com/dotnet/runtime/pull/107921\r\n* [release/8.0-staging] Fix HashSet copy constructor handling of instances that have fallen back to the randomized hashcode generator. (#107613) by @eiriktsarpalis in https://github.com/dotnet/runtime/pull/107687\r\n* [release/8.0-staging] Revert \"Avoid taking lock for empty bucket in ConcurrentDictionary.TryRemove \u2026\" by @github-actions in https://github.com/dotnet/runtime/pull/107656\r\n* [release/8.0-staging] Ensure that AdvSimd.Insert doesn't zero out the upper bits by @github-actions in https://github.com/dotnet/runtime/pull/107091\r\n* [release/8.0] Update dependencies from dotnet/emsdk by @dotnet-maestro in https://github.com/dotnet/runtime/pull/108206\r\n* [automated] Merge branch 'release/8.0' => 'release/8.0-staging' by @github-actions in https://github.com/dotnet/runtime/pull/107591\r\n* [release/8.0-staging] Update sign-diagnostic-files.yml to skip dac sign in staging by @hoyosjs in https://github.com/dotnet/runtime/pull/108244\r\n* [release/8.0-staging] Updated tsaoptions.json to direct issues to runtime owners by @github-actions in https://github.com/dotnet/runtime/pull/108452\r\n* Update branding to 8.0.11 by @vseanreesermsft in https://github.com/dotnet/runtime/pull/108463\r\n* [release/8.0-staging] Fix wrong Region Info Names by @github-actions in https://github.com/dotnet/runtime/pull/108550\r\n* [release/8.0-staging] Fix IndexOf Optimization Code by @github-actions in https://github.com/dotnet/runtime/pull/108563\r\n* Merging internal commits for release/8.0 by @vseanreesermsft in https://github.com/dotnet/runtime/pull/108679\r\n* Bringing commits over from internal/release/8.0 by @ericstj in https://github.com/dotnet/runtime/pull",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v6.0.36",
+      "name": ".NET 6.0.36",
+      "published_at": "2024-11-12T19:47:03Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v6.0.36)\r\n\r\n## What's Changed\r\n* [automated] Merge branch 'release/6.0' => 'release/6.0-staging' by @github-actions in https://github.com/dotnet/runtime/pull/107592\r\n* [release/6.0-staging] Revert `Linux_arm` images to `ubuntu-16.04` by @amanasifkhalid in https://github.com/dotnet/runtime/pull/108396\r\n* Update branding to 6.0.36 by @vseanreesermsft in https://github.com/dotnet/runtime/pull/108462\r\n* Update RedHat 7 -> 8 -- release/6.0-staging by @richlander in https://github.com/dotnet/runtime/pull/105063\r\n* [automated] Merge branch 'release/6.0' => 'release/6.0-staging' by @github-actions in https://github.com/dotnet/runtime/pull/108496\r\n* Merging internal commits for release/6.0 by @vseanreesermsft in https://github.com/dotnet/runtime/pull/108675\r\n* [automated] Merge branch 'release/6.0' => 'release/6.0-staging' by @github-actions in https://github.com/dotnet/runtime/pull/108714\r\n* [release/6.0-staging] Update dependencies from dotnet/xharness by @dotnet-maestro in https://github.com/dotnet/runtime/pull/107756\r\n* [release/6.0-staging] Update dependencies from dotnet/icu by @dotnet-maestro in https://github.com/dotnet/runtime/pull/107764\r\n* [release/6.0-staging] Update dependencies from dotnet/hotreload-utils by @dotnet-maestro in https://github.com/dotnet/runtime/pull/107826\r\n* [release/6.0] Reduce net core app current package dependencies, increase direct update availability by @ericstj in https://github.com/dotnet/runtime/pull/108797\r\n* [release/6.0-staging] Update dependencies from dotnet/runtime-assets by @dotnet-maestro in https://github.com/dotnet/runtime/pull/107828\r\n* [release/6.0-staging] Update dependencies from dotnet/arcade by @dotnet-maestro in https://github.com/dotnet/runtime/pull/108300\r\n* [manual] Merge release/6.0-staging into release/6.0 by @carlossanlop in https://github.com/dotnet/runtime/pull/108861\r\n\r\n\r\n**Full Changelog**: https://github.com/dotnet/runtime/compare/v6.0.35...v6.0.36",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v9.0.0-rc.2.24473.5",
+      "name": ".NET 9.0 RC 2",
+      "published_at": "2024-10-08T18:15:37Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v9.0.0-rc.2)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v8.0.10",
+      "name": ".NET 8.0.10",
+      "published_at": "2024-10-08T18:09:13Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v8.0.10)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v6.0.35",
+      "name": ".NET 6.0.35",
+      "published_at": "2024-10-08T18:05:42Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v6.0.35)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v9.0.0-rc.1.24431.7",
+      "name": ".NET 9.0 RC 1",
+      "published_at": "2024-09-10T18:47:12Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v9.0.0-rc.1)",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v9.0.0-preview.7.24405.7",
+      "name": ".NET 9.0 Preview 7",
+      "published_at": "2024-08-13T18:08:58Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v9.0.0-preview.7)",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v8.0.8",
+      "name": ".NET 8.0.8",
+      "published_at": "2024-08-13T18:01:22Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v8.0.8)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v6.0.33",
+      "name": ".NET 6.0.33",
+      "published_at": "2024-08-13T17:58:07Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v6.0.33)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v6.0.32",
+      "name": ".NET 6.0.32",
+      "published_at": "2024-07-09T17:50:35Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v6.0.32)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v8.0.7",
+      "name": ".NET 8.0.7",
+      "published_at": "2024-07-09T17:53:46Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v8.0.7)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v9.0.0-preview.5.24306.7",
+      "name": ".NET 9.0 Preview 5",
+      "published_at": "2024-06-11T19:22:35Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v9.0.0-preview.5)",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v9.0.0-preview.4.24266.19",
+      "name": ".NET 9.0 Preview 4",
+      "published_at": "2024-05-21T15:07:33Z",
+      "body": "[Release](https://github.com/dotnet/core/releases)",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v8.0.6",
+      "name": ".NET 8.0.6",
+      "published_at": "2024-06-04T16:18:47Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v8.0.6)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v7.0.20",
+      "name": ".NET 7.0.20",
+      "published_at": "2024-06-04T16:17:44Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v7.0.20)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v6.0.31",
+      "name": ".NET 6.0.31",
+      "published_at": "2024-06-04T16:15:22Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v6.0.31)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v8.0.5",
+      "name": ".NET 8.0.5",
+      "published_at": "2024-05-14T17:50:01Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v8.0.5)\r\n\r\n## What's Changed\r\n* [release/8.0-staging] Fix AsyncVoidMethodBuilder race condition around SynchronizationContext by @github-actions in https://github.com/dotnet/runtime/pull/99640\r\n* [release/8.0-staging] Always keep global symbols on ApplePlatforms by @github-actions in https://github.com/dotnet/runtime/pull/99650\r\n* [release/8.0-staging] Delete Decrypt_Pkcs1_ErrorsForInvalidPadding by @github-actions in https://github.com/dotnet/runtime/pull/99653\r\n* [8.0] Rename MSBuild property MicrosoftNativeQuicMsQuicVersion -> MicrosoftNativeQuicMsQuicSchannelVersion by @carlossanlop in https://github.com/dotnet/runtime/pull/99714\r\n* [release/8.0] Fixing SignedXml.CheckSignature for enveloped signature with `#xpointer(/)` Reference by @bartonjs in https://github.com/dotnet/runtime/pull/99651\r\n* [release/8.0-staging] disable optimizations for PopCount by @github-actions in https://github.com/dotnet/runtime/pull/99832\r\n* [release/8.0-staging] Handle NativeOverlapped* coming from both the Windows or Portable thread pool in NativeRuntimeEventSource by @github-actions in https://github.com/dotnet/runtime/pull/99656\r\n* [release/8.0-staging] Fix exporting certificate keys on macOS 14.4. by @github-actions in https://github.com/dotnet/runtime/pull/99776\r\n* [release/8.0] Upgrade zlib to 1.3.1 by @carlossanlop in https://github.com/dotnet/runtime/pull/99473\r\n* [release/8.0] Fix failing CertificateValidationRemoteServer.ConnectWithRevocation_WithCallback test (#99915) by @rzikm in https://github.com/dotnet/runtime/pull/99950\r\n* [mono] Stop exporting ICU symbols from Mono by @matouskozak in https://github.com/dotnet/runtime/pull/99449\r\n* [release/8.0-staging] Fix AV in HttpTelemetry.WriteEvent by @github-actions in https://github.com/dotnet/runtime/pull/99607\r\n* [release/8.0-staging] [HTTP/2] Fix handling of effectively empty DATA frame (#99502) by @ManickaP in https://github.com/dotnet/runtime/pull/99677\r\n* [release/8.0-",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v7.0.19",
+      "name": ".NET 7.0.19",
+      "published_at": "2024-05-14T17:47:20Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v7.0.19)\r\n\r\n## What's Changed\r\n* [release/7.0-staging] Delete Decrypt_Pkcs1_ErrorsForInvalidPadding by @github-actions in https://github.com/dotnet/runtime/pull/99654\r\n* [7.0] Rename MSBuild property MicrosoftNativeQuicMsQuicVersion -> MicrosoftNativeQuicMsQuicSchannelVersion by @carlossanlop in https://github.com/dotnet/runtime/pull/99715\r\n* [release/7.0-staging] Fix exporting certificate keys on macOS 14.4. by @vcsjones in https://github.com/dotnet/runtime/pull/99779\r\n* [release/7.0] Upgrade zlib to 1.3.1 by @carlossanlop in https://github.com/dotnet/runtime/pull/99474\r\n* Update branding to 7.0.19 by @vseanreesermsft in https://github.com/dotnet/runtime/pull/100546\r\n* Merging internal commits for release/7.0 by @vseanreesermsft in https://github.com/dotnet/runtime/pull/100838\r\n* [automated] Merge branch 'release/7.0' => 'release/7.0-staging' by @dotnet-maestro-bot in https://github.com/dotnet/runtime/pull/99586\r\n* [release/7.0-staging] Update dependencies from dotnet/icu by @dotnet-maestro in https://github.com/dotnet/runtime/pull/100131\r\n* [release/7.0-staging] Update dependencies from dotnet/arcade by @dotnet-maestro in https://github.com/dotnet/runtime/pull/100109\r\n* [release/7.0-staging] Update dependencies from dotnet/xharness by @dotnet-maestro in https://github.com/dotnet/runtime/pull/100878\r\n* [release/7.0-staging] Update dependencies from dotnet/emsdk by @dotnet-maestro in https://github.com/dotnet/runtime/pull/100130\r\n* [release/7.0-staging] Update dependencies from dotnet/runtime-assets by @dotnet-maestro in https://github.com/dotnet/runtime/pull/100140\r\n* [release/7.0-staging] Update dependencies from dotnet/hotreload-utils by @dotnet-maestro in https://github.com/dotnet/runtime/pull/100127\r\n* [manual] Merge release/7.0-staging into release/7.0 by @directhex in https://github.com/dotnet/runtime/pull/101092\r\n\r\n\r\n**Full Changelog**: https://github.com/dotnet/runtime/compare/v7.0.18...v7.0.19",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v6.0.30",
+      "name": ".NET 6.0.30",
+      "published_at": "2024-05-14T17:44:13Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v6.0.30)\r\n\r\n## What's Changed\r\n* [release/6.0-staging] Delete Decrypt_Pkcs1_ErrorsForInvalidPadding by @github-actions in https://github.com/dotnet/runtime/pull/99655\r\n* Update Alpine versions for `release/6.0-staging` by @richlander in https://github.com/dotnet/runtime/pull/99837\r\n* [release/6.0] Upgrade zlib to 1.3.1 by @carlossanlop in https://github.com/dotnet/runtime/pull/99475\r\n* [release/6.0-staging] [HTTP/2] Fix handling of effectively empty DATA frame (#99502) by @ManickaP in https://github.com/dotnet/runtime/pull/99678\r\n* Update branding to 6.0.30 by @vseanreesermsft in https://github.com/dotnet/runtime/pull/100545\r\n* Merging internal commits for release/6.0 by @vseanreesermsft in https://github.com/dotnet/runtime/pull/100837\r\n* [automated] Merge branch 'release/6.0' => 'release/6.0-staging' by @dotnet-maestro-bot in https://github.com/dotnet/runtime/pull/99584\r\n* [release/6.0-staging] Fix native leak in CryptoNative_GetX509nameInfo by @github-actions in https://github.com/dotnet/runtime/pull/100795\r\n* [release/6.0] Use wix 3.14.1-8722.20240403.1 by @lewing in https://github.com/dotnet/runtime/pull/100889\r\n* [release/6.0-staging] Update dependencies from dotnet/emsdk by @dotnet-maestro in https://github.com/dotnet/runtime/pull/99698\r\n* [release/6.0-staging] Update dependencies from dotnet/arcade by @dotnet-maestro in https://github.com/dotnet/runtime/pull/99694\r\n* [6.0] Force TLS1.2 in update-machine-certs.ps1 by @akoeplinger in https://github.com/dotnet/runtime/pull/100987\r\n* [release/6.0-staging] Update dependencies from dotnet/hotreload-utils by @dotnet-maestro in https://github.com/dotnet/runtime/pull/99697\r\n* [release/6.0-staging] Update dependencies from dotnet/icu by @dotnet-maestro in https://github.com/dotnet/runtime/pull/99700\r\n* [release/6.0-staging] Update dependencies from dotnet/xharness by @dotnet-maestro in https://github.com/dotnet/runtime/pull/99786\r\n* [release/6.0-staging] Update depe",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v9.0.0-preview.3.24172.9",
+      "name": ".NET 9.0 Preview 3",
+      "published_at": "2024-04-11T17:42:43Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v9.0.0-preview.3)",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v6.0.29",
+      "name": ".NET 6.0.29",
+      "published_at": "2024-04-09T18:44:46Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v6.0.29)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v8.0.4",
+      "name": ".NET 8.0.4",
+      "published_at": "2024-04-09T18:55:08Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v8.0.4)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v7.0.18",
+      "name": ".NET 7.0.18",
+      "published_at": "2024-04-09T18:50:37Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v7.0.18)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v9.0.0-preview.2.24128.5",
+      "name": ".NET 9.0 Preview 2",
+      "published_at": "2024-03-12T17:55:22Z",
+      "body": "[Release[(https://github.com/dotnet/core/releases/tag/v9.0.0-preview.2)",
+      "draft": false,
+      "prerelease": true
+    },
+    {
+      "tag_name": "v8.0.3",
+      "name": ".NET 8.0.3",
+      "published_at": "2024-03-12T17:49:02Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v8.0.3)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v7.0.17",
+      "name": ".NET 7.0.17",
+      "published_at": "2024-03-14T15:04:40Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v7.0.17)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v8.0.2",
+      "name": ".NET 8.0.2",
+      "published_at": "2024-02-13T19:24:15Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v8.0.2)",
+      "draft": false,
+      "prerelease": false
+    },
+    {
+      "tag_name": "v7.0.16",
+      "name": ".NET 7.0.16",
+      "published_at": "2024-02-13T19:21:42Z",
+      "body": "[Release](https://github.com/dotnet/core/releases/tag/v7.0.16)",
+      "draft": false,
+      "prerelease": false
+    }
+  ],
+  "releases_returned": 100,
+  "flagship_status": "verified"
+}
