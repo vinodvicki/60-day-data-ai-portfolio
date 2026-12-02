@@ -1,0 +1,5 @@
+model,variant,n_test,n_fail_test,accuracy,precision_fail,recall_fail,f1_fail,roc_auc,tn,fp,fn,tp
+logistic_regression,G1+G2,209,46,0.928230,0.844444,0.826087,0.835165,0.971726,156,7,8,38
+decision_tree,G1+G2,209,46,0.942584,0.904762,0.826087,0.863636,0.969725,159,4,8,38
+logistic_regression,G1-only,209,46,0.875598,0.692308,0.782609,0.734694,0.928648,147,16,10,36
+decision_tree,G1-only,209,46,0.861244,0.673469,0.717391,0.694737,0.910910,147,16,13,33

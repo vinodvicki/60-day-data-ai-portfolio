@@ -1,0 +1,14 @@
+test,grouping,statistic,p_value,effect_size,effect_label,note
+anova,studytime,10.374445,0.000001,0.029057,eta_squared,"G3 across group levels, combined subjects (n=1044)"
+kruskal_wallis,studytime,40.101378,0.000000,0.035674,eta_squared,"G3 across group levels, combined subjects (n=1044)"
+anova,failures,68.426360,0.000000,0.164846,eta_squared,"G3 across group levels, combined subjects (n=1044)"
+kruskal_wallis,failures,178.401816,0.000000,0.168656,eta_squared,"G3 across group levels, combined subjects (n=1044)"
+chi_square,schoolsup,1.013125,0.314155,0.031152,cramers_v,pass/fail vs schoolsup; min expected cell 26.2
+chi_square,higher,47.941458,0.000000,0.214292,cramers_v,pass/fail vs higher; min expected cell 19.6
+ols,const,-0.804403,0.000677,0.235971,std_error,"OLS of G3 on G1, G2, studytime, absences, failures"
+ols,G1,0.128754,0.000067,0.032178,std_error,"OLS of G3 on G1, G2, studytime, absences, failures"
+ols,G2,0.958075,0.000000,0.029117,std_error,"OLS of G3 on G1, G2, studytime, absences, failures"
+ols,studytime,-0.057056,0.341504,0.059956,std_error,"OLS of G3 on G1, G2, studytime, absences, failures"
+ols,absences,0.024768,0.001770,0.007902,std_error,"OLS of G3 on G1, G2, studytime, absences, failures"
+ols,failures,-0.263017,0.001199,0.080975,std_error,"OLS of G3 on G1, G2, studytime, absences, failures"
+ols,r_squared,0.835396,,,r_squared,"OLS of G3 on G1, G2, studytime, absences, failures"

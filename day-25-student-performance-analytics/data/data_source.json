@@ -1,0 +1,39 @@
+{
+  "doi": "10.24432/C5TG7T",
+  "download_url": "https://archive.ics.uci.edu/static/public/320/student+performance.zip",
+  "fetch_date": "2026-12-02",
+  "files": [
+    "student-mat.csv",
+    "student-merge.R",
+    "student-por.csv",
+    "student.txt"
+  ],
+  "inner_zip_md5": "cbb2b0deb4c00e8edda91dd43c2a793f",
+  "merge_key": [
+    "school",
+    "sex",
+    "age",
+    "address",
+    "famsize",
+    "Pstatus",
+    "Medu",
+    "Fedu",
+    "Mjob",
+    "Fjob",
+    "reason",
+    "nursery",
+    "internet"
+  ],
+  "merged_rows_in_both_files": 382,
+  "outer_zip_md5": "b908a41a11800e011195dac372258c54",
+  "pass_mark": 10,
+  "rows_mathematics": 395,
+  "rows_portuguese": 649,
+  "rows_total": 1044,
+  "seed": null,
+  "source": "UCI Machine Learning Repository, dataset 320",
+  "students_in_both_files": 366,
+  "synthetic": false,
+  "title": "Student Performance (Cortez & Silva, 2008)",
+  "unique_students": 662
+}
