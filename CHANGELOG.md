@@ -50,6 +50,10 @@ threshold is a floor, not a target. Streamlit `app.py` files are the
 largest uncovered share (they are exercised by the smoke test, not by
 pytest).
 
+## 2026-12-02 — Day 25: Student Performance Analytics
+
+- UCI Student Performance dataset (Cortez & Silva, 2008; DOI 10.24432/C5TG7T, downloaded 2026-12-02): 1,044 subject-records from 662 students (366 distinct in both files, 382 merged rows), two Portuguese secondary schools, 2005–2006. Pass 77.97% (Mathematics 67.09%, Portuguese 84.59%); mean G3 10.42 / 11.91 / 11.34. G2–G3 r = +0.91, G1–G3 r = +0.81; absences–G3 r = −0.05 (p = 0.14, not significant). Past failures strongest behavioural signal (0 failures 12.06 vs 3 failures 6.80; ANOVA F = 68.43, eta² = 0.165). 53 students (5.1%) scored G3 = 0; fail rate 22.03% with them, 17.86% without. At-risk rule flags 258 (24.71%), 28 still pass. Classifiers (pre-final variables only): logistic regression AUC 0.972, decision tree AUC 0.970; G1-only AUC 0.929 / 0.911. OLS R² = 0.835. pytest 51/51, coverage 81.11%, orchestrator validate 11/11.
+
 ## 2026-12-01 — Day 24: Software Adoption Trend Dashboard
 
 - GitHub REST API (17 items: 9 languages + 8 frameworks, fetched 2026-12-01; 34 core + 51 search calls, all HTTP 200): new-repo creation flow 2025 totals 23,540,867 (languages) and 152,211 (frameworks); TypeScript +99.9% YoY (CAGR +65.8%), momentum 78.4; Flask +44.7% YoY; React momentum 74.4; k-means k=3 silhouette 0.2387 (weakly separated); clusters High-volume incumbents / Fast risers / Steady niche; issues per 1k stars 0.1 (Flask) to 460.4 (dotnet/runtime); Vue flagship stale at 782 days (legacy Vue 2 repo, topic count a lower bound). pytest 65/65, coverage 57.50%, orchestrator validate 11/11.
