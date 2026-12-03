@@ -13,8 +13,8 @@ was re-run from scratch.
 | `black --check src tests` | PASS — 16 files unchanged |
 | `ruff check src tests` | PASS — all checks passed |
 | `mypy src tests` (from inside the day folder) | PASS — no issues in 16 source files |
-| `pytest --cov=src --cov-fail-under=30` | PASS — **51 passed**, coverage **80.27%** (threshold 30) |
-| Pipeline `--offline` (`python -m src.data_pipeline --offline`) | PASS — exit 0, byte-identical: raw CSV + all 7 processed CSVs + `students.sqlite` + `data_source.json` (md5-checked before/after); `data_source.json` left untouched |
+| `pytest --cov=src --cov-fail-under=30` | PASS — **53 passed**, coverage **80.27%** (threshold 30) |
+| Pipeline `--offline` (`python -m src.data_pipeline --offline`) | PASS — exit 0: 6 processed CSVs + `students.sqlite` byte-identical (md5-checked before/after); `at_risk.csv` matches within a 1e-6 tolerance on predicted probabilities (CI fix 2026-12-03 — byte-exact comparison flaked on the CI runner, see `tests/test_pipeline.py`); `data_source.json` left untouched |
 | Notebook `nbconvert --execute` | PASS — exit 0, 21 cells, 0 error cells, 473,040 bytes |
 | Streamlit smoke, port **8503** | PASS — HTTP 200 on `/` and `/_stcore/health` (`ok`); own screenshot 1280×6157, 841,204 bytes, md5 `907f0dfbbe8b311160b201d0e01813f3` — **byte-identical to the committed `screenshots/dashboard.png`**; server killed, port verified free |
 | Orchestrator validate (from repo root) | PASS — **11/11** |
@@ -170,7 +170,8 @@ levels, Scorecard/Census rejection), 4 labelled charts, 3 findings
 README, rendered on the dashboard, present in the notebook),
 no credentials / no file over 1 MB (raw 495,642 B; `data/` 1,883 KB
 total), hand-validated metric recorded above, pipeline `--offline`
-byte-identical, notebook 0 errors, SQL matches CSVs exactly,
+reproduces the processed files (byte-identical except `at_risk.csv`,
+1e-6 tolerance on probabilities — CI fix 2026-12-03), notebook 0 errors, SQL matches CSVs exactly,
 risk-indicator rule exact (1,221 flagged), no group level with
 n < 30 reported. All items pass.
 
@@ -183,3 +184,24 @@ messages), confirm `screenshots/dashboard.png` (md5
 publisher pushes, and run the release gates (`pytest --cov=src`,
 `black --check`, `ruff check`, `mypy src tests`) after any change.
 Cosmetic items C-1/C-2 may be left as-is.
+
+## CI fix — 2026-12-03 (post-push)
+
+CI on the pushed head failed on
+`tests/test_pipeline.py::test_offline_rebuild_is_byte_identical`:
+the rebuilt `at_risk.csv` md5 (`b9687089…`) differed from the
+committed file (`63550b44…`) while the other 7 processed files
+matched byte-identically. Root cause: the test compared model
+probabilities byte-exactly, and one flagged probability
+(0.750687499557) sits 4.4e-10 from a 6-decimal rounding boundary
+(19 values within 1e-8), so a last-bit solver difference on the CI
+runner flips a published digit; 4 probability ties also make the
+row order depend on the sort's tie handling. Fix (tests only,
+`src/` unchanged): the rebuild test is now
+`test_offline_rebuild_is_identical` — byte-exact for 7 files,
+tolerance-based for `at_risk.csv` (non-float columns exact per
+group, probabilities within 1e-6, `sem2_grade` exact) — plus two
+regression tests proving the comparison tolerates a 1e-6 flip and
+a shuffled row order but rejects a 0.01 probability change, a
+changed band, a changed factor, and a dropped row. pytest is now
+**53 passed**, coverage unchanged at **80.27%**.
