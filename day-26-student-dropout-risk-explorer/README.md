@@ -138,13 +138,17 @@ streamlit run src/app.py                # dashboard (fresh port 8502+ for smoke)
 
 ## Validation
 
-- pytest: **53 passed** from the day folder and from the repo root,
+- pytest: **55 passed** from the day folder and from the repo root,
   coverage **80.27%** over `src/` (threshold 30). Black, ruff, and mypy
   clean. Notebook `nbconvert` exit 0, 21 cells, 0 errors — including from
   a copy without `data/raw/`. Orchestrator `validate` 11/11. The offline
   rebuild check compares `at_risk.csv` with a 1e-6 tolerance on predicted
-  probabilities (CI fix, 2026-12-03: a last-decimal solver difference on
-  the CI runner flipped one published digit — see
+  probabilities and `students.sqlite` by content (schema, row count,
+  per-column value multisets; 1e-6 tolerance on REAL columns) instead of
+  by file bytes — CI fixes,
+  2026-12-03: a last-decimal solver difference on the CI runner flipped
+  one published probability digit, and the SQLite file bytes vary with
+  the library version stamped in the header — see
   `tests/test_pipeline.py`).
 - Streamlit smoke test on port 8503: HTTP 200 on `/` and
   `/_stcore/health`, real dashboard screenshot
