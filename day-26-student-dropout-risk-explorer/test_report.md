@@ -238,3 +238,35 @@ a byte-only difference (the version-stamp patch above, pinned to
 run #273's exact md5) and a 1e-6 move in a stored float, but
 rejects a changed grade, a changed target label, and a dropped
 row. pytest is now **55 passed**, coverage unchanged at **80.27%**.
+
+## CI fix stage 9 — 2026-12-03 (post-push)
+
+CI on the stage-8 head (`871a740`, run #279) failed again — but NOT
+on the rebuild comparison: the first pytest run in the job passed
+**55/55, coverage 80.27%** (the stage-7 at_risk tolerance check and
+the stage-8 sqlite content comparison both proven on CI for the
+first time), and the orchestrator `validate` re-run of pytest then
+failed **1 failed, 54 passed** (10/11 checks; ruff/black/mypy all
+passed). The failing test's name was NOT in the job log: `validate`
+prints only the last line of pytest output, discarding the
+traceback. The failing test was identified locally by reproducing
+the CI run-2 state (see below): **`test_sqlite_comparison_tolerates_byte_only_difference`**.
+Root cause: the test stamped a FIXED version (3046001, SQLite
+3.46.1) into a copy of the committed `students.sqlite` and asserted
+the md5 changed — but run 1's `test_offline_run_does_not_clobber_data_source`
+had already rebuilt the committed sqlite in place with the runner's
+libsqlite3, so by run 2 the committed file ALREADY carried the 3.46.1
+stamp (md5 `790c2b14…`), stamping it again was a no-op, and the
+md5-inequality assertion failed (`790c2b14…` != `790c2b14…`). The
+failure is deterministic on any runner whose libsqlite3 differs from
+the 3.45.1 that wrote the pristine file, and never reproduces
+locally (local rebuilds are byte-identical). Fix (tests only, `src/`
+unchanged): the test now stamps a version DIFFERENT from the one
+that wrote the file (`3045001` unless the file already reads
+`3045001`, then `3046001`) and asserts the md5 changed; the exact
+run #273 md5 (`790c2b14…`) is still pinned, but only when the
+committed file is the pristine 3.45.1 build. Proven by simulation:
+with the committed sqlite pre-stamped to 3.46.1 (the exact CI run-2
+state), the old test fails at the inequality assertion and the fixed
+test passes — full suite **55 passed** in that state. pytest is
+still **55 passed**, coverage unchanged at **80.27%**.
