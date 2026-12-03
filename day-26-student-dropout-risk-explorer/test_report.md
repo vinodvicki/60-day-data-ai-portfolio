@@ -13,7 +13,7 @@ was re-run from scratch.
 | `black --check src tests` | PASS — 16 files unchanged |
 | `ruff check src tests` | PASS — all checks passed |
 | `mypy src tests` (from inside the day folder) | PASS — no issues in 16 source files |
-| `pytest --cov=src --cov-fail-under=30` | PASS — **53 passed**, coverage **80.27%** (threshold 30) |
+| `pytest --cov=src --cov-fail-under=30` | PASS — **55 passed**, coverage **80.27%** (threshold 30) |
 | Pipeline `--offline` (`python -m src.data_pipeline --offline`) | PASS — exit 0: 6 processed CSVs + `students.sqlite` byte-identical (md5-checked before/after); `at_risk.csv` matches within a 1e-6 tolerance on predicted probabilities (CI fix 2026-12-03 — byte-exact comparison flaked on the CI runner, see `tests/test_pipeline.py`); `data_source.json` left untouched |
 | Notebook `nbconvert --execute` | PASS — exit 0, 21 cells, 0 error cells, 473,040 bytes |
 | Streamlit smoke, port **8503** | PASS — HTTP 200 on `/` and `/_stcore/health` (`ok`); own screenshot 1280×6157, 841,204 bytes, md5 `907f0dfbbe8b311160b201d0e01813f3` — **byte-identical to the committed `screenshots/dashboard.png`**; server killed, port verified free |
@@ -205,3 +205,36 @@ regression tests proving the comparison tolerates a 1e-6 flip and
 a shuffled row order but rejects a 0.01 probability change, a
 changed band, a changed factor, and a dropped row. pytest is now
 **53 passed**, coverage unchanged at **80.27%**.
+
+## CI fix stage 8 — 2026-12-03 (post-push)
+
+CI on the stage-7 head (`cad8793`, run #273) failed again on the
+same test, `tests/test_pipeline.py::test_offline_rebuild_is_identical`,
+this time on `students.sqlite`: the rebuilt md5 (`790c2b14…`) differed
+from the committed file (`1c79295f…`) while the other 6 CSVs matched
+byte-identically — and the same committed file had PASSED the byte
+check on run #272, so rebuilt bytes vary between CI runners. Root
+cause: the test compared the SQLite file byte-exactly, but its bytes
+vary with the SQLite library version stamped in the file header
+(offset 96–99) on every write, and that library comes from the
+runner's system libsqlite3, which `requirements.txt` cannot pin —
+the committed file was written by SQLite 3.45.1 (this machine).
+The table itself holds only raw-derived columns (37 source columns
++ dropout, age_band, marital_pooled, nationality_pooled; no model
+probabilities), so its content is deterministic; local rebuilds
+reproduce it byte-identically under `PYTHONHASHSEED` 1, 2, and
+random. Proven locally, not just inferred: writing 3046001
+(SQLite 3.46.1) into header bytes 96–99 of a copy of the committed
+file — changing nothing else — reproduces run #273's exact rebuilt
+md5 (`790c2b14…`); the change counter (2, on the committed file and
+on a local rebuild) is not the differentiator. Fix (tests only,
+`src/` unchanged): the rebuild test is now byte-exact for 6 CSVs,
+content-based for `students.sqlite` (same tables, same schema, same
+row count, same per-column value multiset — exact for INTEGER/TEXT
+columns, within one micro-unit, 1e-6, for REAL columns, the same
+rule as `at_risk.csv`), and tolerance-based for `at_risk.csv` —
+plus two regression tests proving the sqlite comparison tolerates
+a byte-only difference (the version-stamp patch above, pinned to
+run #273's exact md5) and a 1e-6 move in a stored float, but
+rejects a changed grade, a changed target label, and a dropped
+row. pytest is now **55 passed**, coverage unchanged at **80.27%**.
