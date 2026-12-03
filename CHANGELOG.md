@@ -50,6 +50,10 @@ threshold is a floor, not a target. Streamlit `app.py` files are the
 largest uncovered share (they are exercised by the smoke test, not by
 pytest).
 
+## 2026-12-03 — Day 26: Student Dropout Risk Explorer
+
+- UCI dropout dataset (4,424 students, 32.12% dropout): semester-1 approval and tuition status are the strongest signals (79.4% and 86.6% dropout); logistic regression full AUC 0.929, dropout F1 0.821; high-risk band flags 1,221 students (27.60%) with 88.12% observed dropout; fairness gaps largest for tuition (parity 0.721). Ethics and limitations sheet included as a first-class deliverable. pytest 51/51, coverage 80.27%.
+
 ## 2026-12-02 — Day 25: Student Performance Analytics
 
 - UCI Student Performance dataset (Cortez & Silva, 2008; DOI 10.24432/C5TG7T, downloaded 2026-12-02): 1,044 subject-records from 662 students (366 distinct in both files, 382 merged rows), two Portuguese secondary schools, 2005–2006. Pass 77.97% (Mathematics 67.09%, Portuguese 84.59%); mean G3 10.42 / 11.91 / 11.34. G2–G3 r = +0.91, G1–G3 r = +0.81; absences–G3 r = −0.05 (p = 0.14, not significant). Past failures strongest behavioural signal (0 failures 12.06 vs 3 failures 6.80; ANOVA F = 68.43, eta² = 0.165). 53 students (5.1%) scored G3 = 0; fail rate 22.03% with them, 17.86% without. At-risk rule flags 258 (24.71%), 28 still pass. Classifiers (pre-final variables only): logistic regression AUC 0.972, decision tree AUC 0.970; G1-only AUC 0.929 / 0.911. OLS R² = 0.835. pytest 51/51, coverage 81.11%, orchestrator validate 11/11.
