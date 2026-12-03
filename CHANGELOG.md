@@ -52,7 +52,7 @@ pytest).
 
 ## 2026-12-03 — Day 26: Student Dropout Risk Explorer
 
-- UCI dropout dataset (4,424 students, 32.12% dropout): semester-1 approval and tuition status are the strongest signals (79.4% and 86.6% dropout); logistic regression full AUC 0.929, dropout F1 0.821; high-risk band flags 1,221 students (27.60%) with 88.12% observed dropout; fairness gaps largest for tuition (parity 0.721). Ethics and limitations sheet included as a first-class deliverable. pytest 53/53, coverage 80.27%. CI rebuild check for at_risk.csv now tolerance-based (1e-6) after a byte-exact flake on the CI runner.
+- UCI dropout dataset (4,424 students, 32.12% dropout): semester-1 approval and tuition status are the strongest signals (79.4% and 86.6% dropout); logistic regression full AUC 0.929, dropout F1 0.821; high-risk band flags 1,221 students (27.60%) with 88.12% observed dropout; fairness gaps largest for tuition (parity 0.721). Ethics and limitations sheet included as a first-class deliverable. pytest 55/55, coverage 80.27%. CI rebuild checks now tolerance-based for at_risk.csv (1e-6) and content-based for students.sqlite after byte-exact flakes on the CI runner.
 
 ## 2026-12-02 — Day 25: Student Performance Analytics
 
