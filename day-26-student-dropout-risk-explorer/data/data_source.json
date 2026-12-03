@@ -1,0 +1,20 @@
+{
+  "columns": 37,
+  "doi": "10.24432/C5MC89",
+  "download_url": "https://archive.ics.uci.edu/static/public/697/data.csv",
+  "fetch_date": "2026-12-03",
+  "file_md5": "9471116fe2990555ad12ecb543b3f792",
+  "files": [
+    "data.csv"
+  ],
+  "rows_total": 4424,
+  "seed": null,
+  "source": "UCI Machine Learning Repository, dataset 697",
+  "synthetic": false,
+  "target_counts": {
+    "Dropout": 1421,
+    "Enrolled": 794,
+    "Graduate": 2209
+  },
+  "title": "Predict Students' Dropout and Academic Success (Realinho, Martins, Machado & Baptista, 2021)"
+}
