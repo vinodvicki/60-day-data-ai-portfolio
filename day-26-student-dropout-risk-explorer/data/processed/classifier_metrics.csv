@@ -1,0 +1,5 @@
+model,variant,n_test,n_dropout_test,accuracy,precision_dropout,recall_dropout,f1_dropout,roc_auc,tn,fp,fn,tp
+logistic_regression,enrolment-only,885,284,0.801130,0.770000,0.542254,0.636364,0.834115,555,46,130,154
+decision_tree,enrolment-only,885,284,0.771751,0.859649,0.345070,0.492462,0.775638,585,16,186,98
+logistic_regression,full,885,284,0.892655,0.882591,0.767606,0.821092,0.929308,572,29,66,218
+decision_tree,full,885,284,0.859887,0.827869,0.711268,0.765152,0.892084,559,42,82,202

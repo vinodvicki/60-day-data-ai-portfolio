@@ -1,0 +1,10 @@
+test,grouping,statistic,p_value,effect_size,effect_label,note
+chi_square,gender,184.077797,6.24e-42,0.203983,cramers_v,dropout vs gender; min expected cell 499.8
+chi_square,scholarship,266.318360,7.2e-60,0.245354,cramers_v,dropout vs scholarship; min expected cell 353.0
+chi_square,debtor,232.825009,1.44e-52,0.229407,cramers_v,dropout vs debtor; min expected cell 161.6
+chi_square,tuition,814.764136,3.33e-179,0.429149,cramers_v,dropout vs tuition; min expected cell 169.6
+chi_square,displaced,50.870631,9.87e-13,0.107232,cramers_v,dropout vs displaced; min expected cell 641.8
+chi_square,daytime_evening,28.667751,8.59e-08,0.080499,cramers_v,dropout vs daytime_evening; min expected cell 155.1
+chi_square,international,0.474795,0.491,0.010360,cramers_v,dropout vs international; min expected cell 35.3
+chi_square,special_needs,0.034823,0.852,0.002806,cramers_v,dropout vs special_needs; min expected cell 16.4
+chi_square,age_band,404.906748,1.92e-87,0.302531,cramers_v,dropout vs age_band; min expected cell 137.2

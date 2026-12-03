@@ -1,0 +1,4 @@
+band,n,observed_dropout_rate,threshold_low,threshold_high
+low,2579,0.057387,0.000000,0.200000
+medium,624,0.315705,0.200000,0.500000
+high,1221,0.881245,0.500000,1.000000

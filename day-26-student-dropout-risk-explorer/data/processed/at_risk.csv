@@ -1,0 +1,1222 @@
+predicted_probability,risk_band,risk_factors,age_band,gender,scholarship,debtor,tuition,sem1_approved,sem2_grade,dropout
+0.999795,high,no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,30+,male,0,1,0,1,0.0,1
+0.999795,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,30+,male,0,1,0,0,0.0,1
+0.999736,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; no_scholarship,20–24,female,0,0,0,0,0.0,1
+0.999544,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; no_scholarship,20–24,female,0,1,0,0,0.0,1
+0.999521,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship; evening_attendance,30+,male,0,0,0,0,0.0,1
+0.999425,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; no_scholarship,20–24,male,0,0,0,0,0.0,1
+0.999332,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus,30+,male,1,0,0,0,0.0,1
+0.999327,high,no_sem2_grade; tuition_not_up_to_date; debtor; no_scholarship,17–19,female,0,1,0,1,0.0,1
+0.999305,high,no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus,30+,female,1,1,0,1,0.0,1
+0.9993,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship,25–29,female,0,0,0,0,0.0,1
+0.999291,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship,30+,female,0,0,0,0,0.0,1
+0.999263,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship; evening_attendance,30+,female,0,0,0,0,0.0,1
+0.999206,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship,30+,male,0,0,0,0,0.0,1
+0.999159,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; no_scholarship,17–19,female,0,1,0,0,0.0,1
+0.999113,high,no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,30+,male,0,1,0,1,0.0,1
+0.999091,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,25–29,male,0,0,1,0,0.0,1
+0.999075,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,30+,male,0,1,0,0,0.0,1
+0.998881,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship; evening_attendance,30+,male,0,0,0,0,0.0,1
+0.99887,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship,30+,male,0,0,0,0,0.0,1
+0.998852,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship,30+,male,0,0,0,0,0.0,1
+0.998835,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship,30+,female,0,0,0,0,0.0,1
+0.998812,high,no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship,25–29,female,0,0,0,1,0.0,1
+0.998803,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,30+,male,0,1,0,0,0.0,1
+0.998788,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,25–29,male,0,1,0,0,0.0,1
+0.998785,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship,30+,male,0,0,0,0,0.0,1
+0.998742,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,30+,male,0,1,0,0,0.0,1
+0.998664,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; no_scholarship,17–19,male,0,0,0,0,0.0,1
+0.998591,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,30+,female,0,1,0,0,0.0,1
+0.998576,high,no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship; evening_attendance,30+,female,0,0,0,4,0.0,1
+0.998567,high,no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship,30+,male,0,0,0,2,0.0,1
+0.998535,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship; evening_attendance,30+,male,0,0,0,0,0.0,1
+0.998516,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; no_scholarship,20–24,male,0,1,0,0,0.0,1
+0.998492,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,30+,male,0,1,0,0,0.0,1
+0.99849,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,30+,male,0,1,0,0,0.0,1
+0.998418,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship,25–29,male,0,0,0,0,0.0,1
+0.998415,high,no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,30+,male,0,1,0,3,0.0,1
+0.998377,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship,30+,male,0,0,0,0,0.0,1
+0.998374,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,30+,female,0,1,0,0,0.0,1
+0.998361,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,30+,male,0,1,0,0,0.0,1
+0.998359,high,no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship,30+,male,0,0,0,1,0.0,1
+0.998274,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; no_scholarship,20–24,male,0,1,0,0,0.0,1
+0.998251,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,25–29,female,0,0,1,0,0.0,1
+0.998251,high,no_sem2_grade; tuition_not_up_to_date; no_scholarship,17–19,male,0,0,0,2,0.0,1
+0.998229,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; no_scholarship,17–19,female,0,1,0,0,0.0,1
+0.998198,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,30+,female,0,1,0,0,0.0,1
+0.998183,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship,30+,male,0,0,0,0,0.0,1
+0.99812,high,no_sem2_grade; tuition_not_up_to_date; no_scholarship,20–24,male,0,0,0,2,0.0,1
+0.998116,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; no_scholarship,17–19,female,0,0,0,0,0.0,1
+0.998108,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship; evening_attendance,30+,female,0,1,0,0,0.0,1
+0.998082,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,25–29,male,0,1,0,0,0.0,1
+0.998063,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship; evening_attendance,30+,male,0,1,0,0,0.0,1
+0.998019,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; no_scholarship,17–19,female,0,0,0,0,0.0,1
+0.998017,high,no_sem2_grade; tuition_not_up_to_date; debtor; no_scholarship,17–19,female,0,1,0,5,0.0,1
+0.998013,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,30+,male,0,1,0,0,0.0,1
+0.997991,high,no_sem2_grade; tuition_not_up_to_date; no_scholarship,17–19,male,0,0,0,4,0.0,1
+0.997947,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship,30+,male,0,0,0,0,0.0,1
+0.997946,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,25–29,male,0,1,0,0,0.0,1
+0.997933,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; no_scholarship,17–19,male,0,0,0,0,0.0,1
+0.997932,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; no_scholarship,20–24,male,0,1,0,0,0.0,1
+0.997896,high,no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship,25–29,female,0,0,0,4,0.0,1
+0.997871,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,30+,male,0,1,0,0,0.0,1
+0.99779,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; no_scholarship,17–19,female,0,1,0,0,0.0,1
+0.997689,high,no_sem2_grade; tuition_not_up_to_date; no_scholarship,20–24,female,0,0,0,2,0.0,1
+0.997673,high,no_sem1_approved; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship; evening_attendance,30+,male,0,1,0,0,10.0,1
+0.997654,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,30+,female,0,1,0,0,0.0,1
+0.997623,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; no_scholarship,20–24,female,0,0,0,0,0.0,1
+0.997613,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship,30+,female,0,0,0,0,0.0,1
+0.997575,high,no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,25–29,male,0,1,0,2,0.0,1
+0.997519,high,tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,25–29,male,0,1,0,1,10.5,1
+0.997507,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship,25–29,male,0,0,0,0,0.0,1
+0.997491,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; no_scholarship,20–24,female,0,1,0,0,0.0,1
+0.997487,high,no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship,30+,male,0,0,0,2,0.0,1
+0.997429,high,no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,30+,female,0,1,0,4,0.0,1
+0.997399,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship; evening_attendance,25–29,male,0,0,0,0,0.0,1
+0.997392,high,no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship; evening_attendance,25–29,female,0,0,0,1,0.0,1
+0.997361,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,30+,male,0,1,0,0,0.0,1
+0.997346,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,25–29,male,0,1,0,0,0.0,1
+0.997341,high,no_sem2_grade; age_25_plus; no_scholarship,30+,female,0,0,1,1,0.0,1
+0.997162,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus,25–29,female,1,1,0,0,0.0,1
+0.997153,high,no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship,30+,male,0,0,0,1,0.0,1
+0.997128,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship,30+,male,0,0,0,0,0.0,1
+0.997111,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship; evening_attendance,30+,male,0,1,0,0,0.0,1
+0.997097,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; no_scholarship,20–24,female,0,1,0,0,0.0,1
+0.996997,high,no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,30+,male,0,1,0,3,0.0,1
+0.996972,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship; evening_attendance,30+,male,0,0,0,0,0.0,1
+0.996967,high,no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,30+,male,0,1,0,3,0.0,1
+0.996954,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship; evening_attendance,30+,female,0,0,0,0,0.0,1
+0.996946,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; no_scholarship,17–19,male,0,1,0,0,0.0,1
+0.996939,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship; evening_attendance,30+,male,0,0,0,0,0.0,1
+0.996923,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,25–29,female,0,1,0,0,0.0,1
+0.996874,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship; evening_attendance,30+,female,0,1,0,0,0.0,1
+0.996863,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; no_scholarship,20–24,male,0,0,0,0,0.0,1
+0.996839,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; no_scholarship,17–19,male,0,0,0,0,0.0,1
+0.996813,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,30+,male,0,1,0,0,0.0,1
+0.996802,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship; evening_attendance,30+,male,0,0,0,0,0.0,1
+0.996776,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; no_scholarship,20–24,male,0,0,0,0,0.0,1
+0.996772,high,no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship,30+,male,0,0,0,2,0.0,1
+0.996763,high,no_sem2_grade; tuition_not_up_to_date; debtor; no_scholarship,17–19,female,0,1,0,3,0.0,1
+0.996743,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,25–29,male,0,1,0,0,0.0,1
+0.996709,high,no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,25–29,male,0,1,0,1,0.0,1
+0.9967,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; no_scholarship,20–24,male,0,1,0,0,0.0,1
+0.996693,high,tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,25–29,female,0,1,0,2,11.0,1
+0.996616,high,no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,25–29,female,0,1,0,5,0.0,1
+0.996576,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship; evening_attendance,25–29,male,0,0,0,0,0.0,1
+0.996505,high,no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship; evening_attendance,30+,female,0,0,0,1,0.0,1
+0.9964,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship; evening_attendance,25–29,female,0,1,0,0,0.0,1
+0.996361,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; no_scholarship,20–24,male,0,1,0,0,0.0,1
+0.996359,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship,25–29,male,0,0,0,0,0.0,1
+0.996342,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship; evening_attendance,30+,male,0,0,0,0,0.0,1
+0.996335,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship,30+,male,0,0,0,0,0.0,1
+0.996328,high,no_sem2_grade; tuition_not_up_to_date; debtor,17–19,female,1,1,0,1,0.0,1
+0.996201,high,no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship; evening_attendance,30+,male,0,0,0,1,0.0,1
+0.996192,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship; evening_attendance,30+,female,0,1,0,0,0.0,1
+0.996138,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; no_scholarship,17–19,female,0,0,0,0,0.0,1
+0.996131,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,30+,male,0,1,0,0,0.0,1
+0.996045,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; no_scholarship,20–24,female,0,1,0,0,0.0,1
+0.996022,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship,30+,male,0,0,0,0,0.0,1
+0.996018,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; no_scholarship,17–19,male,0,0,0,0,0.0,1
+0.996003,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship,30+,female,0,0,0,0,0.0,1
+0.995983,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,25–29,female,0,0,1,0,0.0,1
+0.995968,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; no_scholarship,17–19,male,0,0,0,0,0.0,1
+0.995874,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship,25–29,male,0,0,0,0,0.0,1
+0.99587,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship,25–29,male,0,0,0,0,0.0,1
+0.995854,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,25–29,male,0,1,0,0,0.0,1
+0.995829,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship,30+,male,0,0,0,0,0.0,1
+0.995808,high,no_sem2_grade; tuition_not_up_to_date; debtor; no_scholarship,20–24,female,0,1,0,1,0.0,1
+0.995786,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; no_scholarship,17–19,female,0,0,0,0,0.0,1
+0.995757,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship,30+,female,0,0,0,0,0.0,1
+0.995724,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship; evening_attendance,25–29,male,0,0,0,0,0.0,1
+0.995665,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship,30+,female,0,0,0,0,0.0,1
+0.995652,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; no_scholarship,17–19,male,0,0,0,0,0.0,1
+0.995645,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,30+,female,0,1,0,0,0.0,1
+0.995587,high,no_sem2_grade; tuition_not_up_to_date; no_scholarship,20–24,female,0,0,0,3,0.0,1
+0.995502,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; no_scholarship,17–19,male,0,0,0,0,0.0,1
+0.995498,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,25–29,male,0,0,1,0,0.0,1
+0.99549,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship,30+,female,0,0,0,0,0.0,1
+0.995463,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship; evening_attendance,30+,male,0,1,0,0,0.0,1
+0.995455,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship; evening_attendance,30+,female,0,0,0,0,0.0,1
+0.995451,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus,30+,male,1,1,0,0,0.0,1
+0.995439,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date,20–24,male,1,0,0,0,0.0,1
+0.995408,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,male,0,0,1,0,0.0,1
+0.995363,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; no_scholarship,20–24,male,0,0,0,0,0.0,1
+0.99532,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,30+,male,0,1,0,0,0.0,1
+0.995301,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship,30+,male,0,0,0,0,0.0,1
+0.995298,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,25–29,male,0,1,0,0,0.0,1
+0.995239,high,tuition_not_up_to_date; age_25_plus; no_scholarship,30+,male,0,0,0,4,12.0,1
+0.995217,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,25–29,female,0,1,0,0,0.0,1
+0.995216,high,no_sem2_grade; tuition_not_up_to_date; no_scholarship,20–24,male,0,0,0,2,0.0,1
+0.995202,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,male,0,0,1,0,0.0,1
+0.995177,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; no_scholarship,17–19,female,0,0,0,0,0.0,1
+0.995117,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,25–29,male,0,1,0,0,0.0,0
+0.995069,high,tuition_not_up_to_date; debtor; no_scholarship,20–24,female,0,1,0,3,11.0,1
+0.99503,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship,25–29,female,0,0,0,0,0.0,1
+0.994958,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,25–29,female,0,1,0,0,0.0,1
+0.994958,high,no_sem2_grade; age_25_plus; no_scholarship,30+,male,0,0,1,1,0.0,1
+0.994956,high,no_sem2_grade; debtor; age_25_plus; no_scholarship; evening_attendance,30+,male,0,1,1,2,0.0,1
+0.994946,high,tuition_not_up_to_date; age_25_plus; no_scholarship,25–29,male,0,0,0,1,10.66666667,1
+0.994862,high,no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,25–29,male,0,1,0,2,0.0,1
+0.994835,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,25–29,female,0,1,0,0,0.0,1
+0.994783,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship; evening_attendance,30+,female,0,1,0,0,0.0,1
+0.99473,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship; evening_attendance,25–29,male,0,1,0,0,0.0,1
+0.994703,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship,30+,female,0,0,0,0,0.0,1
+0.994662,high,no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship; evening_attendance,25–29,male,0,1,0,4,0.0,1
+0.994615,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship; evening_attendance,25–29,female,0,0,1,0,0.0,1
+0.994607,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; no_scholarship,20–24,male,0,0,0,0,0.0,1
+0.994505,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; no_scholarship,20–24,male,0,0,0,0,0.0,1
+0.994455,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,male,0,0,1,0,0.0,1
+0.994439,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,25–29,male,0,1,0,0,0.0,1
+0.994339,high,no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,30+,male,0,1,0,4,0.0,1
+0.994329,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; no_scholarship,20–24,male,0,0,0,0,0.0,1
+0.994303,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; no_scholarship,17–19,female,0,0,0,0,0.0,1
+0.994274,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; no_scholarship,20–24,male,0,1,0,0,0.0,1
+0.994169,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship; evening_attendance,30+,male,0,0,0,0,0.0,1
+0.994164,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship,25–29,male,0,0,0,0,0.0,1
+0.994112,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship,30+,male,0,0,0,0,0.0,1
+0.994091,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; no_scholarship,20–24,male,0,0,0,0,0.0,1
+0.993981,high,no_sem2_grade; age_25_plus,30+,female,1,0,1,1,0.0,1
+0.993921,high,no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship; evening_attendance,30+,male,0,0,0,2,0.0,1
+0.993918,high,no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,30+,male,0,1,0,1,0.0,1
+0.993872,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,25–29,male,0,0,1,0,0.0,1
+0.993848,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship,25–29,male,0,0,0,0,0.0,1
+0.993679,high,tuition_not_up_to_date; no_scholarship,20–24,male,0,0,0,3,11.33333333,1
+0.993659,high,no_sem2_grade; tuition_not_up_to_date; no_scholarship,20–24,male,0,0,0,2,0.0,1
+0.99365,high,no_sem2_grade; no_scholarship,17–19,female,0,0,1,2,0.0,1
+0.993603,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,25–29,female,0,0,1,0,0.0,1
+0.993547,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,30+,female,0,1,0,0,0.0,1
+0.993544,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship,30+,male,0,0,0,0,0.0,1
+0.993539,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,30+,male,0,1,0,0,0.0,1
+0.993455,high,tuition_not_up_to_date; age_25_plus; no_scholarship; evening_attendance,30+,female,0,0,0,3,13.0,1
+0.993424,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; no_scholarship,17–19,male,0,0,0,0,0.0,1
+0.993326,high,no_sem1_approved; no_sem2_grade,20–24,female,1,0,1,0,0.0,1
+0.993271,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,male,0,0,1,0,0.0,1
+0.993251,high,no_sem2_grade; tuition_not_up_to_date; no_scholarship,20–24,male,0,0,0,3,0.0,1
+0.99323,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship; evening_attendance,25–29,male,0,0,0,0,0.0,1
+0.993154,high,no_sem2_grade; tuition_not_up_to_date; debtor; no_scholarship,20–24,female,0,1,0,3,0.0,1
+0.993119,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship,30+,female,0,0,0,0,0.0,1
+0.993105,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; no_scholarship,17–19,male,0,1,0,0,0.0,0
+0.993088,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship; evening_attendance,30+,female,0,0,0,0,0.0,1
+0.993017,high,no_sem2_grade; tuition_not_up_to_date; debtor,20–24,female,1,1,0,2,0.0,1
+0.992939,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship,30+,female,0,0,0,0,0.0,1
+0.99293,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship; evening_attendance,30+,female,0,1,0,0,0.0,1
+0.99292,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship; evening_attendance,30+,female,0,0,0,0,0.0,1
+0.992842,high,no_sem2_grade; tuition_not_up_to_date; debtor; no_scholarship,17–19,female,0,1,0,4,0.0,1
+0.992815,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,male,0,0,1,0,0.0,1
+0.992809,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; no_scholarship,17–19,female,0,0,0,0,0.0,1
+0.992804,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,25–29,male,0,0,1,0,0.0,1
+0.992784,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship; evening_attendance,25–29,female,0,0,0,0,0.0,1
+0.992694,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship; evening_attendance,30+,male,0,1,0,0,0.0,1
+0.99269,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship,25–29,male,0,0,0,0,0.0,1
+0.992686,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,25–29,female,0,1,0,0,0.0,1
+0.992509,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; no_scholarship,17–19,female,0,0,0,0,0.0,1
+0.992486,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; no_scholarship,20–24,male,0,0,0,0,0.0,1
+0.992405,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship,25–29,male,0,0,0,0,0.0,1
+0.992336,high,no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship,25–29,male,0,0,0,2,0.0,1
+0.992308,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,male,0,0,1,0,0.0,1
+0.992213,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship,25–29,male,0,0,0,0,0.0,1
+0.992093,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,male,0,0,1,0,0.0,1
+0.992091,high,tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,25–29,female,0,1,0,3,14.0,1
+0.99205,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship; evening_attendance,30+,female,0,0,1,0,0.0,1
+0.992023,high,tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,30+,male,0,1,0,2,10.5,1
+0.991965,high,no_sem2_grade; tuition_not_up_to_date; debtor; no_scholarship,20–24,male,0,1,0,1,0.0,1
+0.991962,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; no_scholarship,20–24,male,0,1,0,0,0.0,1
+0.991888,high,tuition_not_up_to_date; age_25_plus; no_scholarship,25–29,male,0,0,0,3,11.5,1
+0.991882,high,tuition_not_up_to_date; age_25_plus; no_scholarship; evening_attendance,30+,male,0,0,0,2,11.0,1
+0.991824,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship; evening_attendance,30+,female,0,0,1,0,0.0,1
+0.991807,high,tuition_not_up_to_date; debtor; age_25_plus; no_scholarship; evening_attendance,25–29,male,0,1,0,4,10.0,1
+0.991713,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,25–29,female,0,0,1,0,0.0,1
+0.991617,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship; evening_attendance,30+,female,0,0,1,0,0.0,1
+0.991525,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; no_scholarship,17–19,male,0,0,0,0,0.0,1
+0.991518,high,no_sem1_approved; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,30+,male,0,1,0,0,10.0,1
+0.991462,high,no_sem2_grade; age_25_plus; no_scholarship; evening_attendance,30+,male,0,0,1,2,0.0,1
+0.991158,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; no_scholarship,20–24,female,0,0,0,0,0.0,1
+0.991082,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship; evening_attendance,30+,male,0,0,1,0,0.0,1
+0.99097,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; no_scholarship,20–24,male,0,0,0,0,0.0,1
+0.990969,high,no_sem2_grade; age_25_plus; no_scholarship,30+,female,0,0,1,3,0.0,1
+0.990886,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship,25–29,male,0,0,0,0,0.0,1
+0.990787,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; no_scholarship,17–19,female,0,1,0,0,0.0,1
+0.99076,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,male,0,0,1,0,0.0,1
+0.990731,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,30+,male,0,1,0,0,0.0,1
+0.990721,high,no_sem2_grade; debtor; no_scholarship,20–24,male,0,1,1,1,0.0,1
+0.990367,high,no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship,25–29,female,0,0,0,1,0.0,1
+0.990318,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,female,0,0,1,0,0.0,1
+0.990239,high,tuition_not_up_to_date; age_25_plus; no_scholarship,30+,male,0,0,0,12,12.22222222,1
+0.990222,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship,25–29,male,0,0,0,0,0.0,1
+0.990163,high,tuition_not_up_to_date; age_25_plus; no_scholarship,30+,male,0,0,0,1,14.0,1
+0.990074,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship; evening_attendance,30+,male,0,0,1,0,0.0,1
+0.990055,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,male,0,0,1,0,0.0,1
+0.990027,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor,20–24,female,1,1,0,0,0.0,1
+0.989994,high,tuition_not_up_to_date; age_25_plus; no_scholarship,30+,male,0,0,0,7,12.25,1
+0.989966,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,25–29,female,0,1,0,0,0.0,1
+0.989813,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,male,0,0,1,0,0.0,1
+0.989771,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,male,0,0,1,0,0.0,1
+0.989679,high,no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship,25–29,male,0,0,0,3,0.0,1
+0.989585,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship; evening_attendance,25–29,male,0,0,0,0,0.0,1
+0.989513,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,male,0,0,1,0,0.0,1
+0.989441,high,no_sem2_grade; age_25_plus; no_scholarship,25–29,female,0,0,1,1,0.0,1
+0.989312,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,male,0,0,1,0,0.0,1
+0.989265,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; no_scholarship,20–24,female,0,1,0,0,0.0,0
+0.98926,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,25–29,female,0,1,0,0,0.0,1
+0.989139,high,no_sem2_grade; debtor; age_25_plus; no_scholarship,30+,male,0,1,1,5,0.0,1
+0.989125,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,female,0,0,1,0,0.0,1
+0.98911,high,no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship,25–29,male,0,0,0,1,0.0,1
+0.989017,high,no_sem2_grade; tuition_not_up_to_date; debtor; no_scholarship,20–24,female,0,1,0,2,0.0,1
+0.989002,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; no_scholarship,20–24,female,0,1,0,0,0.0,1
+0.988772,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; no_scholarship,20–24,male,0,1,0,0,0.0,1
+0.988757,high,no_sem2_grade; tuition_not_up_to_date; no_scholarship,17–19,male,0,0,0,4,0.0,1
+0.988618,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship,25–29,female,0,0,0,0,0.0,1
+0.988548,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,25–29,female,0,0,1,0,0.0,1
+0.988267,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,female,0,0,1,0,0.0,1
+0.987957,high,no_sem2_grade; age_25_plus; no_scholarship,25–29,female,0,0,1,1,0.0,1
+0.98794,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,25–29,female,0,0,1,0,0.0,1
+0.987807,high,no_sem1_approved; no_sem2_grade; debtor; age_25_plus; no_scholarship,25–29,male,0,1,1,0,0.0,1
+0.987742,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship,25–29,male,0,0,0,0,0.0,1
+0.987537,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship; evening_attendance,30+,female,0,0,0,0,0.0,1
+0.9875,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship,30+,female,0,0,0,0,0.0,1
+0.987418,high,tuition_not_up_to_date; debtor; no_scholarship,20–24,female,0,1,0,2,11.66666667,1
+0.987374,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship,25–29,female,0,0,0,0,0.0,1
+0.98708,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship; evening_attendance,30+,female,0,0,0,0,0.0,1
+0.987073,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; no_scholarship,17–19,female,0,0,0,0,0.0,1
+0.986825,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; no_scholarship,20–24,female,0,0,0,0,0.0,1
+0.986771,high,tuition_not_up_to_date; debtor; no_scholarship,20–24,female,0,1,0,3,11.0,1
+0.986533,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,female,0,0,1,0,0.0,1
+0.986345,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship; evening_attendance,30+,male,0,0,1,0,0.0,1
+0.986333,high,tuition_not_up_to_date; age_25_plus; no_scholarship,30+,male,0,0,0,5,11.0,1
+0.986269,high,tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,30+,male,0,1,0,5,11.66666667,1
+0.986143,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; no_scholarship,20–24,male,0,0,0,0,0.0,1
+0.986026,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,male,0,0,1,0,0.0,1
+0.985857,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,female,0,0,1,0,0.0,1
+0.985615,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,female,0,0,1,0,0.0,1
+0.985594,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,male,0,0,1,0,0.0,1
+0.98558,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,female,0,0,1,0,0.0,1
+0.985415,high,no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,30+,female,0,1,0,4,0.0,1
+0.985405,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,male,0,0,1,0,0.0,1
+0.9849,high,no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship,25–29,female,0,0,0,3,0.0,1
+0.984872,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship; evening_attendance,30+,female,0,1,0,0,0.0,1
+0.984734,high,no_sem2_grade; age_25_plus; no_scholarship,30+,male,0,0,1,1,0.0,1
+0.984626,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,female,0,0,1,0,0.0,1
+0.984617,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,male,0,0,1,0,0.0,1
+0.984601,high,no_sem2_grade; tuition_not_up_to_date; no_scholarship,17–19,female,0,0,0,5,0.0,1
+0.984421,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,female,0,0,1,0,0.0,1
+0.984382,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,25–29,male,0,0,1,0,0.0,1
+0.984258,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,female,0,0,1,0,0.0,1
+0.984109,high,no_sem2_grade; tuition_not_up_to_date; no_scholarship,17–19,male,0,0,0,1,0.0,1
+0.984021,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship; evening_attendance,30+,male,0,0,1,0,0.0,1
+0.983882,high,tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,30+,male,0,1,0,3,11.42857143,1
+0.983839,high,age_25_plus; no_scholarship,30+,male,0,0,1,2,13.0,1
+0.983602,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; no_scholarship,17–19,female,0,1,0,0,0.0,1
+0.983058,high,no_sem2_grade; age_25_plus; no_scholarship,25–29,male,0,0,1,1,0.0,1
+0.982642,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; no_scholarship,20–24,female,0,0,0,0,0.0,1
+0.982541,high,tuition_not_up_to_date; age_25_plus; no_scholarship; evening_attendance,25–29,male,0,0,0,2,12.0,1
+0.982469,high,no_sem2_grade; age_25_plus; no_scholarship,30+,female,0,0,1,1,0.0,1
+0.982164,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,male,0,0,1,0,0.0,1
+0.981975,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship; evening_attendance,30+,female,0,0,0,0,0.0,1
+0.981813,high,tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,30+,female,0,1,0,3,11.66666667,1
+0.981792,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,female,0,0,1,0,0.0,1
+0.981778,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,female,0,0,1,0,0.0,1
+0.981772,high,no_sem2_grade; debtor,17–19,male,1,1,1,2,0.0,1
+0.981733,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,male,0,0,1,0,0.0,1
+0.981722,high,tuition_not_up_to_date; debtor; no_scholarship,20–24,male,0,1,0,2,16.0,1
+0.981459,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,25–29,male,0,1,0,0,0.0,0
+0.981427,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,female,0,0,1,0,0.0,1
+0.981059,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,female,0,0,1,0,0.0,1
+0.981027,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,25–29,male,0,0,1,0,0.0,1
+0.980693,high,no_sem2_grade; debtor; no_scholarship,17–19,female,0,1,1,1,0.0,1
+0.98068,high,tuition_not_up_to_date; age_25_plus; no_scholarship,25–29,male,0,0,0,1,10.0,1
+0.980495,high,no_sem2_grade; no_scholarship,20–24,male,0,0,1,3,0.0,1
+0.980423,high,tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,25–29,male,0,1,0,1,11.0,1
+0.980273,high,no_sem1_approved; no_sem2_grade; debtor,20–24,male,1,1,1,0,0.0,1
+0.980169,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,female,0,0,1,0,0.0,1
+0.980042,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,male,0,0,1,0,0.0,1
+0.980032,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,male,0,0,1,0,0.0,1
+0.979829,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,female,0,0,1,0,0.0,1
+0.979797,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; no_scholarship,20–24,male,0,0,0,0,0.0,1
+0.979147,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,female,0,0,1,0,0.0,1
+0.97893,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,female,0,0,1,0,0.0,1
+0.978879,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship; evening_attendance,30+,male,0,0,1,0,0.0,1
+0.978624,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,25–29,male,0,0,1,0,0.0,1
+0.978618,high,age_25_plus; no_scholarship,30+,male,0,0,1,3,10.0,1
+0.978432,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship; evening_attendance,30+,female,0,0,1,0,0.0,1
+0.978379,high,tuition_not_up_to_date; debtor; no_scholarship,20–24,female,0,1,0,3,10.66666667,1
+0.978285,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,male,0,0,1,0,0.0,1
+0.978187,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; no_scholarship; evening_attendance,20–24,female,0,0,0,0,0.0,1
+0.978163,high,tuition_not_up_to_date; debtor; no_scholarship,20–24,male,0,1,0,3,12.5,1
+0.978116,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,male,0,0,1,0,0.0,1
+0.977918,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,female,0,0,1,0,0.0,1
+0.97786,high,tuition_not_up_to_date; debtor; no_scholarship,20–24,male,0,1,0,3,11.0,1
+0.977845,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship; evening_attendance,30+,female,0,0,1,0,0.0,1
+0.977844,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,female,0,0,1,0,0.0,1
+0.977774,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship; evening_attendance,30+,female,0,0,1,0,0.0,1
+0.977736,high,tuition_not_up_to_date; debtor; no_scholarship,17–19,female,0,1,0,5,11.0,1
+0.977466,high,no_sem1_approved; no_sem2_grade,20–24,female,1,0,1,0,0.0,1
+0.977433,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,male,0,0,1,0,0.0,1
+0.977333,high,no_sem2_grade; age_25_plus; no_scholarship,30+,male,0,0,1,4,0.0,1
+0.977052,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,male,0,0,1,0,0.0,1
+0.977008,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,male,0,0,1,0,0.0,1
+0.976914,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,female,0,0,1,0,0.0,1
+0.976802,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,male,0,0,1,0,0.0,1
+0.976705,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,25–29,male,0,1,0,0,0.0,1
+0.976666,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship; evening_attendance,25–29,male,0,0,1,0,0.0,1
+0.97635,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship; evening_attendance,30+,male,0,0,1,0,0.0,1
+0.976184,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,male,0,0,1,0,0.0,1
+0.975935,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,female,0,0,1,0,0.0,1
+0.975845,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship; evening_attendance,30+,male,0,0,1,0,0.0,1
+0.975722,high,no_sem1_approved; no_sem2_grade; debtor; no_scholarship,17–19,female,0,1,1,0,0.0,1
+0.975612,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; no_scholarship,17–19,male,0,0,0,0,0.0,1
+0.975593,high,no_sem2_grade; tuition_not_up_to_date; debtor; no_scholarship; evening_attendance,17–19,female,0,1,0,3,0.0,1
+0.975403,high,tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,25–29,male,0,1,0,3,14.5,1
+0.975389,high,no_sem2_grade; no_scholarship,20–24,female,0,0,1,1,0.0,1
+0.975305,high,no_sem2_grade; debtor; age_25_plus,25–29,male,1,1,1,1,0.0,1
+0.975039,high,no_sem1_approved; no_sem2_grade; debtor; age_25_plus; no_scholarship,25–29,female,0,1,1,0,0.0,1
+0.974917,high,no_sem2_grade; age_25_plus; no_scholarship,25–29,female,0,0,1,4,0.0,1
+0.974701,high,tuition_not_up_to_date; debtor; no_scholarship,20–24,female,0,1,0,3,11.0,0
+0.974346,high,tuition_not_up_to_date; age_25_plus; no_scholarship; evening_attendance,30+,male,0,0,0,2,10.66666667,1
+0.974331,high,no_sem1_approved; no_sem2_grade; debtor; no_scholarship,17–19,female,0,1,1,0,0.0,1
+0.97421,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,female,0,0,1,0,0.0,1
+0.974081,high,no_sem2_grade; no_scholarship,17–19,female,0,0,1,2,0.0,1
+0.973914,high,no_sem1_approved; no_sem2_grade; age_25_plus,25–29,male,1,0,1,0,0.0,1
+0.973839,high,no_sem2_grade; no_scholarship,17–19,female,0,0,1,2,0.0,1
+0.973591,high,no_sem2_grade; tuition_not_up_to_date; no_scholarship,17–19,female,0,0,0,5,0.0,1
+0.9735,high,tuition_not_up_to_date; age_25_plus; no_scholarship; evening_attendance,25–29,male,0,0,0,8,11.33333333,1
+0.973496,high,no_sem1_approved; no_sem2_grade; debtor; age_25_plus; no_scholarship,30+,female,0,1,1,0,0.0,1
+0.973338,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,25–29,female,0,0,1,0,0.0,1
+0.973274,high,no_sem1_approved; no_sem2_grade; debtor; no_scholarship,20–24,female,0,1,1,0,0.0,1
+0.973101,high,no_sem1_approved; no_sem2_grade; debtor; no_scholarship,20–24,male,0,1,1,0,0.0,1
+0.973068,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,female,0,0,1,0,0.0,1
+0.972867,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,male,0,0,1,0,0.0,1
+0.972662,high,no_sem2_grade; age_25_plus; no_scholarship,25–29,male,0,0,1,1,0.0,1
+0.972507,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,25–29,female,0,0,1,0,0.0,1
+0.972356,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,male,0,0,1,0,0.0,1
+0.97216,high,no_sem2_grade; debtor; age_25_plus; no_scholarship,30+,female,0,1,1,5,0.0,1
+0.97202,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship; evening_attendance,30+,male,0,0,1,0,0.0,1
+0.972013,high,no_sem2_grade; age_25_plus; no_scholarship,30+,male,0,0,1,3,0.0,1
+0.971812,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,female,0,0,1,0,0.0,1
+0.971761,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,female,0,0,1,0,0.0,1
+0.971603,high,no_sem1_approved; no_sem2_grade; age_25_plus,30+,male,1,0,1,0,0.0,1
+0.971574,high,tuition_not_up_to_date; age_25_plus; no_scholarship,30+,male,0,0,0,5,11.0,1
+0.971453,high,no_sem1_approved; no_sem2_grade; debtor; age_25_plus; no_scholarship,30+,male,0,1,1,0,0.0,1
+0.971409,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,female,0,0,1,0,0.0,1
+0.971362,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,25–29,male,0,0,1,0,0.0,1
+0.971317,high,no_sem2_grade; no_scholarship,20–24,female,0,0,1,2,0.0,1
+0.970861,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,25–29,male,0,0,1,0,0.0,1
+0.970775,high,no_sem2_grade; debtor; age_25_plus; no_scholarship,30+,male,0,1,1,2,0.0,1
+0.970729,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,male,0,0,1,0,0.0,1
+0.970345,high,no_sem2_grade,20–24,male,1,0,1,1,0.0,1
+0.970229,high,no_sem2_grade; tuition_not_up_to_date; no_scholarship,17–19,female,0,0,0,6,0.0,1
+0.970211,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship; evening_attendance,30+,male,0,0,1,0,0.0,1
+0.970177,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,female,0,0,1,0,0.0,1
+0.969955,high,no_sem1_approved; age_25_plus; no_scholarship; evening_attendance,30+,female,0,0,1,0,12.5,1
+0.969904,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,male,0,0,1,0,0.0,1
+0.969659,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,female,0,0,1,0,0.0,1
+0.969658,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,25–29,male,0,0,1,0,0.0,1
+0.969137,high,no_sem2_grade; debtor; age_25_plus; no_scholarship,25–29,female,0,1,1,1,0.0,1
+0.969078,high,tuition_not_up_to_date; age_25_plus; no_scholarship,30+,male,0,0,0,3,11.0,1
+0.96893,high,tuition_not_up_to_date; age_25_plus; no_scholarship,25–29,female,0,0,0,4,11.0,1
+0.968859,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,female,0,0,1,0,0.0,1
+0.968191,high,no_sem1_approved; age_25_plus; no_scholarship,25–29,male,0,0,1,0,10.0,1
+0.967935,high,no_sem2_grade; no_scholarship,20–24,female,0,0,1,2,0.0,1
+0.967876,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,female,0,0,1,0,0.0,1
+0.967831,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship; evening_attendance,30+,female,0,0,1,0,0.0,1
+0.9674,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,female,0,0,1,0,0.0,1
+0.967323,high,tuition_not_up_to_date; age_25_plus; no_scholarship; evening_attendance,30+,male,0,0,0,4,15.0,1
+0.967279,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship; evening_attendance,30+,male,0,0,1,0,0.0,1
+0.967194,high,tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,30+,female,0,1,0,8,12.16666667,1
+0.967063,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship; evening_attendance,30+,female,0,0,1,0,0.0,1
+0.967007,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship; evening_attendance,30+,male,0,0,1,0,0.0,1
+0.966847,high,tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,25–29,male,0,1,0,4,13.75,1
+0.96682,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,female,0,0,1,0,0.0,1
+0.966801,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,25–29,male,0,0,1,0,0.0,1
+0.966562,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,male,0,0,1,0,0.0,1
+0.96656,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,female,0,0,1,0,0.0,1
+0.966107,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,female,0,0,1,0,0.0,1
+0.965962,high,no_sem2_grade; no_scholarship,20–24,male,0,0,1,2,0.0,1
+0.96596,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,male,0,0,1,0,0.0,1
+0.965906,high,tuition_not_up_to_date,17–19,female,1,0,0,3,10.66666667,1
+0.965827,high,no_sem2_grade; age_25_plus; no_scholarship,30+,female,0,0,1,3,0.0,1
+0.965709,high,tuition_not_up_to_date; no_scholarship,17–19,female,0,0,0,3,10.0,1
+0.965609,high,age_25_plus; no_scholarship,30+,male,0,0,1,3,11.8,1
+0.965588,high,age_25_plus; no_scholarship; evening_attendance,30+,female,0,0,1,4,10.0,1
+0.965352,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,male,0,0,1,0,0.0,1
+0.965332,high,no_sem2_grade; age_25_plus; no_scholarship,30+,male,0,0,1,5,0.0,0
+0.965223,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,female,0,0,1,0,0.0,1
+0.965099,high,no_sem2_grade; age_25_plus; no_scholarship,30+,female,0,0,1,1,0.0,1
+0.964953,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,male,0,0,1,0,0.0,1
+0.964874,high,no_sem2_grade; age_25_plus; no_scholarship; evening_attendance,25–29,male,0,0,1,1,0.0,1
+0.964584,high,no_sem2_grade; no_scholarship,20–24,male,0,0,1,2,0.0,1
+0.964483,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,female,0,0,1,0,0.0,1
+0.964384,high,no_sem2_grade,17–19,male,1,0,1,1,0.0,1
+0.964138,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship; evening_attendance,30+,female,0,0,1,0,0.0,1
+0.96413,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,female,0,0,1,0,0.0,1
+0.963358,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship; evening_attendance,25–29,female,0,0,1,0,0.0,1
+0.963355,high,no_sem2_grade; tuition_not_up_to_date; debtor; no_scholarship,20–24,female,0,1,0,5,0.0,1
+0.962395,high,no_sem1_approved; tuition_not_up_to_date; no_scholarship,20–24,female,0,0,0,0,12.0,1
+0.962172,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship; evening_attendance,30+,male,0,0,1,0,0.0,1
+0.96173,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,male,0,0,1,0,0.0,1
+0.961554,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,female,0,0,1,0,0.0,1
+0.961112,high,tuition_not_up_to_date; no_scholarship,17–19,male,0,0,0,2,11.0,1
+0.961082,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,male,0,0,1,0,0.0,1
+0.96097,high,no_sem2_grade; age_25_plus; no_scholarship,30+,female,0,0,1,2,0.0,1
+0.960715,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; no_scholarship,20–24,male,0,1,0,0,0.0,1
+0.960431,high,tuition_not_up_to_date; no_scholarship,17–19,male,0,0,0,4,10.16666667,1
+0.960427,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,male,0,0,1,0,0.0,1
+0.960396,high,no_sem2_grade; age_25_plus; no_scholarship,25–29,male,0,0,1,2,0.0,1
+0.960254,high,no_sem1_approved; no_sem2_grade; no_scholarship; evening_attendance,20–24,male,0,0,1,0,0.0,1
+0.960127,high,age_25_plus; no_scholarship,30+,female,0,0,1,1,13.0,1
+0.959977,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,male,0,0,1,0,0.0,1
+0.959861,high,tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,25–29,female,0,1,0,7,13.2,1
+0.959095,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,female,0,0,1,0,0.0,1
+0.95902,high,no_sem2_grade; age_25_plus,25–29,male,1,0,1,2,0.0,1
+0.958952,high,no_sem2_grade; no_scholarship,20–24,male,0,0,1,3,0.0,1
+0.95872,high,tuition_not_up_to_date; age_25_plus; no_scholarship; evening_attendance,30+,male,0,0,0,2,10.8,1
+0.958677,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,female,0,0,1,0,0.0,1
+0.958406,high,tuition_not_up_to_date; age_25_plus; no_scholarship; evening_attendance,30+,female,0,0,0,12,12.875,1
+0.958381,high,no_sem2_grade; no_scholarship,20–24,male,0,0,1,1,0.0,0
+0.957913,high,tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,30+,male,0,1,0,2,12.25,1
+0.957832,high,tuition_not_up_to_date; age_25_plus; no_scholarship; evening_attendance,30+,female,0,0,0,4,10.0,1
+0.957176,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,male,0,0,1,0,0.0,1
+0.957153,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,female,0,0,1,0,0.0,1
+0.956397,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,male,0,0,1,0,0.0,1
+0.95637,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship; evening_attendance,25–29,female,0,0,1,0,0.0,1
+0.956256,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,male,0,0,1,0,0.0,1
+0.956172,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,female,0,0,1,0,0.0,1
+0.95572,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,male,0,0,1,0,0.0,1
+0.955633,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,male,0,0,1,0,0.0,1
+0.955309,high,age_25_plus; no_scholarship,25–29,male,0,0,1,4,12.0,1
+0.955279,high,age_25_plus; no_scholarship,25–29,male,0,0,1,3,12.0,1
+0.955027,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship; evening_attendance,25–29,male,0,0,1,0,0.0,1
+0.954796,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship; evening_attendance,25–29,male,0,0,1,0,0.0,1
+0.954792,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,25–29,female,0,0,1,0,0.0,1
+0.954586,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; no_scholarship,17–19,female,0,0,0,0,0.0,1
+0.954535,high,no_sem2_grade; age_25_plus; no_scholarship,30+,female,0,0,1,2,0.0,1
+0.954529,high,tuition_not_up_to_date; age_25_plus; no_scholarship,30+,male,0,0,0,2,11.66666667,1
+0.954476,high,tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,30+,male,0,1,0,2,16.0,1
+0.95432,high,tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,30+,female,0,1,0,6,14.66666667,1
+0.954098,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,male,0,0,1,0,0.0,1
+0.954088,high,no_sem1_approved; no_sem2_grade; no_scholarship; evening_attendance,20–24,male,0,0,1,0,0.0,1
+0.954069,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship; evening_attendance,30+,female,0,0,1,0,0.0,1
+0.954,high,no_sem2_grade; age_25_plus; no_scholarship; evening_attendance,25–29,male,0,0,1,1,0.0,1
+0.95392,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,female,0,0,1,0,0.0,1
+0.953633,high,tuition_not_up_to_date; age_25_plus,30+,female,1,0,0,3,10.5,1
+0.952857,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,female,0,0,1,0,0.0,1
+0.952679,high,no_sem2_grade; age_25_plus; no_scholarship,25–29,male,0,0,1,3,0.0,1
+0.952459,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,female,0,0,1,0,0.0,1
+0.952368,high,no_sem2_grade; tuition_not_up_to_date; age_25_plus,25–29,female,1,0,0,1,0.0,1
+0.952293,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; no_scholarship,17–19,female,0,0,0,0,0.0,1
+0.95224,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,male,0,0,1,0,0.0,1
+0.952094,high,age_25_plus; no_scholarship,30+,male,0,0,1,2,10.0,0
+0.952085,high,tuition_not_up_to_date; debtor; no_scholarship,17–19,female,0,1,0,3,10.75,1
+0.951999,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,male,0,0,1,0,0.0,1
+0.951996,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,25–29,male,0,0,1,0,0.0,1
+0.951971,high,tuition_not_up_to_date; debtor; no_scholarship,20–24,male,0,1,0,2,13.0,1
+0.951658,high,no_sem2_grade; age_25_plus; no_scholarship,30+,male,0,0,1,6,0.0,1
+0.951271,high,no_sem2_grade; debtor,17–19,female,1,1,1,1,0.0,1
+0.951196,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship; evening_attendance,30+,male,0,0,1,0,0.0,1
+0.95103,high,tuition_not_up_to_date; age_25_plus; no_scholarship; evening_attendance,30+,female,0,0,0,9,13.0,1
+0.950746,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,female,0,0,1,0,0.0,1
+0.950695,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship; evening_attendance,25–29,male,0,0,1,0,0.0,1
+0.950315,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,female,0,0,1,0,0.0,1
+0.950231,high,tuition_not_up_to_date; no_scholarship,20–24,female,0,0,0,2,13.0,1
+0.949907,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,female,0,0,1,0,0.0,1
+0.949575,high,tuition_not_up_to_date; debtor; no_scholarship,20–24,female,0,1,0,6,13.0,1
+0.949446,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,female,0,0,1,0,0.0,1
+0.949105,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,female,0,0,1,0,0.0,1
+0.948869,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,male,0,0,1,0,0.0,1
+0.948436,high,no_sem1_approved; no_sem2_grade; debtor; age_25_plus,30+,female,1,1,1,0,0.0,0
+0.948326,high,no_sem2_grade; age_25_plus; no_scholarship,30+,male,0,0,1,2,0.0,1
+0.948211,high,no_sem2_grade; no_scholarship,17–19,female,0,0,1,5,0.0,1
+0.948185,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,25–29,female,0,0,1,0,0.0,1
+0.947903,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship; evening_attendance,25–29,female,0,0,1,0,0.0,1
+0.947883,high,no_sem2_grade; no_scholarship,20–24,male,0,0,1,2,0.0,1
+0.947366,high,tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,30+,female,0,1,0,5,13.33333333,1
+0.947304,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,male,0,0,1,0,0.0,1
+0.947204,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,female,0,0,1,0,0.0,1
+0.946941,high,no_sem1_approved; no_sem2_grade; no_scholarship; evening_attendance,20–24,female,0,0,1,0,0.0,1
+0.946817,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,female,0,0,1,0,0.0,1
+0.946696,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,male,0,0,1,0,0.0,1
+0.946418,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship; evening_attendance,25–29,male,0,0,1,0,0.0,1
+0.946323,high,no_sem2_grade; no_scholarship; evening_attendance,20–24,male,0,0,1,3,0.0,1
+0.946179,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,male,0,0,1,0,0.0,0
+0.946136,high,tuition_not_up_to_date; debtor; no_scholarship,20–24,female,0,1,0,3,10.33333333,1
+0.946043,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,25–29,male,0,0,1,0,0.0,1
+0.945769,high,no_sem1_approved; no_sem2_grade; debtor; no_scholarship,20–24,male,0,1,1,0,0.0,1
+0.945475,high,no_sem2_grade; age_25_plus; no_scholarship,30+,female,0,0,1,3,0.0,1
+0.945376,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship; evening_attendance,25–29,female,0,0,1,0,0.0,1
+0.944758,high,age_25_plus; no_scholarship; evening_attendance,30+,female,0,0,1,1,11.0,1
+0.943381,high,tuition_not_up_to_date; no_scholarship,20–24,female,0,0,0,2,10.5,1
+0.943357,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,female,0,0,1,0,0.0,1
+0.942857,high,no_sem2_grade; no_scholarship,17–19,female,0,0,1,4,0.0,1
+0.94274,high,no_sem1_approved; no_sem2_grade; debtor; age_25_plus; no_scholarship,30+,male,0,1,1,0,0.0,1
+0.942538,high,no_sem2_grade; no_scholarship,17–19,male,0,0,1,6,0.0,1
+0.94251,high,tuition_not_up_to_date; age_25_plus; no_scholarship,30+,male,0,0,0,5,12.0,1
+0.942069,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,male,0,0,1,0,0.0,1
+0.94168,high,tuition_not_up_to_date; age_25_plus; no_scholarship,30+,female,0,0,0,1,10.5,1
+0.941318,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship; evening_attendance,30+,male,0,0,1,0,0.0,1
+0.94094,high,no_sem1_approved; no_sem2_grade; age_25_plus,25–29,female,1,0,1,0,0.0,0
+0.94072,high,tuition_not_up_to_date; debtor; no_scholarship,17–19,female,0,1,0,6,10.33333333,1
+0.940641,high,no_sem1_approved; no_sem2_grade; debtor,17–19,female,1,1,1,0,0.0,1
+0.94026,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,male,0,0,1,0,0.0,1
+0.94003,high,no_sem2_grade; no_scholarship,17–19,female,0,0,1,1,0.0,0
+0.93969,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,female,0,0,1,0,0.0,1
+0.939562,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,female,0,0,1,0,0.0,1
+0.939554,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,male,0,0,1,0,0.0,1
+0.939318,high,tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,30+,female,0,1,0,3,11.08333333,1
+0.939107,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship; evening_attendance,30+,female,0,0,0,0,0.0,1
+0.938701,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,25–29,male,0,0,1,0,0.0,1
+0.938425,high,tuition_not_up_to_date; debtor; no_scholarship,20–24,male,0,1,0,2,11.5,1
+0.9384,high,tuition_not_up_to_date; debtor; no_scholarship,20–24,male,0,1,0,3,11.5,1
+0.937999,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,female,0,0,1,0,0.0,1
+0.937838,high,tuition_not_up_to_date; no_scholarship,17–19,female,0,0,0,3,12.0,1
+0.937345,high,no_sem1_approved; age_25_plus; no_scholarship,30+,male,0,0,1,0,10.0,1
+0.93732,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,male,0,0,1,0,0.0,1
+0.936926,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,25–29,male,0,0,1,0,0.0,1
+0.936699,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship; evening_attendance,25–29,female,0,0,1,0,0.0,1
+0.936431,high,no_sem2_grade; debtor; age_25_plus; no_scholarship; evening_attendance,25–29,female,0,1,1,2,0.0,1
+0.936294,high,no_scholarship,17–19,female,0,0,1,2,10.0,1
+0.93616,high,no_sem2_grade; age_25_plus; no_scholarship,30+,male,0,0,1,3,0.0,1
+0.936125,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship; evening_attendance,25–29,female,0,0,1,0,0.0,1
+0.936033,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,male,0,0,1,0,0.0,1
+0.935987,high,tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,30+,male,0,1,0,5,11.2,1
+0.935774,high,no_sem1_approved; no_sem2_grade; debtor; age_25_plus; no_scholarship; evening_attendance,30+,female,0,1,1,0,0.0,1
+0.935593,high,no_sem2_grade; no_scholarship,20–24,male,0,0,1,1,0.0,1
+0.935432,high,tuition_not_up_to_date; age_25_plus; no_scholarship; evening_attendance,30+,female,0,0,0,12,11.25,1
+0.935416,high,no_sem2_grade; no_scholarship,17–19,female,0,0,1,4,0.0,1
+0.935291,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,female,0,0,1,0,0.0,1
+0.935238,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,male,0,0,1,0,0.0,1
+0.935155,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,male,0,0,1,0,0.0,1
+0.935015,high,no_sem2_grade; no_scholarship,17–19,female,0,0,1,5,0.0,1
+0.935,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,25–29,female,0,0,1,0,0.0,1
+0.934945,high,tuition_not_up_to_date; debtor; no_scholarship,20–24,female,0,1,0,4,11.5,0
+0.934747,high,no_sem2_grade; no_scholarship,17–19,male,0,0,1,1,0.0,1
+0.934367,high,no_sem2_grade,17–19,male,1,0,1,4,0.0,1
+0.933361,high,no_sem1_approved; no_sem2_grade,17–19,female,1,0,1,0,0.0,1
+0.933115,high,no_sem2_grade; no_scholarship,20–24,male,0,0,1,1,0.0,1
+0.933067,high,tuition_not_up_to_date; no_scholarship,20–24,female,0,0,0,2,10.0,1
+0.932163,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,female,0,0,1,0,0.0,1
+0.931949,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,female,0,0,1,0,0.0,1
+0.93176,high,tuition_not_up_to_date; age_25_plus; no_scholarship,30+,male,0,0,0,5,11.8125,1
+0.931083,high,no_scholarship,17–19,male,0,0,1,1,12.0,1
+0.93081,high,no_sem2_grade; age_25_plus; no_scholarship,30+,male,0,0,1,1,0.0,1
+0.929845,high,age_25_plus; no_scholarship,25–29,female,0,0,1,1,10.0,1
+0.929393,high,no_sem2_grade,17–19,female,1,0,1,1,0.0,1
+0.929135,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,female,0,0,1,0,0.0,1
+0.928968,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; no_scholarship,17–19,male,0,0,0,0,0.0,1
+0.928261,high,no_sem2_grade; age_25_plus; no_scholarship,30+,male,0,0,1,1,0.0,1
+0.928065,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,male,0,0,1,0,0.0,1
+0.927964,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,female,0,0,1,0,0.0,1
+0.927537,high,no_scholarship,20–24,female,0,0,1,3,11.33333333,1
+0.927389,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,female,0,0,1,0,0.0,1
+0.927325,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship; evening_attendance,30+,female,0,0,1,0,0.0,0
+0.927322,high,no_sem2_grade; age_25_plus; no_scholarship,25–29,male,0,0,1,1,0.0,1
+0.927318,high,no_sem2_grade; debtor; age_25_plus,30+,male,1,1,1,6,0.0,1
+0.926945,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; no_scholarship,20–24,male,0,1,0,0,0.0,1
+0.92675,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,female,0,0,1,0,0.0,1
+0.926332,high,tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,30+,female,0,1,0,5,12.56,1
+0.926312,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,25–29,male,0,1,0,0,0.0,1
+0.925949,high,no_sem2_grade; no_scholarship,17–19,female,0,0,1,2,0.0,1
+0.925942,high,tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,30+,male,0,1,0,3,11.5,1
+0.925306,high,age_25_plus; no_scholarship; evening_attendance,30+,male,0,0,1,6,13.5,1
+0.925238,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship; evening_attendance,25–29,male,0,0,1,0,0.0,0
+0.924965,high,no_sem2_grade; no_scholarship; evening_attendance,20–24,female,0,0,1,1,0.0,1
+0.924544,high,no_sem1_approved; no_sem2_grade; debtor; no_scholarship,17–19,female,0,1,1,0,0.0,1
+0.923927,high,no_sem1_approved; no_sem2_grade,20–24,male,1,0,1,0,0.0,1
+0.923865,high,no_sem1_approved; no_sem2_grade; debtor; no_scholarship,20–24,male,0,1,1,0,0.0,0
+0.923783,high,no_sem1_approved; no_scholarship,20–24,male,0,0,1,0,10.0,0
+0.923174,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,male,0,0,1,0,0.0,1
+0.922821,high,tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,25–29,male,0,1,0,6,14.0,1
+0.922407,high,debtor; age_25_plus; no_scholarship,30+,female,0,1,1,2,15.0,1
+0.92236,high,tuition_not_up_to_date; debtor; no_scholarship,20–24,female,0,1,0,3,10.57142857,1
+0.921228,high,no_sem2_grade; age_25_plus; no_scholarship,25–29,female,0,0,1,1,0.0,1
+0.921207,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,male,0,0,1,0,0.0,1
+0.921015,high,no_sem2_grade; no_scholarship,20–24,female,0,0,1,6,0.0,1
+0.920921,high,tuition_not_up_to_date; debtor; no_scholarship,17–19,male,0,1,0,3,10.0,1
+0.920892,high,no_sem2_grade; no_scholarship,20–24,male,0,0,1,5,0.0,1
+0.920717,high,no_sem1_approved; no_sem2_grade; age_25_plus,30+,male,1,0,1,0,0.0,1
+0.920053,high,no_sem2_grade; no_scholarship; evening_attendance,20–24,female,0,0,1,1,0.0,1
+0.919984,high,no_sem2_grade; age_25_plus; no_scholarship,25–29,female,0,0,1,1,0.0,1
+0.919935,high,age_25_plus; no_scholarship,30+,female,0,0,1,3,11.0,1
+0.919762,high,tuition_not_up_to_date; age_25_plus; no_scholarship,30+,male,0,0,0,6,11.0,1
+0.919665,high,no_sem2_grade; age_25_plus; no_scholarship; evening_attendance,25–29,female,0,0,1,2,0.0,1
+0.919528,high,age_25_plus; no_scholarship,25–29,male,0,0,1,9,13.16666667,1
+0.919373,high,tuition_not_up_to_date; debtor; age_25_plus; no_scholarship; evening_attendance,30+,female,0,1,0,2,12.33333333,1
+0.918915,high,age_25_plus; no_scholarship,30+,male,0,0,1,1,13.0,1
+0.918877,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,male,0,0,1,0,0.0,1
+0.918653,high,no_sem2_grade,17–19,female,1,0,1,5,0.0,1
+0.918583,high,no_sem2_grade; no_scholarship,20–24,female,0,0,1,2,0.0,1
+0.918405,high,no_sem1_approved; no_sem2_grade; age_25_plus,25–29,male,1,0,1,0,0.0,1
+0.918002,high,no_sem2_grade; no_scholarship,20–24,female,0,0,1,2,0.0,1
+0.917692,high,no_sem2_grade; no_scholarship,20–24,male,0,0,1,3,0.0,1
+0.917678,high,no_sem2_grade; no_scholarship,20–24,male,0,0,1,3,0.0,0
+0.917351,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,male,0,0,1,0,0.0,1
+0.917121,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,female,0,0,1,0,0.0,1
+0.917054,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; no_scholarship,17–19,male,0,1,0,0,0.0,0
+0.916904,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,female,0,0,1,0,0.0,1
+0.916781,high,tuition_not_up_to_date; age_25_plus; no_scholarship; evening_attendance,30+,female,0,0,0,5,11.0,1
+0.916399,high,no_sem2_grade; no_scholarship,20–24,male,0,0,1,4,0.0,1
+0.916372,high,no_sem1_approved; no_sem2_grade; debtor; no_scholarship,20–24,male,0,1,1,0,0.0,1
+0.916347,high,no_sem2_grade; no_scholarship; evening_attendance,20–24,male,0,0,1,1,0.0,1
+0.916151,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,female,0,0,1,0,0.0,1
+0.914951,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,25–29,male,0,0,1,0,0.0,1
+0.914675,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,25–29,male,0,0,1,0,0.0,1
+0.914473,high,age_25_plus; no_scholarship; evening_attendance,25–29,male,0,0,1,7,10.6,1
+0.914385,high,tuition_not_up_to_date; debtor,20–24,female,1,1,0,5,12.0,1
+0.913552,high,age_25_plus; no_scholarship,30+,female,0,0,1,4,11.66666667,1
+0.913523,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,female,0,0,1,0,0.0,0
+0.913071,high,age_25_plus; no_scholarship,30+,female,0,0,1,2,12.0,1
+0.912861,high,tuition_not_up_to_date; no_scholarship; evening_attendance,20–24,male,0,0,0,12,11.36363636,1
+0.912623,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship; evening_attendance,30+,male,0,0,1,0,0.0,1
+0.91232,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,female,0,0,1,0,0.0,1
+0.912019,high,tuition_not_up_to_date; debtor; no_scholarship,20–24,female,0,1,0,5,10.75,1
+0.911904,high,no_scholarship,20–24,male,0,0,1,5,13.5,1
+0.911319,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,male,0,0,1,0,0.0,1
+0.91051,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; no_scholarship,17–19,female,0,1,0,0,0.0,1
+0.909841,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,male,0,0,1,0,0.0,1
+0.909516,high,no_sem1_approved; no_sem2_grade; age_25_plus; evening_attendance,25–29,female,1,0,1,0,0.0,1
+0.909263,high,no_sem2_grade; no_scholarship,17–19,male,0,0,1,2,0.0,1
+0.908084,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,male,0,0,1,0,0.0,0
+0.907914,high,age_25_plus,30+,male,1,0,1,1,10.0,0
+0.907802,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,male,0,0,1,0,0.0,1
+0.90745,high,no_sem1_approved; no_sem2_grade; no_scholarship; evening_attendance,20–24,female,0,0,1,0,0.0,1
+0.907182,high,tuition_not_up_to_date; no_scholarship,20–24,female,0,0,0,2,13.0,1
+0.907123,high,no_sem2_grade; age_25_plus; no_scholarship; evening_attendance,30+,female,0,0,1,1,0.0,1
+0.907039,high,tuition_not_up_to_date; debtor; age_25_plus; no_scholarship; evening_attendance,25–29,male,0,1,0,4,10.42857143,1
+0.906958,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; no_scholarship,17–19,male,0,1,0,0,0.0,0
+0.906613,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,female,0,0,1,0,0.0,1
+0.906228,high,tuition_not_up_to_date; debtor; no_scholarship,20–24,male,0,1,0,5,11.5,1
+0.905909,high,tuition_not_up_to_date; debtor; age_25_plus; no_scholarship; evening_attendance,30+,female,0,1,0,4,12.0,1
+0.904922,high,no_scholarship,17–19,male,0,0,1,2,12.0,1
+0.90489,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,male,0,0,1,0,0.0,1
+0.904689,high,tuition_not_up_to_date; no_scholarship,20–24,male,0,0,0,4,12.0,1
+0.903615,high,no_sem1_approved; no_sem2_grade; debtor; age_25_plus; no_scholarship,30+,female,0,1,1,0,0.0,0
+0.903552,high,tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,25–29,female,0,1,0,3,11.33333333,1
+0.903055,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,male,0,0,1,0,0.0,1
+0.902937,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,25–29,male,0,0,1,0,0.0,1
+0.90278,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,25–29,male,0,0,1,0,0.0,1
+0.902705,high,tuition_not_up_to_date; debtor; no_scholarship,17–19,male,0,1,0,5,13.5,1
+0.901925,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; no_scholarship,20–24,male,0,0,0,0,0.0,1
+0.901388,high,tuition_not_up_to_date; debtor; no_scholarship,17–19,male,0,1,0,3,10.33333333,0
+0.900916,high,tuition_not_up_to_date; no_scholarship; evening_attendance,20–24,female,0,0,0,3,13.0,1
+0.900772,high,tuition_not_up_to_date; debtor; no_scholarship,17–19,female,0,1,0,6,11.0,1
+0.900688,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,male,0,0,1,0,0.0,1
+0.900481,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,female,0,0,1,0,0.0,1
+0.900366,high,no_scholarship,20–24,female,0,0,1,4,11.0,1
+0.900364,high,tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,25–29,female,0,1,0,3,14.8,1
+0.898995,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,female,0,0,1,0,0.0,1
+0.898936,high,no_sem1_approved; age_25_plus; no_scholarship; evening_attendance,30+,male,0,0,1,0,10.0,1
+0.898693,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship; evening_attendance,30+,female,0,0,1,0,0.0,1
+0.898641,high,no_sem2_grade; no_scholarship,17–19,male,0,0,1,2,0.0,1
+0.898509,high,tuition_not_up_to_date; age_25_plus; no_scholarship,30+,female,0,0,0,6,11.25,1
+0.898466,high,tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,30+,male,0,1,0,4,11.66666667,1
+0.897441,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship; evening_attendance,30+,female,0,0,1,0,0.0,1
+0.89673,high,tuition_not_up_to_date; no_scholarship,20–24,male,0,0,0,6,13.0,1
+0.896498,high,no_sem2_grade; age_25_plus; no_scholarship,30+,female,0,0,1,1,0.0,1
+0.896159,high,tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,30+,female,0,1,0,4,10.5,1
+0.896112,high,no_sem2_grade; no_scholarship,17–19,male,0,0,1,6,0.0,1
+0.895172,high,tuition_not_up_to_date; no_scholarship,17–19,male,0,0,0,5,10.0,1
+0.895123,high,debtor; no_scholarship,20–24,female,0,1,1,1,12.25,1
+0.895005,high,tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,25–29,male,0,1,0,6,12.0,1
+0.894748,high,no_sem2_grade; no_scholarship,20–24,female,0,0,1,2,0.0,1
+0.894349,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,male,0,0,1,0,0.0,1
+0.894207,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,25–29,female,0,0,1,0,0.0,1
+0.894026,high,debtor; no_scholarship,20–24,male,0,1,1,2,10.25,1
+0.893831,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,male,0,0,1,0,0.0,1
+0.893685,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,male,0,0,1,0,0.0,1
+0.893625,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,female,0,0,1,0,0.0,1
+0.893269,high,no_sem2_grade; age_25_plus; evening_attendance,25–29,female,1,0,1,1,0.0,1
+0.892549,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,female,0,0,1,0,0.0,1
+0.892549,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; no_scholarship,20–24,male,0,0,0,0,0.0,1
+0.892538,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,female,0,0,1,0,0.0,1
+0.892484,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,female,0,0,1,0,0.0,1
+0.892228,high,no_sem2_grade; no_scholarship,20–24,male,0,0,1,4,0.0,1
+0.891872,high,no_scholarship,17–19,male,0,0,1,3,11.0,1
+0.891226,high,age_25_plus; no_scholarship,30+,male,0,0,1,8,13.4,1
+0.890252,high,age_25_plus; no_scholarship; evening_attendance,30+,female,0,0,1,4,13.75,1
+0.889621,high,no_sem2_grade; no_scholarship,20–24,male,0,0,1,4,0.0,1
+0.889129,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; no_scholarship,17–19,male,0,1,0,0,0.0,1
+0.888614,high,tuition_not_up_to_date; no_scholarship,20–24,male,0,0,0,3,12.33333333,1
+0.88854,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship; evening_attendance,25–29,female,0,0,1,0,0.0,1
+0.888333,high,tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,30+,male,0,1,0,5,16.0,1
+0.888234,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,male,0,0,1,0,0.0,0
+0.888029,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,female,0,0,1,0,0.0,1
+0.887807,high,no_sem2_grade; no_scholarship,17–19,male,0,0,1,7,0.0,1
+0.887709,high,no_sem2_grade; age_25_plus; no_scholarship,25–29,female,0,0,1,2,0.0,1
+0.887425,high,tuition_not_up_to_date; age_25_plus; no_scholarship,25–29,female,0,0,0,3,11.5,1
+0.887336,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,female,0,0,1,0,0.0,1
+0.886633,high,tuition_not_up_to_date; age_25_plus; no_scholarship,30+,female,0,0,0,5,14.16666667,1
+0.886276,high,age_25_plus; no_scholarship,30+,female,0,0,1,13,12.54545455,1
+0.886071,high,no_sem1_approved; no_sem2_grade,20–24,female,1,0,1,0,0.0,1
+0.885845,high,no_sem2_grade; age_25_plus; no_scholarship,25–29,male,0,0,1,2,0.0,1
+0.884399,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,25–29,female,0,0,1,0,0.0,1
+0.883671,high,no_sem1_approved; no_sem2_grade,17–19,female,1,0,1,0,0.0,1
+0.883031,high,age_25_plus; no_scholarship; evening_attendance,30+,male,0,0,1,1,13.0,1
+0.882317,high,no_scholarship,20–24,female,0,0,1,4,10.0,1
+0.881349,high,no_sem2_grade; no_scholarship; evening_attendance,20–24,female,0,0,1,4,0.0,1
+0.881322,high,no_sem1_approved; no_sem2_grade; debtor; age_25_plus; no_scholarship,25–29,female,0,1,1,0,0.0,1
+0.881186,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship,25–29,male,0,0,0,0,0.0,1
+0.879909,high,tuition_not_up_to_date; no_scholarship,20–24,female,0,0,0,4,10.66666667,1
+0.879398,high,tuition_not_up_to_date; age_25_plus; no_scholarship; evening_attendance,30+,male,0,0,0,5,11.0,1
+0.878978,high,no_sem2_grade; no_scholarship,17–19,female,0,0,1,1,0.0,1
+0.878523,high,age_25_plus; no_scholarship,30+,male,0,0,1,4,12.5,1
+0.877787,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor,17–19,male,1,1,0,0,0.0,1
+0.877539,high,no_sem1_approved; no_sem2_grade; debtor; no_scholarship,20–24,male,0,1,1,0,0.0,1
+0.877458,high,tuition_not_up_to_date; debtor; no_scholarship,20–24,male,0,1,0,4,11.58,1
+0.875888,high,tuition_not_up_to_date,20–24,female,1,0,0,4,10.0,1
+0.875875,high,no_sem2_grade; no_scholarship,20–24,male,0,0,1,1,0.0,1
+0.875773,high,no_sem1_approved; no_sem2_grade; debtor; no_scholarship,17–19,female,0,1,1,0,0.0,1
+0.873798,high,no_scholarship,20–24,male,0,0,1,4,12.66666667,1
+0.87348,high,no_sem2_grade; no_scholarship,17–19,female,0,0,1,4,0.0,1
+0.873045,high,tuition_not_up_to_date; age_25_plus; no_scholarship,30+,male,0,0,0,11,12.7,1
+0.872887,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,25–29,male,0,0,1,0,0.0,1
+0.872365,high,no_sem2_grade; no_scholarship; evening_attendance,20–24,female,0,0,1,1,0.0,1
+0.872114,high,no_sem1_approved; no_sem2_grade,20–24,female,1,0,1,0,0.0,0
+0.871495,high,no_sem2_grade; debtor; no_scholarship,17–19,female,0,1,1,4,0.0,1
+0.870901,high,age_25_plus; no_scholarship; evening_attendance,30+,male,0,0,1,10,13.6,1
+0.869259,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,male,0,0,1,0,0.0,0
+0.8692,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,female,0,0,1,0,0.0,1
+0.868746,high,tuition_not_up_to_date; no_scholarship; evening_attendance,20–24,male,0,0,0,3,10.5,1
+0.867287,high,no_scholarship,20–24,female,0,0,1,2,11.0,1
+0.866235,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,female,0,0,1,0,0.0,1
+0.866207,high,tuition_not_up_to_date; debtor; age_25_plus; no_scholarship; evening_attendance,25–29,male,0,1,0,4,11.8,1
+0.865602,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,male,0,0,1,0,0.0,1
+0.86455,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,25–29,male,0,0,1,0,0.0,1
+0.864404,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,25–29,female,0,0,1,0,0.0,1
+0.863632,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,female,0,0,1,0,0.0,1
+0.863449,high,no_sem2_grade; no_scholarship,17–19,male,0,0,1,1,0.0,1
+0.862779,high,no_scholarship,17–19,male,0,0,1,3,12.0,1
+0.862576,high,tuition_not_up_to_date; debtor; no_scholarship,20–24,male,0,1,0,5,13.0,0
+0.862493,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,male,0,0,1,0,0.0,0
+0.862096,high,tuition_not_up_to_date; debtor; no_scholarship,20–24,female,0,1,0,9,11.25,0
+0.862072,high,age_25_plus; no_scholarship,25–29,male,0,0,1,5,13.0,0
+0.861733,high,tuition_not_up_to_date; age_25_plus; no_scholarship,25–29,female,0,0,0,3,13.0,1
+0.860893,high,no_sem2_grade; no_scholarship,20–24,female,0,0,1,3,0.0,1
+0.859689,high,tuition_not_up_to_date; no_scholarship,20–24,female,0,0,0,5,12.0,1
+0.85962,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,female,0,0,1,0,0.0,1
+0.859444,high,tuition_not_up_to_date; debtor; no_scholarship,20–24,male,0,1,0,4,12.0,1
+0.859366,high,tuition_not_up_to_date; no_scholarship,17–19,female,0,0,0,3,11.8,1
+0.859239,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,female,0,0,1,0,0.0,1
+0.859117,high,tuition_not_up_to_date; debtor; age_25_plus; no_scholarship; evening_attendance,25–29,female,0,1,0,2,12.6,1
+0.859081,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; no_scholarship,17–19,male,0,0,0,0,0.0,1
+0.858976,high,no_sem2_grade; age_25_plus; no_scholarship,25–29,female,0,0,1,2,0.0,1
+0.858056,high,tuition_not_up_to_date; age_25_plus,30+,female,1,0,0,4,10.0,0
+0.857871,high,no_sem1_approved; age_25_plus; no_scholarship,30+,male,0,0,1,0,11.0,1
+0.856425,high,no_sem2_grade; no_scholarship,20–24,male,0,0,1,1,0.0,0
+0.856255,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,male,0,0,1,0,0.0,0
+0.855519,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor,17–19,male,1,1,0,0,0.0,0
+0.855088,high,debtor; age_25_plus; no_scholarship; evening_attendance,25–29,female,0,1,1,4,10.5,1
+0.854434,high,tuition_not_up_to_date; debtor; no_scholarship,17–19,male,0,1,0,6,12.6,1
+0.853777,high,tuition_not_up_to_date; debtor; no_scholarship,17–19,female,0,1,0,5,11.4,1
+0.851728,high,tuition_not_up_to_date; debtor; no_scholarship,17–19,female,0,1,0,5,11.75,1
+0.851521,high,debtor; age_25_plus; no_scholarship,30+,male,0,1,1,6,12.0,1
+0.851264,high,tuition_not_up_to_date; no_scholarship,20–24,female,0,0,0,2,12.33333333,1
+0.851228,high,age_25_plus; no_scholarship,30+,male,0,0,1,7,13.0,1
+0.850482,high,no_sem1_approved; age_25_plus; no_scholarship,30+,male,0,0,1,0,13.15,1
+0.849967,high,no_sem2_grade; no_scholarship,20–24,female,0,0,1,5,0.0,1
+0.84943,high,tuition_not_up_to_date; debtor; no_scholarship,20–24,female,0,1,0,5,10.0,1
+0.849318,high,no_sem2_grade; debtor,17–19,female,1,1,1,4,0.0,1
+0.849092,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,25–29,female,0,0,1,0,0.0,1
+0.84851,high,no_scholarship,20–24,female,0,0,1,2,10.0,1
+0.84803,high,tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,30+,female,0,1,0,6,12.6,1
+0.847978,high,tuition_not_up_to_date; debtor; no_scholarship,20–24,female,0,1,0,4,11.6,1
+0.847605,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship; evening_attendance,30+,female,0,0,1,0,0.0,1
+0.847584,high,no_scholarship,20–24,male,0,0,1,4,10.0,1
+0.847526,high,no_sem2_grade; no_scholarship,17–19,male,0,0,1,3,0.0,1
+0.846201,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,female,0,0,1,0,0.0,1
+0.845909,high,no_sem2_grade; no_scholarship,17–19,male,0,0,1,1,0.0,1
+0.844363,high,age_25_plus; no_scholarship,25–29,male,0,0,1,2,11.5,1
+0.844121,high,age_25_plus; no_scholarship,30+,male,0,0,1,2,10.0,1
+0.843876,high,tuition_not_up_to_date; debtor; no_scholarship,17–19,female,0,1,0,4,10.85714286,1
+0.842726,high,debtor; age_25_plus; no_scholarship,30+,male,0,1,1,3,10.33333333,0
+0.842545,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship; evening_attendance,30+,male,0,0,1,0,0.0,1
+0.842534,high,tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,30+,female,0,1,0,13,12.5,1
+0.841001,high,no_scholarship,20–24,female,0,0,1,1,17.0,0
+0.840923,high,no_sem1_approved; no_sem2_grade; no_scholarship; evening_attendance,20–24,female,0,0,1,0,0.0,0
+0.840484,high,no_sem1_approved; no_sem2_grade; debtor; no_scholarship,20–24,male,0,1,1,0,0.0,1
+0.840251,high,tuition_not_up_to_date; debtor; no_scholarship,17–19,female,0,1,0,3,12.25,1
+0.839103,high,age_25_plus; no_scholarship,30+,male,0,0,1,10,11.5,0
+0.839061,high,no_scholarship,17–19,female,0,0,1,2,11.0,1
+0.838999,high,no_sem2_grade; age_25_plus; no_scholarship; evening_attendance,30+,male,0,0,1,4,0.0,1
+0.83887,high,age_25_plus; no_scholarship,25–29,female,0,0,1,6,10.0,1
+0.838426,high,no_sem1_approved; no_sem2_grade,17–19,male,1,0,1,0,0.0,1
+0.838236,high,age_25_plus; no_scholarship; evening_attendance,30+,female,0,0,1,3,10.0,1
+0.838204,high,no_sem1_approved; no_sem2_grade; debtor; no_scholarship,17–19,male,0,1,1,0,0.0,0
+0.838116,high,no_sem2_grade; debtor,17–19,female,1,1,1,2,0.0,1
+0.835182,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor,20–24,female,1,1,0,0,0.0,1
+0.834672,high,no_scholarship,20–24,male,0,0,1,3,11.33333333,1
+0.834608,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; no_scholarship,17–19,female,0,0,0,0,0.0,0
+0.834553,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,male,0,0,1,0,0.0,1
+0.83376,high,tuition_not_up_to_date; age_25_plus; no_scholarship,30+,male,0,0,0,5,12.88,1
+0.833017,high,tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,25–29,female,0,1,0,4,11.56666667,1
+0.832514,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,female,0,0,1,0,0.0,1
+0.831599,high,debtor; no_scholarship,17–19,female,0,1,1,2,11.0,1
+0.830456,high,no_scholarship,17–19,female,0,0,1,1,12.5,1
+0.829647,high,debtor; age_25_plus; no_scholarship,25–29,male,0,1,1,8,14.4,1
+0.828844,high,no_sem1_approved; no_scholarship; evening_attendance,20–24,male,0,0,1,0,12.0,1
+0.828754,high,no_scholarship,20–24,female,0,0,1,2,10.0,1
+0.827883,high,tuition_not_up_to_date; debtor; no_scholarship,17–19,female,0,1,0,3,12.0,1
+0.827785,high,no_scholarship,20–24,female,0,0,1,5,10.5,1
+0.827646,high,tuition_not_up_to_date; age_25_plus; evening_attendance,25–29,male,1,0,0,3,10.66666667,1
+0.82725,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,female,0,0,1,0,0.0,1
+0.826425,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; no_scholarship,17–19,female,0,0,0,0,0.0,1
+0.82604,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,male,0,0,1,0,0.0,1
+0.825817,high,tuition_not_up_to_date; debtor; no_scholarship,17–19,female,0,1,0,5,10.66666667,1
+0.82511,high,no_scholarship,20–24,female,0,0,1,4,11.0,1
+0.824561,high,tuition_not_up_to_date; debtor; no_scholarship,20–24,female,0,1,0,6,13.0,0
+0.823357,high,tuition_not_up_to_date; debtor,17–19,male,1,1,0,5,12.0,1
+0.822926,high,debtor; no_scholarship,20–24,male,0,1,1,1,11.0,0
+0.82217,high,tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,25–29,female,0,1,0,6,13.66666667,0
+0.821503,high,no_sem2_grade,20–24,male,1,0,1,4,0.0,1
+0.820555,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,male,0,0,1,0,0.0,1
+0.819728,high,tuition_not_up_to_date; debtor; no_scholarship,20–24,female,0,1,0,3,12.0,1
+0.819188,high,no_sem2_grade; age_25_plus; no_scholarship,30+,male,0,0,1,4,0.0,1
+0.818597,high,tuition_not_up_to_date; age_25_plus; no_scholarship,25–29,female,0,0,0,11,12.0,1
+0.818481,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; no_scholarship,17–19,male,0,0,0,0,0.0,1
+0.817444,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,male,0,0,1,0,0.0,1
+0.816945,high,tuition_not_up_to_date; no_scholarship,17–19,male,0,0,0,5,13.0,1
+0.816769,high,no_sem1_approved; age_25_plus,30+,female,1,0,1,0,10.0,1
+0.816388,high,no_scholarship,20–24,female,0,0,1,4,11.95,1
+0.815308,high,tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,25–29,male,0,1,0,21,12.25,1
+0.814769,high,debtor; age_25_plus; no_scholarship; evening_attendance,30+,male,0,1,1,7,11.5,1
+0.813023,high,tuition_not_up_to_date; debtor; no_scholarship,17–19,female,0,1,0,5,13.5,1
+0.812244,high,tuition_not_up_to_date; no_scholarship,17–19,male,0,0,0,4,11.33333333,1
+0.810097,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date,17–19,female,1,0,0,0,0.0,1
+0.808816,high,no_scholarship,20–24,male,0,0,1,4,11.66666667,1
+0.80871,high,no_sem1_approved; debtor; age_25_plus; no_scholarship,25–29,male,0,1,1,0,14.0,1
+0.808395,high,debtor,20–24,female,1,1,1,3,13.0,1
+0.808132,high,no_sem2_grade; no_scholarship,17–19,female,0,0,1,1,0.0,0
+0.807935,high,no_scholarship,20–24,female,0,0,1,3,11.33333333,1
+0.806482,high,tuition_not_up_to_date; debtor,20–24,female,1,1,0,2,11.5,1
+0.804812,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; no_scholarship,17–19,female,0,0,0,0,0.0,1
+0.803964,high,no_sem1_approved; age_25_plus; no_scholarship,30+,male,0,0,1,0,11.0,0
+0.803952,high,tuition_not_up_to_date; no_scholarship,17–19,female,0,0,0,4,11.5,1
+0.803789,high,no_sem2_grade; age_25_plus; no_scholarship; evening_attendance,30+,female,0,0,1,4,0.0,0
+0.803491,high,tuition_not_up_to_date; no_scholarship,20–24,male,0,0,0,2,11.42857143,1
+0.802866,high,no_sem2_grade; no_scholarship,17–19,female,0,0,1,1,0.0,1
+0.8024,high,tuition_not_up_to_date,20–24,female,1,0,0,4,11.33333333,1
+0.801394,high,no_sem1_approved; no_sem2_grade; debtor; age_25_plus; no_scholarship,25–29,male,0,1,1,0,0.0,0
+0.800875,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; no_scholarship,20–24,female,0,0,0,0,0.0,1
+0.800858,high,no_sem2_grade; no_scholarship,17–19,female,0,0,1,6,0.0,1
+0.800151,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,male,0,0,1,0,0.0,1
+0.799441,high,debtor; age_25_plus; no_scholarship; evening_attendance,30+,male,0,1,1,2,11.5,1
+0.799032,high,debtor; age_25_plus; no_scholarship,30+,female,0,1,1,3,10.0,1
+0.796525,high,tuition_not_up_to_date; debtor; no_scholarship,17–19,female,0,1,0,4,11.83333333,1
+0.79617,high,tuition_not_up_to_date; debtor; no_scholarship,20–24,female,0,1,0,6,10.33333333,1
+0.795863,high,tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,25–29,male,0,1,0,8,11.6,1
+0.794451,high,no_sem2_grade; no_scholarship,20–24,female,0,0,1,1,0.0,0
+0.793554,high,no_scholarship,20–24,male,0,0,1,3,11.0,1
+0.793533,high,tuition_not_up_to_date; debtor; no_scholarship,17–19,female,0,1,0,2,10.25,1
+0.792116,high,tuition_not_up_to_date; age_25_plus; no_scholarship,30+,female,0,0,0,3,10.66666667,1
+0.791262,high,no_sem2_grade; no_scholarship,20–24,male,0,0,1,2,0.0,1
+0.791227,high,age_25_plus; no_scholarship; evening_attendance,30+,female,0,0,1,3,12.0,1
+0.791101,high,no_sem2_grade; no_scholarship,20–24,female,0,0,1,1,0.0,1
+0.790459,high,no_sem1_approved; no_sem2_grade; no_scholarship; evening_attendance,20–24,male,0,0,1,0,0.0,1
+0.788216,high,tuition_not_up_to_date; age_25_plus; no_scholarship; evening_attendance,30+,female,0,0,0,5,11.0,1
+0.788087,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,male,0,0,1,0,0.0,1
+0.787153,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,25–29,male,0,0,1,0,0.0,1
+0.786763,high,age_25_plus; no_scholarship; evening_attendance,25–29,male,0,0,1,13,11.33333333,1
+0.784902,high,no_scholarship,17–19,female,0,0,1,4,14.0,1
+0.784636,high,tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,30+,female,0,1,0,7,12.66666667,0
+0.78259,high,tuition_not_up_to_date; debtor; no_scholarship,20–24,female,0,1,0,6,13.16666667,0
+0.782564,high,tuition_not_up_to_date; debtor; no_scholarship,17–19,male,0,1,0,4,10.5,0
+0.781787,high,no_sem1_approved; tuition_not_up_to_date; no_scholarship,20–24,male,0,0,0,0,12.0,1
+0.78131,high,tuition_not_up_to_date; debtor; no_scholarship,20–24,female,0,1,0,7,13.25,1
+0.781033,high,age_25_plus; no_scholarship,30+,male,0,0,1,2,11.33333333,1
+0.78027,high,age_25_plus; no_scholarship,25–29,male,0,0,1,3,11.0,1
+0.780011,high,age_25_plus; no_scholarship; evening_attendance,25–29,male,0,0,1,2,12.0,1
+0.779949,high,no_sem2_grade; no_scholarship,17–19,male,0,0,1,5,0.0,1
+0.779923,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor,17–19,male,1,1,0,0,0.0,1
+0.779499,high,no_scholarship,20–24,female,0,0,1,5,11.0,1
+0.777769,high,no_scholarship,17–19,male,0,0,1,2,13.0,1
+0.777102,high,tuition_not_up_to_date; debtor; age_25_plus; no_scholarship; evening_attendance,30+,male,0,1,0,5,14.66666667,1
+0.777035,high,age_25_plus; no_scholarship,30+,female,0,0,1,5,11.4,1
+0.776699,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,female,0,0,1,0,0.0,1
+0.774702,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,male,0,0,1,0,0.0,1
+0.774204,high,no_scholarship,20–24,male,0,0,1,3,14.0,1
+0.774074,high,no_scholarship,20–24,male,0,0,1,2,10.0,1
+0.773956,high,debtor; no_scholarship,17–19,female,0,1,1,4,10.66666667,0
+0.773301,high,tuition_not_up_to_date; age_25_plus; no_scholarship,30+,male,0,0,0,5,12.4,1
+0.770071,high,age_25_plus; no_scholarship,25–29,male,0,0,1,11,11.63636364,1
+0.769855,high,tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,25–29,female,0,1,0,5,12.6,1
+0.769453,high,age_25_plus; no_scholarship; evening_attendance,30+,female,0,0,1,5,12.83333333,1
+0.76903,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; no_scholarship,17–19,female,0,0,0,0,0.0,1
+0.768345,high,tuition_not_up_to_date; age_25_plus; no_scholarship,25–29,female,0,0,0,2,10.5,1
+0.767528,high,no_scholarship,20–24,male,0,0,1,4,13.5,1
+0.7665,high,no_sem2_grade,17–19,female,1,0,1,6,0.0,1
+0.765758,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; debtor; no_scholarship,17–19,female,0,1,0,0,0.0,1
+0.765639,high,tuition_not_up_to_date; debtor; no_scholarship,17–19,female,0,1,0,5,14.16666667,0
+0.76541,high,age_25_plus; no_scholarship,30+,male,0,0,1,2,13.5,1
+0.765153,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,female,0,0,1,0,0.0,1
+0.761692,high,debtor; no_scholarship,20–24,male,0,1,1,6,13.3,1
+0.761,high,age_25_plus; no_scholarship,30+,male,0,0,1,4,10.5,1
+0.760956,high,no_scholarship,20–24,male,0,0,1,4,10.5,1
+0.758429,high,no_sem2_grade; no_scholarship,17–19,female,0,0,1,5,0.0,1
+0.75771,high,no_scholarship,20–24,female,0,0,1,3,10.5,1
+0.756272,high,no_scholarship,17–19,female,0,0,1,2,11.0,1
+0.755793,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,female,0,0,1,0,0.0,0
+0.755704,high,no_sem1_approved; no_sem2_grade; age_25_plus; evening_attendance,30+,female,1,0,1,0,0.0,1
+0.75479,high,no_sem2_grade; no_scholarship,17–19,female,0,0,1,3,0.0,1
+0.754629,high,tuition_not_up_to_date; no_scholarship,17–19,female,0,0,0,3,13.125,1
+0.753796,high,debtor; no_scholarship,20–24,male,0,1,1,2,12.33333333,1
+0.752817,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,female,0,0,1,0,0.0,1
+0.752763,high,age_25_plus; no_scholarship; evening_attendance,25–29,female,0,0,1,7,11.0,1
+0.752728,high,tuition_not_up_to_date; debtor; no_scholarship,20–24,male,0,1,0,5,10.0,1
+0.750958,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; no_scholarship,20–24,male,0,0,0,0,0.0,1
+0.750943,high,age_25_plus; no_scholarship,25–29,male,0,0,1,1,10.0,0
+0.750687,high,debtor; age_25_plus; no_scholarship; evening_attendance,25–29,male,0,1,1,3,13.5,1
+0.750334,high,no_scholarship,20–24,female,0,0,1,10,10.44444444,1
+0.748111,high,none_listed,20–24,male,1,0,1,4,11.0,1
+0.747775,high,tuition_not_up_to_date; no_scholarship; evening_attendance,20–24,female,0,0,0,7,10.6,1
+0.745794,high,tuition_not_up_to_date; no_scholarship,20–24,male,0,0,0,3,11.0,1
+0.745293,high,tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,25–29,female,0,1,0,5,11.75,1
+0.744151,high,debtor; no_scholarship,20–24,female,0,1,1,8,11.0,0
+0.743342,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,female,0,0,1,0,0.0,0
+0.742869,high,debtor; no_scholarship,17–19,female,0,1,1,4,10.66666667,0
+0.742481,high,no_sem2_grade; no_scholarship,17–19,male,0,0,1,4,0.0,1
+0.741169,high,tuition_not_up_to_date; age_25_plus; no_scholarship,25–29,female,0,0,0,6,15.6,1
+0.740126,high,tuition_not_up_to_date; no_scholarship,20–24,male,0,0,0,4,11.0,1
+0.739922,high,age_25_plus; no_scholarship,30+,female,0,0,1,4,13.0,1
+0.739654,high,no_sem2_grade; no_scholarship,17–19,female,0,0,1,1,0.0,0
+0.739316,high,tuition_not_up_to_date; debtor; no_scholarship,17–19,female,0,1,0,5,11.5,1
+0.738652,high,tuition_not_up_to_date; no_scholarship,20–24,male,0,0,0,4,11.575,1
+0.738372,high,age_25_plus; no_scholarship,25–29,female,0,0,1,7,11.6,1
+0.737549,high,debtor; no_scholarship,20–24,male,0,1,1,9,13.66666667,1
+0.737399,high,no_sem1_approved; no_sem2_grade,17–19,male,1,0,1,0,0.0,1
+0.737136,high,age_25_plus; no_scholarship; evening_attendance,30+,male,0,0,1,3,11.0,1
+0.73527,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,25–29,male,0,0,1,0,0.0,1
+0.735091,high,tuition_not_up_to_date; no_scholarship,17–19,female,0,0,0,6,12.75833333,1
+0.734663,high,no_sem2_grade; debtor; no_scholarship,17–19,male,0,1,1,2,0.0,0
+0.734612,high,tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,25–29,female,0,1,0,5,11.25,1
+0.734457,high,age_25_plus; no_scholarship; evening_attendance,30+,male,0,0,1,4,10.0,1
+0.73431,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,male,0,0,1,0,0.0,1
+0.734117,high,no_sem1_approved; no_sem2_grade; tuition_not_up_to_date; age_25_plus; no_scholarship,30+,female,0,0,0,0,0.0,1
+0.733705,high,no_scholarship,17–19,female,0,0,1,4,10.5,1
+0.732439,high,tuition_not_up_to_date; age_25_plus; no_scholarship,25–29,female,0,0,0,4,14.25,1
+0.731195,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,female,0,0,1,0,0.0,1
+0.728272,high,no_scholarship,17–19,female,0,0,1,3,12.0,1
+0.727747,high,age_25_plus; no_scholarship,30+,female,0,0,1,10,12.33333333,0
+0.727433,high,tuition_not_up_to_date; debtor; no_scholarship,17–19,female,0,1,0,6,12.0,1
+0.72598,high,no_scholarship,20–24,male,0,0,1,4,10.5,1
+0.725484,high,age_25_plus; no_scholarship,25–29,male,0,0,1,3,14.75,1
+0.724684,high,no_scholarship,20–24,male,0,0,1,1,11.0,1
+0.722322,high,age_25_plus; no_scholarship; evening_attendance,25–29,male,0,0,1,1,11.33333333,1
+0.720774,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,25–29,male,0,0,1,0,0.0,1
+0.720579,high,debtor; no_scholarship,20–24,female,0,1,1,12,11.25,0
+0.720245,high,tuition_not_up_to_date; debtor; no_scholarship,20–24,female,0,1,0,8,13.2,1
+0.720201,high,no_scholarship,20–24,male,0,0,1,3,11.0,1
+0.719397,high,no_sem1_approved,17–19,female,1,0,1,0,10.0,1
+0.719054,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,male,0,0,1,0,0.0,1
+0.712081,high,debtor; no_scholarship,20–24,male,0,1,1,5,12.66666667,1
+0.711997,high,age_25_plus; evening_attendance,30+,male,1,0,1,1,11.0,1
+0.711858,high,no_scholarship,20–24,female,0,0,1,5,11.0,1
+0.710516,high,no_scholarship,17–19,male,0,0,1,4,13.0,1
+0.710256,high,no_scholarship,17–19,female,0,0,1,7,12.19230769,0
+0.709024,high,debtor; no_scholarship,17–19,female,0,1,1,3,10.0,1
+0.70859,high,tuition_not_up_to_date; no_scholarship,20–24,male,0,0,0,3,12.75,1
+0.708313,high,debtor; no_scholarship,20–24,male,0,1,1,13,11.90909091,0
+0.707389,high,no_scholarship; evening_attendance,20–24,female,0,0,1,6,12.4,1
+0.706369,high,age_25_plus; no_scholarship,25–29,female,0,0,1,2,11.0,1
+0.704235,high,tuition_not_up_to_date; debtor; no_scholarship,20–24,female,0,1,0,8,13.0,0
+0.699222,high,no_scholarship,20–24,female,0,0,1,1,11.0,1
+0.698558,high,age_25_plus; no_scholarship,30+,male,0,0,1,7,11.85714286,0
+0.698524,high,no_sem2_grade; no_scholarship,20–24,male,0,0,1,4,0.0,0
+0.698435,high,age_25_plus; no_scholarship; evening_attendance,30+,female,0,0,1,1,12.0,1
+0.698407,high,no_scholarship,20–24,female,0,0,1,4,11.33333333,0
+0.692389,high,tuition_not_up_to_date; debtor; no_scholarship,20–24,female,0,1,0,4,13.16666667,1
+0.691813,high,no_sem1_approved; no_scholarship,17–19,male,0,0,1,0,14.0,1
+0.691717,high,age_25_plus; no_scholarship,30+,female,0,0,1,2,16.0,1
+0.690411,high,age_25_plus; no_scholarship; evening_attendance,30+,male,0,0,1,4,11.0,1
+0.690184,high,no_scholarship,20–24,male,0,0,1,1,10.5,0
+0.689733,high,no_sem1_approved; no_sem2_grade,17–19,male,1,0,1,0,0.0,1
+0.689196,high,age_25_plus; no_scholarship,25–29,male,0,0,1,3,11.25,1
+0.687841,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,male,0,0,1,0,0.0,1
+0.684551,high,tuition_not_up_to_date; age_25_plus; no_scholarship,30+,female,0,0,0,5,11.34,1
+0.683555,high,tuition_not_up_to_date,17–19,female,1,0,0,6,11.5,1
+0.682538,high,age_25_plus; no_scholarship; evening_attendance,25–29,male,0,0,1,2,12.5,0
+0.682383,high,no_scholarship,20–24,male,0,0,1,5,15.0,0
+0.68213,high,age_25_plus; no_scholarship; evening_attendance,30+,female,0,0,1,5,10.66666667,0
+0.682006,high,age_25_plus; no_scholarship,30+,male,0,0,1,1,14.0,0
+0.681794,high,age_25_plus; no_scholarship,30+,female,0,0,1,11,11.875,1
+0.681623,high,no_sem1_approved; age_25_plus; no_scholarship; evening_attendance,30+,female,0,0,1,0,11.0,1
+0.681228,high,no_sem2_grade; age_25_plus; no_scholarship; evening_attendance,30+,male,0,0,1,6,0.0,1
+0.676744,high,no_scholarship,20–24,female,0,0,1,5,11.66666667,1
+0.676706,high,no_sem1_approved; no_sem2_grade,20–24,female,1,0,1,0,0.0,0
+0.676358,high,tuition_not_up_to_date; age_25_plus; no_scholarship,30+,female,0,0,0,5,11.832,1
+0.674577,high,no_scholarship,20–24,male,0,0,1,3,14.375,0
+0.673103,high,age_25_plus; no_scholarship,30+,male,0,0,1,1,10.5,1
+0.672301,high,no_scholarship,17–19,male,0,0,1,3,11.33333333,1
+0.671883,high,tuition_not_up_to_date; no_scholarship,17–19,male,0,0,0,3,13.5,0
+0.669841,high,no_sem1_approved; no_scholarship,20–24,male,0,0,1,0,12.0,1
+0.669176,high,no_scholarship,17–19,male,0,0,1,1,10.0,1
+0.668852,high,age_25_plus; no_scholarship,25–29,female,0,0,1,14,11.90909091,1
+0.668333,high,age_25_plus; no_scholarship,25–29,female,0,0,1,4,11.75,0
+0.664373,high,debtor; age_25_plus; no_scholarship,25–29,male,0,1,1,7,10.0,0
+0.662548,high,no_sem2_grade; no_scholarship,17–19,male,0,0,1,5,0.0,1
+0.659678,high,tuition_not_up_to_date; debtor; no_scholarship; evening_attendance,20–24,female,0,1,0,11,14.625,1
+0.659639,high,age_25_plus; no_scholarship,25–29,male,0,0,1,1,13.33333333,1
+0.657246,high,no_scholarship,17–19,female,0,0,1,5,10.66666667,1
+0.656944,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,female,0,0,1,0,0.0,1
+0.656585,high,debtor; age_25_plus,30+,male,1,1,1,1,11.0,0
+0.656495,high,age_25_plus; no_scholarship,30+,female,0,0,1,10,11.0,1
+0.656102,high,no_scholarship,17–19,male,0,0,1,6,10.0,0
+0.655338,high,no_scholarship; evening_attendance,20–24,female,0,0,1,3,11.83333333,1
+0.655219,high,none_listed,20–24,female,1,0,1,3,12.5,1
+0.654816,high,debtor; no_scholarship,20–24,female,0,1,1,2,10.5,1
+0.654598,high,no_scholarship,17–19,male,0,0,1,5,10.0,0
+0.653772,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,female,0,0,1,0,0.0,1
+0.653119,high,age_25_plus,30+,female,1,0,1,7,13.5,1
+0.652558,high,no_scholarship,20–24,male,0,0,1,5,13.5,1
+0.652437,high,age_25_plus; no_scholarship; evening_attendance,30+,female,0,0,1,2,11.0,0
+0.65223,high,tuition_not_up_to_date; no_scholarship,17–19,female,0,0,0,5,11.66666667,0
+0.651991,high,tuition_not_up_to_date; debtor; no_scholarship,17–19,male,0,1,0,6,11.8,1
+0.65102,high,no_scholarship,20–24,male,0,0,1,13,11.25,1
+0.649874,high,tuition_not_up_to_date; debtor; age_25_plus,25–29,female,1,1,0,6,11.0,1
+0.6467,high,age_25_plus; no_scholarship; evening_attendance,25–29,female,0,0,1,4,12.0,1
+0.646486,high,no_scholarship,20–24,male,0,0,1,2,11.5,1
+0.646452,high,tuition_not_up_to_date; debtor; no_scholarship,17–19,female,0,1,0,5,11.75,1
+0.646006,high,tuition_not_up_to_date; age_25_plus; no_scholarship,25–29,male,0,0,0,6,13.8,0
+0.644773,high,tuition_not_up_to_date; no_scholarship,20–24,male,0,0,0,4,14.0,0
+0.644197,high,no_sem1_approved; no_sem2_grade; debtor; age_25_plus,30+,male,1,1,1,0,0.0,1
+0.643368,high,age_25_plus; no_scholarship,25–29,male,0,0,1,3,11.33333333,1
+0.643133,high,age_25_plus; no_scholarship,25–29,female,0,0,1,4,11.325,1
+0.63746,high,no_sem1_approved; no_scholarship,20–24,male,0,0,1,0,10.0,1
+0.63642,high,no_scholarship,20–24,female,0,0,1,6,13.0,0
+0.636354,high,tuition_not_up_to_date; no_scholarship,17–19,female,0,0,0,6,12.16666667,0
+0.635922,high,debtor; no_scholarship,17–19,male,0,1,1,1,10.66666667,1
+0.634681,high,no_sem1_approved; no_sem2_grade; debtor; no_scholarship,17–19,female,0,1,1,0,0.0,1
+0.631723,high,tuition_not_up_to_date; debtor; age_25_plus; no_scholarship; evening_attendance,25–29,female,0,1,0,4,13.2,1
+0.631431,high,tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,25–29,male,0,1,0,5,12.0,1
+0.630222,high,tuition_not_up_to_date; debtor; age_25_plus; no_scholarship,30+,female,0,1,0,14,11.38461538,0
+0.630024,high,no_scholarship,17–19,male,0,0,1,5,11.0,0
+0.629119,high,no_scholarship,20–24,male,0,0,1,7,11.25,1
+0.628306,high,no_sem1_approved; no_sem2_grade; debtor; no_scholarship,17–19,male,0,1,1,0,0.0,1
+0.628004,high,no_scholarship,17–19,female,0,0,1,3,10.66666667,1
+0.626884,high,age_25_plus; no_scholarship,30+,male,0,0,1,4,11.75,0
+0.62647,high,debtor; no_scholarship,17–19,male,0,1,1,4,11.33333333,1
+0.622331,high,debtor; no_scholarship,20–24,male,0,1,1,4,13.33333333,1
+0.622084,high,no_scholarship,17–19,male,0,0,1,4,10.66666667,1
+0.621645,high,age_25_plus; no_scholarship,30+,male,0,0,1,3,17.0,1
+0.620368,high,age_25_plus; no_scholarship,30+,female,0,0,1,6,11.0,1
+0.619234,high,tuition_not_up_to_date; debtor; no_scholarship,20–24,female,0,1,0,5,12.25,1
+0.616784,high,no_scholarship,20–24,male,0,0,1,2,10.0,1
+0.616555,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,male,0,0,1,0,0.0,1
+0.615235,high,no_scholarship,20–24,female,0,0,1,4,10.33333333,1
+0.615195,high,age_25_plus; no_scholarship,30+,male,0,0,1,4,10.33333333,1
+0.614326,high,tuition_not_up_to_date; debtor; no_scholarship,17–19,male,0,1,0,4,12.33333333,1
+0.609327,high,age_25_plus; no_scholarship,25–29,male,0,0,1,4,10.0,1
+0.609028,high,debtor; age_25_plus; no_scholarship,30+,male,0,1,1,3,12.5,1
+0.608603,high,no_scholarship,17–19,male,0,0,1,3,12.5,1
+0.607482,high,age_25_plus; no_scholarship; evening_attendance,30+,female,0,0,1,8,12.4,0
+0.605672,high,tuition_not_up_to_date; debtor; no_scholarship,20–24,female,0,1,0,8,10.0,0
+0.60538,high,no_scholarship,20–24,female,0,0,1,5,12.0,1
+0.605106,high,age_25_plus; no_scholarship,25–29,female,0,0,1,3,12.0,1
+0.603144,high,no_scholarship,17–19,female,0,0,1,1,14.0,0
+0.602937,high,tuition_not_up_to_date; debtor,17–19,female,1,1,0,5,12.5,1
+0.602405,high,no_scholarship,20–24,female,0,0,1,2,10.5,1
+0.601991,high,debtor; no_scholarship,17–19,female,0,1,1,5,12.25,1
+0.601882,high,age_25_plus; no_scholarship; evening_attendance,30+,male,0,0,1,9,12.8,1
+0.601479,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,female,0,0,1,0,0.0,1
+0.60125,high,debtor; no_scholarship,20–24,male,0,1,1,4,10.66666667,1
+0.600565,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,25–29,female,0,0,1,0,0.0,1
+0.599554,high,no_scholarship,17–19,female,0,0,1,2,13.0,1
+0.597486,high,debtor; no_scholarship,17–19,male,0,1,1,3,11.14285714,1
+0.596578,high,tuition_not_up_to_date; no_scholarship,17–19,female,0,0,0,6,13.6,0
+0.595758,high,age_25_plus; no_scholarship,30+,female,0,0,1,17,13.0,1
+0.595493,high,no_scholarship,20–24,male,0,0,1,4,12.5,1
+0.594035,high,no_scholarship,17–19,female,0,0,1,2,10.0,1
+0.593503,high,no_scholarship,20–24,male,0,0,1,1,10.0,1
+0.593253,high,tuition_not_up_to_date,17–19,female,1,0,0,3,12.28571429,1
+0.591545,high,no_scholarship,17–19,female,0,0,1,1,13.67,0
+0.591064,high,no_sem1_approved; no_sem2_grade,20–24,male,1,0,1,0,0.0,0
+0.589647,high,age_25_plus; no_scholarship,30+,male,0,0,1,3,13.66666667,1
+0.588948,high,tuition_not_up_to_date,17–19,female,1,0,0,7,13.33333333,0
+0.588112,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,female,0,0,1,0,0.0,0
+0.588106,high,no_sem2_grade,17–19,female,1,0,1,6,0.0,1
+0.58678,high,tuition_not_up_to_date; no_scholarship,20–24,female,0,0,0,4,13.8,1
+0.586755,high,no_scholarship,20–24,male,0,0,1,5,11.0,1
+0.585293,high,age_25_plus; no_scholarship; evening_attendance,25–29,female,0,0,1,1,12.66666667,1
+0.584452,high,no_scholarship,20–24,male,0,0,1,2,12.5,0
+0.583635,high,age_25_plus; no_scholarship,30+,female,0,0,1,13,11.1,1
+0.58254,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,male,0,0,1,0,0.0,1
+0.582321,high,tuition_not_up_to_date; debtor; no_scholarship,20–24,female,0,1,0,4,12.0,1
+0.581649,high,no_sem1_approved,17–19,female,1,0,1,0,10.0,1
+0.580969,high,debtor; age_25_plus; no_scholarship,25–29,female,0,1,1,4,12.5,1
+0.579337,high,age_25_plus; no_scholarship; evening_attendance,30+,male,0,0,1,2,11.33333333,0
+0.579287,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,male,0,0,1,0,0.0,0
+0.576329,high,tuition_not_up_to_date; debtor; no_scholarship,20–24,female,0,1,0,5,13.2,1
+0.57516,high,age_25_plus; no_scholarship,25–29,male,0,0,1,1,11.75,1
+0.573518,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,male,0,0,1,0,0.0,0
+0.57336,high,no_scholarship,20–24,female,0,0,1,3,10.33333333,0
+0.572471,high,no_scholarship,20–24,female,0,0,1,2,12.0,0
+0.571432,high,no_scholarship,17–19,male,0,0,1,4,11.0,1
+0.571334,high,no_scholarship,20–24,male,0,0,1,3,10.25,0
+0.565866,high,age_25_plus; no_scholarship,25–29,female,0,0,1,4,12.0,0
+0.56547,high,age_25_plus; no_scholarship,30+,male,0,0,1,1,11.0,1
+0.565126,high,age_25_plus; no_scholarship,25–29,female,0,0,1,3,12.06666667,1
+0.56455,high,no_sem1_approved; no_scholarship,17–19,male,0,0,1,0,10.0,0
+0.564124,high,no_scholarship,20–24,male,0,0,1,7,12.6,0
+0.563711,high,no_scholarship,20–24,male,0,0,1,3,10.0,1
+0.562393,high,no_scholarship,17–19,male,0,0,1,3,12.0,1
+0.562005,high,tuition_not_up_to_date; no_scholarship,17–19,male,0,0,0,6,13.5,1
+0.561295,high,none_listed,17–19,female,1,0,1,2,10.33333333,1
+0.560411,high,no_scholarship,20–24,female,0,0,1,5,10.66666667,1
+0.560257,high,age_25_plus; no_scholarship; evening_attendance,30+,male,0,0,1,12,13.28571429,0
+0.554482,high,tuition_not_up_to_date; age_25_plus; no_scholarship; evening_attendance,25–29,female,0,0,0,4,10.16666667,1
+0.551098,high,no_scholarship,20–24,female,0,0,1,3,11.0,0
+0.550302,high,no_scholarship,17–19,female,0,0,1,4,10.25,1
+0.548213,high,tuition_not_up_to_date; no_scholarship,20–24,female,0,0,0,4,12.75,1
+0.54817,high,no_sem1_approved; no_scholarship,17–19,male,0,0,1,0,15.0,0
+0.546341,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,female,0,0,1,0,0.0,1
+0.545276,high,age_25_plus; no_scholarship; evening_attendance,30+,male,0,0,1,3,12.5,0
+0.544309,high,no_scholarship,17–19,male,0,0,1,1,12.0,1
+0.54416,high,no_scholarship,20–24,female,0,0,1,3,11.0,1
+0.544021,high,no_sem1_approved; no_scholarship,20–24,male,0,0,1,0,14.5,1
+0.542137,high,no_sem1_approved; no_sem2_grade; debtor; age_25_plus; no_scholarship,25–29,female,0,1,1,0,0.0,0
+0.541956,high,tuition_not_up_to_date; no_scholarship,17–19,female,0,0,0,5,11.8,0
+0.541913,high,no_scholarship,20–24,female,0,0,1,5,11.0,1
+0.541762,high,tuition_not_up_to_date; no_scholarship,20–24,male,0,0,0,5,12.0,0
+0.540716,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,30+,male,0,0,1,0,0.0,0
+0.539382,high,age_25_plus; no_scholarship,30+,male,0,0,1,1,15.5,0
+0.538537,high,debtor; no_scholarship,17–19,female,0,1,1,1,12.0,0
+0.538481,high,no_scholarship,17–19,male,0,0,1,5,10.0,0
+0.538436,high,no_sem2_grade; no_scholarship,17–19,female,0,0,1,4,0.0,0
+0.537037,high,age_25_plus; no_scholarship,25–29,male,0,0,1,5,13.5,0
+0.53654,high,no_scholarship,17–19,female,0,0,1,1,11.0,0
+0.536511,high,no_scholarship,17–19,female,0,0,1,1,12.5,0
+0.536161,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,male,0,0,1,0,0.0,0
+0.53595,high,no_scholarship,20–24,male,0,0,1,2,10.33333333,0
+0.534082,high,no_scholarship,17–19,female,0,0,1,1,10.5,0
+0.533092,high,age_25_plus; no_scholarship; evening_attendance,30+,female,0,0,1,14,11.83333333,1
+0.532316,high,age_25_plus; no_scholarship,25–29,male,0,0,1,4,13.125,1
+0.532082,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,male,0,0,1,0,0.0,1
+0.53088,high,tuition_not_up_to_date; no_scholarship,17–19,female,0,0,0,5,10.83333333,0
+0.530141,high,age_25_plus; no_scholarship; evening_attendance,30+,male,0,0,1,4,11.0,1
+0.527628,high,no_scholarship,17–19,male,0,0,1,4,12.0,1
+0.526614,high,no_sem1_approved; no_scholarship,17–19,female,0,0,1,0,16.0,0
+0.526289,high,no_sem1_approved; no_sem2_grade; debtor; no_scholarship,20–24,male,0,1,1,0,0.0,1
+0.524418,high,debtor; no_scholarship,17–19,female,0,1,1,1,10.0,0
+0.523126,high,debtor; age_25_plus; no_scholarship; evening_attendance,30+,male,0,1,1,4,13.33333333,1
+0.52291,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,female,0,0,1,0,0.0,1
+0.522835,high,no_scholarship,20–24,female,0,0,1,4,13.0,0
+0.522449,high,no_scholarship,17–19,female,0,0,1,3,14.0,1
+0.522326,high,no_sem1_approved; no_sem2_grade; debtor; no_scholarship,17–19,male,0,1,1,0,0.0,1
+0.521727,high,no_scholarship,17–19,female,0,0,1,4,11.33333333,1
+0.521708,high,age_25_plus; no_scholarship; evening_attendance,25–29,female,0,0,1,11,11.54545455,1
+0.521455,high,no_scholarship,17–19,male,0,0,1,5,12.66666667,1
+0.521157,high,tuition_not_up_to_date; debtor,20–24,female,1,1,0,6,11.8,0
+0.51986,high,no_sem1_approved; no_sem2_grade; debtor,20–24,male,1,1,1,0,0.0,0
+0.518371,high,no_scholarship,20–24,male,0,0,1,5,10.66666667,0
+0.517415,high,debtor; age_25_plus; no_scholarship,30+,female,0,1,1,5,10.6,1
+0.516254,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,female,0,0,1,0,0.0,0
+0.514097,high,no_scholarship,20–24,male,0,0,1,3,14.0,0
+0.513394,high,age_25_plus; no_scholarship,30+,female,0,0,1,3,11.5,1
+0.512411,high,age_25_plus; no_scholarship; evening_attendance,25–29,female,0,0,1,2,11.0,1
+0.511901,high,no_sem1_approved; no_sem2_grade; no_scholarship,17–19,male,0,0,1,0,0.0,1
+0.511669,high,no_scholarship,20–24,female,0,0,1,4,11.75,0
+0.511449,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,female,0,0,1,0,0.0,0
+0.509157,high,tuition_not_up_to_date; no_scholarship,17–19,female,0,0,0,4,12.16666667,0
+0.508872,high,age_25_plus; no_scholarship,25–29,male,0,0,1,4,14.75,0
+0.506401,high,age_25_plus; no_scholarship; evening_attendance,25–29,male,0,0,1,4,13.5,1
+0.506103,high,no_scholarship,17–19,male,0,0,1,4,11.25,1
+0.505636,high,no_scholarship,17–19,male,0,0,1,5,12.0,0
+0.50524,high,no_scholarship,20–24,female,0,0,1,4,11.5,0
+0.501438,high,no_sem1_approved; no_sem2_grade; age_25_plus; no_scholarship,25–29,male,0,0,1,0,0.0,0
+0.500354,high,no_sem1_approved; no_sem2_grade; no_scholarship,20–24,female,0,0,1,0,0.0,0
