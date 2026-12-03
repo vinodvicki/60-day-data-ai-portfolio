@@ -5,6 +5,8 @@ synthetic fallback."""
 from __future__ import annotations
 
 import hashlib
+import shutil
+import sqlite3
 import sys
 from pathlib import Path
 
@@ -92,6 +94,103 @@ def _assert_at_risk_equal(rebuilt: Path, committed: Path) -> None:
         assert np.array_equal(new_grades, old_grades)
 
 
+def _assert_sqlite_equal(rebuilt: Path, committed: Path) -> None:
+    """Compare two students.sqlite files by content, not bytes.
+
+    CI, Dec 2026: the same committed file passed the byte check on
+    run #272 and failed it on run #273 (rebuilt md5 790c2b14… vs
+    committed 1c79295f…) with src/ unchanged — rebuilt bytes vary
+    between CI runners. The table holds only raw-derived columns
+    (37 source columns + dropout, age_band, marital_pooled,
+    nationality_pooled; no model probabilities), so its content is
+    deterministic; only the file bytes vary. The mechanism is the
+    SQLite library version stamped in the file header at offset
+    96–99 on every write: the committed file's header reads
+    3045001 (SQLite 3.45.1, this machine), and the library comes
+    from the runner's system libsqlite3, which requirements.txt
+    cannot pin. Proven locally, not just inferred: writing
+    3046001 (SQLite 3.46.1) into bytes 96–99 of a copy of the
+    committed file — changing nothing else — reproduces CI run
+    #273's exact rebuilt md5, 790c2b14462a4bb26d29e16e084696e6.
+    The change counter (2 on the committed file and on a local
+    rebuild) is not the differentiator; the version stamp is.
+    The floats stored here are raw-derived doubles (grades, rates,
+    GDP) that round-trip through SQLite exactly — students.csv,
+    the same values in CSV form, passed byte-identically on CI
+    run #273 — so exact equality would already hold, but the
+    REAL columns are still compared with the same 1e-6
+    micro-unit tolerance as at_risk.csv (see _assert_at_risk_equal),
+    in case a future writer rounds a stored double by a last bit.
+
+    So: same tables, same schema (column names, declared types,
+    not-null and primary-key flags, in order), same row count, and
+    the same per-column value multiset — exact for INTEGER/TEXT
+    columns, within one micro-unit (1e-6) for REAL columns.
+    Row order is not content (insertion order could legitimately
+    differ), so columns are compared sorted. Limitation, stated
+    honestly: the comparison verifies the table's value multisets
+    per column, not the row-wise pairing of values across columns
+    within a row — a coordinated cross-column row swap that
+    preserves every column's multiset is not caught. No realistic
+    failure mode (wrong data, wrong pipeline, dropped row, changed
+    value) escapes it, and the byte-exact students.csv check in
+    the same test covers the same rows in CSV form.
+    """
+
+    def _read(
+        db: Path,
+    ) -> tuple[list[str], dict[str, list[tuple]], dict[str, pd.DataFrame]]:
+        conn = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
+        try:
+            tables = [
+                row[0]
+                for row in conn.execute(
+                    "SELECT name FROM sqlite_master WHERE type = 'table' "
+                    "AND name NOT LIKE 'sqlite_%' ORDER BY name"
+                )
+            ]
+            schema = {
+                table: [
+                    (r[1], r[2], r[3], r[5])
+                    for r in conn.execute(f'PRAGMA table_info("{table}")')
+                ]
+                for table in tables
+            }
+            frames = {
+                table: pd.read_sql_query(f'SELECT * FROM "{table}"', conn)
+                for table in tables
+            }
+        finally:
+            conn.close()
+        return tables, schema, frames
+
+    new_tables, new_schema, new_frames = _read(rebuilt)
+    old_tables, old_schema, old_frames = _read(committed)
+    assert new_tables == old_tables
+    assert new_schema == old_schema
+    for table in old_tables:
+        new = new_frames[table]
+        old = old_frames[table]
+        assert list(new.columns) == list(old.columns)
+        assert len(new) == len(old)
+        type_by_col = {name: dtype for name, dtype, _, _ in old_schema[table]}
+        for col in old.columns:
+            if type_by_col.get(col, "").upper() == "REAL":
+                # Same 1e-6 micro-unit rule as _assert_at_risk_equal:
+                # two stored doubles one quantum apart can differ by
+                # slightly MORE than 1e-6 as float64s, so compare
+                # integer micro-units (round(value * 1e6)), diff <= 1.
+                new_vals = np.sort(new[col].to_numpy(dtype=float))
+                old_vals = np.sort(old[col].to_numpy(dtype=float))
+                new_micro = np.round(new_vals * 1_000_000).astype(int)
+                old_micro = np.round(old_vals * 1_000_000).astype(int)
+                assert np.all(np.abs(new_micro - old_micro) <= 1), (table, col)
+            else:
+                new_sorted = new[col].sort_values().reset_index(drop=True)
+                old_sorted = old[col].sort_values().reset_index(drop=True)
+                assert new_sorted.equals(old_sorted), (table, col)
+
+
 def test_raw_file_shape_and_md5() -> None:
     """Raw file: 4,424 rows, 37 columns, comma-separated, md5-verified."""
     assert RAW.exists()
@@ -169,12 +268,17 @@ def test_risk_bands_and_flagged_counts() -> None:
 
 def test_offline_rebuild_is_identical(tmp_path: Path) -> None:
     """Rebuilding from the committed raw reproduces every processed
-    file: byte-identically, except at_risk.csv, which is compared
-    with a 1e-6 tolerance on predicted probabilities (see
-    _assert_at_risk_equal) — the model probabilities are rounded to
-    6 decimals and one flagged value sits 4.4e-10 from a rounding
-    boundary, so a last-bit solver difference on another machine
-    flips a published digit (CI flake, Dec 2026)."""
+    file: byte-identically for the 6 CSVs, by content for
+    students.sqlite (1e-6 tolerance on REAL columns), and with a
+    1e-6 tolerance on predicted probabilities for at_risk.csv
+    (see _assert_sqlite_equal and _assert_at_risk_equal). Byte
+    identity does not hold for the SQLite file: its bytes vary with
+    the SQLite library version stamped in the header, so CI run
+    #273 failed the md5 check on an unchanged file while #272
+    passed it (Dec 2026). The model probabilities in at_risk.csv
+    are rounded to 6 decimals and one flagged value sits 4.4e-10
+    from a rounding boundary, so a last-bit solver difference on
+    another machine flips a published digit (CI flake, Dec 2026)."""
     out_dir = tmp_path / "processed"
     data_pipeline.build_processed(RAW, out_dir)
     for name in [
@@ -184,9 +288,9 @@ def test_offline_rebuild_is_identical(tmp_path: Path) -> None:
         "classifier_metrics.csv",
         "fairness.csv",
         "risk_bands.csv",
-        "students.sqlite",
     ]:
         assert _md5(out_dir / name) == _md5(PROCESSED / name), name
+    _assert_sqlite_equal(out_dir / "students.sqlite", PROCESSED / "students.sqlite")
     _assert_at_risk_equal(out_dir / "at_risk.csv", PROCESSED / "at_risk.csv")
 
 
@@ -240,6 +344,78 @@ def test_at_risk_comparison_rejects_genuine_change(tmp_path: Path) -> None:
     dropped.to_csv(dropped_path, index=False)
     with pytest.raises(AssertionError):
         _assert_at_risk_equal(dropped_path, PROCESSED / "at_risk.csv")
+
+
+def test_sqlite_comparison_tolerates_byte_only_difference(
+    tmp_path: Path,
+) -> None:
+    """The sqlite comparison passes when only file bytes change:
+    stamping the CI runner's SQLite library version into the
+    header (bytes 96–99 → 3046001, SQLite 3.46.1) reproduces the
+    exact rebuilt md5 CI run #273 reported (790c2b14…) with
+    identical schema and identical rows — that is the CI flake
+    (Dec 2026), not a content change. A one-quantum (1e-6) move
+    in a stored float is likewise tolerated."""
+    copy_path = tmp_path / "students.sqlite"
+    shutil.copy(PROCESSED / "students.sqlite", copy_path)
+    assert _md5(copy_path) == _md5(PROCESSED / "students.sqlite")
+    raw = bytearray(copy_path.read_bytes())
+    raw[96:100] = (3_046_001).to_bytes(4, "big")
+    copy_path.write_bytes(bytes(raw))
+    assert _md5(copy_path) == "790c2b14462a4bb26d29e16e084696e6"
+    assert _md5(copy_path) != _md5(PROCESSED / "students.sqlite")
+    _assert_sqlite_equal(copy_path, PROCESSED / "students.sqlite")
+
+    moved_float = tmp_path / "float.sqlite"
+    shutil.copy(PROCESSED / "students.sqlite", moved_float)
+    conn = sqlite3.connect(moved_float)
+    conn.execute(
+        'UPDATE students SET "Admission grade" = "Admission grade" + 0.000001 '
+        "WHERE rowid = 1"
+    )
+    conn.commit()
+    conn.close()
+    _assert_sqlite_equal(moved_float, PROCESSED / "students.sqlite")
+
+
+def test_sqlite_comparison_rejects_genuine_change(tmp_path: Path) -> None:
+    """The sqlite comparison still fails on a real content change:
+    one changed grade, one changed target label, and one dropped
+    row — each must raise."""
+    committed = PROCESSED / "students.sqlite"
+
+    changed_grade = tmp_path / "grade.sqlite"
+    shutil.copy(committed, changed_grade)
+    conn = sqlite3.connect(changed_grade)
+    conn.execute(
+        'UPDATE students SET "Admission grade" = "Admission grade" + 0.01 '
+        "WHERE rowid = 1"
+    )
+    conn.commit()
+    conn.close()
+    with pytest.raises(AssertionError):
+        _assert_sqlite_equal(changed_grade, committed)
+
+    changed_label = tmp_path / "label.sqlite"
+    shutil.copy(committed, changed_label)
+    conn = sqlite3.connect(changed_label)
+    conn.execute(
+        "UPDATE students SET Target = 'Dropout' "
+        "WHERE rowid = (SELECT rowid FROM students WHERE Target = 'Graduate' LIMIT 1)"
+    )
+    conn.commit()
+    conn.close()
+    with pytest.raises(AssertionError):
+        _assert_sqlite_equal(changed_label, committed)
+
+    dropped = tmp_path / "dropped.sqlite"
+    shutil.copy(committed, dropped)
+    conn = sqlite3.connect(dropped)
+    conn.execute("DELETE FROM students WHERE rowid = 1")
+    conn.commit()
+    conn.close()
+    with pytest.raises(AssertionError):
+        _assert_sqlite_equal(dropped, committed)
 
 
 def test_offline_run_does_not_clobber_data_source(
