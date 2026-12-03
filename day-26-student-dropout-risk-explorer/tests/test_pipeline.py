@@ -8,6 +8,7 @@ import hashlib
 import sys
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import pytest
 
@@ -21,6 +22,74 @@ PROCESSED = ROOT / "data" / "processed"
 
 def _md5(path: Path) -> str:
     return hashlib.md5(path.read_bytes()).hexdigest()
+
+
+# Columns of at_risk.csv that carry no model output: compared exactly,
+# as a row multiset grouped by these columns — a wrong band, wrong
+# factor, wrong row or dropped row changes a group and fails.
+AT_RISK_GROUP_COLUMNS: list[str] = [
+    "risk_band",
+    "risk_factors",
+    "age_band",
+    "gender",
+    "scholarship",
+    "debtor",
+    "tuition",
+    "sem1_approved",
+    "dropout",
+]
+
+# One published rounding quantum (probabilities are stored to 6
+# decimals). A last-bit solver difference flips a published digit by
+# exactly this much, so the at_risk comparison tolerates a one-quantum
+# move — and no more.
+AT_RISK_QUANTUM = 1e-6
+
+
+def _assert_at_risk_equal(rebuilt: Path, committed: Path) -> None:
+    """Compare two at_risk.csv files up to float tolerance.
+
+    CI, Dec 2026: rebuilding from the committed raw produced a
+    different at_risk.csv md5 (b9687089… vs committed 63550b44…)
+    while the other 7 processed files matched byte-identically.
+    at_risk.csv is the only processed file carrying individual
+    model probabilities, and one flagged value (0.750687499557)
+    sits 4.4e-10 from a 6-decimal rounding boundary — 19 values sit
+    within 1e-8 — so any last-bit difference in the logistic
+    regression solver output flips a published digit. The row order
+    is not content either: 4 probability ties mean the order depends
+    on the sort's tie handling (quicksort and stable sort order the
+    same frame differently, verified locally). So: non-float columns
+    are compared exactly per group (same groups, same sizes), the
+    probabilities within each group within one rounding quantum, and
+    sem2_grade exactly (raw-derived: any real change is >= 0.0013).
+    The probability check works in integer micro-units
+    (round(prob * 1e6)): two 6-decimal strings one quantum apart can
+    differ by slightly MORE than 1e-6 as float64s (0.999796 - 0.999795
+    == 1.0000000000287557e-06), which defeats a plain atol=1e-6 check.
+    """
+    new = pd.read_csv(rebuilt)
+    old = pd.read_csv(committed)
+    assert list(new.columns) == list(old.columns)
+    assert len(new) == len(old)
+    new_groups = {
+        key: frame for key, frame in new.groupby(AT_RISK_GROUP_COLUMNS, sort=True)
+    }
+    old_groups = {
+        key: frame for key, frame in old.groupby(AT_RISK_GROUP_COLUMNS, sort=True)
+    }
+    assert set(new_groups) == set(old_groups)
+    for key, old_frame in old_groups.items():
+        new_frame = new_groups[key]
+        assert len(new_frame) == len(old_frame)
+        new_probs = np.sort(new_frame["predicted_probability"].to_numpy(dtype=float))
+        old_probs = np.sort(old_frame["predicted_probability"].to_numpy(dtype=float))
+        new_micro = np.round(new_probs * 1_000_000).astype(int)
+        old_micro = np.round(old_probs * 1_000_000).astype(int)
+        assert np.all(np.abs(new_micro - old_micro) <= 1)
+        new_grades = np.sort(new_frame["sem2_grade"].to_numpy(dtype=float))
+        old_grades = np.sort(old_frame["sem2_grade"].to_numpy(dtype=float))
+        assert np.array_equal(new_grades, old_grades)
 
 
 def test_raw_file_shape_and_md5() -> None:
@@ -98,9 +167,14 @@ def test_risk_bands_and_flagged_counts() -> None:
     assert abs(float(at_risk["dropout"].mean()) - 0.8812) < 0.001
 
 
-def test_offline_rebuild_is_byte_identical(tmp_path: Path) -> None:
+def test_offline_rebuild_is_identical(tmp_path: Path) -> None:
     """Rebuilding from the committed raw reproduces every processed
-    file byte-identically (including the SQLite DB)."""
+    file: byte-identically, except at_risk.csv, which is compared
+    with a 1e-6 tolerance on predicted probabilities (see
+    _assert_at_risk_equal) — the model probabilities are rounded to
+    6 decimals and one flagged value sits 4.4e-10 from a rounding
+    boundary, so a last-bit solver difference on another machine
+    flips a published digit (CI flake, Dec 2026)."""
     out_dir = tmp_path / "processed"
     data_pipeline.build_processed(RAW, out_dir)
     for name in [
@@ -110,10 +184,62 @@ def test_offline_rebuild_is_byte_identical(tmp_path: Path) -> None:
         "classifier_metrics.csv",
         "fairness.csv",
         "risk_bands.csv",
-        "at_risk.csv",
         "students.sqlite",
     ]:
         assert _md5(out_dir / name) == _md5(PROCESSED / name), name
+    _assert_at_risk_equal(out_dir / "at_risk.csv", PROCESSED / "at_risk.csv")
+
+
+def test_at_risk_comparison_tolerates_last_decimal_flip(
+    tmp_path: Path,
+) -> None:
+    """The at_risk comparison passes when one probability moves by a
+    single published quantum (1e-6) and the row order is shuffled:
+    that is the CI flake (Dec 2026), not a content change."""
+    perturbed = pd.read_csv(PROCESSED / "at_risk.csv")
+    perturbed.loc[0, "predicted_probability"] = (
+        float(perturbed.loc[0, "predicted_probability"]) + AT_RISK_QUANTUM
+    )
+    perturbed = perturbed.sample(frac=1.0, random_state=7).reset_index(drop=True)
+    perturbed_path = tmp_path / "at_risk.csv"
+    perturbed.to_csv(perturbed_path, index=False)
+    _assert_at_risk_equal(perturbed_path, PROCESSED / "at_risk.csv")
+
+
+def test_at_risk_comparison_rejects_genuine_change(tmp_path: Path) -> None:
+    """The at_risk comparison still fails on a real content change:
+    a probability moved by 0.01, a changed band, a changed factor,
+    a dropped row — each must raise."""
+    base = pd.read_csv(PROCESSED / "at_risk.csv")
+
+    changed_prob = base.copy()
+    changed_prob.loc[0, "predicted_probability"] = (
+        float(changed_prob.loc[0, "predicted_probability"]) + 0.01
+    )
+    prob_path = tmp_path / "prob.csv"
+    changed_prob.to_csv(prob_path, index=False)
+    with pytest.raises(AssertionError):
+        _assert_at_risk_equal(prob_path, PROCESSED / "at_risk.csv")
+
+    changed_band = base.copy()
+    changed_band.loc[0, "risk_band"] = "medium"
+    band_path = tmp_path / "band.csv"
+    changed_band.to_csv(band_path, index=False)
+    with pytest.raises(AssertionError):
+        _assert_at_risk_equal(band_path, PROCESSED / "at_risk.csv")
+
+    changed_factors = base.copy()
+    changed_factors.loc[0, "risk_factors"] = "none_listed"
+    factors_path = tmp_path / "factors.csv"
+    changed_factors.to_csv(factors_path, index=False)
+    with pytest.raises(AssertionError):
+        _assert_at_risk_equal(factors_path, PROCESSED / "at_risk.csv")
+
+    dropped = base.iloc[:-1].copy()
+    dropped_path = tmp_path / "dropped.csv"
+    dropped.to_csv(dropped_path, index=False)
+    with pytest.raises(AssertionError):
+        _assert_at_risk_equal(dropped_path, PROCESSED / "at_risk.csv")
 
 
 def test_offline_run_does_not_clobber_data_source(
