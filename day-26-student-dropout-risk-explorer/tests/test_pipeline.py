@@ -350,20 +350,33 @@ def test_sqlite_comparison_tolerates_byte_only_difference(
     tmp_path: Path,
 ) -> None:
     """The sqlite comparison passes when only file bytes change:
-    stamping the CI runner's SQLite library version into the
-    header (bytes 96–99 → 3046001, SQLite 3.46.1) reproduces the
-    exact rebuilt md5 CI run #273 reported (790c2b14…) with
-    identical schema and identical rows — that is the CI flake
-    (Dec 2026), not a content change. A one-quantum (1e-6) move
-    in a stored float is likewise tolerated."""
+    stamping a different SQLite library version into the header
+    (bytes 96–99) changes the file bytes with identical schema and
+    identical rows — that is the CI flake (Dec 2026), not a content
+    change. A one-quantum (1e-6) move in a stored float is likewise
+    tolerated.
+
+    The stamp must differ from the version that wrote the committed
+    file: CI run #279 failed this test on its second pytest run
+    because the first run's offline rebuild had already stamped the
+    runner's version (3.46.1) into the committed file, so stamping
+    a fixed 3046001 was a no-op and the md5-inequality assertion
+    failed. Stamping "a different version than the file's own"
+    works on the first run (fresh checkout, 3.45.1) and on every
+    later run (already rebuilt, 3.46.1)."""
     copy_path = tmp_path / "students.sqlite"
     shutil.copy(PROCESSED / "students.sqlite", copy_path)
-    assert _md5(copy_path) == _md5(PROCESSED / "students.sqlite")
+    before = _md5(copy_path)
     raw = bytearray(copy_path.read_bytes())
-    raw[96:100] = (3_046_001).to_bytes(4, "big")
+    current = int.from_bytes(raw[96:100], "big")
+    other = 3_045_001 if current != 3_045_001 else 3_046_001
+    raw[96:100] = other.to_bytes(4, "big")
     copy_path.write_bytes(bytes(raw))
-    assert _md5(copy_path) == "790c2b14462a4bb26d29e16e084696e6"
-    assert _md5(copy_path) != _md5(PROCESSED / "students.sqlite")
+    assert _md5(copy_path) != before
+    if current == 3_045_001:
+        # Pristine file (first run on a fresh checkout): the 3.46.1
+        # stamp reproduces CI run #273's exact rebuilt md5.
+        assert _md5(copy_path) == "790c2b14462a4bb26d29e16e084696e6"
     _assert_sqlite_equal(copy_path, PROCESSED / "students.sqlite")
 
     moved_float = tmp_path / "float.sqlite"
