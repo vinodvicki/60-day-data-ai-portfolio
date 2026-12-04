@@ -50,6 +50,10 @@ threshold is a floor, not a target. Streamlit `app.py` files are the
 largest uncovered share (they are exercised by the smoke test, not by
 pytest).
 
+## 2026-12-04 — Day 27: Education Inequality Dashboard
+
+- Urban Institute Education Data Portal (NCES CCD finance / enrolment / EDFacts grad-rates + Census SAIPE), 6 states × 2015–2019, 10,659 district-years, 2,364 districts, 28 state-years (TX 2019 and WY 2016 return 0 grad-rate rows in the source): within-state-year demeaned Pearson r = −0.109 (pooled −0.17); cohort-weighted OLS funding coefficient −0.144 pp per $1,000 (95% CI −0.238 to −0.051, p = 0.0025, R² = 0.41), observational not causal; Q5–Q1 cohort-weighted graduation gap −4.6 pp (district-mean −3.3 pp, 95% CI −3.8 to −2.8); low-poverty 93.5% vs high-poverty 84.3%; mean econ gap +4.3 pp (n = 7,082), mean race gap +8.5 pp (n = 4,171). Classifiers (train 2015–2018, test 2019, n = 1,369): logistic regression full AUC 0.706 vs funding-only 0.529, decision tree full 0.726 vs funding-only 0.546; fairness (LR full) parity 0.9671 / equal opportunity 0.9617. 5 canonical SQL queries verified against the CSV summaries; panel stored integer-scaled in SQLite. pytest 50/50, coverage 71.51%, orchestrator validate 11/11.
+
 ## 2026-12-03 — Day 26: Student Dropout Risk Explorer
 
 - UCI dropout dataset (4,424 students, 32.12% dropout): semester-1 approval and tuition status are the strongest signals (79.4% and 86.6% dropout); logistic regression full AUC 0.929, dropout F1 0.821; high-risk band flags 1,221 students (27.60%) with 88.12% observed dropout; fairness gaps largest for tuition (parity 0.721). Ethics and limitations sheet included as a first-class deliverable. pytest 55/55, coverage 80.27%. CI rebuild checks now tolerance-based for at_risk.csv (1e-6) and content-based for students.sqlite after byte-exact flakes on the CI runner.
