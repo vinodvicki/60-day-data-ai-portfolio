@@ -1,0 +1,13 @@
+model,variant,scope,poverty_band,n,observed_high_rate,predicted_positive_rate,recall_high,demographic_parity_diff,equal_opportunity_diff
+logistic_regression,full,test_2019,Low,554,0.752708,0.983755,0.988010,0.967088,0.961694
+logistic_regression,full,test_2019,Medium,575,0.445217,0.676522,0.710938,0.967088,0.961694
+logistic_regression,full,test_2019,High,240,0.316667,0.016667,0.026316,0.967088,0.961694
+decision_tree,full,test_2019,Low,554,0.752708,0.866426,0.901679,0.586426,0.511054
+decision_tree,full,test_2019,Medium,575,0.445217,0.280000,0.390625,0.586426,0.511054
+decision_tree,full,test_2019,High,240,0.316667,0.291667,0.460526,0.586426,0.511054
+logistic_regression,funding_only,test_2019,Low,554,0.752708,0.958484,0.964029,0.033183,0.024252
+logistic_regression,funding_only,test_2019,Medium,575,0.445217,0.987826,0.988281,0.033183,0.024252
+logistic_regression,funding_only,test_2019,High,240,0.316667,0.991667,0.986842,0.033183,0.024252
+decision_tree,funding_only,test_2019,Low,554,0.752708,0.844765,0.839329,0.117809,0.084293
+decision_tree,funding_only,test_2019,Medium,575,0.445217,0.726957,0.757812,0.117809,0.084293
+decision_tree,funding_only,test_2019,High,240,0.316667,0.766667,0.842105,0.117809,0.084293

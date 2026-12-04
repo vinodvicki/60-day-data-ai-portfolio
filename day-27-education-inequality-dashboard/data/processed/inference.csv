@@ -1,0 +1,8 @@
+test,statistic,p_value,effect_size,effect_label,ci_low,ci_high,n,note
+pearson_r_pooled,-0.171719,0.000000,-0.171719,Pearson r (pooled),,,10659,"Funding per pupil vs graduation rate, pooled over the panel."
+pearson_r_demeaned,-0.108688,0.000000,-0.108688,Pearson r (within-state-year demeaned),,,10659,"Headline association: both variables demeaned by state-year mean, because raw dollars are not comparable across states."
+ols_funding_per_1000,-3.022100,0.002510,-0.144307,"OLS funding coefficient per $1,000 (HC1 SEs)",-0.237894,-0.050719,10659,"Cohort-weighted OLS with state + year fixed effects. R2=0.4076, adj R2=0.4069; funding-poverty correlation r=-0.270. Observational, not causal."
+ttest_q5_minus_q1,-11.994600,0.000000,-3.305032,Q5 minus Q1 mean graduation rate (pp),-3.845247,-2.764817,4267,"Welch two-sample t-test on district-level rates, quintiles within state-year."
+ttest_high_minus_low_poverty,-32.898300,0.000000,-6.312190,High minus Low poverty-band mean graduation rate (pp),-6.688323,-5.936057,6408,Welch two-sample t-test on district-level rates.
+ttest_econ_gap_vs_0,70.682600,0.000000,4.299209,Mean econ-disadvantaged gap (pp),4.179976,4.418443,7082,One-sample t-test of the mean econ gap against 0; district-years with a gap only.
+ttest_race_gap_vs_0,73.868300,0.000000,8.469432,Mean race gap (pp),8.244645,8.694218,4171,One-sample t-test of the mean race gap against 0; district-years with a gap only.

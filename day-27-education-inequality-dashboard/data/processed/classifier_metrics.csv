@@ -1,0 +1,5 @@
+model,variant,n_train,n_test,accuracy,precision_high,recall_high,f1_high,roc_auc,tn,fp,fn,tp
+decision_tree,full,9290,1369,0.680058,0.718706,0.682243,0.700000,0.726226,420,200,238,511
+decision_tree,funding_only,9290,1369,0.559533,0.568224,0.811749,0.668499,0.546142,158,462,141,608
+logistic_regression,full,9290,1369,0.638422,0.635394,0.795728,0.706580,0.705648,278,342,153,596
+logistic_regression,funding_only,9290,1369,0.542732,0.545999,0.974633,0.699904,0.529361,13,607,19,730
