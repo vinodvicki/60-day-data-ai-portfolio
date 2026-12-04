@@ -1,0 +1,467 @@
+{
+  "source": "Urban Institute Education Data Portal",
+  "portal_base_url": "https://educationdata.urban.org/api/v1/",
+  "endpoints": {
+    "finance": "ccd/finance/{year}/?fips={fips}",
+    "enrollment": "ccd/enrollment/{year}/grade-99/?fips={fips}",
+    "saipe": "saipe/{year}/?fips={fips}",
+    "grad_rates": "edfacts/grad-rates/{year}/?fips={fips}"
+  },
+  "states": {
+    "CA": "06",
+    "TX": "48",
+    "NY": "36",
+    "FL": "12",
+    "MA": "25",
+    "WY": "56"
+  },
+  "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019
+  ],
+  "access_date": "2026-12-04",
+  "synthetic": false,
+  "total_district_years": 10659,
+  "per_state_year": {
+    "CA": {
+      "state": "CA",
+      "per_year": {
+        "2015": {
+          "finance_rows": 1171,
+          "enrollment_rows": 1024,
+          "saipe_rows": 946,
+          "grad_rows": 4930,
+          "grad_suppressed_all_slice": 0,
+          "sentinel_finance_rows": 175,
+          "no_grad_match": 434,
+          "no_saipe_match": 47,
+          "enrollment_fallback_used": 24,
+          "enrollment_below_100": 95,
+          "kept": 420
+        },
+        "2016": {
+          "finance_rows": 1171,
+          "enrollment_rows": 1094,
+          "saipe_rows": 946,
+          "grad_rows": 4730,
+          "grad_suppressed_all_slice": 0,
+          "sentinel_finance_rows": 174,
+          "no_grad_match": 451,
+          "no_saipe_match": 47,
+          "enrollment_fallback_used": 0,
+          "enrollment_below_100": 97,
+          "kept": 402
+        },
+        "2017": {
+          "finance_rows": 1165,
+          "enrollment_rows": 1096,
+          "saipe_rows": 944,
+          "grad_rows": 5688,
+          "grad_suppressed_all_slice": 0,
+          "sentinel_finance_rows": 170,
+          "no_grad_match": 450,
+          "no_saipe_match": 45,
+          "enrollment_fallback_used": 1,
+          "enrollment_below_100": 98,
+          "kept": 402
+        },
+        "2018": {
+          "finance_rows": 2198,
+          "enrollment_rows": 2070,
+          "saipe_rows": 944,
+          "grad_rows": 5676,
+          "grad_suppressed_all_slice": 0,
+          "sentinel_finance_rows": 268,
+          "no_grad_match": 1301,
+          "no_saipe_match": 45,
+          "enrollment_fallback_used": 1,
+          "enrollment_below_100": 182,
+          "kept": 402
+        },
+        "2019": {
+          "finance_rows": 2194,
+          "enrollment_rows": 2065,
+          "saipe_rows": 944,
+          "grad_rows": 5128,
+          "grad_suppressed_all_slice": 0,
+          "sentinel_finance_rows": 243,
+          "no_grad_match": 1341,
+          "no_saipe_match": 44,
+          "enrollment_fallback_used": 0,
+          "enrollment_below_100": 164,
+          "kept": 402
+        }
+      },
+      "excluded_quintile_years": [],
+      "kept_total": 2028
+    },
+    "TX": {
+      "state": "TX",
+      "per_year": {
+        "2015": {
+          "finance_rows": 1256,
+          "enrollment_rows": 1210,
+          "saipe_rows": 1024,
+          "grad_rows": 10500,
+          "grad_suppressed_all_slice": 0,
+          "sentinel_finance_rows": 50,
+          "no_grad_match": 155,
+          "no_saipe_match": 78,
+          "enrollment_fallback_used": 0,
+          "enrollment_below_100": 23,
+          "kept": 950
+        },
+        "2016": {
+          "finance_rows": 1240,
+          "enrollment_rows": 1207,
+          "saipe_rows": 1024,
+          "grad_rows": 10530,
+          "grad_suppressed_all_slice": 0,
+          "sentinel_finance_rows": 37,
+          "no_grad_match": 140,
+          "no_saipe_match": 77,
+          "enrollment_fallback_used": 0,
+          "enrollment_below_100": 25,
+          "kept": 961
+        },
+        "2017": {
+          "finance_rows": 1237,
+          "enrollment_rows": 1204,
+          "saipe_rows": 1022,
+          "grad_rows": 12708,
+          "grad_suppressed_all_slice": 0,
+          "sentinel_finance_rows": 37,
+          "no_grad_match": 137,
+          "no_saipe_match": 86,
+          "enrollment_fallback_used": 0,
+          "enrollment_below_100": 19,
+          "kept": 958
+        },
+        "2018": {
+          "finance_rows": 1235,
+          "enrollment_rows": 1205,
+          "saipe_rows": 1021,
+          "grad_rows": 12708,
+          "grad_suppressed_all_slice": 0,
+          "sentinel_finance_rows": 34,
+          "no_grad_match": 131,
+          "no_saipe_match": 85,
+          "enrollment_fallback_used": 0,
+          "enrollment_below_100": 24,
+          "kept": 961
+        },
+        "2019": {
+          "finance_rows": 1235,
+          "enrollment_rows": 1206,
+          "saipe_rows": 1020,
+          "grad_rows": 0,
+          "grad_suppressed_all_slice": 0,
+          "sentinel_finance_rows": 34,
+          "no_grad_match": 1173,
+          "no_saipe_match": 0,
+          "enrollment_fallback_used": 0,
+          "enrollment_below_100": 28,
+          "kept": 0
+        }
+      },
+      "excluded_quintile_years": [],
+      "kept_total": 3830
+    },
+    "NY": {
+      "state": "NY",
+      "per_year": {
+        "2015": {
+          "finance_rows": 1031,
+          "enrollment_rows": 982,
+          "saipe_rows": 682,
+          "grad_rows": 7340,
+          "grad_suppressed_all_slice": 0,
+          "sentinel_finance_rows": 342,
+          "no_grad_match": 35,
+          "no_saipe_match": 8,
+          "enrollment_fallback_used": 1,
+          "enrollment_below_100": 14,
+          "kept": 632
+        },
+        "2016": {
+          "finance_rows": 1043,
+          "enrollment_rows": 1031,
+          "saipe_rows": 682,
+          "grad_rows": 7450,
+          "grad_suppressed_all_slice": 0,
+          "sentinel_finance_rows": 354,
+          "no_grad_match": 35,
+          "no_saipe_match": 8,
+          "enrollment_fallback_used": 0,
+          "enrollment_below_100": 14,
+          "kept": 632
+        },
+        "2017": {
+          "finance_rows": 1052,
+          "enrollment_rows": 1043,
+          "saipe_rows": 682,
+          "grad_rows": 8916,
+          "grad_suppressed_all_slice": 0,
+          "sentinel_finance_rows": 364,
+          "no_grad_match": 35,
+          "no_saipe_match": 7,
+          "enrollment_fallback_used": 0,
+          "enrollment_below_100": 15,
+          "kept": 631
+        },
+        "2018": {
+          "finance_rows": 1069,
+          "enrollment_rows": 1057,
+          "saipe_rows": 682,
+          "grad_rows": 8976,
+          "grad_suppressed_all_slice": 0,
+          "sentinel_finance_rows": 380,
+          "no_grad_match": 34,
+          "no_saipe_match": 6,
+          "enrollment_fallback_used": 0,
+          "enrollment_below_100": 19,
+          "kept": 630
+        },
+        "2019": {
+          "finance_rows": 1090,
+          "enrollment_rows": 1079,
+          "saipe_rows": 681,
+          "grad_rows": 6428,
+          "grad_suppressed_all_slice": 0,
+          "sentinel_finance_rows": 403,
+          "no_grad_match": 33,
+          "no_saipe_match": 7,
+          "enrollment_fallback_used": 0,
+          "enrollment_below_100": 18,
+          "kept": 629
+        }
+      },
+      "excluded_quintile_years": [],
+      "kept_total": 3154
+    },
+    "FL": {
+      "state": "FL",
+      "per_year": {
+        "2015": {
+          "finance_rows": 76,
+          "enrollment_rows": 74,
+          "saipe_rows": 67,
+          "grad_rows": 740,
+          "grad_suppressed_all_slice": 0,
+          "sentinel_finance_rows": 9,
+          "no_grad_match": 0,
+          "no_saipe_match": 0,
+          "enrollment_fallback_used": 0,
+          "enrollment_below_100": 0,
+          "kept": 67
+        },
+        "2016": {
+          "finance_rows": 77,
+          "enrollment_rows": 77,
+          "saipe_rows": 67,
+          "grad_rows": 740,
+          "grad_suppressed_all_slice": 0,
+          "sentinel_finance_rows": 10,
+          "no_grad_match": 0,
+          "no_saipe_match": 0,
+          "enrollment_fallback_used": 0,
+          "enrollment_below_100": 0,
+          "kept": 67
+        },
+        "2017": {
+          "finance_rows": 78,
+          "enrollment_rows": 78,
+          "saipe_rows": 67,
+          "grad_rows": 876,
+          "grad_suppressed_all_slice": 0,
+          "sentinel_finance_rows": 11,
+          "no_grad_match": 0,
+          "no_saipe_match": 0,
+          "enrollment_fallback_used": 0,
+          "enrollment_below_100": 0,
+          "kept": 67
+        },
+        "2018": {
+          "finance_rows": 78,
+          "enrollment_rows": 76,
+          "saipe_rows": 67,
+          "grad_rows": 876,
+          "grad_suppressed_all_slice": 0,
+          "sentinel_finance_rows": 11,
+          "no_grad_match": 0,
+          "no_saipe_match": 0,
+          "enrollment_fallback_used": 0,
+          "enrollment_below_100": 0,
+          "kept": 67
+        },
+        "2019": {
+          "finance_rows": 76,
+          "enrollment_rows": 76,
+          "saipe_rows": 67,
+          "grad_rows": 803,
+          "grad_suppressed_all_slice": 0,
+          "sentinel_finance_rows": 9,
+          "no_grad_match": 0,
+          "no_saipe_match": 0,
+          "enrollment_fallback_used": 0,
+          "enrollment_below_100": 0,
+          "kept": 67
+        }
+      },
+      "excluded_quintile_years": [],
+      "kept_total": 335
+    },
+    "MA": {
+      "state": "MA",
+      "per_year": {
+        "2015": {
+          "finance_rows": 409,
+          "enrollment_rows": 407,
+          "saipe_rows": 298,
+          "grad_rows": 3040,
+          "grad_suppressed_all_slice": 0,
+          "sentinel_finance_rows": 11,
+          "no_grad_match": 105,
+          "no_saipe_match": 62,
+          "enrollment_fallback_used": 0,
+          "enrollment_below_100": 6,
+          "kept": 225
+        },
+        "2016": {
+          "finance_rows": 435,
+          "enrollment_rows": 404,
+          "saipe_rows": 298,
+          "grad_rows": 2950,
+          "grad_suppressed_all_slice": 0,
+          "sentinel_finance_rows": 34,
+          "no_grad_match": 103,
+          "no_saipe_match": 68,
+          "enrollment_fallback_used": 0,
+          "enrollment_below_100": 5,
+          "kept": 225
+        },
+        "2017": {
+          "finance_rows": 433,
+          "enrollment_rows": 406,
+          "saipe_rows": 298,
+          "grad_rows": 3720,
+          "grad_suppressed_all_slice": 0,
+          "sentinel_finance_rows": 32,
+          "no_grad_match": 100,
+          "no_saipe_match": 70,
+          "enrollment_fallback_used": 1,
+          "enrollment_below_100": 6,
+          "kept": 225
+        },
+        "2018": {
+          "finance_rows": 435,
+          "enrollment_rows": 406,
+          "saipe_rows": 296,
+          "grad_rows": 3708,
+          "grad_suppressed_all_slice": 0,
+          "sentinel_finance_rows": 34,
+          "no_grad_match": 96,
+          "no_saipe_match": 75,
+          "enrollment_fallback_used": 0,
+          "enrollment_below_100": 5,
+          "kept": 225
+        },
+        "2019": {
+          "finance_rows": 432,
+          "enrollment_rows": 404,
+          "saipe_rows": 294,
+          "grad_rows": 3047,
+          "grad_suppressed_all_slice": 0,
+          "sentinel_finance_rows": 33,
+          "no_grad_match": 95,
+          "no_saipe_match": 74,
+          "enrollment_fallback_used": 0,
+          "enrollment_below_100": 6,
+          "kept": 224
+        }
+      },
+      "excluded_quintile_years": [],
+      "kept_total": 1124
+    },
+    "WY": {
+      "state": "WY",
+      "per_year": {
+        "2015": {
+          "finance_rows": 61,
+          "enrollment_rows": 49,
+          "saipe_rows": 48,
+          "grad_rows": 480,
+          "grad_suppressed_all_slice": 0,
+          "sentinel_finance_rows": 13,
+          "no_grad_match": 0,
+          "no_saipe_match": 0,
+          "enrollment_fallback_used": 0,
+          "enrollment_below_100": 1,
+          "kept": 47
+        },
+        "2016": {
+          "finance_rows": 61,
+          "enrollment_rows": 60,
+          "saipe_rows": 48,
+          "grad_rows": 0,
+          "grad_suppressed_all_slice": 0,
+          "sentinel_finance_rows": 13,
+          "no_grad_match": 47,
+          "no_saipe_match": 0,
+          "enrollment_fallback_used": 0,
+          "enrollment_below_100": 1,
+          "kept": 0
+        },
+        "2017": {
+          "finance_rows": 63,
+          "enrollment_rows": 61,
+          "saipe_rows": 48,
+          "grad_rows": 576,
+          "grad_suppressed_all_slice": 0,
+          "sentinel_finance_rows": 15,
+          "no_grad_match": 0,
+          "no_saipe_match": 0,
+          "enrollment_fallback_used": 0,
+          "enrollment_below_100": 1,
+          "kept": 47
+        },
+        "2018": {
+          "finance_rows": 62,
+          "enrollment_rows": 62,
+          "saipe_rows": 48,
+          "grad_rows": 576,
+          "grad_suppressed_all_slice": 0,
+          "sentinel_finance_rows": 14,
+          "no_grad_match": 0,
+          "no_saipe_match": 0,
+          "enrollment_fallback_used": 0,
+          "enrollment_below_100": 1,
+          "kept": 47
+        },
+        "2019": {
+          "finance_rows": 62,
+          "enrollment_rows": 61,
+          "saipe_rows": 48,
+          "grad_rows": 393,
+          "grad_suppressed_all_slice": 0,
+          "sentinel_finance_rows": 14,
+          "no_grad_match": 0,
+          "no_saipe_match": 0,
+          "enrollment_fallback_used": 0,
+          "enrollment_below_100": 1,
+          "kept": 47
+        }
+      },
+      "excluded_quintile_years": [],
+      "kept_total": 188
+    }
+  },
+  "notes": [
+    "WY 2015 complete-district count (rule D2): 47 (threshold 30).",
+    "TX-2019 absent from the panel: the portal returns 0 EDFacts grad-rate rows for that state-year, so no complete district-years exist.",
+    "WY-2016 absent from the panel: the portal returns 0 EDFacts grad-rate rows for that state-year, so no complete district-years exist."
+  ]
+}
