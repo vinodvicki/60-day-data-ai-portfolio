@@ -50,7 +50,8 @@ code, README, requirements, charts and example results.
 | [25](day-25-student-performance-analytics/) | Student Performance Analytics — UCI Student Performance dataset (Cortez & Silva, 2008), 1,044 subject-records from 662 students (366 distinct in both files, 382 merged rows), two Portuguese secondary schools, 2005–2006: pass 77.97% (Mathematics 67.09%, Portuguese 84.59%); G2–G3 r = +0.91, absences–G3 r = −0.05 (p = 0.14, not significant); past failures strongest behavioural signal (0 failures 12.06 vs 3 failures 6.80); at-risk rule flags 258 (24.71%); logistic regression + decision tree early-warning AUC 0.972 / 0.970, pytest 51/51 | Education | ✅ Done (2026-12-02) |
 | [26](day-26-student-dropout-risk-explorer/) | Student Dropout Risk Explorer — UCI dropout dataset, 4,424 students, 32.12% dropout; LR full AUC 0.929, dropout F1 0.821; high-risk band 1,221 students (27.60%) with 88.12% observed dropout; tuition parity gap 0.721 | Education | ✅ Done (2026-12-03) |
 | [27](day-27-education-inequality-dashboard/) | Education Inequality Dashboard — Urban Institute Education Data Portal (NCES CCD finance / enrolment / EDFacts grad-rates + Census SAIPE), 6 states × 2015–2019, 10,659 district-years: funding–graduation demeaned r = −0.109, OLS funding coef −0.144 pp per $1,000 (95% CI −0.238 to −0.051, p = 0.0025, R² = 0.41); Q5–Q1 gap −4.6 pp; LR full AUC 0.706 vs funding-only 0.529, pytest 50/50 | Education | ✅ Done (2026-12-04) |
-| 27–60 | See the roadmap catalog | — | Planned |
+| [28](day-28-taxi-demand-hotspot-prediction/) | Taxi Demand Hotspot Prediction — NYC TLC yellow taxi, September 2026, 3,870,742 pickups, 100,653 non-zero zone-hours: top zone Upper East Side South (237) 172,832 pickups; top-10 share 33.1%, Manhattan 87.4%; busiest zone-hour East Village (79) Sep 13 01:00, 794 pickups; hotspots 1,410 of 189,360 (0.74%); forecast test week Sep 24–30: hour-of-week profile MAE 493.66 vs seasonal naive 557.39, flat-mean 2,455.25; pytest 50/50 | Transport & Logistics | ✅ Done (2026-12-05) |
+| 29–60 | See the roadmap catalog | — | Planned |
 
 ## Live demos
 
@@ -228,6 +229,11 @@ Day 27 headline findings (National Center for Education Statistics Common Core o
 Within-state-year demeaned Pearson r = −0.109 (pooled −0.17); cohort-weighted OLS funding coefficient −0.144 pp per $1,000 (95% CI −0.238 to −0.051, p = 0.0025, R² = 0.41) — observational, not causal. The best-funded quintile graduates 4.6 pp less than the worst-funded (cohort-weighted; district-mean −3.3 pp, 95% CI −3.8 to −2.8); low-poverty districts graduate 93.5% vs high-poverty 84.3%. Mean within-district equity gaps: econ-disadvantaged +4.3 pp (n = 7,082), race +8.5 pp (n = 4,171). Classifiers (train 2015–2018, test 2019, n = 1,369): logistic regression full AUC 0.706 vs funding-only 0.529; decision tree full 0.726 vs funding-only 0.546 — poverty, enrolment and revenue mix add signal beyond funding alone. Fairness (LR full, test 2019): demographic-parity difference 0.9671, equal-opportunity difference 0.9617 across poverty bands. Tests 50/50 pass, coverage 71.51%. Full detail in
 [Day 27](day-27-education-inequality-dashboard/) →
 [`outputs/insights_summary.md`](day-27-education-inequality-dashboard/outputs/insights_summary.md).
+
+Day 28 headline findings (NYC Taxi & Limousine Commission TLC Trip Record Data, yellow taxi, September 2026, accessed 2026-12-05; 3,870,742 pickups kept, 100,653 non-zero zone-hours, 259 zones with pickups):
+Top zone Upper East Side South (237) 172,832 pickups; the top 10 zones take 33.1% of all trips and Manhattan takes 87.4%; JFK Airport (132) is #3 with 151,618. The single busiest zone-hour is East Village (79), Sun Sep 13 01:00, with 794 pickups. Only 1,410 of 189,360 zone-hours (0.74%) are in hotspot status (z-score ≥ 2.0 and pickups ≥ 50). Forecast backtest on the held-out week Sep 24–30 (n = 168 hours): citywide MAE hour-of-week profile 493.66 vs seasonal naive 557.39 vs flat-mean baseline 2,455.25 — the profile beats seasonal naive in 15 of 21 series. Labor Day (Sep 7, 95,915 trips vs 121,806 on Sep 14) distorts the following Monday's lag-168 forecast. Tests 50/50 pass, coverage 41.54%. Full detail in
+[Day 28](day-28-taxi-demand-hotspot-prediction/) →
+[`outputs/insights_summary.md`](day-28-taxi-demand-hotspot-prediction/outputs/insights_summary.md).
 
 ## Roadmap phases
 
