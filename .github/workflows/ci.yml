@@ -108,10 +108,12 @@ jobs:
             # screenshot check, pytest re-run.
             python agents/orchestrator.py --day "$DAYNUM" validate
             # Chart smoke: regenerate charts offline from the committed
-            # CSVs, assert the 4 PNGs exist and are non-empty, then
-            # restore the tree so CI leaves no diff behind.
+            # CSVs, assert at least 2 PNGs exist (the orchestrator's
+            # 2+ chart rule — days may ship 4, 5 or more charts) and
+            # are non-empty, then restore the tree so CI leaves no
+            # diff behind.
             (cd "$DAY" && python -m src.make_charts)
-            test "$(find "$DAY/outputs/charts" -maxdepth 1 -name '*.png' | wc -l)" -eq 4
+            test "$(find "$DAY/outputs/charts" -maxdepth 1 -name '*.png' | wc -l)" -ge 2
             for PNG in "$DAY"/outputs/charts/*.png; do test -s "$PNG"; done
             git checkout -- "$DAY/outputs/charts"
             # Notebook smoke: execute the notebook end to end. nbconvert
