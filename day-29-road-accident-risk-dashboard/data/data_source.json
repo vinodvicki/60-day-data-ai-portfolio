@@ -1,0 +1,64 @@
+{
+  "source": "NYC Open Data, NYPD Motor Vehicle Collisions \u2013 Crashes",
+  "dataset_id": "h9gi-nx95",
+  "dataset_page": "https://data.cityofnewyork.us/d/h9gi-nx95",
+  "api_endpoint": "https://data.cityofnewyork.us/resource/h9gi-nx95.json",
+  "access_date": "2026-12-06",
+  "data_as_of": "2026-12-02",
+  "window_start": "2025-12-03",
+  "window_end": "2026-12-02",
+  "max_crash_date": "2026-12-02",
+  "window_count_query": 84509,
+  "synthetic": false,
+  "seed": null,
+  "fetch": {
+    "mode": "live",
+    "chunks": 183,
+    "queries": 183,
+    "repair_rounds": 0,
+    "retries": 45,
+    "duration_seconds": 1210.3,
+    "rows_fetched": 84509,
+    "unique_collision_ids": 84509,
+    "window_count_query": 84509,
+    "count_match": true,
+    "order": "none \u2014 $order=collision_id times out on this endpoint; 2-day chunks need no $order and no $offset (see data/README.md)"
+  },
+  "cleaning_counts": {
+    "rows_fetched": 84509,
+    "dropped_unparseable_crash_date": 0,
+    "dropped_outside_window": 0,
+    "dropped_unparseable_crash_time": 0,
+    "dropped_null_collision_id": 0,
+    "dropped_duplicate_collision_id": 0,
+    "rows_zero_coordinates": 1975,
+    "rows_missing_coordinates": 2570,
+    "rows_blank_borough": 2671,
+    "unspecified_factor_rows": 52945,
+    "rows_blank_on_street_name": 27037,
+    "rows_kept": 84509
+  },
+  "total_crashes": 84509,
+  "rows_missing_coordinates": 2570,
+  "rows_blank_borough": 2671,
+  "populated_cells": 905,
+  "hotspot_cells": 46,
+  "top_hotspot": {
+    "cell_lat": 40.755,
+    "cell_lon": -73.985,
+    "crashes": 514,
+    "zscore": 4.963,
+    "top_street": "W 42 ST"
+  },
+  "unspecified_factor_share_pct": 62.65,
+  "borough_geo": {
+    "present": true,
+    "tolerance": 0.0001,
+    "size_bytes": 377737
+  },
+  "attribution": "Source: NYC Open Data, NYPD Motor Vehicle Collisions \u2013 Crashes (data.cityofnewyork.us), accessed 2026-12-06. Data as of 2026-12-02.",
+  "rebuild": {
+    "mode": "use-cache",
+    "note": "aggregates rebuilt from data/raw/crashes.json; raw data unchanged"
+  }
+}
