@@ -51,7 +51,8 @@ code, README, requirements, charts and example results.
 | [26](day-26-student-dropout-risk-explorer/) | Student Dropout Risk Explorer — UCI dropout dataset, 4,424 students, 32.12% dropout; LR full AUC 0.929, dropout F1 0.821; high-risk band 1,221 students (27.60%) with 88.12% observed dropout; tuition parity gap 0.721 | Education | ✅ Done (2026-12-03) |
 | [27](day-27-education-inequality-dashboard/) | Education Inequality Dashboard — Urban Institute Education Data Portal (NCES CCD finance / enrolment / EDFacts grad-rates + Census SAIPE), 6 states × 2015–2019, 10,659 district-years: funding–graduation demeaned r = −0.109, OLS funding coef −0.144 pp per $1,000 (95% CI −0.238 to −0.051, p = 0.0025, R² = 0.41); Q5–Q1 gap −4.6 pp; LR full AUC 0.706 vs funding-only 0.529, pytest 50/50 | Education | ✅ Done (2026-12-04) |
 | [28](day-28-taxi-demand-hotspot-prediction/) | Taxi Demand Hotspot Prediction — NYC TLC yellow taxi, September 2026, 3,870,742 pickups, 100,653 non-zero zone-hours: top zone Upper East Side South (237) 172,832 pickups; top-10 share 33.1%, Manhattan 87.4%; busiest zone-hour East Village (79) Sep 13 01:00, 794 pickups; hotspots 1,410 of 189,360 (0.74%); forecast test week Sep 24–30: hour-of-week profile MAE 493.66 vs seasonal naive 557.39, flat-mean 2,455.25; pytest 50/50 | Transport & Logistics | ✅ Done (2026-12-05) |
-| 29–60 | See the roadmap catalog | — | Planned |
+| [29](day-29-road-accident-risk-dashboard/) | Road Accident Risk Dashboard — NYC Open Data, NYPD Motor Vehicle Collisions – Crashes, 2025-12-03 → 2026-12-02: 84,509 crashes, 50,388 injured, 223 killed; 905 grid cells, 46 hotspots; top cell W 42 ST 514 crashes, 267 injured, 0 killed; peak hour 16:00 (5,243), peak day Friday (13,036); top factor Driver Inattention/Distraction 11.31%, pytest 49/49 | Transport & Logistics | ✅ Done (2026-12-06) |
+| 30–60 | See the roadmap catalog | — | Planned |
 
 ## Live demos
 
@@ -234,6 +235,11 @@ Day 28 headline findings (NYC Taxi & Limousine Commission TLC Trip Record Data, 
 Top zone Upper East Side South (237) 172,832 pickups; the top 10 zones take 33.1% of all trips and Manhattan takes 87.4%; JFK Airport (132) is #3 with 151,618. The single busiest zone-hour is East Village (79), Sun Sep 13 01:00, with 794 pickups. Only 1,410 of 189,360 zone-hours (0.74%) are in hotspot status (z-score ≥ 2.0 and pickups ≥ 50). Forecast backtest on the held-out week Sep 24–30 (n = 168 hours): citywide MAE hour-of-week profile 493.66 vs seasonal naive 557.39 vs flat-mean baseline 2,455.25 — the profile beats seasonal naive in 15 of 21 series. Labor Day (Sep 7, 95,915 trips vs 121,806 on Sep 14) distorts the following Monday's lag-168 forecast. Tests 50/50 pass, coverage 41.54%. Full detail in
 [Day 28](day-28-taxi-demand-hotspot-prediction/) →
 [`outputs/insights_summary.md`](day-28-taxi-demand-hotspot-prediction/outputs/insights_summary.md).
+
+Day 29 headline findings (NYC Open Data, NYPD Motor Vehicle Collisions – Crashes, Socrata `h9gi-nx95`, accessed 2026-12-06; 12-month window 2025-12-03 → 2026-12-02, 84,509 crashes, 50,388 injured, 223 killed):
+Only 46 of 905 populated grid cells (z-score ≥ 2.0 and ≥ 5 crashes) are hotspots. The top cell (40.755, −73.985, W 42 ST) holds 514 crashes, 267 injured, 0 killed, z = 4.96; the top street overall is BELT PARKWAY (Brooklyn), 976 crashes, 877 injured, 4 killed. Crashes peak at 16:00 (5,243) and on Fridays (13,036); worst full month 2026-10 (7,829). Top factor Driver Inattention/Distraction (9,558, 11.31%) with 62.65% "unknown factor" (52,621 `Does Not Apply` + 324 blank `factor_1`); top vehicle Station Wagon/SUV (25,052, 29.64%); Brooklyn takes 26,953 crashes (31.89%). Pedestrians are 102 of the 223 killed. 2,570 crashes (3.04%) have no coordinates and are excluded from the map only. Tests 49/49 pass, coverage 56.31%. Full detail in
+[Day 29](day-29-road-accident-risk-dashboard/) →
+[`outputs/insights_summary.md`](day-29-road-accident-risk-dashboard/outputs/insights_summary.md).
 
 ## Roadmap phases
 
