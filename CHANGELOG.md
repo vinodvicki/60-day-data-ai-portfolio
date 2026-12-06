@@ -50,6 +50,10 @@ threshold is a floor, not a target. Streamlit `app.py` files are the
 largest uncovered share (they are exercised by the smoke test, not by
 pytest).
 
+## 2026-12-06 — Day 29: Road Accident Risk Dashboard
+
+- Live NYPD crash data (Socrata `h9gi-nx95`), 2025-12-03 → 2026-12-02: 84,509 crashes, 50,388 injured, 223 killed; 905 grid cells, 46 hotspots (z ≥ 2.0 and ≥ 5 crashes). Top cell W 42 ST (514 crashes, z = 4.96, 267 injured, 0 killed in the cell); incident summaries carry per-cell injured/killed. Peak hour 16:00 (5,243), peak day Friday (13,036); top factor Driver Inattention/Distraction (11.31%) with 62.65% "unknown factor" (52,621 `Does Not Apply` + 324 blank `factor_1`). Top street BELT PARKWAY (Brooklyn) 976 crashes, 877 injured, 4 killed; Brooklyn 26,953 (31.89%). pytest 49/49, coverage 56.31%; black/ruff/mypy clean; orchestrator validate 11/11. Fetch: 183 two-day chunks (the plan's `$order` paging times out on this endpoint; see the day's `data/README.md`).
+
 ## 2026-12-05 — Day 28: Taxi Demand Hotspot Prediction
 
 - NYC TLC yellow-taxi Trip Record Data, September 2026 (accessed 2026-12-05; October 2026 not yet published, HTTP 403): 3,870,742 pickups kept (3,876,044 loaded; 22 outside-September spillover rows dropped, 5,280 rows in zones 264/265 excluded from ranking), 100,653 non-zero zone-hours across 259 zones with pickups. Top zone Upper East Side South (237) 172,832 pickups; top-10 share 33.1%, Manhattan 87.4%; busiest zone-hour East Village (79) Sep 13 01:00, 794 pickups. Hotspots (z-score ≥ 2.0 and pickups ≥ 50): 1,410 of 189,360 zone-hours (0.74%). Forecast backtest, held-out week Sep 24–30 (n = 168 h): citywide MAE hour-of-week profile 493.6558 vs seasonal naive 557.3869 vs flat-mean 2,455.2484; profile beats seasonal naive in 15 of 21 series. 5 canonical SQL queries verified against the CSVs; panel stored in SQLite. pytest 50/50, coverage 41.54%, orchestrator validate 11/11.
