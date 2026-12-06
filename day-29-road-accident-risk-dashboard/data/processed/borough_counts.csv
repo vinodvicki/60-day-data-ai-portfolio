@@ -1,0 +1,7 @@
+borough,crashes,share_pct,persons_injured,persons_killed,pedestrians_injured,pedestrians_killed,cyclist_injured,cyclist_killed,motorist_injured,motorist_killed
+Brooklyn,26953,31.89,16302,52,2915,23,1563,0,10524,14
+Queens,22740,26.91,13759,60,2376,28,932,4,9486,20
+Manhattan,15239,18.03,7962,50,1913,24,1577,3,3761,11
+Bronx,13759,16.28,9162,40,1575,20,546,0,6253,16
+Staten Island,3147,3.72,1630,6,277,2,62,0,1242,4
+Unknown,2671,3.16,1573,15,195,5,39,1,1306,9

@@ -1,0 +1,5 @@
+group,persons_injured,persons_killed,injury_rate_pct,fatality_rate_pct
+total,50388,223,59.62,0.26
+pedestrian,9251,102,10.95,0.12
+cyclist,4719,8,5.58,0.01
+motorist,32572,74,38.54,0.09
