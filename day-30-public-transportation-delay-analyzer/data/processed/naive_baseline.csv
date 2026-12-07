@@ -1,0 +1,13 @@
+route,scheduled_hour,n,mean_delay_min,low_n
+Blue,8,1,8.483,True
+Blue,9,297,6.68,False
+Blue,10,65,14.588,False
+Mattapan,9,91,-2.308,False
+Mattapan,10,26,-1.766,False
+Orange,9,461,1.33,False
+Orange,10,418,0.544,False
+Orange,11,26,0.175,False
+Red,8,269,42.222,False
+Red,9,434,40.368,False
+Red,10,139,36.141,False
+Red,11,4,3.062,False

@@ -1,0 +1,5 @@
+route,n,on_time_pct,on_time_pct_strict_3min,mean_delay_min,median_delay_min,p90_delay_min,p95_delay_min,mean_abs_delay_min,pct_late,pct_severely_late,reliability_score
+Orange,905,98.56,95.36,0.934,0.667,2.317,2.923,1.056,0.55,0.0,93.8
+Mattapan,117,29.06,65.81,-2.187,-2.15,-0.277,0.0,2.228,0.0,0.0,58.12
+Blue,363,36.91,10.74,8.101,6.333,15.093,16.148,8.101,63.09,35.81,29.06
+Red,846,2.01,0.71,40.087,40.317,47.292,48.629,40.087,97.99,97.99,1.0
