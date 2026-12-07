@@ -1,7 +1,7 @@
 # Day 5 — Social Media Sentiment Analyzer
 # Pinned to the exact versions verified in the local venv (Python 3.12.3)
 # on 2026-11-09. Install with: pip install -r requirements.txt
-pandas==3.1.1
+pandas==3.1.2
 numpy==2.5.4
 matplotlib==3.11.2
 plotly==7.1.0
