@@ -1,0 +1,55 @@
+{
+  "access_date": "2026-12-07",
+  "attribution": "Data: MBTA V3 API (api-v3.mbta.com), \u00a9 Massachusetts Bay Transportation Authority / MassDOT, used under the MassDOT Developers License Agreement. Real-time snapshot taken 2026-12-07 (morning, America/New_York); not an MBTA publication and not a full-day sample.",
+  "base_url": "https://api-v3.mbta.com",
+  "endpoints": [
+    "/predictions?filter[route]=Red,Orange,Blue,Green-B,Green-C,Green-D,Green-E,Mattapan&page[limit]=1000&include=schedule",
+    "/stops?filter[route]=Red,Orange,Blue,Green-B,Green-C,Green-D,Green-E,Mattapan&page[limit]=1000",
+    "/routes?filter[type]=1&page[limit]=100"
+  ],
+  "fetch": {
+    "duration_seconds": 7.4,
+    "mode": "live",
+    "note": "Snapshots 1-2 from the initial run (09:05/09:28 EST). Snapshot 3 and stops re-fetched by recovery script after transient read timeouts at ~09:48 EST; the API was healthy again within minutes. The pipeline's synthetic fallback had triggered on the stops failure despite 2 good snapshots; its synthetic processed files were discarded and rebuilt from the 3 live snapshots. Request count covers the recovery run only.",
+    "requests": 3,
+    "retries": 0,
+    "snapshot_counts": [
+      {
+        "rows": 1499,
+        "snapshot": 1
+      },
+      {
+        "rows": 1442,
+        "snapshot": 2
+      },
+      {
+        "rows": 1442,
+        "snapshot": 3
+      }
+    ]
+  },
+  "join_rate_basis": "rows_kept / rows_deduped (unique predictions)",
+  "join_rate_pct": 86.04,
+  "routes": [
+    "Red",
+    "Orange",
+    "Blue",
+    "Green-B",
+    "Green-C",
+    "Green-D",
+    "Green-E",
+    "Mattapan"
+  ],
+  "rows_deduped": 2593,
+  "rows_fetched": 4383,
+  "rows_joined": 2231,
+  "rows_kept": 2231,
+  "seed": null,
+  "snapshot_times": [
+    "2026-12-07T14:08:48.320230+00:00",
+    "2026-12-07T14:28:53.667570+00:00",
+    "2026-12-07T14:53:14.819953+00:00"
+  ],
+  "source": "MBTA V3 API",
+  "synthetic": false
+}
