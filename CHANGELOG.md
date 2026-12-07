@@ -50,6 +50,10 @@ threshold is a floor, not a target. Streamlit `app.py` files are the
 largest uncovered share (they are exercised by the smoke test, not by
 pytest).
 
+## 2026-12-07 — Day 30: Public Transportation Delay Analyzer
+
+- Live MBTA V3 API morning snapshot (2026-12-07, ~09:00–12:00 EST; 3 snapshots ~20 min apart, deduped by prediction id): 4,383 predictions fetched, 2,593 joined, 2,231 with a computable delay (join rate 86.04%). Orange most reliable (98.56% on time, 892/905, mean +0.93 min, score 93.80); Red least (2.01% on time, mean +40.09 min, median +40.32 min, score 1.00) — 98.0% of Red trips >5 min late; overall on-time 48.27%, mean delay +16.78 min. Worst stops all Red Line (Broadway +42.0 min, n=23); best stops run 1.5–3.8 min early (Mattapan −3.8, n=8). Delay peaks 08:00 (+42.10 min, 0.00% on time) and eases to +0.56 min by 11:00 (100% on time, n=30). Naive route×hour baseline labelled as a same-sample baseline, not a forecast; SQL scorecard agrees with pandas within tolerance; GIS stop map delivered. Green lines (249 rows) have no computable delay (ADDED trips). pytest 29/29, coverage 60.69%; black/ruff/mypy clean; orchestrator validate 11/11. Data: MBTA V3 API, © MBTA / MassDOT, used under the MassDOT Developers License Agreement.
+
 ## 2026-12-06 — Day 29: Road Accident Risk Dashboard
 
 - Live NYPD crash data (Socrata `h9gi-nx95`), 2025-12-03 → 2026-12-02: 84,509 crashes, 50,388 injured, 223 killed; 905 grid cells, 46 hotspots (z ≥ 2.0 and ≥ 5 crashes). Top cell W 42 ST (514 crashes, z = 4.96, 267 injured, 0 killed in the cell); incident summaries carry per-cell injured/killed. Peak hour 16:00 (5,243), peak day Friday (13,036); top factor Driver Inattention/Distraction (11.31%) with 62.65% "unknown factor" (52,621 `Does Not Apply` + 324 blank `factor_1`). Top street BELT PARKWAY (Brooklyn) 976 crashes, 877 injured, 4 killed; Brooklyn 26,953 (31.89%). pytest 49/49, coverage 56.31%; black/ruff/mypy clean; orchestrator validate 11/11. Fetch: 183 two-day chunks (the plan's `$order` paging times out on this endpoint; see the day's `data/README.md`).
