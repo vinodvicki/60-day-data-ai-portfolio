@@ -726,11 +726,25 @@ def validate(day: int, root: Path = PORTFOLIO_ROOT) -> bool:
     #   bytes, recorded in the day's data/README.md). The 1 MB cap
     #   still applies to every other file; a future day with the same
     #   need gets its own entry here.
+    # * 2026-12-08 (coder, Day 31): data/raw/daily_88101_2023.zip
+    #   (9,919,616 bytes) and data/raw/daily_88101_2024.zip
+    #   (8,405,604 bytes) are the EPA source files, kept as a local
+    #   build cache in data/raw/ per plan.md §5.19 and git-ignored
+    #   (data/raw/*.zip in the day's .gitignore) — they are never
+    #   committed. The validator walks data/ without honouring
+    #   .gitignore, so the two cache files are exempt here; the
+    #   committed data/processed files stay under the caps
+    #   (~1.8 MB total, largest 892,928 bytes).
     data_size_exempt = {"data/raw/videos_details.json"} if day in (4, 6) else set()
     if day == 28:
         data_size_exempt |= {
             "data/processed/zone_hour.csv",
             "data/processed/taxi_hotspots.sqlite",
+        }
+    if day == 31:
+        data_size_exempt |= {
+            "data/raw/daily_88101_2023.zip",
+            "data/raw/daily_88101_2024.zip",
         }
     big = []
     data_dir = folder / "data"
