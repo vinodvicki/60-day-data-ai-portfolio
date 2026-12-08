@@ -53,7 +53,8 @@ code, README, requirements, charts and example results.
 | [28](day-28-taxi-demand-hotspot-prediction/) | Taxi Demand Hotspot Prediction — NYC TLC yellow taxi, September 2026, 3,870,742 pickups, 100,653 non-zero zone-hours: top zone Upper East Side South (237) 172,832 pickups; top-10 share 33.1%, Manhattan 87.4%; busiest zone-hour East Village (79) Sep 13 01:00, 794 pickups; hotspots 1,410 of 189,360 (0.74%); forecast test week Sep 24–30: hour-of-week profile MAE 493.66 vs seasonal naive 557.39, flat-mean 2,455.25; pytest 50/50 | Transport & Logistics | ✅ Done (2026-12-05) |
 | [29](day-29-road-accident-risk-dashboard/) | Road Accident Risk Dashboard — NYC Open Data, NYPD Motor Vehicle Collisions – Crashes, 2025-12-03 → 2026-12-02: 84,509 crashes, 50,388 injured, 223 killed; 905 grid cells, 46 hotspots; top cell W 42 ST 514 crashes, 267 injured, 0 killed; peak hour 16:00 (5,243), peak day Friday (13,036); top factor Driver Inattention/Distraction 11.31%, pytest 49/49 | Transport & Logistics | ✅ Done (2026-12-06) |
 | [30](day-30-public-transportation-delay-analyzer/) | Public Transportation Delay Analyzer — live MBTA V3 API morning snapshot 2026-12-07, 2,593 joined predictions, 2,231 with computable delay: Orange most reliable (98.56% on-time, score 93.8), Red least (2.01% on-time, mean +40.1 min, score 1.0); overall on-time 48.27%, mean delay +16.78 min; worst stop Broadway +42.0 min; pytest 29/29 | Transport & Logistics | ✅ Done (2026-12-07) |
-| 31–60 | See the roadmap catalog | — | Planned |
+| [31](day-31-air-quality-intelligence-dashboard/) | Air Quality Intelligence Dashboard — EPA AirData daily PM2.5, 2023–2024, 12 California sites, 8,062 observed site-days: Bakersfield dirtiest (13.34 µg/m³), Oakland cleanest (6.27 µg/m³), gap 7.07 µg/m³ / 22.7 AQI points; December worst month both years (2024: 18.74 µg/m³); San Bernardino coverage only 31.74%; pytest 64/64 | Climate & Environment | ✅ Done (2026-12-08) |
+| 32–60 | See the roadmap catalog | — | Planned |
 
 ## Live demos
 
@@ -246,6 +247,11 @@ Day 30 headline findings (live MBTA V3 API morning snapshot, 2026-12-07, America
 Orange is the line to trust — 98.56% on time (892/905), reliability score 93.8 — while Red collapsed: 2.01% on time, mean delay +40.1 min, median +40.3 min, score 1.0, a 92.8-point score gap and a 96.5-percentage-point on-time gap between best and worst. Overall on-time is 48.27% with mean delay +16.78 min. The worst stops are all Red Line: Broadway +42.0 min (n=23), JFK/UMass +41.7 (n=13), Andrew +41.5 (n=24), South Station +41.5 (n=23); the best stops run 1.5–3.8 min early (Mattapan −3.8, n=8). Delay peaks at 08:00 (+42.1 min, 0.00% on time, n=270) and eases to +0.6 min by 11:00 (100% on time, n=30). The naive route×hour baseline is labelled as a same-sample baseline, not a forecast. Green lines (249 rows) have no computable delay (ADDED trips). Tests 29/29 pass, coverage 60.69%. Full detail in
 [Day 30](day-30-public-transportation-delay-analyzer/) →
 [`outputs/insights_summary.md`](day-30-public-transportation-delay-analyzer/outputs/insights_summary.md).
+
+Day 31 headline findings (EPA AirData daily PM2.5, 2023–2024, accessed 2026-12-08; 847,162 + 740,924 rows downloaded, 8,062 observed site-days across 12 California sites):
+Bakersfield breathes the dirtiest air (annual mean PM2.5 13.34 µg/m³, mean AQI 55.07) and Oakland the cleanest (6.27 µg/m³, mean AQI 32.41) — a gap of 7.07 µg/m³ and 22.7 AQI points. Pooled mean PM2.5 is 9.97 µg/m³ (mean AQI 45.7); 2,200 of 8,062 days (27.3%) averaged above 12.0 µg/m³, 84 days above 35.0 µg/m³, 77 days USG-or-worse. December is the worst month in both years (2023: 15.10 µg/m³; 2024: 18.74 µg/m³), but winter beats summer by only 1.58 µg/m³ — December does almost all the work. San Bernardino's record has a two-thirds hole (232/731 days, 31.74% coverage); 849 observed days (10.5%) are partial days. The single worst day was Rubidoux on 2023-07-05 (73.4 µg/m³, AQI 164). File AQI on 7,939 rows, computed on 123; cross-check 100.0%. The naive seasonal baseline (Bakersfield December 31.26 vs July 14.81 µg/m³) is labelled as a baseline, not a forecast. Tests 64/64 pass, coverage 67.56%. Full detail in
+[Day 31](day-31-air-quality-intelligence-dashboard/) →
+[`outputs/insights_summary.md`](day-31-air-quality-intelligence-dashboard/outputs/insights_summary.md).
 
 ## Roadmap phases
 
