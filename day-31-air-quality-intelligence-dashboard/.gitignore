@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.env
+*.key
+*.log
+.streamlit/secrets.toml
+.ipynb_checkpoints/
+# Raw EPA ZIPs are a large local build cache — re-downloaded, never committed
+data/raw/*.zip
+# Synthetic fallback output is never committed; committed data/processed/*.csv IS committed
+data/raw/*_synthetic.csv
+.coverage
+.mypy_cache/
+.ruff_cache/
