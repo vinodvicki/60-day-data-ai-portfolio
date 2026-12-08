@@ -1,0 +1,13 @@
+city,epa_city,county,setting,state_code,county_code,site_num,poc,site_name,latitude,longitude,observed_days,coverage_pct,substituted,substitution_note
+San Francisco,San Francisco,San Francisco,Coastal,6,75,5,3,San Francisco,37.76595,-122.39904,684,93.57,False,
+Oakland,Oakland,Alameda,Bay Area,6,1,9,3,Oakland,37.74307,-122.16993,726,99.32,False,
+San Jose,San Jose,Santa Clara,Bay Area (south),6,85,5,3,San Jose - Jackson,37.3485,-121.8949,720,98.5,False,
+Sacramento,Sacramento,Sacramento,Northern valley,6,67,15,3,Sacramento-Bercut Drive,38.59332,-121.50379,721,98.63,False,
+Stockton,Stockton,San Joaquin,Central Valley,6,77,1003,3,Stockton - University Park,37.96158,-121.28141,705,96.44,False,
+Fresno,Fresno,Fresno,Central Valley,6,19,11,3,Fresno - Garland,36.78538,-119.77321,727,99.45,False,
+Bakersfield,Bakersfield,Kern,Southern valley,6,29,10,3,Bakersfield-Golden / M St,35.38557,-119.01501,720,98.5,False,
+Los Angeles (Downtown),Los Angeles,Los Angeles,LA Basin,6,37,1103,3,Los Angeles-North Main Street,34.06659,-118.22688,726,99.32,False,
+Long Beach,Long Beach,Los Angeles,Coastal basin,6,37,4008,1,Long Beach-Route 710 Near Road,33.85966,-118.20071,687,93.98,False,
+Riverside,Rubidoux,Riverside,Inland Empire,6,65,8001,3,Rubidoux,33.99958,-117.41601,726,99.32,True,no PM2.5 site in the city of Riverside; same-county substitution per plan.md §3.3
+San Bernardino,San Bernardino,San Bernardino,Inland Empire,6,71,9004,1,San Bernardino,34.10668,-117.27406,232,31.74,False,
+San Diego,San Diego,San Diego,Coastal (south),6,73,1026,3,San Diego - Sherman Elementary School,32.71018,-117.14266,688,94.12,False,

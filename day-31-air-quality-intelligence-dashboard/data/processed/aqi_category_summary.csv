@@ -1,0 +1,73 @@
+city,site_name,aqi_category,days,share_pct,n
+San Francisco,San Francisco,Good,535,78.22,684
+San Francisco,San Francisco,Moderate,148,21.64,684
+San Francisco,San Francisco,USG,1,0.15,684
+San Francisco,San Francisco,Unhealthy,0,0.0,684
+San Francisco,San Francisco,Very Unhealthy,0,0.0,684
+San Francisco,San Francisco,Hazardous,0,0.0,684
+Oakland,Oakland,Good,594,81.82,726
+Oakland,Oakland,Moderate,131,18.04,726
+Oakland,Oakland,USG,1,0.14,726
+Oakland,Oakland,Unhealthy,0,0.0,726
+Oakland,Oakland,Very Unhealthy,0,0.0,726
+Oakland,Oakland,Hazardous,0,0.0,726
+San Jose,San Jose - Jackson,Good,445,61.81,720
+San Jose,San Jose - Jackson,Moderate,274,38.06,720
+San Jose,San Jose - Jackson,USG,1,0.14,720
+San Jose,San Jose - Jackson,Unhealthy,0,0.0,720
+San Jose,San Jose - Jackson,Very Unhealthy,0,0.0,720
+San Jose,San Jose - Jackson,Hazardous,0,0.0,720
+Sacramento,Sacramento-Bercut Drive,Good,475,65.88,721
+Sacramento,Sacramento-Bercut Drive,Moderate,244,33.84,721
+Sacramento,Sacramento-Bercut Drive,USG,2,0.28,721
+Sacramento,Sacramento-Bercut Drive,Unhealthy,0,0.0,721
+Sacramento,Sacramento-Bercut Drive,Very Unhealthy,0,0.0,721
+Sacramento,Sacramento-Bercut Drive,Hazardous,0,0.0,721
+Stockton,Stockton - University Park,Good,411,58.3,705
+Stockton,Stockton - University Park,Moderate,280,39.72,705
+Stockton,Stockton - University Park,USG,14,1.99,705
+Stockton,Stockton - University Park,Unhealthy,0,0.0,705
+Stockton,Stockton - University Park,Very Unhealthy,0,0.0,705
+Stockton,Stockton - University Park,Hazardous,0,0.0,705
+Fresno,Fresno - Garland,Good,395,54.33,727
+Fresno,Fresno - Garland,Moderate,321,44.15,727
+Fresno,Fresno - Garland,USG,11,1.51,727
+Fresno,Fresno - Garland,Unhealthy,0,0.0,727
+Fresno,Fresno - Garland,Very Unhealthy,0,0.0,727
+Fresno,Fresno - Garland,Hazardous,0,0.0,727
+Bakersfield,Bakersfield-Golden / M St,Good,250,34.72,720
+Bakersfield,Bakersfield-Golden / M St,Moderate,445,61.81,720
+Bakersfield,Bakersfield-Golden / M St,USG,16,2.22,720
+Bakersfield,Bakersfield-Golden / M St,Unhealthy,9,1.25,720
+Bakersfield,Bakersfield-Golden / M St,Very Unhealthy,0,0.0,720
+Bakersfield,Bakersfield-Golden / M St,Hazardous,0,0.0,720
+Los Angeles (Downtown),Los Angeles-North Main Street,Good,198,27.27,726
+Los Angeles (Downtown),Los Angeles-North Main Street,Moderate,523,72.04,726
+Los Angeles (Downtown),Los Angeles-North Main Street,USG,4,0.55,726
+Los Angeles (Downtown),Los Angeles-North Main Street,Unhealthy,1,0.14,726
+Los Angeles (Downtown),Los Angeles-North Main Street,Very Unhealthy,0,0.0,726
+Los Angeles (Downtown),Los Angeles-North Main Street,Hazardous,0,0.0,726
+Long Beach,Long Beach-Route 710 Near Road,Good,265,38.57,687
+Long Beach,Long Beach-Route 710 Near Road,Moderate,420,61.14,687
+Long Beach,Long Beach-Route 710 Near Road,USG,1,0.15,687
+Long Beach,Long Beach-Route 710 Near Road,Unhealthy,1,0.15,687
+Long Beach,Long Beach-Route 710 Near Road,Very Unhealthy,0,0.0,687
+Long Beach,Long Beach-Route 710 Near Road,Hazardous,0,0.0,687
+Riverside,Rubidoux,Good,277,38.15,726
+Riverside,Rubidoux,Moderate,440,60.61,726
+Riverside,Rubidoux,USG,6,0.83,726
+Riverside,Rubidoux,Unhealthy,3,0.41,726
+Riverside,Rubidoux,Very Unhealthy,0,0.0,726
+Riverside,Rubidoux,Hazardous,0,0.0,726
+San Bernardino,San Bernardino,Good,85,36.64,232
+San Bernardino,San Bernardino,Moderate,142,61.21,232
+San Bernardino,San Bernardino,USG,4,1.72,232
+San Bernardino,San Bernardino,Unhealthy,1,0.43,232
+San Bernardino,San Bernardino,Very Unhealthy,0,0.0,232
+San Bernardino,San Bernardino,Hazardous,0,0.0,232
+San Diego,San Diego - Sherman Elementary School,Good,336,48.84,688
+San Diego,San Diego - Sherman Elementary School,Moderate,351,51.02,688
+San Diego,San Diego - Sherman Elementary School,USG,1,0.15,688
+San Diego,San Diego - Sherman Elementary School,Unhealthy,0,0.0,688
+San Diego,San Diego - Sherman Elementary School,Very Unhealthy,0,0.0,688
+San Diego,San Diego - Sherman Elementary School,Hazardous,0,0.0,688
