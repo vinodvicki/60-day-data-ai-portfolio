@@ -1,0 +1,24 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.env
+*.key
+*.log
+.streamlit/secrets.toml
+.ipynb_checkpoints/
+# Raw nClimDiv files (~41 MB each) + GeoJSON (~3.2 MB) are a large local
+# build cache — re-downloaded, never committed. Per-file patterns (not
+# `data/raw/*`): the orchestrator's BROAD_DATA_EXCLUDES list flags
+# `data/raw/*` as a broad data exclude (Day 31 used `data/raw/*.zip` the
+# same way), so the large files are named individually here.
+data/raw/climdiv-*
+data/raw/geojson-counties-fips.json
+# ...except keep the directory itself tracked
+!data/raw/.gitkeep
+# Synthetic fallback output is never committed; committed data/processed/*.csv IS committed
+data/raw/*_synthetic.csv
+.coverage
+.mypy_cache/
+.ruff_cache/
