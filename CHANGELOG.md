@@ -50,14 +50,6 @@ threshold is a floor, not a target. Streamlit `app.py` files are the
 largest uncovered share (they are exercised by the smoke test, not by
 pytest).
 
-## 2026-12-09 — Day 32: Heatwave Risk Analyzer
-
-- NOAA NCEI nClimDiv v1.0.0 county monthly maximum temperature (vintage 20261207, accessed 2026-12-09) + CDC/ATSDR SVI 2022, joined on 5-digit FIPS: 3,098 CONUS counties. Yuma County, AZ highest risk (HRI 0.9420 — exposure 0.8862, SVI rank 0.9978, summer mean 105.49 °F); Imperial, CA second (0.9206) and hottest summer (106.15 °F). Top 20: 15 TX, 2 AZ, 2 CA, 1 NM. 620 counties Very-high tier; 515 (16.6%) high–high, 1,030 mild-but-vulnerable, 143 hot-but-resilient; exposure–vulnerability r = 0.469. CONUS summers warmed +0.42 °F/decade (1995: 85.58 °F → 2024: 86.47 °F); mean anomaly vs 1961–1990 +0.75 °F; 2,837 of 3,098 counties warming. Very-high tier averages 91.20 °F summers vs 81.76 °F Very-low (gap 9.44 °F); socioeconomic (0.8527) and minority status (0.8317) dominate its vulnerability; top-20 counties average 81.90% minority residents vs 24.90% overall. Arizona highest state mean HRI (0.7414), North Dakota lowest (0.2561). Map draws 3,097/3,098 counties — Oglala Lakota County, SD (46102) has no polygon in the GeoJSON. Hot-months count is a monthly-mean proxy, not a count of days ≥ 90 °F. HRI = 0.5 × Exposure + 0.5 × RPL_THEMES; index reproduces exactly from the published CSVs (max difference 0.0). pytest 41/41, coverage 69.39%; black/ruff/mypy clean; orchestrator validate 11/11. Data: NOAA NCEI nClimDiv (public domain, CC0-1.0) and CDC/ATSDR SVI 2022. Day 32 data-size exemption added to agents/orchestrator.py (raw nClimDiv + GeoJSON are a git-ignored local build cache; committed summer_tmax_annual.csv is 1,740,556 bytes; remaining committed data ~1.0 MB).
-
-## 2026-12-08 — Day 31: Air Quality Intelligence Dashboard
-
-- EPA AirData daily PM2.5 (2023–2024, accessed 2026-12-08): 847,162 + 740,924 rows downloaded, 8,062 observed site-days across 12 California sites. Bakersfield dirtiest (annual mean PM2.5 13.34 µg/m³, mean AQI 55.07), Oakland cleanest (6.27 µg/m³, mean AQI 32.41) — gap 7.07 µg/m³ / 22.7 AQI points; pooled mean PM2.5 9.97 µg/m³, mean AQI 45.7. 2,200 days (27.3%) above 12.0 µg/m³, 84 above 35.0 µg/m³, 77 USG-or-worse; worst day Rubidoux 2023-07-05 (73.4 µg/m³, AQI 164). December worst month both years (2023: 15.10; 2024: 18.74 µg/m³); winter-vs-summer gap only 1.58 µg/m³. San Bernardino coverage 31.74% (232/731 days); 849 partial days (10.5%). File AQI on 7,939 rows, computed on 123; cross-check 100.0% with the EPA 2024 revised breakpoints (the plan's pre-2024 table matches only 1.25%). Riverside's slot uses the same-county Rubidoux monitor. Naive seasonal baseline labelled as a baseline, not a forecast; SQL scorecard agrees with pandas within tolerance; GIS site map delivered. pytest 64/64, coverage 67.56%; black/ruff/mypy clean; orchestrator validate 11/11. Data: US EPA AirData, public-domain US federal data. Day 31 ZIP exemption added to agents/orchestrator.py (raw EPA ZIPs are a git-ignored local build cache; committed data 1,838 KB).
-
 ## 2026-12-07 — Day 30: Public Transportation Delay Analyzer
 
 - Live MBTA V3 API morning snapshot (2026-12-07, ~09:00–12:00 EST; 3 snapshots ~20 min apart, deduped by prediction id): 4,383 predictions fetched, 2,593 joined, 2,231 with a computable delay (join rate 86.04%). Orange most reliable (98.56% on time, 892/905, mean +0.93 min, score 93.80); Red least (2.01% on time, mean +40.09 min, median +40.32 min, score 1.00) — 98.0% of Red trips >5 min late; overall on-time 48.27%, mean delay +16.78 min. Worst stops all Red Line (Broadway +42.0 min, n=23); best stops run 1.5–3.8 min early (Mattapan −3.8, n=8). Delay peaks 08:00 (+42.10 min, 0.00% on time) and eases to +0.56 min by 11:00 (100% on time, n=30). Naive route×hour baseline labelled as a same-sample baseline, not a forecast; SQL scorecard agrees with pandas within tolerance; GIS stop map delivered. Green lines (249 rows) have no computable delay (ADDED trips). pytest 29/29, coverage 60.69%; black/ruff/mypy clean; orchestrator validate 11/11. Data: MBTA V3 API, © MBTA / MassDOT, used under the MassDOT Developers License Agreement.
@@ -126,7 +118,65 @@ pytest).
   2.24 t/ha below trend); Davis County, IA hardest-hit (12.7% mean D2+).
   Rain totals alone do not explain yield (r = +0.27, p = 0.18). AR(1)
   2026 DSCI forecast 50.2 (interval 1.8–98.5). pytest 34/34, coverage
-  51.84%.
+  51.24%.
+
+## 2026-11-23 — Day 16: Crop Yield Prediction
+
+- Maize yields (FAO via Our World in Data) with Open-Meteo ERA5
+  weather; the 2024 yield was hand-validated at 11.253324 t/ha
+  (diff 0.0). pytest 21/21, coverage 47.58%; orchestrator validate
+  11/11; CI runs #155 and #156 green.
+
+## 2026-11-22 — Day 15: Political News Coverage Analyzer
+
+- Live RSS corpus, 2026-11-08–2026-11-22, title + description text
+  only: 75 articles (NYT 10, Fox News 24, NPR 10, BBC News 31; WSJ
+  and CNN 0 — their feeds served only items outside the window, WSJ
+  20 from Jan 2025, CNN 46 from Apr 2023). Topics: Other 42.7%
+  (32/75), Technology & AI 22.7% (17), Elections & campaigns 9.3%
+  (7); largest cell BBC News × Other 61.2903% (19/31, Wilson CI
+  [43.8238, 76.2671], hand-validated diff 0.0000 pp). Mean VADER
+  compound NYT −0.046, Fox −0.127, NPR −0.240, BBC +0.048, all 95%
+  CIs including 0. No difference beyond chance: topic × outlet
+  χ²=31.94, df=27, p=0.234 (collapsed p=0.091, permutation
+  p=0.2214); Kruskal-Wallis H=2.09, p=0.553; pairwise Bonferroni p
+  all 1.000. Sample review agreement 55.0% (11/20) — a disclosed
+  limitation of the frozen dictionary. Sentiment is language tone
+  only, never factual bias. pytest 38/38, coverage 56.35%;
+  orchestrator validate 11/11; CI run #119 green.
+
+## 2026-11-21 — Day 14: Voter Turnout Analytics
+
+- UF Election Lab (Michael McDonald) state-level VEP turnout,
+  1980–2024 general elections, CC BY 4.0: 2024 national VEP turnout
+  64.30% (−1.69 pp vs 2020); 2022 midterm 46.12% (−3.93 pp vs
+  2018). Highest 2024 state Wisconsin 76.66%, lowest Hawaii 50.26%;
+  7 states up vs 2020, 44 down (median −1.68 pp). Presidential-year
+  national range 55.28% (2000)–65.99% (2020); midterm range 36.61%
+  (2014)–50.05% (2018). Noncitizen share vs turnout r = −0.07,
+  p = 0.639 (no clear association); ineligible-felon share
+  r = −0.40, p = 0.003 (association only, never causal). 5 outliers
+  flagged, all retained. Descriptive only — no predictive model, per
+  Victor's 2026-11-20 decision. pytest 31/31, coverage 65.20%;
+  orchestrator validate 11/11; CI run #113 green.
+
+## 2026-11-20 — Day 13: Election Campaign Finance Tracker
+
+- FEC 2024 cycle, as filed: candidates raised $6,503.1M and spent
+  $6,728.3M (4,376 with totals; median $814; 2,116 raised $0).
+  Harris and Biden each report $1,175.2M (18.07%) and share
+  principal committee C00703975, so the total counts their shared
+  ~$1.18B twice. Individuals gave $3,734.5M (59.4%) of the
+  $6,286.0M raised by the 2,259 candidates with a published split,
+  32.8% of it small-dollar. Non-candidate committees raised
+  $22,724.6M, led by ActBlue at $3,821.2M (16.8%). PA leads the
+  state table at $2,525.2M (38.8%) — the Biden/Harris HQ effect.
+  Median burn rate 0.997. Read the $1,373.5M cash total with care:
+  $775.8M (56.5%) is one filing, Norris (P40010415), which fails
+  the cash identity; excluding it, candidate cash is $597.7M.
+  Gambert disbursed $220.5M on $0 receipts. Both reported as filed,
+  never altered. pytest 32/32, coverage 51.82%; orchestrator
+  validate 11/11; CI run #108 green.
 
 ## 2026-11-18 — Day 12: Customer Segmentation Engine
 
