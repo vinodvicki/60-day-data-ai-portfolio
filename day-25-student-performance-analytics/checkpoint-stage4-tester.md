@@ -4,7 +4,7 @@
 **Files changed:** `test_report.md` only.
 **Gate result:** MOSTLY PASS with 2 defects for the optimizer —
 `py_compile` OK; black clean; **ruff FAIL (1 error, D-1)**; mypy clean;
-**pytest 51 passed, coverage 81.02%** (threshold 30); pipeline
+**pytest 51 passed, coverage 81.11%** (threshold 30); pipeline
 `--offline` byte-identical (6 CSVs + SQLite + data_source.json);
 notebook nbconvert exit 0, 20 cells, 0 errors; Streamlit smoke port
 8503 HTTP 200 on `/` and `/_stcore/health`, screenshot 1280×4637,

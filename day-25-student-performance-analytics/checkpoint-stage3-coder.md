@@ -7,7 +7,7 @@
 `data/raw/` (4 files), `data/processed/` (6 CSVs + SQLite),
 `screenshots/dashboard.png`.
 **Gate result:** PASS — black + ruff + mypy clean; pytest 51/51 from the
-day folder AND the repo root, coverage 81.02% (threshold 30); notebook
+day folder AND the repo root, coverage 81.11% (threshold 30); notebook
 nbconvert exit 0 (0 errors, also from a copy without data/raw/);
 Streamlit smoke port 8502 HTTP 200 on / and /_stcore/health, real
 screenshot 1280×4637, 643,221 bytes, md5 3b9eb789…; orchestrator validate

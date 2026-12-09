@@ -153,7 +153,7 @@ streamlit run src/app.py
 ## Validation
 
 - pytest: **51 passed** from the day folder and from the repo root,
-  coverage **81.02%** over `src/` (threshold 30). Black, ruff, and mypy
+  coverage **81.11%** over `src/` (threshold 30). Black, ruff, and mypy
   clean. Notebook `nbconvert` exit 0, 20 cells, 0 errors — including from
   a copy without `data/raw/`. Orchestrator `validate` 11/11.
 - Streamlit smoke test on port 8504: HTTP 200 on `/` and

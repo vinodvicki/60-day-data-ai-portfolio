@@ -54,7 +54,7 @@ nbformat 5.11.1, ruff 0.17.4, black 26.10.1, mypy 2.4.1).
 - `black --check` clean, `ruff check` clean, `mypy src tests` clean
   (strict-by-default, run from inside the day folder).
 - `pytest --cov=src --cov-fail-under=30`: **51 passed** from the day
-  folder AND from the repo root; coverage **81.02%**.
+  folder AND from the repo root; coverage **81.11%**.
 - Notebook `nbconvert` exit 0, 20 cells, 0 errors; also from a copy
   without `data/raw/`.
 - Streamlit smoke on port 8502: HTTP 200 on `/` and `/_stcore/health`,

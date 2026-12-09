@@ -12,7 +12,7 @@ reported below with exact locations for the optimizer.
 | `black --check src tests` | PASS — 14 files unchanged |
 | `ruff check src tests` | **FAIL — 1 error (D-1)** |
 | `mypy src tests` | PASS — no issues in 14 source files |
-| `pytest --cov=src --cov-fail-under=30` | PASS — **51 passed**, coverage **81.02%** (threshold 30) |
+| `pytest --cov=src --cov-fail-under=30` | PASS — **51 passed**, coverage **81.11%** (threshold 30) |
 | Pipeline `--offline` | PASS — byte-identical: all 6 processed CSVs + `students.sqlite` + `data_source.json` (md5-checked before/after) |
 | Notebook `nbconvert --execute` | PASS — exit 0, 20 cells, 0 error cells, 434,711 bytes |
 | Streamlit smoke, port **8503** | PASS — HTTP 200 on `/` and `/_stcore/health` (`ok`); screenshot 1280×4637, 643,221 bytes, md5 `3b9eb7893ea8d914ec6103b85a0d1c90` — **byte-identical to the committed `screenshots/dashboard.png`**; server killed, port verified free |
