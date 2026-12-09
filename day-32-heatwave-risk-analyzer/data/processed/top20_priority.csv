@@ -1,0 +1,21 @@
+fips,county,state,hri,exposure_score,rpl_themes,summer_mean_tmax,tier
+04027,Yuma County,AZ,0.942,0.8862,0.9978,105.49,Very high
+06025,Imperial County,CA,0.9206,0.8477,0.9936,106.15,Very high
+48505,Zapata County,TX,0.8939,0.791,0.9968,99.19,Very high
+48127,Dimmit County,TX,0.8895,0.7796,0.9994,98.5,Very high
+48323,Maverick County,TX,0.8882,0.7864,0.9901,98.12,Very high
+48427,Starr County,TX,0.8775,0.7645,0.9905,98.63,Very high
+48389,Reeves County,TX,0.8758,0.7967,0.9548,97.21,Very high
+48353,Nolan County,TX,0.8742,0.767,0.9815,93.83,Very high
+04012,La Paz County,AZ,0.8684,0.8173,0.9195,105.01,Very high
+48463,Uvalde County,TX,0.8676,0.7441,0.9911,95.71,Very high
+48141,El Paso County,TX,0.8673,0.7521,0.9825,95.73,Very high
+48273,Kleberg County,TX,0.8565,0.7206,0.9924,94.28,Very high
+48163,Frio County,TX,0.8558,0.7417,0.9698,97.3,Very high
+48215,Hidalgo County,TX,0.8553,0.7265,0.9841,97.55,Very high
+35029,Luna County,NM,0.8536,0.7074,0.9997,94.34,Very high
+48479,Webb County,TX,0.853,0.723,0.9831,98.35,Very high
+48489,Willacy County,TX,0.8488,0.7126,0.985,94.89,Very high
+06031,Kings County,CA,0.8482,0.7456,0.9507,95.93,Very high
+48061,Cameron County,TX,0.8478,0.7111,0.9844,94.53,Very high
+48377,Presidio County,TX,0.8478,0.7022,0.9933,93.82,Very high
