@@ -1,0 +1,133 @@
+{
+  "source": "NOAA nClimDiv + CDC/ATSDR SVI 2022",
+  "procdate": "20261207",
+  "tmax_url": "https://www.ncei.noaa.gov/pub/data/cirs/climdiv/climdiv-tmaxcy-v1.0.0-20261207",
+  "tmpc_url": "https://www.ncei.noaa.gov/pub/data/cirs/climdiv/climdiv-tmpccy-v1.0.0-20261207",
+  "svi_url": "https://onemap.cdc.gov/OneMapServices/rest/services/SVI/CDC_ATSDR_Social_Vulnerability_Index_2022_USA/FeatureServer/1/query",
+  "geojson_url": "https://raw.githubusercontent.com/plotly/datasets/master/geojson-counties-fips.json",
+  "access_date": "2026-12-09",
+  "window_recent": "1995\u20132024",
+  "window_baseline": "1961\u20131990",
+  "rows_parsed_tmax": 413364,
+  "rows_parsed_tmpc": 413364,
+  "counties_heat": 3107,
+  "heat_non_conus_counties": {
+    "count": 35,
+    "states": [
+      "AK",
+      "HI"
+    ],
+    "fips": [
+      "02013",
+      "02016",
+      "02020",
+      "02050",
+      "02060",
+      "02063",
+      "02066",
+      "02068",
+      "02070",
+      "02090",
+      "02100",
+      "02105",
+      "02110",
+      "02122",
+      "02130",
+      "02150",
+      "02158",
+      "02164",
+      "02170",
+      "02180",
+      "02185",
+      "02188",
+      "02195",
+      "02198",
+      "02220",
+      "02230",
+      "02240",
+      "02275",
+      "02282",
+      "02290",
+      "15001",
+      "15003",
+      "15005",
+      "15007",
+      "15009"
+    ]
+  },
+  "rows_fetched_svi": 3144,
+  "counties_joined": 3098,
+  "counties_matched_before_completeness_filter": 3098,
+  "incomplete_cases_dropped": [],
+  "dropped_non_conus": {
+    "count": 35,
+    "states": [
+      "AK",
+      "HI"
+    ]
+  },
+  "unmatched_heat": [
+    "09001",
+    "09003",
+    "09005",
+    "09007",
+    "09009",
+    "09011",
+    "09013",
+    "09015",
+    "24511"
+  ],
+  "unmatched_svi": [
+    "09110",
+    "09120",
+    "09130",
+    "09140",
+    "09150",
+    "09160",
+    "09170",
+    "09180",
+    "09190",
+    "11001",
+    "51678"
+  ],
+  "svi_rows_dropped_null_rpl": 0,
+  "excluded_summer_county_years": 0,
+  "normalisation_min_max": {
+    "summer_mean_tmax": {
+      "min": 63.5,
+      "max": 106.15
+    },
+    "anomaly": {
+      "min": -1.72,
+      "max": 3.26
+    },
+    "hot_months": {
+      "min": 0.0,
+      "max": 146.0
+    },
+    "trend_per_decade": {
+      "min": -0.84,
+      "max": 1.76
+    }
+  },
+  "hri_quintile_cut_points": {
+    "p20": 0.2797,
+    "p40": 0.3912,
+    "p60": 0.507,
+    "p80": 0.6447
+  },
+  "hot_months_max_observed": 146,
+  "geometry": "county-geojson",
+  "synthetic": false,
+  "seed": null,
+  "fetch": {
+    "mode": "live",
+    "requests": 6,
+    "failed_attempts": 0,
+    "duration_seconds": 52.9
+  },
+  "attribution": {
+    "heat": "NOAA National Centers for Environmental Information (NCEI), nClimDiv v1.0.0",
+    "vulnerability": "Centers for Disease Control and Prevention / Agency for Toxic Substances and Disease Registry / Geospatial Research, Analysis, and Services Program. CDC/ATSDR Social Vulnerability Index 2022 Database U.S."
+  }
+}
