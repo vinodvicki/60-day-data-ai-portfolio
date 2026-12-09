@@ -535,6 +535,22 @@ def _check(name: str, ok: bool, detail: str = "") -> bool:
     return ok
 
 
+def _pytest_failure_detail(stdout: str, stderr: str, tail_lines: int = 50) -> str:
+    """Detail string for a FAILED pytest run: the failing test names plus
+    the last ``tail_lines`` lines of output, so the failing test is
+    identifiable (the old last-line-only detail hid it — Day 26)."""
+    lines = (stdout + "\n" + stderr).strip().splitlines()
+    failed = [ln for ln in lines if "FAILED" in ln]
+    tail = [ln for ln in lines[-tail_lines:] if ln not in failed]
+    parts = []
+    if failed:
+        parts.append("Failing tests:")
+        parts.extend(f"  {ln}" for ln in failed)
+    parts.append(f"Last {len(tail)} line(s) of pytest output:")
+    parts.extend(tail)
+    return "\n".join(parts)
+
+
 def validate(day: int, root: Path = PORTFOLIO_ROOT) -> bool:
     """Validate a day folder against the roadmap success criteria."""
     folder = day_dir(day, root)
@@ -821,8 +837,14 @@ def validate(day: int, root: Path = PORTFOLIO_ROOT) -> bool:
             cwd=str(folder),
         )
         out = (proc.stdout.strip().splitlines() or [""])[-1]
-        err = (proc.stderr.strip().splitlines() or [""])[-1]
-        detail = out if proc.returncode == 0 else (err or out)
+        if proc.returncode == 0:
+            # Passing run: keep the one-line summary exactly as before.
+            detail = out
+        else:
+            # Failing run: show the failing test names plus the tail of
+            # the output — the old last-line-only detail hid the failing
+            # test name (Day 26).
+            detail = _pytest_failure_detail(proc.stdout, proc.stderr)
         if "No module named pytest" in proc.stderr:
             detail = f"pytest not installed under {python} — create the day venv first"
         results.append(
