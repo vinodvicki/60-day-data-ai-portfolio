@@ -1,0 +1,18 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.env
+*.key
+*.log
+.streamlit/secrets.toml
+.ipynb_checkpoints/
+# Raw nClimDiv state files (~1.25 MB each) are a local build cache —
+# re-downloaded, never committed (§3.5); the small FRED CSVs ARE committed
+data/raw/climdiv-*
+# Synthetic fallback output is never committed; committed data/processed/*.csv IS committed
+data/raw/*_synthetic.json
+.coverage
+.mypy_cache/
+.ruff_cache/

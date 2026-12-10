@@ -1,0 +1,13 @@
+# Day 33 — Weather Impact On Business Sales
+# Pinned to the exact versions verified in the local venv (Python 3.12.3)
+# on 2026-12-10. Install with: pip install -r requirements.txt
+pandas==3.1.1
+numpy==2.5.5
+matplotlib==3.11.2
+plotly==7.1.0
+streamlit==1.67.0
+requests==2.34.2
+pytest==9.2.0
+pytest-cov==7.1.0
+jupyter==1.1.1
+nbformat==5.11.1
