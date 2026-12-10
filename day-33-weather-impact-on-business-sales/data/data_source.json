@@ -1,0 +1,69 @@
+{
+  "source": "NOAA nClimDiv + U.S. Census via FRED (RSXFS, MSRS)",
+  "procdate": "20261207",
+  "tmax_url": "https://www.ncei.noaa.gov/monitoring-content/data/us/climdiv/monthly/current/climdiv-tmaxst-v1.0.0-20261207",
+  "pcpn_url": "https://www.ncei.noaa.gov/monitoring-content/data/us/climdiv/monthly/current/climdiv-pcpnst-v1.0.0-20261207",
+  "tmpc_url": "https://www.ncei.noaa.gov/monitoring-content/data/us/climdiv/monthly/current/climdiv-tmpcst-v1.0.0-20261207",
+  "normals_tmax_url": "https://www.ncei.noaa.gov/monitoring-content/data/us/climdiv/monthly/current/climdiv-norm-tmaxst-v1.0.0-20261207",
+  "normals_pcpn_url": "https://www.ncei.noaa.gov/monitoring-content/data/us/climdiv/monthly/current/climdiv-norm-pcpnst-v1.0.0-20261207",
+  "fred_series": {
+    "RSXFS": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=RSXFS",
+    "MSRSCATOTAL": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=MSRSCATOTAL",
+    "MSRSCA445": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=MSRSCA445",
+    "MSRSCA448": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=MSRSCA448"
+  },
+  "access_date": "2026-12-10",
+  "window_national": "1992-01 \u2013 2026-10",
+  "window_california": "2019-01 \u2013 2026-08",
+  "normals_reference": "1991\u20132020",
+  "rows_parsed_tmax": 12810,
+  "rows_parsed_pcpn": 12810,
+  "rows_parsed_tmpc": 12810,
+  "rows_fetched_fred": {
+    "RSXFS": 418,
+    "MSRSCATOTAL": 92,
+    "MSRSCA445": 92,
+    "MSRSCA448": 92
+  },
+  "months_joined_national": 417,
+  "months_joined_california": 92,
+  "months_dropped": {
+    "national": [
+      "1992-01"
+    ],
+    "california": []
+  },
+  "pandemic_window": "2020-01 \u2013 2021-12",
+  "raw_file_sizes_bytes": {
+    "climdiv-tmaxst-v1.0.0-20261207": 1255380,
+    "climdiv-pcpnst-v1.0.0-20261207": 1255380,
+    "climdiv-tmpcst-v1.0.0-20261207": 1255380,
+    "climdiv-norm-tmaxst-v1.0.0-20261207": 113680,
+    "climdiv-norm-pcpnst-v1.0.0-20261207": 113680
+  },
+  "raw_data_decision": "The five nClimDiv state files (~1.25 MB each) are a git-ignored local build cache (data/raw/climdiv-*), re-downloaded at build time. The extracted national + California weather subset is committed as data/processed/weather_monthly.csv and the four small FRED CSVs are committed under data/raw/. Total committed data < 1 MB.",
+  "synthetic": false,
+  "seed": null,
+  "fallback_route": "live",
+  "attribution": {
+    "weather": "NOAA National Centers for Environmental Information (NCEI), nClimDiv v1.0.0",
+    "national_sales": "U.S. Census Bureau, Advance Monthly Retail Trade Survey, via FRED (Federal Reserve Bank of St. Louis), series RSXFS",
+    "california_sales": "U.S. Census Bureau, Monthly State Retail Sales (experimental product), via FRED, series MSRSCATOTAL / MSRSCA445 / MSRSCA448"
+  },
+  "processed_row_counts": {
+    "weather_monthly": 3168,
+    "sales_monthly": 694,
+    "national_pair": 417,
+    "california_pair": 92,
+    "association_summary": 98,
+    "extreme_months": 60,
+    "subsector_correlations": 12,
+    "baseline_benchmark": 2
+  },
+  "fetch": {
+    "mode": "live",
+    "requests": 9,
+    "retries": 0,
+    "duration_seconds": 11.5
+  }
+}
