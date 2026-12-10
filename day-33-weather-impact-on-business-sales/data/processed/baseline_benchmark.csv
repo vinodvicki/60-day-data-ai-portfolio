@@ -1,0 +1,3 @@
+pair,sales_measure,label,mae_naive,rmse_naive,mae_nochange,rmse_nochange,n
+national,RSXFS MoM %,"naive benchmark, not a model",1.128,1.596,0.807,1.11,381.0
+california,MSRSCATOTAL YoY %,"naive benchmark, not a model",2.994,4.07,2.994,4.07,68.0
