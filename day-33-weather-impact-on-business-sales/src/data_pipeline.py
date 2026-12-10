@@ -599,7 +599,17 @@ def build_extreme_months(
             ("coldest", "tmax_anomaly", True),
             ("wettest", "pcpn_anomaly", False),
         ):
-            top = pair.sort_values(col, ascending=ascending).head(10)
+            # Deterministic tie-break (Day 33 CI #439): exact ties exist
+            # on the 2-decimal sort key — California coldest has two
+            # months at -3.4 F straddling the rank-10 cut (2023-01 in,
+            # 2024-03 out), and the national wettest top 10 holds three
+            # months at 1.01 in — so the top 10 must not depend on the
+            # sort implementation or the input row order. Earliest month
+            # wins ties; the committed CSV is unchanged by this (its
+            # tied months are already earliest-first).
+            top = pair.sort_values(
+                [col, "year_month"], ascending=[ascending, True]
+            ).head(10)
             for rank, (_, row) in enumerate(top.iterrows(), start=1):
                 rows.append(
                     {
