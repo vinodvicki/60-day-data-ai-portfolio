@@ -262,6 +262,21 @@ def test_build_extreme_months_counts(pair_frame: pd.DataFrame) -> None:
     ].sort_values("rank")
     assert hottest.iloc[0]["tmax_anomaly"] == 5.0
     assert hottest.iloc[0]["rank"] == 1
+    # Regression (Day 33 CI #439): exact ties on the 2-decimal sort key
+    # must not make the top 10 depend on input row order. California
+    # coldest has two months at -3.4 F straddling the rank-10 cut
+    # (2023-01 in, 2024-03 out), and the national wettest top 10 holds
+    # three months at 1.01 in. Reversed input must reproduce the
+    # committed table exactly (proven to differ before the tie-break).
+    root = Path(__file__).resolve().parents[1]
+    national = pd.read_csv(root / "data" / "processed" / "national_pair.csv")
+    california = pd.read_csv(root / "data" / "processed" / "california_pair.csv")
+    expected = pd.read_csv(root / "data" / "processed" / "extreme_months.csv")
+    shuffled = dp.build_extreme_months(
+        national.iloc[::-1].reset_index(drop=True),
+        california.iloc[::-1].reset_index(drop=True),
+    )
+    pd.testing.assert_frame_equal(shuffled, expected)
 
 
 def test_empty_pair_does_not_crash_ex_pandemic_paths(
