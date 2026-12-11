@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.env
+*.key
+*.log
+.streamlit/secrets.toml
+.ipynb_checkpoints/
+# Raw hotels.csv (16,855,599 B) is a local build cache — re-downloaded,
+# never committed, and DELETED before validate (plan §3.2); slim parts ARE committed
+data/raw/hotels.csv
+data/raw/*_synthetic.json
+.coverage
+.mypy_cache/
+.ruff_cache/
