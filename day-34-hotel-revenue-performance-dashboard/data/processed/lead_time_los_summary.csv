@@ -1,0 +1,12 @@
+hotel,group_type,group_value,n_bookings,lead_time_median,lead_time_q1,lead_time_q3,lead_time_mean,los_median_checkout,los_mean_checkout,weekend_night_share,guests_per_occupied_room,cancellation_rate
+City Hotel,distribution_channel,Corporate,3408,9.0,3.0,33.0,29.86,2.0,2.1,0.262541,1.21,0.230634
+City Hotel,distribution_channel,Direct,6780,17.0,1.0,78.0,49.16,2.0,2.66,0.263674,2.06,0.181711
+City Hotel,distribution_channel,GDS,193,10.0,4.0,30.0,20.72,1.0,1.71,0.29771,1.07,0.19171
+City Hotel,distribution_channel,TA/TO,68945,86.0,32.0,176.0,119.9,3.0,3.05,0.275647,2.02,0.450257
+City Hotel,distribution_channel,Undefined,4,1.5,1.0,3.5,3.0,,,,,1.0
+City Hotel,overall,all bookings,79330,74.0,23.0,163.0,109.74,3.0,2.94,0.273867,1.99,0.41727
+Resort Hotel,distribution_channel,Corporate,3269,10.0,3.0,50.0,60.6,2.0,2.61,0.22197,1.49,0.210462
+Resort Hotel,distribution_channel,Direct,7865,23.0,1.0,106.0,65.31,3.0,3.48,0.25812,2.11,0.168468
+Resort Hotel,distribution_channel,TA/TO,28925,78.0,21.0,168.0,103.74,4.0,4.64,0.281314,2.05,0.314918
+Resort Hotel,distribution_channel,Undefined,1,103.0,103.0,103.0,103.0,5.0,5.0,0.4,3.0,0.0
+Resort Hotel,overall,all bookings,40060,57.0,10.0,155.0,92.68,3.0,4.2,0.273699,2.03,0.277634

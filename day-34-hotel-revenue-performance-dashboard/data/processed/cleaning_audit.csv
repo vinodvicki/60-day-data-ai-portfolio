@@ -1,0 +1,31 @@
+hotel,check,count,share_of_bookings
+City Hotel,adr_gt1000_bookings_all_statuses,1,1.3e-05
+City Hotel,cancelled_or_no_show_bookings,33102,0.41727
+City Hotel,checkout_adr_gt1000_bookings,0,0.0
+City Hotel,checkout_adr_le0_bookings,771,0.009719
+City Hotel,checkout_adr_le0_room_nights,1767,0.022274
+City Hotel,checkout_bookings,46228,0.58273
+City Hotel,checkout_zero_nights,308,0.003883
+City Hotel,country_null_string,24,0.000303
+City Hotel,slim_duplicate_rows_excl_booking_id,25939,0.326976
+City Hotel,total_bookings,79330,1.0
+Resort Hotel,adr_gt1000_bookings_all_statuses,0,0.0
+Resort Hotel,cancelled_or_no_show_bookings,11122,0.277634
+Resort Hotel,checkout_adr_gt1000_bookings,0,0.0
+Resort Hotel,checkout_adr_le0_bookings,296,0.007389
+Resort Hotel,checkout_adr_le0_room_nights,1014,0.025312
+Resort Hotel,checkout_bookings,28938,0.722366
+Resort Hotel,checkout_zero_nights,372,0.009286
+Resort Hotel,country_null_string,464,0.011583
+Resort Hotel,slim_duplicate_rows_excl_booking_id,6140,0.15327
+Resort Hotel,total_bookings,40060,1.0
+Both hotels combined,adr_gt1000_bookings_all_statuses,1,8e-06
+Both hotels combined,cancelled_or_no_show_bookings,44224,0.370416
+Both hotels combined,checkout_adr_gt1000_bookings,0,0.0
+Both hotels combined,checkout_adr_le0_bookings,1067,0.008937
+Both hotels combined,checkout_adr_le0_room_nights,2781,0.023293
+Both hotels combined,checkout_bookings,75166,0.629584
+Both hotels combined,checkout_zero_nights,680,0.005696
+Both hotels combined,country_null_string,488,0.004087
+Both hotels combined,slim_duplicate_rows_excl_booking_id,32079,0.268691
+Both hotels combined,total_bookings,119390,1.0

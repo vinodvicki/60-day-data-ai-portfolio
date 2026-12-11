@@ -1,0 +1,50 @@
+hotel,dimension,category,n,canceled_or_no_show_n,canceled_n,no_show_n,cancellation_rate,canceled_rate,no_show_rate,cancelled_room_nights,cancelled_value_proxy,small_n
+City Hotel,customer_type,Contract,2300,1105,1085,20,0.480435,0.471739,0.008696,2821,234835.89,False
+City Hotel,customer_type,Group,293,29,27,2,0.098976,0.09215,0.006826,57,7190.83,False
+City Hotel,customer_type,Transient,59404,27098,26397,701,0.456165,0.444364,0.011801,85618,9608642.71,False
+City Hotel,customer_type,Transient-Party,17333,4870,4677,193,0.280967,0.269832,0.011135,12607,1034390.35,False
+City Hotel,deposit_type,No Deposit,66442,20244,19344,900,0.304687,0.291141,0.013546,68219,7708165.82,False
+City Hotel,deposit_type,Non Refund,12868,12844,12828,16,0.998135,0.996892,0.001243,32805,3166272.84,False
+City Hotel,deposit_type,Refundable,20,14,14,0,0.7,0.7,0.0,79,10621.12,True
+City Hotel,distribution_channel,Corporate,3408,786,732,54,0.230634,0.214789,0.015845,1332,126367.44,False
+City Hotel,distribution_channel,Direct,6780,1232,1072,160,0.181711,0.158112,0.023599,4183,496799.92,False
+City Hotel,distribution_channel,GDS,193,37,34,3,0.19171,0.176166,0.015544,116,12989.46,False
+City Hotel,distribution_channel,TA/TO,68945,31043,30344,699,0.450257,0.440119,0.010139,95460,10248295.46,False
+City Hotel,distribution_channel,Undefined,4,4,4,0,1.0,1.0,0.0,12,607.5,True
+City Hotel,lead_time_bucket,0-7,10808,1319,1074,245,0.122039,0.099371,0.022668,3255,351464.39,False
+City Hotel,lead_time_bucket,181+,16948,10857,10811,46,0.640607,0.637892,0.002714,31065,2917363.39,False
+City Hotel,lead_time_bucket,31-90,20797,8300,8090,210,0.399096,0.388998,0.010098,25668,2886164.23,False
+City Hotel,lead_time_bucket,8-30,12554,3880,3684,196,0.309065,0.293452,0.015613,12753,1482356.34,False
+City Hotel,lead_time_bucket,91-180,18223,8746,8527,219,0.479943,0.467925,0.012018,28362,3247711.43,False
+City Hotel,market_segment,Aviation,237,52,41,11,0.219409,0.172996,0.046414,163,16578.0,False
+City Hotel,market_segment,Complementary,542,64,56,8,0.118081,0.103321,0.01476,69,194.99,False
+City Hotel,market_segment,Corporate,2986,641,596,45,0.214668,0.199598,0.01507,1275,118393.22,False
+City Hotel,market_segment,Direct,6093,1056,904,152,0.173314,0.148367,0.024947,3764,464781.44,False
+City Hotel,market_segment,Groups,13975,9623,9564,59,0.688587,0.684365,0.004222,24081,2141202.55,False
+City Hotel,market_segment,Offline TA/TO,16747,7173,6989,184,0.428316,0.417328,0.010987,19931,1921160.65,False
+City Hotel,market_segment,Online TA,38748,14491,14034,457,0.373981,0.362186,0.011794,51817,6222700.93,False
+City Hotel,market_segment,Undefined,2,2,2,0,1.0,1.0,0.0,3,48.0,True
+City Hotel,overall,all bookings,79330,33102,32186,916,0.41727,0.405723,0.011547,101103,10885059.78,False
+Resort Hotel,customer_type,Contract,1776,157,151,6,0.088401,0.085023,0.003378,1469,119324.73,False
+Resort Hotel,customer_type,Group,284,30,28,2,0.105634,0.098592,0.007042,161,10134.36,False
+Resort Hotel,customer_type,Transient,30209,9416,9160,256,0.311695,0.303221,0.008474,44681,5257824.25,False
+Resort Hotel,customer_type,Transient-Party,7791,1519,1492,27,0.194969,0.191503,0.003466,6803,454894.0,False
+Resort Hotel,deposit_type,No Deposit,38199,9450,9178,272,0.247389,0.240268,0.007121,46448,5394736.1,False
+Resort Hotel,deposit_type,Non Refund,1719,1650,1632,18,0.95986,0.949389,0.010471,6554,438064.19,False
+Resort Hotel,deposit_type,Refundable,142,22,21,1,0.15493,0.147887,0.007042,112,9377.05,False
+Resort Hotel,distribution_channel,Corporate,3269,688,649,39,0.210462,0.198532,0.01193,2493,159841.1,False
+Resort Hotel,distribution_channel,Direct,7865,1325,1258,67,0.168468,0.159949,0.008519,5534,644059.2,False
+Resort Hotel,distribution_channel,TA/TO,28925,9109,8924,185,0.314918,0.308522,0.006396,45087,5038277.04,False
+Resort Hotel,distribution_channel,Undefined,1,0,0,0,0.0,0.0,0.0,0,0.0,True
+Resort Hotel,lead_time_bucket,0-7,8938,583,481,102,0.065227,0.053815,0.011412,1133,97960.54,False
+Resort Hotel,lead_time_bucket,181+,7744,3220,3188,32,0.415806,0.411674,0.004132,18824,1857919.61,False
+Resort Hotel,lead_time_bucket,31-90,8756,2841,2786,55,0.324463,0.318182,0.006281,12533,1440398.55,False
+Resort Hotel,lead_time_bucket,8-30,6406,1403,1334,69,0.219013,0.208242,0.010771,4614,563440.73,False
+Resort Hotel,lead_time_bucket,91-180,8216,3075,3042,33,0.37427,0.370253,0.004017,16010,1882457.91,False
+Resort Hotel,market_segment,Complementary,201,33,29,4,0.164179,0.144279,0.0199,65,75.0,False
+Resort Hotel,market_segment,Corporate,2309,351,320,31,0.152014,0.138588,0.013426,1181,77989.85,False
+Resort Hotel,market_segment,Direct,6513,878,818,60,0.134807,0.125595,0.009212,3799,528628.38,False
+Resort Hotel,market_segment,Groups,5836,2474,2459,15,0.42392,0.42135,0.00257,10316,659341.43,False
+Resort Hotel,market_segment,Offline TA/TO,7472,1138,1091,47,0.152302,0.146012,0.00629,6802,571197.5,False
+Resort Hotel,market_segment,Online TA,17729,6248,6114,134,0.352417,0.344859,0.007558,30951,4004945.18,False
+Resort Hotel,overall,all bookings,40060,11122,10831,291,0.277634,0.270369,0.007264,53114,5842177.34,False

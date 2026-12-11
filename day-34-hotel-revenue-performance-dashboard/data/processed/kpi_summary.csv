@@ -1,0 +1,4 @@
+hotel,bookings,checkouts,canceled,no_show,cancellation_rate,occupied_room_nights,adr_eligible_room_nights,excluded_adr_le0_room_nights,revenue_proxy,adr,adr_incl_invalid,adr_excl_extreme,median_booking_adr,cancelled_room_nights,cancelled_value_proxy,occupancy_reference_daily,guests_per_occupied_room,repeat_guest_share,special_requests_per_booking,parking_per_booking,room_type_change_share,median_lead_time,median_length_of_stay_checkout
+City Hotel,79330,46228,32186,916,0.41727,135153,133386,1767,14394410.18,107.92,106.5,107.92,100.2,101103,10885059.78,224.0,1.99,0.025615,0.55,0.02,0.146535,74.0,3.0
+Resort Hotel,40060,28938,10831,291,0.277634,119887,118873,1014,11601914.03,97.6,96.77,97.6,74.0,53114,5842177.34,183.0,2.03,0.044383,0.62,0.14,0.25368,57.0,3.0
+Both hotels combined,119390,75166,43017,1207,0.370416,255040,252259,2781,25996324.21,103.05,101.93,103.05,94.5,154217,16727237.12,,2.01,0.031912,0.57,0.06,0.187784,69.0,3.0

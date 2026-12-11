@@ -1,0 +1,15 @@
+hotel,weekday_num,weekday,is_weekend,days,mean_occupied_room_nights,total_occupied_room_nights,adr_eligible_room_nights,revenue_proxy,adr,mean_occupancy_index,occupancy_reference_daily
+City Hotel,0,Mon,False,109,173.02,18859,18643,2005209.36,107.56,77.24,224.0
+City Hotel,1,Tue,False,109,174.33,19002,18763,2020638.27,107.69,77.83,224.0
+City Hotel,2,Wed,False,109,176.55,19244,18963,2045038.71,107.84,78.82,224.0
+City Hotel,3,Thu,False,109,176.95,19288,19037,2066466.52,108.55,79.0,224.0
+City Hotel,4,Fri,False,108,182.62,19723,19456,2114452.35,108.68,81.53,224.0
+City Hotel,5,Sat,True,109,182.5,19893,19648,2133215.11,108.57,81.48,224.0
+City Hotel,6,Sun,True,109,163.77,17851,17666,1900446.1,107.58,73.11,224.0
+Resort Hotel,0,Mon,False,109,145.34,15842,15719,1510984.43,96.12,79.42,183.0
+Resort Hotel,1,Tue,False,109,148.45,16181,16044,1527973.11,95.24,81.12,183.0
+Resort Hotel,2,Wed,False,109,149.81,16329,16193,1542863.79,95.28,81.86,183.0
+Resort Hotel,3,Thu,False,109,151.28,16489,16345,1568843.13,95.98,82.66,183.0
+Resort Hotel,4,Fri,False,108,153.12,16537,16379,1589834.1,97.07,83.67,183.0
+Resort Hotel,5,Sat,True,109,160.78,17525,17344,1666646.9,96.09,87.86,183.0
+Resort Hotel,6,Sun,True,109,142.28,15508,15380,1494574.28,97.18,77.75,183.0

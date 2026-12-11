@@ -1,0 +1,46 @@
+hotel,taxonomy,category,bookings,occupied_room_nights,revenue_proxy,booking_share,room_night_share,revenue_share
+City Hotel,country,PRT,30960,24045,2227985.7,0.390268,0.177909,0.154781
+City Hotel,country,Other,13353,29060,3214160.2,0.168322,0.215016,0.223292
+City Hotel,country,FRA,8804,23239,2527340.08,0.110979,0.171946,0.175578
+City Hotel,country,DEU,6084,16167,1685945.89,0.076692,0.11962,0.117125
+City Hotel,country,GBR,5315,11917,1300487.8,0.066999,0.088174,0.090347
+City Hotel,country,ESP,4611,8987,1003377.63,0.058124,0.066495,0.069706
+City Hotel,country,ITA,3307,6214,702336.92,0.041687,0.045978,0.048792
+City Hotel,country,BEL,1894,4937,573290.19,0.023875,0.036529,0.039827
+City Hotel,country,BRA,1794,3419,361045.44,0.022614,0.025297,0.025082
+City Hotel,country,USA,1618,3134,350219.5,0.020396,0.023189,0.02433
+City Hotel,country,NLD,1590,4034,448220.83,0.020043,0.029848,0.031139
+City Hotel,distribution_channel,TA/TO,68945,114839,12207639.31,0.869091,0.849696,0.848082
+City Hotel,distribution_channel,Direct,6780,14590,1677385.22,0.085466,0.107952,0.11653
+City Hotel,distribution_channel,Corporate,3408,5462,476377.69,0.04296,0.040413,0.033095
+City Hotel,distribution_channel,GDS,193,262,33007.96,0.002433,0.001939,0.002293
+City Hotel,distribution_channel,Undefined,4,0,0.0,5e-05,0.0,0.0
+City Hotel,market_segment,Online TA,38748,75334,8762543.52,0.488441,0.557398,0.608746
+City Hotel,market_segment,Offline TA/TO,16747,28721,2554041.33,0.211106,0.212507,0.177433
+City Hotel,market_segment,Groups,13975,11502,980788.5,0.176163,0.085104,0.068137
+City Hotel,market_segment,Direct,6093,13772,1657750.07,0.076806,0.101899,0.115166
+City Hotel,market_segment,Corporate,2986,4409,365675.4,0.03764,0.032622,0.025404
+City Hotel,market_segment,Complementary,542,723,2743.0,0.006832,0.005349,0.000191
+City Hotel,market_segment,Aviation,237,692,70868.36,0.002988,0.00512,0.004923
+City Hotel,market_segment,Undefined,2,0,0.0,2.5e-05,0.0,0.0
+Resort Hotel,country,PRT,17630,28812,3315151.04,0.44009,0.240326,0.285742
+Resort Hotel,country,GBR,6814,36264,2811871.34,0.170095,0.302485,0.242363
+Resort Hotel,country,Other,4512,15649,1657535.64,0.112631,0.130531,0.142867
+Resort Hotel,country,ESP,3957,10037,1243730.46,0.098777,0.083721,0.1072
+Resort Hotel,country,IRL,2166,10743,944697.4,0.054069,0.089609,0.081426
+Resort Hotel,country,FRA,1611,6076,571356.2,0.040215,0.050681,0.049247
+Resort Hotel,country,DEU,1203,4987,382273.76,0.03003,0.041598,0.032949
+Resort Hotel,country,CN,710,2897,264826.22,0.017723,0.024164,0.022826
+Resort Hotel,country,NLD,514,2283,183442.32,0.012831,0.019043,0.015811
+Resort Hotel,country,USA,479,1078,140364.06,0.011957,0.008992,0.012098
+Resort Hotel,country,NULL,464,1061,86665.59,0.011583,0.00885,0.00747
+Resort Hotel,distribution_channel,TA/TO,28925,90799,8601923.04,0.722042,0.757372,0.741423
+Resort Hotel,distribution_channel,Direct,7865,22474,2647920.26,0.196331,0.18746,0.228231
+Resort Hotel,distribution_channel,Corporate,3269,6609,351507.23,0.081603,0.055127,0.030297
+Resort Hotel,distribution_channel,Undefined,1,5,563.5,2.5e-05,4.2e-05,4.9e-05
+Resort Hotel,market_segment,Online TA,17729,43746,4951857.9,0.442561,0.364894,0.426814
+Resort Hotel,market_segment,Offline TA/TO,7472,39094,3105513.25,0.18652,0.32609,0.267672
+Resort Hotel,market_segment,Direct,6513,19077,2441868.5,0.162581,0.159125,0.210471
+Resort Hotel,market_segment,Groups,5836,13386,888368.06,0.145681,0.111655,0.076571
+Resort Hotel,market_segment,Corporate,2309,4217,212236.79,0.057639,0.035175,0.018293
+Resort Hotel,market_segment,Complementary,201,367,2069.53,0.005017,0.003061,0.000178
