@@ -1,0 +1,97 @@
+{
+  "access_date": "2026-12-12",
+  "anchors": {
+    "columns": 32,
+    "is_canceled_total": 44224,
+    "rows": 119390,
+    "status_Canceled": 43017,
+    "status_Check-Out": 75166,
+    "status_No-Show": 1207
+  },
+  "arrival_window": [
+    "2015-07-01",
+    "2017-08-31"
+  ],
+  "attribution": "Data: Antonio, N., de Almeida, A. & Nunes, L. (2019). Hotel booking demand datasets. Data in Brief, 22, 41-49. DOI 10.1016/j.dib.2018.11.126 (CC BY 4.0), via the TidyTuesday mirror (2020-02-11).",
+  "columns": 32,
+  "dropped_columns": [
+    "arrival_date_year",
+    "arrival_date_month",
+    "arrival_date_week_number",
+    "arrival_date_day_of_month",
+    "country",
+    "agent",
+    "company",
+    "assigned_room_type",
+    "reservation_status_date"
+  ],
+  "fallback_route": "live",
+  "fetch": {
+    "attempts": 1,
+    "duration_seconds": 5.55,
+    "mode": "live"
+  },
+  "headline_model": "hist_gradient_boosting",
+  "last_rebuild": "offline_from_committed_slim",
+  "raw_bytes": 16855599,
+  "raw_data_decision": "Raw hotels.csv is git-ignored by exact path and deleted from data/ before validate; committed slim gzip parts are the offline source of truth (plan section 3).",
+  "raw_sha256": "7c2ae42a7353905ea136e5c2287f17c92c5435826598bfbb8491c6f0c7b1fc06",
+  "rows": 119390,
+  "rows_by_hotel": {
+    "City Hotel": 79330,
+    "Resort Hotel": 40060
+  },
+  "seed": null,
+  "slim_columns": [
+    "booking_id",
+    "hotel",
+    "is_canceled",
+    "lead_time",
+    "arrival_date",
+    "stays_in_weekend_nights",
+    "stays_in_week_nights",
+    "adults",
+    "children",
+    "babies",
+    "meal",
+    "market_segment",
+    "distribution_channel",
+    "is_repeated_guest",
+    "previous_cancellations",
+    "previous_bookings_not_canceled",
+    "reserved_room_type",
+    "booking_changes",
+    "deposit_type",
+    "days_in_waiting_list",
+    "customer_type",
+    "adr",
+    "required_car_parking_spaces",
+    "total_of_special_requests",
+    "reservation_status"
+  ],
+  "slim_parts": [
+    {
+      "bytes": 180141,
+      "name": "bookings_slim_2015.csv.gz",
+      "rows": 21996,
+      "sha256": "7bffca2c7df6f712d0fcb1de21b0bdd116f50568ca00a5e0ac3ae7ae7874849a"
+    },
+    {
+      "bytes": 527767,
+      "name": "bookings_slim_2016.csv.gz",
+      "rows": 56707,
+      "sha256": "e805dcfe8e342b907354752fed8da98fef89e51ddd8bb9a3d297ed3e8d057cc1"
+    },
+    {
+      "bytes": 387568,
+      "name": "bookings_slim_2017.csv.gz",
+      "rows": 40687,
+      "sha256": "d7aee1a5e32f23d76d9c44b34a493d52e34700ede6d14657afd46e70e0588ad9"
+    }
+  ],
+  "source": "Hotel Booking Demand (Antonio, de Almeida & Nunes 2019)",
+  "source_url": "https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2020/2020-02-11/hotels.csv",
+  "synthetic": false,
+  "test_n": 40687,
+  "train_n": 78703
+}
