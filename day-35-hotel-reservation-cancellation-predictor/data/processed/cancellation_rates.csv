@@ -1,0 +1,29 @@
+dimension,category,n,did_not_stay,rate
+Q1_deposit_type,No Deposit,104641,29694,0.28377
+Q1_deposit_type,Non Refund,14587,14494,0.993624
+Q1_deposit_type,Refundable,162,36,0.222222
+Q2_lead_time_band,0-7,19746,1902,0.096323
+Q2_lead_time_band,181-365,21544,11947,0.55454
+Q2_lead_time_band,31-90,29553,11141,0.376984
+Q2_lead_time_band,366+,3148,2130,0.67662
+Q2_lead_time_band,8-30,18960,5283,0.278639
+Q2_lead_time_band,91-180,26439,11821,0.447105
+Q3_distribution_channel,Corporate,6677,1474,0.220758
+Q3_distribution_channel,Direct,14645,2557,0.174599
+Q3_distribution_channel,GDS,193,37,0.19171
+Q3_distribution_channel,TA/TO,97870,40152,0.410259
+Q3_distribution_channel,Undefined,5,4,0.8
+Q4_market_segment,Aviation,237,52,0.219409
+Q4_market_segment,Complementary,743,97,0.130552
+Q4_market_segment,Corporate,5295,992,0.187347
+Q4_market_segment,Direct,12606,1934,0.153419
+Q4_market_segment,Groups,19811,12097,0.61062
+Q4_market_segment,Offline TA/TO,24219,8311,0.34316
+Q4_market_segment,Online TA,56477,20739,0.367211
+Q4_market_segment,Undefined,2,2,1.0
+Q5_customer_type,Contract,4076,1262,0.309617
+Q5_customer_type,Group,577,59,0.102253
+Q5_customer_type,Transient,89613,36514,0.407463
+Q5_customer_type,Transient-Party,25124,6389,0.254299
+Q6_repeat_guest,not repeat / no profile,115580,43672,0.377851
+Q6_repeat_guest,repeat guest,3810,552,0.144882

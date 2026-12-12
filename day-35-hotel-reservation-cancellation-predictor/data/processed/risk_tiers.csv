@@ -1,0 +1,6 @@
+model,tier,n,share,mean_predicted,observed_rate,lift_vs_prevalence
+hist_gradient_boosting,0.0-0.2,17540,0.431096,0.088768,0.124287,0.321174
+hist_gradient_boosting,0.2-0.4,9330,0.229312,0.28284,0.374598,0.968007
+hist_gradient_boosting,0.4-0.6,3424,0.084155,0.490594,0.489194,1.264137
+hist_gradient_boosting,0.6-0.8,4183,0.102809,0.720869,0.638776,1.650675
+hist_gradient_boosting,0.8-1.0,6210,0.152629,0.949636,0.921578,2.38147

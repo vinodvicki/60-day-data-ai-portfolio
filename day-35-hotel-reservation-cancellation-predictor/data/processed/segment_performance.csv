@@ -1,0 +1,13 @@
+model,dimension,category,n,prevalence,mean_predicted,roc_auc,brier,small_n_flag
+hist_gradient_boosting,hotel,City Hotel,27508,0.425004,0.414443,0.842347,0.159908,False
+hist_gradient_boosting,hotel,Resort Hotel,13179,0.307611,0.257063,0.851612,0.143362,False
+hist_gradient_boosting,distribution_channel,Corporate,1921,0.258199,0.249424,0.888628,0.09813,False
+hist_gradient_boosting,distribution_channel,Direct,5061,0.175855,0.178623,0.772773,0.119604,False
+hist_gradient_boosting,distribution_channel,GDS,88,0.170455,0.306584,0.686301,0.166765,True
+hist_gradient_boosting,distribution_channel,TA/TO,33617,0.426689,0.397959,0.840657,0.163002,False
+hist_gradient_boosting,lead_time_band,0-7,5821,0.087786,0.096141,0.758278,0.070481,False
+hist_gradient_boosting,lead_time_band,181-365,7040,0.508807,0.428395,0.823377,0.180083,False
+hist_gradient_boosting,lead_time_band,31-90,9413,0.423032,0.41236,0.80964,0.174813,False
+hist_gradient_boosting,lead_time_band,366+,1364,0.546188,0.498526,0.980595,0.055488,False
+hist_gradient_boosting,lead_time_band,8-30,6358,0.305285,0.276746,0.76057,0.176437,False
+hist_gradient_boosting,lead_time_band,91-180,10691,0.466187,0.457553,0.838939,0.165287,False

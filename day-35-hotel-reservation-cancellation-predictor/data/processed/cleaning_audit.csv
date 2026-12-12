@@ -1,0 +1,10 @@
+item,count
+rows,119390
+children_missing_filled_zero,4
+adr_nonpositive,1960
+adr_above_clip_1000,1
+zero_night_bookings,715
+exact_duplicate_rows_kept,35129
+adults_above_cap_10,12
+children_above_cap_5,1
+babies_above_cap_3,2

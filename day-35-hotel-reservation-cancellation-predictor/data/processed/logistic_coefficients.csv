@@ -1,0 +1,59 @@
+feature,coefficient,odds_ratio
+num__required_car_parking_spaces,-7.070432,0.00085
+cat__deposit_type_Non Refund,3.76267,43.063259
+num__previous_cancellations,2.976317,19.615445
+cat__deposit_type_Refundable,-2.494275,0.082556
+cat__reserved_room_type_P,2.488955,12.048677
+cat__distribution_channel_Undefined,1.825161,6.203797
+cat__deposit_type_No Deposit,-1.552155,0.211791
+cat__market_segment_Offline TA/TO,-1.014762,0.362489
+cat__market_segment_Undefined,0.953343,2.594369
+cat__meal_Undefined,-0.936747,0.3919
+cat__distribution_channel_GDS,-0.892341,0.409695
+num__lead_time_log1p,0.825579,2.283202
+cat__market_segment_Corporate,-0.821283,0.439867
+cat__distribution_channel_Direct,-0.810944,0.444438
+num__previous_bookings_not_canceled,-0.740859,0.476704
+num__total_of_special_requests,-0.642963,0.525732
+cat__market_segment_Complementary,0.640067,1.896608
+cat__reserved_room_type_C,-0.636881,0.52894
+cat__reserved_room_type_F,-0.621617,0.537075
+cat__reserved_room_type_G,-0.605424,0.545843
+cat__reserved_room_type_L,0.596323,1.815432
+cat__meal_FB,0.5403,1.716522
+cat__market_segment_Groups,-0.455219,0.634309
+cat__reserved_room_type_B,-0.410031,0.663629
+cat__market_segment_Online TA,0.390375,1.477535
+cat__reserved_room_type_D,-0.348277,0.705903
+cat__distribution_channel_TA/TO,-0.332762,0.71694
+num__lead_time,-0.293386,0.745734
+cat__customer_type_Contract,-0.287439,0.750182
+cat__customer_type_Group,-0.285763,0.751441
+cat__reserved_room_type_A,-0.278267,0.757095
+cat__customer_type_Transient,0.275051,1.316598
+num__booking_changes,-0.272074,0.761798
+cat__reserved_room_type_H,-0.238032,0.788178
+cat__reserved_room_type_E,-0.230508,0.79413
+cat__meal_SC,0.222658,1.249393
+num__adr_clipped,0.21886,1.244657
+cat__hotel_City Hotel,-0.182596,0.833105
+cat__meal_HB,-0.133954,0.87463
+cat__hotel_Resort Hotel,-0.101163,0.903785
+num__arrival_month_cos,0.096741,1.101575
+num__nights,0.089484,1.09361
+cat__distribution_channel_Corporate,-0.072873,0.929719
+num__children,0.065806,1.068019
+num__arrival_dow,0.064475,1.066598
+num__babies,0.061852,1.063805
+cat__market_segment_Aviation,0.039869,1.040675
+num__total_guests,0.039776,1.040578
+num__weekend_nights,-0.039435,0.961333
+num__days_in_waiting_list,0.033985,1.034569
+num__adr_nonpositive,-0.028856,0.971557
+cat__meal_BB,0.023984,1.024274
+cat__market_segment_Direct,-0.016149,0.98398
+cat__customer_type_Transient-Party,0.014392,1.014496
+num__has_children,-0.010266,0.989786
+num__adults,-0.010085,0.989965
+num__arrival_month_sin,0.009601,1.009647
+num__is_repeated_guest,-0.0009,0.9991

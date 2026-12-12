@@ -1,0 +1,5 @@
+model,threshold_label,threshold,tp,fp,tn,fn,precision,recall,f1,flagged_share
+logistic_regression,frozen_validation_f1,0.27,12793,8928,16014,2952,0.588969,0.812512,0.682913,0.533856
+logistic_regression,fixed_0.50,0.5,8644,2355,22587,7101,0.78589,0.549,0.646425,0.270332
+hist_gradient_boosting,frozen_validation_f1,0.18,13910,10540,14402,1835,0.568916,0.883455,0.692126,0.600929
+hist_gradient_boosting,fixed_0.50,0.5,9169,2720,22222,6576,0.771217,0.582344,0.663603,0.292206

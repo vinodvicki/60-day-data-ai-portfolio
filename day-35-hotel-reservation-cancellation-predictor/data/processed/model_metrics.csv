@@ -1,0 +1,6 @@
+model,period,n,prevalence,roc_auc,pr_auc,brier,log_loss
+prevalence_baseline,test_2017_jan_aug,40687,0.386979,,0.386979,0.237857,0.668731
+logistic_regression,test_2017_jan_aug,40687,0.386979,0.832232,0.795701,0.156255,0.468235
+hist_gradient_boosting,test_2017_jan_aug,40687,0.386979,0.846431,0.80548,0.154549,0.459173
+logistic_regression_booking_time,test_2017_jan_aug,40687,0.386979,0.763386,0.698859,0.186985,0.552748
+hist_gradient_boosting_booking_time,test_2017_jan_aug,40687,0.386979,0.792558,0.737939,0.174189,0.516291
