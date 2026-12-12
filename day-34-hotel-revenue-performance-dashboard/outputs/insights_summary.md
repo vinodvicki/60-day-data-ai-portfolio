@@ -128,7 +128,7 @@ any improvement as an association to verify, not proof of cause.
 Night-date grain for room-nights/ADR/revenue/index; arrival-cohort
 grain for cancellations and mix; ISO weeks; complete-week
 week-over-week and 4-week rolling figures with bases printed. SQL
-queries Q1–Q6 in `src/sql_queries.py` are the production path for the
+queries Q1–Q8 in `src/sql_queries.py` are the production path for the
 daily/weekly/cancellation/mix aggregates, verified against pandas in
 tests. Aggregates are computed from the committed slim extract, and
 `--offline` rebuilds them byte-identically.
