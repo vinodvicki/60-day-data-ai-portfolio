@@ -1,0 +1,11 @@
+hotel,distribution_channel,bookings,eligible_realised_bookings,room_nights,realised_adr,median_booking_adr,did_not_stay_rate,crude_parity_vs_direct,standardised_adr,standardised_parity_vs_direct,standardisation_months_dropped,standardisation_weight_covered,absent,small_n
+Resort Hotel,TA/TO,28925,19457,90307,95.252007,76.38,0.314918,79.470193,93.970215,80.6726,0.0,1.0,False,False
+Resort Hotel,Direct,7865,6309,22092,119.858784,81.0,0.168468,100.0,116.483434,100.0,0.0,1.0,False,False
+Resort Hotel,Corporate,3269,2503,6469,54.337182,45.0,0.210462,45.334334,78.3223,67.239003,0.0,1.0,False,False
+Resort Hotel,GDS,0,0,0,,,,,,,,,True,True
+Resort Hotel,Undefined,1,1,5,112.7,112.7,0.0,94.027318,,,25.0,0.045191,False,True
+City Hotel,TA/TO,68945,37391,113927,107.153171,100.7,0.450257,88.622215,107.170217,88.888325,0.0,1.0,False,False
+City Hotel,Direct,6780,5072,13873,120.910057,111.6,0.181711,100.0,120.567259,100.0,0.0,1.0,False,False
+City Hotel,Corporate,3408,2534,5325,89.460599,79.0,0.230634,73.989378,88.555355,73.448924,1.0,0.992376,False,False
+City Hotel,GDS,193,152,261,126.46728,113.5,0.19171,104.596163,129.139132,107.109619,7.0,0.817799,False,False
+City Hotel,Undefined,4,0,0,,,1.0,,,,,,False,True

@@ -1,0 +1,19 @@
+hotel,reserved_room_type,bookings,eligible_realised_bookings,room_nights,share_of_eligible_realised_bookings,realised_adr,median_booking_adr,premium_pct_vs_base,is_base,base_room_type,small_n
+Resort Hotel,A,23399,16567,61166,0.586028,79.78557,60.0,0.0,True,A,False
+Resort Hotel,B,3,3,4,0.000106,112.0,110.0,40.376261,False,A,True
+Resort Hotel,C,918,601,2685,0.021259,165.179784,160.0,107.029647,False,A,False
+Resort Hotel,D,7433,5406,27952,0.191227,101.080417,80.0,26.690099,False,A,False
+Resort Hotel,E,4982,3511,17988,0.124195,110.993279,94.9,39.114478,False,A,False
+Resort Hotel,F,1106,891,3953,0.031518,142.881548,115.5,79.081942,False,A,False
+Resort Hotel,G,1610,937,3910,0.033145,167.171941,150.0,109.526536,False,A,False
+Resort Hotel,H,601,350,1210,0.012381,195.570388,174.75,145.119999,False,A,False
+Resort Hotel,L,6,4,5,0.000141,150.8,161.0,89.006609,False,A,True
+Resort Hotel,P,2,0,0,0.0,,,,False,A,True
+City Hotel,A,62595,34529,98265,0.764779,98.027665,95.0,0.0,True,A,False
+City Hotel,B,1115,717,2361,0.015881,90.212664,86.85,-7.97224,False,A,False
+City Hotel,C,14,6,20,0.000133,103.45,107.0,5.531433,False,A,True
+City Hotel,D,11768,7513,25344,0.166405,127.114436,130.0,29.672002,False,A,False
+City Hotel,E,1553,1011,3269,0.022393,155.93298,159.3,59.07038,False,A,False
+City Hotel,F,1791,1060,3088,0.023478,188.065126,189.0,91.849032,False,A,False
+City Hotel,G,484,313,1039,0.006933,225.776997,226.0,130.319673,False,A,False
+City Hotel,P,10,0,0,0.0,,,,False,A,True

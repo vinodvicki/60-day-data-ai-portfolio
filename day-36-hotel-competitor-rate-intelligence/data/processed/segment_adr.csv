@@ -1,0 +1,15 @@
+hotel,market_segment,bookings,eligible_realised_bookings,room_nights,realised_adr,median_booking_adr,did_not_stay_rate,eligible_share_of_realised,small_n
+City Hotel,Aviation,237,180,692,102.410925,95.0,0.219409,0.972973,False
+City Hotel,Complementary,542,31,70,39.185714,35.0,0.118081,0.064854,True
+City Hotel,Corporate,2986,2318,4305,84.942021,79.0,0.214668,0.988486,False
+City Hotel,Direct,6093,4935,13625,121.66973,112.5,0.173314,0.97975,False
+City Hotel,Groups,13975,4222,11178,87.742754,80.0,0.688587,0.970129,False
+City Hotel,Offline TA/TO,16747,9365,28428,89.842456,89.0,0.428316,0.97817,False
+City Hotel,Online TA,38748,24098,75088,116.696989,112.2,0.373981,0.993445,False
+City Hotel,Undefined,2,0,0,,,1.0,,True
+Resort Hotel,Complementary,201,27,75,27.593733,7.0,0.164179,0.160714,True
+Resort Hotel,Corporate,2309,1908,4154,51.09215,42.0,0.152014,0.974464,False
+Resort Hotel,Direct,6513,5528,18959,128.797326,91.0,0.134807,0.981012,False
+Resort Hotel,Groups,5836,3263,13080,67.918047,66.0,0.42392,0.970553,False
+Resort Hotel,Offline TA/TO,7472,6251,38999,79.630587,65.66,0.152302,0.986896,False
+Resort Hotel,Online TA,17729,11293,43606,113.559095,88.2,0.352417,0.983625,False
