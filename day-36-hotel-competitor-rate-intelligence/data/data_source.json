@@ -1,0 +1,65 @@
+{
+  "source_url": "https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2020/2020-02-11/hotels.csv",
+  "citation": "Antonio, N., de Almeida, A. & Nunes, L. (2019). Hotel booking demand datasets. Data in Brief, 22, 41-49. DOI 10.1016/j.dib.2018.11.126 (CC BY 4.0), via TidyTuesday mirror.",
+  "synthetic": false,
+  "sha256": "7c2ae42a7353905ea136e5c2287f17c92c5435826598bfbb8491c6f0c7b1fc06",
+  "bytes": 16855599,
+  "rows": 119390,
+  "columns": 32,
+  "slim_columns": [
+    "hotel",
+    "is_canceled",
+    "reservation_status",
+    "lead_time",
+    "arrival_date",
+    "stays_in_weekend_nights",
+    "stays_in_week_nights",
+    "meal",
+    "market_segment",
+    "distribution_channel",
+    "reserved_room_type",
+    "deposit_type",
+    "customer_type",
+    "adr"
+  ],
+  "slim_part_bytes": {
+    "bookings_slim_2015.csv.gz": 105506,
+    "bookings_slim_2016.csv.gz": 324589,
+    "bookings_slim_2017.csv.gz": 238671
+  },
+  "anchors": {
+    "rows": 119390,
+    "cols": 32,
+    "by_hotel": {
+      "City Hotel": 79330,
+      "Resort Hotel": 40060
+    },
+    "by_status": {
+      "Check-Out": 75166,
+      "Canceled": 43017,
+      "No-Show": 1207
+    },
+    "is_canceled_total": 44224,
+    "arrival_min": "2015-07-01",
+    "arrival_max": "2017-08-31",
+    "arrival_months": 26,
+    "adr_min": -6.38,
+    "adr_max": 5400.0,
+    "adr_nonpositive": 1960,
+    "adr_nonpositive_checkout": 1747,
+    "adr_over_1000": 1,
+    "adr_over_1000_checkout": 0,
+    "zero_night": 715,
+    "zero_night_checkout": 680,
+    "channel_ta_to": 97870,
+    "channel_direct": 14645,
+    "channel_gds": 193,
+    "channel_gds_resort": 0,
+    "channel_undefined": 5,
+    "segment_undefined": 2,
+    "deposit_non_refund": 14587,
+    "deposit_refundable": 162,
+    "meal_undefined": 1169,
+    "exact_duplicate_rows": 31994
+  }
+}
