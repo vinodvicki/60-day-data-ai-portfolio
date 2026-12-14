@@ -1,0 +1,145 @@
+{
+  "synthetic": false,
+  "download_date": "2026-12-14",
+  "sources": [
+    {
+      "name": "Zillow ZHVI state",
+      "url": "https://files.zillowstatic.com/research/public_csvs/zhvi/State_zhvi_uc_sfrcondo_tier_0.33_0.67_sm_sa_month.csv",
+      "file": "data/raw/zhvi_state_monthly.csv",
+      "bytes": 303775,
+      "sha256": "ad38828f5308b5849a783f910dc8d568df121ba0b2ed1d396ed92c5d996adaeb",
+      "rows": 51
+    },
+    {
+      "name": "Zillow ZHVI metro (full download)",
+      "url": "https://files.zillowstatic.com/research/public_csvs/zhvi/Metro_zhvi_uc_sfrcondo_tier_0.33_0.67_sm_sa_month.csv",
+      "file": "data/raw/zhvi_metro_full.csv",
+      "bytes": 4474324,
+      "sha256": "3c46d2ca278c39a3d6d90ae369fa8178eda73587b4a1f4147db308f55ebd42a1",
+      "rows": 895
+    },
+    {
+      "name": "Zillow ZORI metro (full download)",
+      "url": "https://files.zillowstatic.com/research/public_csvs/zori/Metro_zori_uc_sfrcondomfr_sm_month.csv",
+      "file": "data/raw/zori_metro_full.csv",
+      "bytes": 1091287,
+      "sha256": "a02ae5e8abaa692f411276fe75714c5148cae0a09cdaa687638241a86b212036",
+      "rows": 754
+    },
+    {
+      "name": "Census ACS 1-year 2021 B19013",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2021/table-based-SF/data/1YRData/acsdt1y2021-b19013.dat",
+      "file": "data/raw/acsdt1y2021-b19013.dat",
+      "bytes": 217231,
+      "sha256": "fe172b34d6fa8272013a8f597ebcdbaa7c3ff0773ac01c5d22024a718bc10cd7",
+      "rows": 7954
+    },
+    {
+      "name": "Census ACS 1-year 2021 B25064",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2021/table-based-SF/data/1YRData/acsdt1y2021-b25064.dat",
+      "file": "data/raw/acsdt1y2021-b25064.dat",
+      "bytes": 190327,
+      "sha256": "0f8c434b266de17ed6385615c60bbec6cd4142ce7e8f14119e40df9d73ff46dc",
+      "rows": 7954
+    },
+    {
+      "name": "Census ACS 1-year 2022 B19013",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2022/table-based-SF/data/1YRData/acsdt1y2022-b19013.dat",
+      "file": "data/raw/acsdt1y2022-b19013.dat",
+      "bytes": 222034,
+      "sha256": "ff4318d2222fac54eddce6e7e0d8766335e292e08539c4bc3dbfaa453d5190c3",
+      "rows": 8103
+    },
+    {
+      "name": "Census ACS 1-year 2022 B25064",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2022/table-based-SF/data/1YRData/acsdt1y2022-b25064.dat",
+      "file": "data/raw/acsdt1y2022-b25064.dat",
+      "bytes": 195396,
+      "sha256": "be6ade6aec499d220158c9e6d15d0b51e46b825e469b6178169ca00aa0cfb911",
+      "rows": 8103
+    },
+    {
+      "name": "Census ACS 1-year 2023 B19013",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/1YRData/acsdt1y2023-b19013.dat",
+      "file": "data/raw/acsdt1y2023-b19013.dat",
+      "bytes": 222333,
+      "sha256": "20530c33c93443062505a438df45917d61195bb07462a69701b4cce793cd556d",
+      "rows": 8106
+    },
+    {
+      "name": "Census ACS 1-year 2023 B25064",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/1YRData/acsdt1y2023-b25064.dat",
+      "file": "data/raw/acsdt1y2023-b25064.dat",
+      "bytes": 196335,
+      "sha256": "f45d5674900b087021e00a4c728ae52ff16d5fbeb856ef9198240d45887d376f",
+      "rows": 8106
+    },
+    {
+      "name": "Census ACS 1-year 2024 B19013",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/1YRData/acsdt1y2024-b19013.dat",
+      "file": "data/raw/acsdt1y2024-b19013.dat",
+      "bytes": 224344,
+      "sha256": "f78748dc0221551890494e08d8239d7aecbfff9777e96a18d24f5df6a570cd86",
+      "rows": 8155
+    },
+    {
+      "name": "Census ACS 1-year 2024 B25064",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/1YRData/acsdt1y2024-b25064.dat",
+      "file": "data/raw/acsdt1y2024-b25064.dat",
+      "bytes": 198370,
+      "sha256": "8624f9775add1e22ac3a015a753207e0d752bc4c967dda04c22cd9e17ac94b57",
+      "rows": 8153
+    },
+    {
+      "name": "Census ACS 1-year 2025 B19013",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b19013.dat",
+      "file": "data/raw/acsdt1y2025-b19013.dat",
+      "bytes": 226482,
+      "sha256": "02ec6db775bb5781868cca68526f2adf2081ef611c5b5f52efa8105facc9f403",
+      "rows": 8200
+    },
+    {
+      "name": "Census ACS 1-year 2025 B25064",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25064.dat",
+      "file": "data/raw/acsdt1y2025-b25064.dat",
+      "bytes": 200519,
+      "sha256": "64d6cb88fb9760c558f4255e27e722cf2fccd3b901a062a7155849f460627886",
+      "rows": 8199
+    },
+    {
+      "name": "FHFA HPI master (full download)",
+      "url": "https://www.fhfa.gov/hpi/download/monthly/hpi_master.csv",
+      "file": "data/raw/fhfa_hpi_master.csv",
+      "bytes": 17265646,
+      "sha256": "a90f6cd7967de3e93b7005ca6fd2dcb7ac289ee18c329db24d4d1e1ea2d662aa",
+      "rows": 187213
+    }
+  ],
+  "committed_extracts": [
+    "data/raw/zhvi_state_monthly.csv",
+    "data/raw/acs_state_income_rent_2021_2025.csv",
+    "data/raw/metro_zhvi_zori_slim.csv",
+    "data/raw/fhfa_state_hpi_slim.csv"
+  ],
+  "deleted_after_build": [
+    "data/raw/zhvi_metro_full.csv",
+    "data/raw/zori_metro_full.csv",
+    "data/raw/fhfa_hpi_master.csv",
+    "data/raw/acsdt1y2021-b19013.dat",
+    "data/raw/acsdt1y2021-b25064.dat",
+    "data/raw/acsdt1y2022-b19013.dat",
+    "data/raw/acsdt1y2022-b25064.dat",
+    "data/raw/acsdt1y2023-b19013.dat",
+    "data/raw/acsdt1y2023-b25064.dat",
+    "data/raw/acsdt1y2024-b19013.dat",
+    "data/raw/acsdt1y2024-b25064.dat",
+    "data/raw/acsdt1y2025-b19013.dat",
+    "data/raw/acsdt1y2025-b25064.dat"
+  ],
+  "fhfa_index_basis": {
+    "purchase-only": "SA (index_sa)",
+    "all-transactions": "NSA (index_nsa; no SA published for state rows)"
+  },
+  "attribution": "Source: Zillow Research (ZHVI/ZORI); U.S. Census Bureau ACS 1-year 2021-2025; Source: FHFA House Price Index; not endorsed/certified by FHFA.",
+  "notes": "No state-level ZORI exists; state rent is ACS median gross rent, metro rent is ZORI. Puerto Rico dropped from ACS to match ZHVI 51 states. Large downloads are git-ignored by exact path and deleted before validate."
+}
