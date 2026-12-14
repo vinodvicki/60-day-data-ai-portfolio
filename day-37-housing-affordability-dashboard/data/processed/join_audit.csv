@@ -1,0 +1,11 @@
+step,rows_in,rows_out,rows_dropped,note
+acs_state_rows_incl_pr,260,260,0,52 state-prefix rows per ACS file x 5 years (incl. Puerto Rico)
+acs_puerto_rico_dropped,260,255,5,Puerto Rico (FIPS 72) dropped to match ZHVI 51 states
+acs_slim_rows,255,255,0,ACS slim extract rows joined into the annual panel
+state_panel_join,255,255,0,"annual-mean ZHVI inner-join ACS income/rent, 2021-2025"
+metro_region_id_join,895,739,156,ZHVI metro RegionIDs also in ZORI; no fuzzy name matching
+metro_zori_only_ids,754,739,15,ZORI RegionIDs with no ZHVI metro row
+metro_top25_selection,739,26,713,U.S. + top 25 metros by ZHVI SizeRank present in both files
+metro_monthly_rows,3692,3692,0,"26 regions x 142 months 2015-01..2026-10, no missing values"
+fhfa_state_rows,17850,10914,6936,"traditional state quarterly, both flavours, slim from 2000Q1"
+fhfa_crosscheck_rows,102,102,0,51 states x purchase-only (SA) + all-transactions (NSA)
