@@ -1,0 +1,30 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.env
+*.key
+*.log
+.streamlit/secrets.toml
+.ipynb_checkpoints/
+# Large source downloads are local build caches — re-downloaded by the
+# pipeline, never committed, and DELETED before validate (plan §4/§7);
+# the committed slim extracts in data/raw/ ARE committed. Exact paths only.
+data/raw/zhvi_metro_full.csv
+data/raw/zori_metro_full.csv
+data/raw/fhfa_hpi_master.csv
+data/raw/acsdt1y2021-b19013.dat
+data/raw/acsdt1y2021-b25064.dat
+data/raw/acsdt1y2022-b19013.dat
+data/raw/acsdt1y2022-b25064.dat
+data/raw/acsdt1y2023-b19013.dat
+data/raw/acsdt1y2023-b25064.dat
+data/raw/acsdt1y2024-b19013.dat
+data/raw/acsdt1y2024-b25064.dat
+data/raw/acsdt1y2025-b19013.dat
+data/raw/acsdt1y2025-b25064.dat
+data/raw/*_synthetic.json
+.coverage
+.mypy_cache/
+.ruff_cache/
