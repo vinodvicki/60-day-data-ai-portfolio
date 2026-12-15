@@ -1,0 +1,22 @@
+{
+  "dataset": "Ames Housing (De Cock 2011)",
+  "source_url": "https://jse.amstat.org/v19n3/decock/AmesHousing.txt",
+  "documentation_url": "https://jse.amstat.org/v19n3/decock/DataDocumentation.txt",
+  "documentation_bytes": 19653,
+  "documentation_sha256": "93d741d17422cca39584c6f03fd3f45194501101790bd8241e33d21c991e3eed",
+  "download_date": "2026-12-15",
+  "source_bytes": 960807,
+  "source_sha256": "6cfe6cb525ba437de428653a1040e2aed7d696640bf75203786a6d7a0e67cfcc",
+  "source_rows": 2930,
+  "source_columns": 82,
+  "slim_file": "data/raw/ames_housing_slim.txt",
+  "slim_bytes": 915024,
+  "slim_sha256": "ace6d264aead865c1a1b4664af18ab9dab39d2db97599cd683d101fac472959b",
+  "slim_rows": 2930,
+  "slim_columns": 80,
+  "slim_transformation": "tab-delimited, source row order, every column except Order and PID, values otherwise verbatim",
+  "primary_rows": 2925,
+  "excluded_outliers": 5,
+  "synthetic": false,
+  "licence_basis": "freely available with attribution (JSE data archive); no Creative Commons or public-domain licence stated or claimed"
+}
