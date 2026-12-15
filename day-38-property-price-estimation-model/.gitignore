@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.env
+*.key
+*.log
+.streamlit/secrets.toml
+.ipynb_checkpoints/
+# The transient source download is git-ignored by EXACT path only and is
+# DELETED by the pipeline after slimming (plan §3/§5): it still contains
+# the Order/PID identifiers. The committed slim extract
+# data/raw/ames_housing_slim.txt IS committed; data/ is NOT excluded.
+data/raw/ames_housing_source.txt
+data/raw/*_synthetic.json
+.coverage
+.mypy_cache/
+.ruff_cache/
