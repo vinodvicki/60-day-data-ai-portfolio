@@ -1,0 +1,81 @@
+raw_name,clean_name,role,data_type,missing_handling,notes
+MS SubClass,ms_subclass,feature,categorical,"NA encoded as ""Missing"" category",one-hot encoded (nominal and ordinal alike)
+MS Zoning,ms_zoning,feature,categorical,"NA encoded as ""Missing"" category",one-hot encoded (nominal and ordinal alike)
+Lot Frontage,lot_frontage,feature,numeric,training-fold median imputation with indicator,
+Lot Area,lot_area,feature,numeric,training-fold median imputation with indicator,
+Street,street,feature,categorical,"NA encoded as ""Missing"" category",one-hot encoded (nominal and ordinal alike)
+Alley,alley,feature,categorical,"structural NA (absence) encoded as ""None"" category",one-hot encoded (nominal and ordinal alike)
+Lot Shape,lot_shape,feature,categorical,"NA encoded as ""Missing"" category",one-hot encoded (nominal and ordinal alike)
+Land Contour,land_contour,feature,categorical,"NA encoded as ""Missing"" category",one-hot encoded (nominal and ordinal alike)
+Utilities,utilities,feature,categorical,"NA encoded as ""Missing"" category",one-hot encoded (nominal and ordinal alike)
+Lot Config,lot_config,feature,categorical,"NA encoded as ""Missing"" category",one-hot encoded (nominal and ordinal alike)
+Land Slope,land_slope,feature,categorical,"NA encoded as ""Missing"" category",one-hot encoded (nominal and ordinal alike)
+Neighborhood,neighborhood,feature,categorical,"NA encoded as ""Missing"" category",one-hot encoded (nominal and ordinal alike)
+Condition 1,condition_1,feature,categorical,"NA encoded as ""Missing"" category",one-hot encoded (nominal and ordinal alike)
+Condition 2,condition_2,feature,categorical,"NA encoded as ""Missing"" category",one-hot encoded (nominal and ordinal alike)
+Bldg Type,bldg_type,feature,categorical,"NA encoded as ""Missing"" category",one-hot encoded (nominal and ordinal alike)
+House Style,house_style,feature,categorical,"NA encoded as ""Missing"" category",one-hot encoded (nominal and ordinal alike)
+Overall Qual,overall_qual,feature,numeric,training-fold median imputation with indicator,"assessor 1-10 rating (subjective), treated as numeric"
+Overall Cond,overall_cond,feature,numeric,training-fold median imputation with indicator,"assessor 1-10 rating (subjective), treated as numeric"
+Year Built,year_built,feature,numeric,training-fold median imputation with indicator,"replaced by derived house_age_2010 = clip(2010 - year, 0, ...)"
+Year Remod/Add,year_remod_add,feature,numeric,training-fold median imputation with indicator,"replaced by derived years_since_remod_2010 = clip(2010 - year, 0, ...)"
+Roof Style,roof_style,feature,categorical,"NA encoded as ""Missing"" category",one-hot encoded (nominal and ordinal alike)
+Roof Matl,roof_matl,feature,categorical,"NA encoded as ""Missing"" category",one-hot encoded (nominal and ordinal alike)
+Exterior 1st,exterior_first,feature,categorical,"NA encoded as ""Missing"" category",one-hot encoded (nominal and ordinal alike)
+Exterior 2nd,exterior_second,feature,categorical,"NA encoded as ""Missing"" category",one-hot encoded (nominal and ordinal alike)
+Mas Vnr Type,mas_vnr_type,feature,categorical,"structural NA (absence) encoded as ""None"" category",one-hot encoded (nominal and ordinal alike)
+Mas Vnr Area,mas_vnr_area,feature,numeric,NA (no masonry veneer) filled with 0,
+Exter Qual,exter_qual,feature,categorical,"NA encoded as ""Missing"" category",one-hot encoded (nominal and ordinal alike)
+Exter Cond,exter_cond,feature,categorical,"NA encoded as ""Missing"" category",one-hot encoded (nominal and ordinal alike)
+Foundation,foundation,feature,categorical,"NA encoded as ""Missing"" category",one-hot encoded (nominal and ordinal alike)
+Bsmt Qual,bsmt_qual,feature,categorical,"structural NA (absence) encoded as ""None"" category",one-hot encoded (nominal and ordinal alike)
+Bsmt Cond,bsmt_cond,feature,categorical,"structural NA (absence) encoded as ""None"" category",one-hot encoded (nominal and ordinal alike)
+Bsmt Exposure,bsmt_exposure,feature,categorical,"structural NA (absence) encoded as ""None"" category",one-hot encoded (nominal and ordinal alike)
+BsmtFin Type 1,bsmtfin_type_1,feature,categorical,"structural NA (absence) encoded as ""None"" category",one-hot encoded (nominal and ordinal alike)
+BsmtFin SF 1,bsmtfin_sf_1,feature,numeric,training-fold median imputation with indicator,
+BsmtFin Type 2,bsmtfin_type_2,feature,categorical,"structural NA (absence) encoded as ""None"" category",one-hot encoded (nominal and ordinal alike)
+BsmtFin SF 2,bsmtfin_sf_2,feature,numeric,training-fold median imputation with indicator,
+Bsmt Unf SF,bsmt_unf_sf,feature,numeric,training-fold median imputation with indicator,
+Total Bsmt SF,total_bsmt_sf,feature,numeric,training-fold median imputation with indicator,
+Heating,heating,feature,categorical,"NA encoded as ""Missing"" category",one-hot encoded (nominal and ordinal alike)
+Heating QC,heating_qc,feature,categorical,"NA encoded as ""Missing"" category",one-hot encoded (nominal and ordinal alike)
+Central Air,central_air,feature,categorical,"NA encoded as ""Missing"" category",one-hot encoded (nominal and ordinal alike)
+Electrical,electrical,feature,categorical,"NA encoded as ""Missing"" category",one-hot encoded (nominal and ordinal alike)
+1st Flr SF,first_flr_sf,feature,numeric,training-fold median imputation with indicator,
+2nd Flr SF,second_flr_sf,feature,numeric,training-fold median imputation with indicator,
+Low Qual Fin SF,low_qual_fin_sf,feature,numeric,training-fold median imputation with indicator,
+Gr Liv Area,gr_liv_area,feature,numeric,training-fold median imputation with indicator,
+Bsmt Full Bath,bsmt_full_bath,feature,numeric,training-fold median imputation with indicator,
+Bsmt Half Bath,bsmt_half_bath,feature,numeric,training-fold median imputation with indicator,
+Full Bath,full_bath,feature,numeric,training-fold median imputation with indicator,
+Half Bath,half_bath,feature,numeric,training-fold median imputation with indicator,
+Bedroom AbvGr,bedroom_abvgr,feature,numeric,training-fold median imputation with indicator,
+Kitchen AbvGr,kitchen_abvgr,feature,numeric,training-fold median imputation with indicator,
+Kitchen Qual,kitchen_qual,feature,categorical,"NA encoded as ""Missing"" category",one-hot encoded (nominal and ordinal alike)
+TotRms AbvGrd,totrms_abvgrd,feature,numeric,training-fold median imputation with indicator,
+Functional,functional,feature,categorical,"NA encoded as ""Missing"" category",one-hot encoded (nominal and ordinal alike)
+Fireplaces,fireplaces,feature,numeric,training-fold median imputation with indicator,
+Fireplace Qu,fireplace_qu,feature,categorical,"structural NA (absence) encoded as ""None"" category",one-hot encoded (nominal and ordinal alike)
+Garage Type,garage_type,feature,categorical,"structural NA (absence) encoded as ""None"" category",one-hot encoded (nominal and ordinal alike)
+Garage Yr Blt,garage_yr_blt,feature,numeric,training-fold median imputation with indicator,"values after 2010 set missing, then median imputed"
+Garage Finish,garage_finish,feature,categorical,"structural NA (absence) encoded as ""None"" category",one-hot encoded (nominal and ordinal alike)
+Garage Cars,garage_cars,feature,numeric,training-fold median imputation with indicator,
+Garage Area,garage_area,feature,numeric,training-fold median imputation with indicator,
+Garage Qual,garage_qual,feature,categorical,"structural NA (absence) encoded as ""None"" category",one-hot encoded (nominal and ordinal alike)
+Garage Cond,garage_cond,feature,categorical,"structural NA (absence) encoded as ""None"" category",one-hot encoded (nominal and ordinal alike)
+Paved Drive,paved_drive,feature,categorical,"NA encoded as ""Missing"" category",one-hot encoded (nominal and ordinal alike)
+Wood Deck SF,wood_deck_sf,feature,numeric,training-fold median imputation with indicator,
+Open Porch SF,open_porch_sf,feature,numeric,training-fold median imputation with indicator,
+Enclosed Porch,enclosed_porch,feature,numeric,training-fold median imputation with indicator,
+3Ssn Porch,three_season_porch,feature,numeric,training-fold median imputation with indicator,
+Screen Porch,screen_porch,feature,numeric,training-fold median imputation with indicator,
+Pool Area,pool_area,feature,numeric,training-fold median imputation with indicator,
+Pool QC,pool_qc,feature,categorical,"structural NA (absence) encoded as ""None"" category",one-hot encoded (nominal and ordinal alike)
+Fence,fence,feature,categorical,"structural NA (absence) encoded as ""None"" category",one-hot encoded (nominal and ordinal alike)
+Misc Feature,misc_feature,feature,categorical,"structural NA (absence) encoded as ""None"" category",one-hot encoded (nominal and ordinal alike)
+Misc Val,misc_val,diagnostic,numeric,kept for subgroup/sensitivity diagnostics only,"transaction-only: leakage deny-list, never a feature"
+Mo Sold,mo_sold,diagnostic,numeric,kept for subgroup/sensitivity diagnostics only,"transaction-only: leakage deny-list, never a feature"
+Yr Sold,yr_sold,diagnostic,numeric,kept for subgroup/sensitivity diagnostics only,"transaction-only: leakage deny-list, never a feature"
+Sale Type,sale_type,diagnostic,categorical,kept for subgroup/sensitivity diagnostics only,"transaction-only: leakage deny-list, never a feature"
+Sale Condition,sale_condition,diagnostic,categorical,kept for subgroup/sensitivity diagnostics only,"transaction-only: leakage deny-list, never a feature"
+SalePrice,sale_price,target,numeric,never missing in source; asserted > 0,nominal 2006-2010 USD; modelled as log1p for primary models

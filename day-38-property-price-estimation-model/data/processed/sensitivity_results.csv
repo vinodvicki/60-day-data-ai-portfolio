@@ -1,0 +1,13 @@
+scenario,model,n_train,n_eval,mae_usd,rmse_usd,mape_pct,median_ape_pct,bias_usd,within_10_pct,within_20_pct,note
+temporal_2010,ridge,2584,341,14491.79,20524.54,10.063322,6.628320,-1191.01,70.967742,91.495601,"train Yr Sold <= 2009, test 2010 (partial year, crisis drift)"
+temporal_2010,median_baseline,2584,341,52363.56,75380.93,35.440748,25.000000,-11347.60,20.821114,42.228739,"train Yr Sold <= 2009, test 2010 (partial year, crisis drift)"
+temporal_2010,sqft_baseline,2584,341,39319.26,54925.73,27.629252,17.400313,2490.29,29.325513,56.891496,"train Yr Sold <= 2009, test 2010 (partial year, crisis drift)"
+neighbourhood_groupkfold,ridge,2340,2925,14735.93,21863.96,8.921127,6.126262,-417.09,70.666667,92.239316,GroupKFold by Neighborhood: unseen-neighbourhood error
+neighbourhood_groupkfold,median_baseline,2340,2925,60857.36,85236.03,35.778015,28.148148,-18682.40,17.811966,34.905983,GroupKFold by Neighborhood: unseen-neighbourhood error
+neighbourhood_groupkfold,sqft_baseline,2340,2925,39486.72,56036.80,23.949066,16.666837,-1171.07,32.341880,57.675214,GroupKFold by Neighborhood: unseen-neighbourhood error
+normal_only_refit,ridge,1930,2412,11187.17,16220.05,6.611014,5.003824,-457.47,79.850746,96.351575,5-fold OOF refit on Normal sales only (primary population)
+normal_only_refit,median_baseline,1930,2412,50159.30,71978.82,28.973943,22.910171,-16668.09,21.724710,44.610282,5-fold OOF refit on Normal sales only (primary population)
+normal_only_refit,sqft_baseline,1930,2412,34490.17,48122.72,20.985535,15.349626,755.59,33.913765,60.903814,5-fold OOF refit on Normal sales only (primary population)
+include_outliers_refit,ridge,2344,2930,14925.18,37019.71,8.904777,5.756812,-762.44,72.832765,93.174061,5-fold OOF refit including the 5 Gr Liv Area > 4000 outliers
+include_outliers_refit,median_baseline,2344,2930,56066.96,82471.09,32.128552,24.513619,-20476.06,20.273038,42.593857,5-fold OOF refit including the 5 Gr Liv Area > 4000 outliers
+include_outliers_refit,sqft_baseline,2344,2930,38958.53,56681.30,23.593385,16.318028,-514.82,32.286689,58.361775,5-fold OOF refit including the 5 Gr Liv Area > 4000 outliers

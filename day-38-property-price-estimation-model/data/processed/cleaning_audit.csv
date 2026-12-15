@@ -1,0 +1,11 @@
+step,rows_in,rows_out,rows_dropped,note
+source_load,2930,2930,0,"slim extract read (80 columns, Order/PID already dropped)"
+identifier_drop,2930,2930,0,Order and PID dropped when slimming; no rows dropped
+outlier_exclusion,2930,2925,5,Gr Liv Area > 4000 (De Cock recommendation); see excluded_outliers.csv
+band_counts_full_sample,2930,2930,0,fixed bands 237/1016/801/638/238
+band_counts_primary_sample,2925,2925,0,fixed bands 237/1016/798/638/236
+structural_na_to_none,2930,2930,0,"15066 cells in 15 structural columns encoded as ""None"" category"
+other_categorical_na_to_missing,2930,2930,0,"1 cells encoded as ""Missing"" category"
+mas_vnr_area_na_to_zero,2930,2930,0,23 cells filled with 0
+numeric_missing_median_imputed_in_folds,2930,2930,0,"Lot Frontage 490 NA, Garage Yr Blt 160 NA after fixes; training-fold median imputation with indicator"
+impossible_value_audit,2930,2930,0,"Garage Yr Blt after 2010 set missing: 1; Garage Yr Blt after Yr Sold: 2; Year Remod/Add after Yr Sold: 3; Gr Liv Area <= 0: 0; Lot Area <= 0: 0; ages clipped at 0: house 0, remod 0"

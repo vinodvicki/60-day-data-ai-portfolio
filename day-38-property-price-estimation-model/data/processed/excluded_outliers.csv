@@ -1,0 +1,6 @@
+record_index,gr_liv_area,sale_price_usd,sale_condition,overall_qual,neighborhood
+1498,5642,160000.00,Partial,10,Edwards
+1760,4476,745000.00,Abnorml,10,NoRidge
+1767,4316,755000.00,Normal,10,NoRidge
+2180,5095,183850.00,Partial,10,Edwards
+2181,4676,184750.00,Partial,10,Edwards
