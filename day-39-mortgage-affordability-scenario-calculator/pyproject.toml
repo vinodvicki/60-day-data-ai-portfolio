@@ -1,0 +1,29 @@
+# Day 39 — Mortgage Affordability Scenario Calculator: lint/format/test/type config
+# Mirrors Day 37/Day 35: ruff + black line-length 88, pytest testpaths,
+# coverage source src, mypy strict-by-default (disallow_untyped_defs).
+# Dev tools pinned once in portfolio-root requirements-dev.txt.
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.black]
+line-length = 88
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["src"]
+
+[tool.coverage.report]
+show_missing = true
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+check_untyped_defs = true
+disallow_untyped_defs = true
+warn_return_any = true
+warn_unused_ignores = true
+show_error_codes = true
