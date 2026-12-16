@@ -1,0 +1,40 @@
+{
+  "synthetic": false,
+  "download_date": "2026-12-16",
+  "sources": [
+    {
+      "name": "Freddie Mac PMMS 30-yr via FRED MORTGAGE30US",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=MORTGAGE30US&cosd=2024-01-01",
+      "bytes": 2494,
+      "sha256": "2fc7ce2526a437bb041f06b407595d21726e07019efa1be22bd379a149bb8556",
+      "http_status": 200
+    },
+    {
+      "name": "Freddie Mac PMMS 15-yr via FRED MORTGAGE15US",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=MORTGAGE15US&cosd=2024-01-01",
+      "bytes": 2494,
+      "sha256": "ef95bc28d4847bdf9f2882eb455515d6f6eca6cd2793f5f6c4d49b346dd84c1d",
+      "http_status": 200
+    },
+    {
+      "name": "State typical price + income (Day 37 verified inputs)",
+      "detail": "2025 slice of day-37-housing-affordability-dashboard/data/processed/state_affordability_annual.csv: Zillow ZHVI state Dec-2025 typical value + Census ACS 1-year 2025 median household income (B19013). Original URLs and hashes: Day 37 data/data_source.json.",
+      "zhvi_url": "https://files.zillowstatic.com/research/public_csvs/zhvi/State_zhvi_uc_sfrcondo_tier_0.33_0.67_sm_sa_month.csv",
+      "acs_url_pattern": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b19013.dat"
+    }
+  ],
+  "committed_extracts": [
+    "data/raw/fred_mortgage_rates_weekly.csv",
+    "data/raw/state_inputs_2025.csv"
+  ],
+  "rates_rows": 154,
+  "rates_window": [
+    "2024-01-04",
+    "2026-12-10"
+  ],
+  "latest_rate_30yr_pct": 7.23,
+  "latest_rate_15yr_pct": 6.51,
+  "state_inputs_note": "derived from Day 37 committed processed file; pipeline live mode re-derives and asserts equality",
+  "attribution": "Mortgage rates: Freddie Mac Primary Mortgage Market Survey via FRED (Federal Reserve Bank of St. Louis). Prices: Zillow Research ZHVI. Income: U.S. Census Bureau ACS 1-year 2025.",
+  "notes": "FRED payloads fetched and verified HTTP 200 in the researcher pass 2026-12-16; repeat pipeline live fetches stalled (read timeouts, apparent throttling) so the committed slim extract was built from those verified payloads per research_brief.md section 3 fallback. Tax/insurance/PMI/HOA are labelled scenario assumptions, not data (data/processed/assumptions.csv). PMMS is a survey average for prime conforming borrowers, not a quote."
+}
