@@ -1,0 +1,11 @@
+assumption,value,basis
+rate_30yr_pct,7.23,"Freddie Mac PMMS via FRED, 2026-12-10"
+rate_15yr_pct,6.509999999999999,"Freddie Mac PMMS via FRED, 2026-12-10"
+base_down_pct,20.0,scenario assumption
+base_term_years,30.0,scenario assumption
+property_tax_rate_pct_of_price,1.0999999999999999,"labelled assumption, not a state rate"
+insurance_rate_pct_of_price,0.35000000000000003,"labelled assumption, not a quote"
+hoa_monthly_usd,0.0,scenario assumption
+pmi_rate_pct_of_loan_below_20pct_down,0.5,flat labelled assumption
+front_dti_benchmark_pct,28.000000000000004,"classic guidepost, lenders vary"
+back_dti_benchmark_pct,36.0,"classic guidepost, lenders vary"

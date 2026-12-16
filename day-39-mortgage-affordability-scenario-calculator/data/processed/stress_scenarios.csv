@@ -1,0 +1,9 @@
+scenario,rate_pct,reference_piti_usd,reference_front_dti_pct,states_clearing_28pct,median_state_front_dti_pct
+Base,7.23,2268.06,33.2885,17,32.727
+Rate +1pp,8.23,2456.3,36.0513,7,35.4432
+Rate +2pp,9.23,2650.88,38.9072,1,38.2509
+Rate -/+1pp,6.23,2087.01,30.6313,19,30.1146
+Tax +20%,7.23,2330.54,34.2056,13,33.6286
+Insurance +20%,7.23,2287.94,33.5803,17,33.0139
+Income -10%,7.23,2268.06,36.9873,3,36.3634
+"Combined: rate +2pp, tax/ins +20%, income -10%",9.23,2733.24,44.5734,0,43.8215

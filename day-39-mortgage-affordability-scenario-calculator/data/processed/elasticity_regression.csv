@@ -1,0 +1,8 @@
+model,term,coefficient,std_error,r_squared,n
+log PITI ~ log price (51 states),intercept,-5.012401,6e-06,1.0,51
+log PITI ~ log price (51 states),log_price,1.0,0.0,1.0,51
+"log P&I ~ log rate (grid, 20% down)",intercept,6.139166,0.024254,0.997867,9
+"log P&I ~ log rate (grid, 20% down)",log_rate_pct,0.704506,0.01231,0.997867,9
+log PITI ~ log rate + down (full grid),intercept,6.864378,0.017588,0.994905,54
+log PITI ~ log rate + down (full grid),log_rate_pct,0.564495,0.008882,0.994905,54
+log PITI ~ log rate + down (full grid),down_pct,-1.187055,0.015429,0.994905,54

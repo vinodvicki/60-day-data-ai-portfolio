@@ -1,0 +1,5 @@
+scenario,down_pct,rate_pct,term_years,cash_down_usd,loan_usd,piti_monthly_usd,pmi_monthly_usd,front_dti_pct,total_interest_usd,lifetime_piti_usd
+"A: 20% down, 30-yr PMMS",0.2,7.23,30,68162.15,272648.58,2268.06,0.0,33.2885,395600.26,816501.52
+"B: 10% down + PMI, 30-yr PMMS",0.1,7.23,30,34081.07,306729.66,2627.89,127.8,38.5699,445050.3,946042.07
+"C: 20% down, 15-yr PMMS",0.2,6.51,15,68162.15,272648.58,2788.37,0.0,40.9253,155132.4,501907.31
+"D: 3% down + PMI, 30-yr PMMS",0.03,7.23,30,10224.32,330586.41,2800.26,137.74,41.0997,479665.32,1008092.36
