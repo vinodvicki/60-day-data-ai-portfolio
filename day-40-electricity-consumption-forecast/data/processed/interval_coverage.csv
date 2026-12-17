@@ -1,0 +1,5 @@
+series,model,level,empirical_coverage
+daily_total,seasonal_ridge,0.800000,0.793956
+daily_total,seasonal_ridge,0.950000,0.945055
+daily_peak,seasonal_ridge,0.800000,0.793956
+daily_peak,seasonal_ridge,0.950000,0.945055
