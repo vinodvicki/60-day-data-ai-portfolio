@@ -1,0 +1,28 @@
+{
+  "source": "SMARD (Bundesnetzagentur) chart_data API",
+  "filter": 410,
+  "filter_meaning": "actual total electricity consumption / total grid load",
+  "region": "DE",
+  "resolution": "hourly, MWh per hour (= mean MW)",
+  "index_url": "https://www.smard.de/app/chart_data/410/DE/index_hour.json",
+  "block_url_pattern": "https://www.smard.de/app/chart_data/410/DE/410_DE_hour_{ts}.json",
+  "licence": "CC BY 4.0 (Bundesnetzagentur | SMARD.de)",
+  "fetched_at_utc": "2026-12-17T15:13:03.637751+00:00",
+  "window_start_berlin": "2024-01-01",
+  "synthetic": false,
+  "seed": null,
+  "daily_rows": 1081,
+  "hourly_rows": 25944,
+  "first_day": "2024-01-01",
+  "last_day": "2026-12-16",
+  "winners": {
+    "daily_total": "seasonal_ridge",
+    "daily_peak": "seasonal_ridge"
+  },
+  "models": [
+    "naive",
+    "seasonal_naive",
+    "holt_winters",
+    "seasonal_ridge"
+  ]
+}
