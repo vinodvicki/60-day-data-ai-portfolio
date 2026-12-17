@@ -50,6 +50,10 @@ threshold is a floor, not a target. Streamlit `app.py` files are the
 largest uncovered share (they are exercised by the smoke test, not by
 pytest).
 
+## 2026-12-17 — Day 40: Electricity Consumption Forecast
+
+- SMARD (Bundesnetzagentur) filter 410, DE total load, hourly MWh 2024-01-01–2026-12-16 (25,944 hours, 1,081 Berlin days, CC BY 4.0; EIA needs a key, ENTSO-E a token — both rejected, NESO fallback unused). Four original models (naïve, seasonal naïve, additive Holt–Winters from scratch, ridge on trend + day-of-week + annual Fourier K=3 + fixed-holiday/Christmas dummies) in a 26-origin rolling-origin backtest, horizon 28: seasonal ridge wins both series by pre-registered pooled WAPE — daily total 3.25% (MAE 40,798 MWh) and daily peak 3.35% (MAE 1,985 MW) vs naïve 7.84%/7.92%, seasonal naïve 5.00%/4.88%, Holt–Winters 4.39%/4.13%. Forecast peak 72.4 GW on 2027-01-13 ~11:00 Berlin (80% 69.1–76.3 GW); Christmas trough 1,065 GWh 2026-12-26; Wed index 1.063 / Sun 0.855, Jan 1.131 / Aug 0.899; interval coverage 79.4%/94.5% at nominal 80/95 (calibration check). Calendar seasonality only — no weather (worst errors are weather days), movable holidays unmodelled, national aggregate, not for grid operation. pytest 26/26, coverage 84.58%; black/ruff/mypy clean; orchestrator validate 11/11; offline rebuild byte-identical.
+
 ## 2026-12-16 — Day 39: Mortgage Affordability Scenario Calculator
 - Interactive mortgage sensitivity calculator: original amortisation engine (P&I, PITI+PMI+HOA, schedule, DTI, bisection max-price solver, refinance break-even, OLS elasticity) + Streamlit app (state presets, sliders, DTI gauge, sensitivity table, save/compare 3 scenarios).
 - Data: Freddie Mac PMMS via FRED (30-yr 7.23%, 15-yr 6.51%, 2026-12-10; 154 weekly obs) + Zillow ZHVI Dec-2025 / Census ACS 2025 state inputs reused from Day 37. Tax/insurance/PMI labelled assumptions; not lending advice.
