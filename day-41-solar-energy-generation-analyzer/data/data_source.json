@@ -1,0 +1,120 @@
+{
+  "synthetic": false,
+  "seed": null,
+  "fetched_at_utc": "2026-12-18T14:11:48.954592+00:00",
+  "analysis_window_berlin": {
+    "start": "2024-01-01",
+    "end": "2026-12-17"
+  },
+  "warmup_start_berlin": "2023-01-01",
+  "daily_rows": 1082,
+  "smard": {
+    "source": "SMARD (Bundesnetzagentur) chart_data API",
+    "filter": 4068,
+    "filter_meaning": "realised photovoltaic generation, region DE",
+    "index_url": "https://www.smard.de/app/chart_data/4068/DE/index_hour.json",
+    "block_url_pattern": "https://www.smard.de/app/chart_data/4068/DE/4068_DE_hour_{ts}.json",
+    "licence": "CC BY 4.0, attribution: Bundesnetzagentur | SMARD.de",
+    "units": "MWh per hour (= mean MW); epoch-ms UTC interval start",
+    "note": "Measured grid feed-in; excludes behind-the-meter self-consumption, so it understates total PV production.",
+    "hourly_rows_committed": 34728,
+    "day_block_crosscheck": [
+      {
+        "date": "2024-06-15",
+        "hourly_aggregate_mwh": 262553.5,
+        "smard_day_block_mwh": 262553.5,
+        "difference_pct": 0.0
+      },
+      {
+        "date": "2025-06-15",
+        "hourly_aggregate_mwh": 271101.0,
+        "smard_day_block_mwh": 271101.0,
+        "difference_pct": 0.0
+      },
+      {
+        "date": "2026-06-15",
+        "hourly_aggregate_mwh": 360067.97000000003,
+        "smard_day_block_mwh": 360067.99,
+        "difference_pct": -5.5545065142888125e-06
+      }
+    ]
+  },
+  "openmeteo": {
+    "source": "Open-Meteo archive API (ERA5 reanalysis, modelled)",
+    "licence": "CC BY 4.0, attribution: Open-Meteo; free tier non-commercial",
+    "timezone_requested": "UTC (Berlin aggregation done in pandas)",
+    "cities": {
+      "Hamburg": {
+        "requested_latitude": 53.551,
+        "requested_longitude": 9.993,
+        "snapped_latitude": 53.532513,
+        "snapped_longitude": 9.980879,
+        "elevation_m": 3.0,
+        "url": "https://archive-api.open-meteo.com/v1/archive?latitude=53.551&longitude=9.993&start_date=2023-12-31&end_date=2026-12-18&hourly=shortwave_radiation,cloud_cover,temperature_2m&timezone=UTC",
+        "raw_cache_file": "data/raw/openmeteo_hourly_hamburg.json",
+        "raw_cache_sha256": "c8aff35828849461d670552e0d0c7af4e642e1d9321dfb9b0bc14a8a18210ee7",
+        "hourly_rows_returned": 26016
+      },
+      "Berlin": {
+        "requested_latitude": 52.52,
+        "requested_longitude": 13.405,
+        "snapped_latitude": 52.54833,
+        "snapped_longitude": 13.407822,
+        "elevation_m": 37.0,
+        "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.52&longitude=13.405&start_date=2023-12-31&end_date=2026-12-18&hourly=shortwave_radiation,cloud_cover,temperature_2m&timezone=UTC",
+        "raw_cache_file": "data/raw/openmeteo_hourly_berlin.json",
+        "raw_cache_sha256": "8ce69ee815a428bca9fe55d9a1943d8a8633deb684fab8591177e2f878e6815c",
+        "hourly_rows_returned": 26016
+      },
+      "Cologne": {
+        "requested_latitude": 50.938,
+        "requested_longitude": 6.96,
+        "snapped_latitude": 50.931458,
+        "snapped_longitude": 6.910714,
+        "elevation_m": 55.0,
+        "url": "https://archive-api.open-meteo.com/v1/archive?latitude=50.938&longitude=6.96&start_date=2023-12-31&end_date=2026-12-18&hourly=shortwave_radiation,cloud_cover,temperature_2m&timezone=UTC",
+        "raw_cache_file": "data/raw/openmeteo_hourly_cologne.json",
+        "raw_cache_sha256": "7cfa725639d9acda74f3534fc296ebb953b1509b07757db01a5ccfbf39de0572",
+        "hourly_rows_returned": 26016
+      },
+      "Frankfurt": {
+        "requested_latitude": 50.11,
+        "requested_longitude": 8.682,
+        "snapped_latitude": 50.08787,
+        "snapped_longitude": 8.653846,
+        "elevation_m": 103.0,
+        "url": "https://archive-api.open-meteo.com/v1/archive?latitude=50.11&longitude=8.682&start_date=2023-12-31&end_date=2026-12-18&hourly=shortwave_radiation,cloud_cover,temperature_2m&timezone=UTC",
+        "raw_cache_file": "data/raw/openmeteo_hourly_frankfurt.json",
+        "raw_cache_sha256": "4935e0f82730f979408283340a64e841e7f2fe4660da480b2796613582749818",
+        "hourly_rows_returned": 26016
+      },
+      "Munich": {
+        "requested_latitude": 48.137,
+        "requested_longitude": 11.575,
+        "snapped_latitude": 48.119507,
+        "snapped_longitude": 11.55,
+        "elevation_m": 524.0,
+        "url": "https://archive-api.open-meteo.com/v1/archive?latitude=48.137&longitude=11.575&start_date=2023-12-31&end_date=2026-12-18&hourly=shortwave_radiation,cloud_cover,temperature_2m&timezone=UTC",
+        "raw_cache_file": "data/raw/openmeteo_hourly_munich.json",
+        "raw_cache_sha256": "4c6656ced3ac6f46a65a8020ca0827b71d0c34f6ad1fab28c73ad8242286f90f",
+        "hourly_rows_returned": 26016
+      }
+    },
+    "city_daily_rows_committed": 5410
+  },
+  "methods": {
+    "performance_ratio_assumed": 0.8,
+    "performance_ratio_sensitivity": [
+      0.75,
+      0.8,
+      0.85
+    ],
+    "cf_proxy": "daily MWh / (24 x P99 hourly MWh, trailing 365 Berlin days inclusive); a proxy, not nameplate capacity factor",
+    "holdout": "chronological 80/20; seasonal-naive lag 364 vs radiation-only OLS vs ridge (alpha 1.0, Fourier K=2); winner = lowest WAPE, tie within 0.05 pp to simpler model",
+    "holdout_winner": "ridge",
+    "train_start": "2024-01-01",
+    "train_end": "2026-05-14",
+    "test_start": "2026-05-15",
+    "test_end": "2026-12-17"
+  }
+}
