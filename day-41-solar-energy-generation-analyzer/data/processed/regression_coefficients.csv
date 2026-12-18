@@ -1,0 +1,12 @@
+model,feature,coefficient_raw,coefficient_standardised
+radiation_ols,intercept,3.248626,
+radiation_ols,radiation_kwh_m2_day_5city_mean,57.545600,118.394513
+ridge,intercept,2.230786,
+ridge,radiation_kwh_m2_day_5city_mean,58.447086,120.249234
+ridge,daytime_cloud_pct_5city_mean,-0.388031,-9.205597
+ridge,temp_mean_c_5city_mean,0.545021,3.794959
+ridge,trend_years,14.443719,9.874475
+ridge,fourier_sin_1,3.303387,2.345279
+ridge,fourier_cos_1,16.921066,11.733131
+ridge,fourier_sin_2,3.866607,2.726575
+ridge,fourier_cos_2,-12.568223,-8.889730
