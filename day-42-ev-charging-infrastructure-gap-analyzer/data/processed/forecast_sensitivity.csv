@@ -1,0 +1,4 @@
+variant,winner_model,forecast_end_date,ev_forecast_end,diff_vs_main_pct,ports_needed_end
+main,ridge_fourier,2028-11-30,596022.6,0.00,17985
+exclude_last_2_months,ridge_fourier,2028-09-30,576395.8,-3.29,17393
+county_sum_series,ridge_fourier,2028-11-30,584242.1,-1.98,17629
