@@ -1,0 +1,212 @@
+{
+  "synthetic": false,
+  "fetched_at_utc": "2026-12-19T16:18:15.718546+00:00",
+  "geography": "Washington state, 39 counties",
+  "latest_ev_month": "2026-11-30",
+  "sources": {
+    "afdc_stations": {
+      "url": "https://developer.nlr.gov/api/alt-fuel-stations/v1.csv?api_key=REDACTED&fuel_type=ELEC&state=WA&access=public&status=E&limit=200&offset={0,200,...}",
+      "key": "NREL_API_KEY env var if set, else public DEMO_KEY",
+      "attribution": "U.S. Department of Energy, Alternative Fuels Data Center (AFDC), via NLR",
+      "pages": [
+        {
+          "file": "afdc_page_0000.csv",
+          "offset": 0,
+          "rows": 200,
+          "bytes": 70791,
+          "sha256": "02ecdd2646f5357490fcb041828bbb06f6642fd0efab0f80f09e629f6dbc3f12"
+        },
+        {
+          "file": "afdc_page_0200.csv",
+          "offset": 200,
+          "rows": 200,
+          "bytes": 71454,
+          "sha256": "f3173c5e25f4961b27dec7f4e1eaa8dfccd60c88ad60cbd7d2f57887643a9cfa"
+        },
+        {
+          "file": "afdc_page_0400.csv",
+          "offset": 400,
+          "rows": 200,
+          "bytes": 70383,
+          "sha256": "e71a75e1ab46ef22a59d871392c2514d35a5b3390358e027d842015de176052f"
+        },
+        {
+          "file": "afdc_page_0600.csv",
+          "offset": 600,
+          "rows": 200,
+          "bytes": 70104,
+          "sha256": "93bf430a118b54ae6949ba8580ed1cf18849b6ff43f39f6288092ac3648653f1"
+        },
+        {
+          "file": "afdc_page_0800.csv",
+          "offset": 800,
+          "rows": 200,
+          "bytes": 67202,
+          "sha256": "b2f34afcb44012a633b4cbb54a32e1d3908065632179e239a56b047a40abe98e"
+        },
+        {
+          "file": "afdc_page_1000.csv",
+          "offset": 1000,
+          "rows": 200,
+          "bytes": 67338,
+          "sha256": "85539d131ff1b772c88cee24939bf28502aba155ea8683c175695f74a3c811da"
+        },
+        {
+          "file": "afdc_page_1200.csv",
+          "offset": 1200,
+          "rows": 200,
+          "bytes": 67602,
+          "sha256": "7da6fa4be74fc2b0c41f23c9c181845914a47af2ef0387fcb2155a31fae9628a"
+        },
+        {
+          "file": "afdc_page_1400.csv",
+          "offset": 1400,
+          "rows": 200,
+          "bytes": 69453,
+          "sha256": "6b32c186cf443e22eb047cccff540cc8c0dcd4a33670608cc0ec0a71df374cec"
+        },
+        {
+          "file": "afdc_page_1600.csv",
+          "offset": 1600,
+          "rows": 200,
+          "bytes": 66853,
+          "sha256": "fdb570d179f9111a99b2fad3e594f22ff1c97c3599305822f0d05ad8378263f4"
+        },
+        {
+          "file": "afdc_page_1800.csv",
+          "offset": 1800,
+          "rows": 200,
+          "bytes": 67561,
+          "sha256": "e6c903ca6897d4a7dea64ff06ee971e228b567e7c8075a80a8d9a1b8c8b3e980"
+        },
+        {
+          "file": "afdc_page_2000.csv",
+          "offset": 2000,
+          "rows": 200,
+          "bytes": 66829,
+          "sha256": "89417300a1103b321d9ff8be3e7912da2db54f972ddb3c9c11195a4832c6ead6"
+        },
+        {
+          "file": "afdc_page_2200.csv",
+          "offset": 2200,
+          "rows": 200,
+          "bytes": 67621,
+          "sha256": "84ff1413818d9f66baacba69ce6f406d4c0b77b7157869b143c62a0946142b7c"
+        },
+        {
+          "file": "afdc_page_2400.csv",
+          "offset": 2400,
+          "rows": 200,
+          "bytes": 66516,
+          "sha256": "88d6b35019e9c3357549ef8aacac6010cb184f4958ac8f385b8052ed728e1b22"
+        },
+        {
+          "file": "afdc_page_2600.csv",
+          "offset": 2600,
+          "rows": 200,
+          "bytes": 64449,
+          "sha256": "7753c6da4dc0b66722acb387395c3199a80cba8f9ecc29a19903b388f90dcff0"
+        },
+        {
+          "file": "afdc_page_2800.csv",
+          "offset": 2800,
+          "rows": 200,
+          "bytes": 67232,
+          "sha256": "41b2fa1632f1efd6197f3fc6499665095e03d3dbfb66441b692b05d2b1199cb0"
+        },
+        {
+          "file": "afdc_page_3000.csv",
+          "offset": 3000,
+          "rows": 200,
+          "bytes": 69393,
+          "sha256": "08f453ef93886784ce1ff92ac7f3279ca2c354f458ce9fa94f951de5020e93df"
+        },
+        {
+          "file": "afdc_page_3200.csv",
+          "offset": 3200,
+          "rows": 63,
+          "bytes": 21645,
+          "sha256": "9edadb5e2f13672acc94ddcc3d8bae2319049e48361d429089132d70577fe0d1"
+        }
+      ],
+      "stations_after_dedupe": 3263,
+      "duplicate_station_ids_dropped": 0,
+      "public_ports_total": 9223,
+      "dcfc_ports_total": 2502,
+      "blank_port_counts_treated_as_zero": true,
+      "missing_open_date_stations": 0,
+      "date_last_confirmed": {
+        "missing": 0,
+        "earliest": "2022-01-10",
+        "median": "2026-12-19",
+        "latest": "2026-12-19",
+        "share_older_than_1_year_pct": 3.62
+      }
+    },
+    "wa_dol_ev_by_county": {
+      "url": "https://data.wa.gov/resource/3d5d-sdqb.json?$select=date,county,sum(...) as bev/phev/ev_total/total_vehicles&$where=state='WA'&$group=date,county&$order=date,county&$limit=50000",
+      "dataset": "3d5d-sdqb",
+      "licence": "ODbL 1.0",
+      "attribution": "Washington State Department of Licensing",
+      "rows": 4641
+    },
+    "wa_dol_ev_state": {
+      "url": "https://data.wa.gov/resource/d886-d5q2.json?$order=date&$limit=500",
+      "dataset": "d886-d5q2",
+      "licence": "ODbL 1.0",
+      "attribution": "Washington State Department of Licensing",
+      "rows": 119
+    },
+    "wa_ofm_population": {
+      "url": "https://data.wa.gov/resource/2hia-rqet.json?$select=county,jurisdiction,pop_2020,pop_2023,pop_2024,pop_2025,pop_2026&$where=jurisdiction=county||' County'&$limit=50",
+      "dataset": "2hia-rqet",
+      "licence": "Public Domain",
+      "attribution": "Washington State Office of Financial Management",
+      "rows": 39,
+      "denominator": "pop_2026 (April 1 estimate)"
+    },
+    "census_tigerweb_boundaries": {
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=STATE='53'&outFields=NAME,GEOID&returnGeometry=true&f=geojson&maxAllowableOffset=0.01&geometryPrecision=4",
+      "attribution": "U.S. Census Bureau (TIGERweb)",
+      "features": 39,
+      "bytes": 30989,
+      "sha256": "91af7512d3a76dc275360e822836233608ef57a5569d86f66fea15775e159d13"
+    }
+  },
+  "county_assignment": {
+    "method": "ray-casting point-in-polygon; zero-hit stations assigned to nearest county by vertex haversine only if <= 5 km, flagged assigned_by_nearest",
+    "nearest_assigned_stations": 0,
+    "unassigned_stations_over_5km": 1,
+    "unassigned_ports": 2,
+    "multi_polygon_hit_stations": 0
+  },
+  "ev_reconciliation_latest_month": {
+    "county_sum_ev_total": 296925,
+    "state_file_ev_total": 305661,
+    "gap_pct_of_state": 2.86,
+    "note": "County denominators use the county file; the state forecast series uses the state file. Never mixed."
+  },
+  "derived_headlines": {
+    "benchmark_ports_per_1000_ev_median": 49.438202247191015,
+    "benchmark_median_excl_small_ev_base": 39.72817564035546,
+    "state_aggregate_ports_per_1000_ev": 30.173950880223515,
+    "winner_model": "ridge_fourier",
+    "holdout_train_months": 84,
+    "holdout_test_months": 35,
+    "additions_pace_2023_2025_ports_per_year": 1351.0,
+    "additions_by_year_2023_2025": [
+      1287,
+      1387,
+      1379
+    ],
+    "additions_latest_year_ytd": 1971,
+    "additions_latest_year_annualised": 2150.181818181818,
+    "priority_spearman_no_cagr": 0.9342105263157896,
+    "priority_top10_overlap_no_cagr": 8
+  },
+  "caveats": [
+    "Coverage is not demand met: no utilisation, pricing, reliability, queueing, home/workplace charging or corridor through-traffic in any source.",
+    "Open-date history is survivor-biased: the API lists stations open today, so cumulative ports by open date is a lower bound on the historical fleet.",
+    "Registered EVs are garaging-address counts, not where charging happens; PHEVs rarely DC-charge."
+  ]
+}
