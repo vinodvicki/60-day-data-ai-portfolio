@@ -50,6 +50,31 @@ threshold is a floor, not a target. Streamlit `app.py` files are the
 largest uncovered share (they are exercised by the smoke test, not by
 pytest).
 
+## 2026-12-20 — Day 43: AI Phishing Email Detector
+
+- Nazario phishing corpus 2023–2024 (CC BY 4.0, attribution Jose
+  Nazario; 419+403 parsed, 718 kept after dedupe) vs SpamAssassin ham
+  2002–2003 (easy 2,500→2,464, hard 250→240; **no licence granted,
+  copyright remains with senders**, no CC claim; spam 500→470
+  transfer-only), fetched live 2026-12-20 (`synthetic: false`).
+  Redacted truncated extracts committed (<1 MB each); raw downloads
+  git-ignored cache and removed. Era/source confound front and centre:
+  phishing 2023–24 vs legitimate 2002–03 mail is not modern-inbox
+  performance and not a production filter. Methods: exact-dedupe,
+  group-disjoint 60/20/20 split (2,052/685/685, 2,947 groups, zero
+  overlap), corpus-identity artefact scrub (caught in run 1),
+  prevalence + lexicon baselines, TF-IDF logistic regression vs
+  TF-IDF+engineered (winner by validation PR-AUC 0.9896 vs 0.9878),
+  threshold 0.470 from validation FPR≤1% rule, exact coef×TF-IDF
+  explanations, Streamlit paste-an-email prototype from committed
+  coefficient tables. Headlines: test TP141 FP6 TN535 FN3, precision
+  0.959, recall 0.979, FPR 1.11%, PR-AUC 0.9977, ROC-AUC 0.9994,
+  Brier 0.0208, ECE 0.100; lexicon test PR-AUC 0.523, recall 0.222;
+  hard-ham FPR 10.42% (5/48) vs easy-ham 0.20% (1/493); temporal
+  2023→2024 PR-AUC 0.9928; spam transfer only 25.5% flagged.
+  pytest 29/29, coverage 78.65%; black/ruff/mypy clean; orchestrator
+  validate 11/11; offline rebuild byte-identical.
+
 ## 2026-12-19 — Day 42: EV Charging Infrastructure Gap Analyzer
 
 - AFDC via NLR (U.S. DOE Alternative Fuels Data Center) WA public EV stations, 17 CSV pages fetched live 2026-12-19 (`synthetic: false`): 3,263 stations, 9,223 public ports (13 L1 / 6,708 L2 / 2,502 DCFC, 565 DCFC stations); WA DOL registrations via data.wa.gov (ODbL 1.0) county history 4,641 rows (119 months x 39 counties, 2017-01–2026-11) + state history 119 rows, latest Nov 2026 county sum 296,925 EVs vs state file 305,661 (246,636 BEV + 59,025 PHEV, 2.86% gap, never mixed); WA OFM April-1 2026 population (Public Domain, King 2,424,700, state 8,176,300); Census TIGERweb generalised boundaries (39 polygons, 30,989 bytes). Methods (all original, numpy/pandas only, no geopandas/sklearn models): ray-casting point-in-polygon county assignment (3,262 inside, 0 nearest-assigned within 5 km, 1 Bothell station/2 ports unassigned, kept in state totals), unweighted median-county benchmark, equal-weight percentile priority composite (shortfall, inverse coverage, 36-month EV CAGR, inverse DCFC-per-BEV) with drop-CAGR sensitivity, four from-scratch forecast models in a chronological 84/35-month holdout, winner by pre-registered WAPE. Headlines: median county 49.44 ports per 1,000 EVs (Grant 49.4382; 39.73 excluding 16 small-EV-base counties) vs state aggregate 30.17; King 142,250 EVs (47.9%) / 3,971 ports (43.1%) at 27.92 per 1,000 EVs, 163.8 per 100k population; Mason thinnest substantive 11.59 (19 ports, zero DCFC), Snohomish 16.12, Adams 410.60 corridor/small-base, Kittitas 110.22 among ≥1,000-EV counties; shortfall to median benchmark 6,231 ports (King 3,062, Snohomish 1,262, Pierce 597, Clark 430, Kitsap 306 = 90.8%; 1,235 vs aggregate benchmark); priority Garfield #1 (88.16, small-base artefact, shortfall 1), Mason #2 (84.54, first substantive), Snohomish 73.68, Pierce 73.03, Clark/Island 69.08, Klickitat 67.11, Kitsap 66.45, King 65.79, Cowlitz 65.13 (drop-CAGR Spearman ρ 0.934, overlap 8/10); ridge-Fourier wins holdout WAPE 6.88% (MAE 17,360, R² 0.7917, bias −12,658) vs log-trend 7.12% / seasonal naïve 27.28% / naïve 32.24%, forecasts 596,023 EVs Nov 2028 (+95.0%, approx. 95% interval 563,432–628,613; sensitivities 576,396 / 584,242), ports needed 17,985 (+8,762, 4,381/yr) vs 2023–2025 survivor pace 1,351/yr and 2026 YTD 1,971 by November; annual state ratio 24.37 (Dec 2017) → 25.49 (Dec 2025) → 29.99 (Nov 2026). Caveats: coverage is not demand met (no utilisation/pricing/reliability/home-workplace/corridor data), AFDC operator-reporting completeness (3.62% last confirmed >1 year ago), survivor-biased open dates, generalised boundaries, county-vs-state gap, ridge extrapolation aggressive (+11.4% first step) and presented as a scenario. pytest 36/36, coverage 78.84%; black/ruff/mypy clean; orchestrator validate 11/11; offline rebuild byte-identical.
