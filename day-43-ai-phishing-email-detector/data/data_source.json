@@ -1,0 +1,87 @@
+{
+  "day": 43,
+  "title": "AI Phishing Email Detector",
+  "fetched_at_utc": "2026-12-20T14:07:16.553672+00:00",
+  "synthetic": false,
+  "licences": {
+    "nazario": "CC BY 4.0 (attribution: Jose Nazario), verified in source README.txt and LICENSE.txt",
+    "spamassassin": "No licence granted; copyright remains with original senders (corpus readme.html). Offered for spam-filter testing; never send into a live system."
+  },
+  "sources": {
+    "nazario_2023": {
+      "url": "https://monkey.org/~jose/phishing/phishing-2023",
+      "cache_file": "cache_phishing-2023.mbox",
+      "sha256": "5007f1c1dc91b15e93e988afa3a1cf402e15c88f765d3057be8bfec50dae1fe8",
+      "bytes": 7763704,
+      "parsed": 419,
+      "dropped_placeholder_or_unparseable": 0,
+      "dropped_empty": 0,
+      "dropped_duplicate": 50,
+      "kept": 369
+    },
+    "nazario_2024": {
+      "url": "https://monkey.org/~jose/phishing/phishing-2024",
+      "cache_file": "cache_phishing-2024.mbox",
+      "sha256": "60afa40a2757170093a2bde31ec9cda4e54d33992203ce04bfbbc86d2e5e5b99",
+      "bytes": 15457816,
+      "parsed": 403,
+      "dropped_placeholder_or_unparseable": 1,
+      "dropped_empty": 0,
+      "dropped_duplicate": 51,
+      "kept": 351
+    },
+    "easy_ham": {
+      "url": "https://spamassassin.apache.org/old/publiccorpus/20030228_easy_ham.tar.bz2",
+      "cache_file": "cache_easy_ham.tar.bz2",
+      "sha256": "2b7b65904bcfcc31d2b5f51946f2d261370b257402cbbd62930b46ab83367438",
+      "bytes": 1612216,
+      "parsed": 2500,
+      "dropped_placeholder_or_unparseable": 0,
+      "dropped_empty": 0,
+      "dropped_duplicate": 36,
+      "kept": 2464
+    },
+    "hard_ham": {
+      "url": "https://spamassassin.apache.org/old/publiccorpus/20030228_hard_ham.tar.bz2",
+      "cache_file": "cache_hard_ham.tar.bz2",
+      "sha256": "ce2ce67880643dbde65ea7f85bffbfe4417349c4bd80b6b0de56262ae6b0a9c9",
+      "bytes": 1029898,
+      "parsed": 250,
+      "dropped_placeholder_or_unparseable": 0,
+      "dropped_empty": 0,
+      "dropped_duplicate": 10,
+      "kept": 240
+    },
+    "spam": {
+      "url": "https://spamassassin.apache.org/old/publiccorpus/20030228_spam.tar.bz2",
+      "cache_file": "cache_spam.tar.bz2",
+      "sha256": "c08debc32413804949a866be45ef78195cec2cbafd1da744ed76cdb860589743",
+      "bytes": 1183768,
+      "parsed": 500,
+      "dropped_placeholder_or_unparseable": 0,
+      "dropped_empty": 0,
+      "dropped_duplicate": 30,
+      "kept": 470
+    },
+    "phishing_global_duplicates_removed": 2,
+    "ham_global_duplicates_removed": 0
+  },
+  "model_summary": {
+    "winner": "tfidf_logreg",
+    "threshold": 0.4700641821361262,
+    "lexicon_threshold": 0.8708045069076963,
+    "prevalence_train": 0.20955165692007796,
+    "ece_test": 0.10021281876085399,
+    "counts": {
+      "total": 3422,
+      "phishing": 718,
+      "legitimate": 2704,
+      "train": 2052,
+      "validation": 685,
+      "test": 685,
+      "groups": 2947,
+      "spam_transfer": 470
+    }
+  },
+  "redaction": "URLs->urltoken, e-mail addresses->emailtoken, 4+ digit runs->numtoken; subject<=160 chars, body<=1200 chars; recipient headers dropped; sender domain stored as SHA-256 prefix only."
+}
