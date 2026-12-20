@@ -1,0 +1,51 @@
+term,idf,coefficient,direction
+your,2.027187,3.487875,phishing
+account,3.497159,2.978575,phishing
+numtoken,1.450803,2.578044,phishing
+email,2.511165,2.107233,phishing
+please,3.024939,2.095354,phishing
+password,4.184406,2.035608,phishing
+dear,3.664213,1.848903,phishing
+delivery,4.656766,1.568853,phishing
+notification,4.378562,1.566861,phishing
+below,3.401311,1.5361,phishing
+your account,4.149721,1.521553,phishing
+your email,4.073181,1.466089,phishing
+you,1.643267,1.453054,phishing
+payment,4.715034,1.451263,phishing
+you have,3.294339,1.375214,phishing
+this email,4.17271,1.369054,phishing
+pending,4.820395,1.368202,phishing
+emails,4.468174,1.362373,phishing
+document,4.715034,1.36125,phishing
+required,4.232608,1.36066,phishing
+action,4.161149,1.283448,phishing
+invoice,5.043538,1.274623,phishing
+pdf,4.938178,1.271365,phishing
+de,4.963496,1.241723,phishing
+mailbox,4.437403,1.202295,phishing
+it,1.603298,-2.08241,legitimate
+the,1.186324,-1.852859,legitimate
+urltoken date,2.804012,-1.811257,legitimate
+url urltoken,2.713554,-1.808904,legitimate
+url,2.679022,-1.778534,legitimate
+emailtoken,2.151625,-1.704541,legitimate
+that,1.633124,-1.606533,legitimate
+but,2.164028,-1.577205,legitimate
+re,1.786511,-1.524772,legitimate
+urltoken,1.536148,-1.492264,legitimate
+of,1.403762,-1.473191,legitimate
+date,2.430613,-1.471764,legitimate
+00,2.992268,-1.324602,legitimate
+my,2.416457,-1.267164,legitimate
+wrote,2.51559,-1.258821,legitimate
+list,2.574968,-1.232882,legitimate
+date numtoken,3.313851,-1.223397,legitimate
+they,2.61579,-1.167833,legitimate
+so,2.467962,-1.128602,legitimate
+is,1.476356,-1.065957,legitimate
+01,3.27995,-1.049413,legitimate
+01 00,3.744255,-1.016819,legitimate
+emailtoken urltoken,2.893716,-0.956413,legitimate
+just,2.459541,-0.949198,legitimate
+mailing,2.960631,-0.939352,legitimate

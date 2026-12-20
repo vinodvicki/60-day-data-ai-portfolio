@@ -1,0 +1,10 @@
+msg_id,error_type,label,source,year,score,subject
+nazario_phishing_2023-0279,FN,1,nazario_phishing_2023,2023,0.45626,IMPORT & EXPORT PERMlT
+nazario_phishing_2023-0278,FN,1,nazario_phishing_2023,2023,0.438816,IMPORT & EXPORT PERMlT
+nazario_phishing_2023-0148,FN,1,nazario_phishing_2023,2023,0.40973,A­cc­o­unt wi­ll be di­sa­ble­d
+spamassassin_hard_ham-0192,FP,0,spamassassin_hard_ham,2003,0.691309,Announcing the New Netscape 7.0 - The Fastest Netscape Browser Ever
+spamassassin_easy_ham-0032,FP,0,spamassassin_easy_ham,2003,0.674623,Re: emailtoken
+spamassassin_hard_ham-0158,FP,0,spamassassin_hard_ham,2003,0.644354,Hi! I'm new here.
+spamassassin_hard_ham-0099,FP,0,spamassassin_hard_ham,2003,0.572791,CNET: A note to our subscribers
+spamassassin_hard_ham-0189,FP,0,spamassassin_hard_ham,2003,0.539926,Astrology.com: daily horoscope
+spamassassin_hard_ham-0141,FP,0,spamassassin_hard_ham,2003,0.470459,[DEJD] DesktopEngineer.com Headlines - $200 For The Best Submission

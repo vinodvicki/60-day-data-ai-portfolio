@@ -1,0 +1,16 @@
+feature,legitimate_mean,phishing_mean
+log_chars,6.518484,6.184134
+word_count,127.048077,86.830084
+url_count,1.308802,0.487465
+email_token_count,0.62574,0.043175
+digit_ratio,0.020646,0.017465
+caps_ratio,0.0697,0.089878
+exclamation_count,0.506657,0.909471
+question_count,0.893861,0.523677
+urgency_hits,0.398669,1.738162
+credential_hits,0.277737,2.591922
+money_hits,0.280695,0.101671
+subject_caps_ratio,0.151468,0.157812
+subject_exclamation,0.04105,0.119777
+has_html,0.060281,0.98468
+has_attachment,0.003698,0.069638

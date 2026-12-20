@@ -1,0 +1,16 @@
+feature,scaler_mean,scaler_scale,coefficient,intercept,threshold,winner
+log_chars,0.0,1.0,0.0,-0.175407,0.470064,tfidf_logreg
+word_count,0.0,1.0,0.0,-0.175407,0.470064,tfidf_logreg
+url_count,0.0,1.0,0.0,-0.175407,0.470064,tfidf_logreg
+email_token_count,0.0,1.0,0.0,-0.175407,0.470064,tfidf_logreg
+digit_ratio,0.0,1.0,0.0,-0.175407,0.470064,tfidf_logreg
+caps_ratio,0.0,1.0,0.0,-0.175407,0.470064,tfidf_logreg
+exclamation_count,0.0,1.0,0.0,-0.175407,0.470064,tfidf_logreg
+question_count,0.0,1.0,0.0,-0.175407,0.470064,tfidf_logreg
+urgency_hits,0.0,1.0,0.0,-0.175407,0.470064,tfidf_logreg
+credential_hits,0.0,1.0,0.0,-0.175407,0.470064,tfidf_logreg
+money_hits,0.0,1.0,0.0,-0.175407,0.470064,tfidf_logreg
+subject_caps_ratio,0.0,1.0,0.0,-0.175407,0.470064,tfidf_logreg
+subject_exclamation,0.0,1.0,0.0,-0.175407,0.470064,tfidf_logreg
+has_html,0.0,1.0,0.0,-0.175407,0.470064,tfidf_logreg
+has_attachment,0.0,1.0,0.0,-0.175407,0.470064,tfidf_logreg

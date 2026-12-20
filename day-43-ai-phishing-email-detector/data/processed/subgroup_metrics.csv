@@ -1,0 +1,5 @@
+slice,n,label_rate,flag_rate,error_rate
+nazario_phishing_2023,79,1.0,0.962025,0.037975
+nazario_phishing_2024,65,1.0,1.0,0.0
+spamassassin_easy_ham,493,0.0,0.002028,0.002028
+spamassassin_hard_ham,48,0.0,0.104167,0.104167
