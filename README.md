@@ -65,7 +65,8 @@ code, README, requirements, charts and example results.
 | [40](day-40-electricity-consumption-forecast/) | Electricity Consumption Forecast — SMARD (Bundesnetzagentur) Germany total load, hourly 2024-01-01–2026-12-16 (1,081 days): seasonal ridge (trend + day-of-week + annual Fourier + holidays) wins 26-origin 28-day backtest, WAPE 3.25% daily total / 3.35% daily peak vs naïve 7.84%/7.92%, Holt–Winters 4.39%/4.13%; forecast peak 72.4 GW 2027-01-13 ~11:00 Berlin (80% 69.1–76.3 GW); calendar seasonality only, no weather; pytest 26/26 | Energy | ✅ Done (2026-12-17) |
 | [41](day-41-solar-energy-generation-analyzer/) | Solar Energy Generation Analyzer — SMARD measured PV feed-in (filter 4068, excludes self-consumption) vs ERA5/Open-Meteo weather for 5 cities, 2024-01-01–2026-12-17 (1,082 Berlin days): radiation r = 0.970, cloud −0.636, temperature 0.770; modelled yield at assumed PR 0.80 Munich 2.900 vs Hamburg 2.518 kWh/kWp/day (+15.2%); realised yield 54.75 → 59.63 → 65.92 GWh per kWh/m² (2026 partial); ridge wins chronological holdout, WAPE 9.17% vs OLS 12.78% / seasonal-naïve 29.99%; pytest 36/36 | Energy & Sustainability | ✅ Done (2026-12-18) |
 | [42](day-42-ev-charging-infrastructure-gap-analyzer/) | EV Charging Infrastructure Gap Analyzer — AFDC/NLR WA public stations (3,263 stations, 9,223 ports) x WA DOL registered EVs by county (Nov 2026, 296,925 county sum / 305,661 state file) + OFM population + TIGERweb boundaries, 39 counties: median county 49.44 ports per 1,000 EVs vs state aggregate 30.17 (King 27.92, 47.9% of EVs); shortfall to median benchmark 6,231 ports (King 3,062, 90.8% in five counties); priority composite Garfield #1 on paper (small base), Mason #2/first substantive (11.59, zero DCFC); ridge-Fourier wins 35-month holdout WAPE 6.88%, forecasts 596,023 EVs Nov 2028 (scenario, aggressive extrapolation), +8,762 ports to hold state ratio; coverage is not demand met; pytest 36/36 | Energy & Sustainability | ✅ Done (2026-12-19) |
-| 43–60 | See the roadmap catalog | — | Planned |
+| [43](day-43-ai-phishing-email-detector/) | AI Phishing Email Detector — Nazario phishing 2023–24 (CC BY 4.0, 718 kept) vs SpamAssassin ham 2002–03 (no licence, copyright with senders, 2,704 kept), era/source confound front and centre, not a production filter: TF-IDF logistic regression wins validation PR-AUC 0.9896 (lexicon baseline test 0.523, prevalence 0.210); threshold 0.470 from validation FPR≤1% rule; test (685) precision 0.959, recall 0.979, FPR 1.11% (TP141 FP6 TN535 FN3), PR-AUC 0.9977; hard-ham FPR 10.42% vs easy-ham 0.20%; calibration ECE 0.100 (ranking, not probability); only 25.5% of 2003 spam flagged on transfer; pytest 29/29 | Cybersecurity | ✅ Done (2026-12-20) |
+| 44–60 | See the roadmap catalog | — | Planned |
 
 ## Live demos
 
@@ -315,6 +316,29 @@ Day 42 headline findings (AFDC via NLR, U.S. DOE Alternative Fuels Data Center, 
 3,263 stations / 9,223 public ports (13 L1, 6,708 L2, 2,502 DCFC; 565 DCFC stations) assigned to 39 counties by original ray-casting point-in-polygon (3,262 inside, 0 nearest-assigned, 1 Bothell station/2 ports unassigned and kept in state totals). Latest month Nov 2026: county-sum EVs 296,925 vs state file 305,661 (246,636 BEV + 59,025 PHEV), a 2.86% gap never silently mixed. Median county coverage is 49.44 ports per 1,000 EVs (Grant 49.4382) vs a state aggregate of 30.17 — King County (142,250 EVs, 47.9% of the county fleet; 3,971 ports, 43.1%; 27.92 per 1,000 EVs but 163.8 per 100k population) is the difference; thinnest substantive coverage is Mason 11.59 (19 ports, zero DCFC), then Snohomish 16.12, Island 17.99, Kitsap 19.85; Adams 410.60 is corridor DCFC on 151 EVs, Kittitas 110.22 leads counties with ≥1,000 EVs. Shortfall to the median benchmark totals 6,231 ports (King 3,062, Snohomish 1,262, Pierce 597, Clark 430, Kitsap 306 = 90.8%; 1,235 against the aggregate benchmark). The pre-registered equal-weight priority composite ranks Garfield #1 (88.16, zero ports, 49.4%/yr CAGR from 3 to 10 EVs — small-base artefact, shortfall 1 port), Mason #2 (84.54, first substantive priority), Snohomish 73.68, Pierce 73.03, Clark/Island 69.08, Klickitat 67.11, Kitsap 66.45, King 65.79 (largest shortfall, second-slowest CAGR 18.7%/yr), Cowlitz 65.13; dropping CAGR gives Spearman ρ = 0.934, top-10 overlap 8/10, Mason #1. Chronological holdout (train 84 months 2017-01–2023-12, test 35): ridge-Fourier wins by pre-registered WAPE at 6.88% (MAE 17,360, R² 0.7917, bias −12,658) vs log-trend 7.12%, seasonal naïve 27.28%, naïve 32.24%; refit forecasts 596,023 EVs by Nov 2028 (+95.0%, approximate 95% interval 563,432–628,613; sensitivities 576,396 excluding the last 2 months and 584,242 on the county-sum series) — an aggressive extrapolation presented as a scenario, not a construction forecast. Holding today's state ratio at that forecast needs 17,985 ports (+8,762, 4,381/yr) vs a 2023–2025 survivor pace of 1,351/yr and 1,971 ports opened by Nov 2026 (2,150 annualised); annual state ratio 24.37 (Dec 2017) → 25.49 (Dec 2025) → 29.99 (Nov 2026, survivor ports). Caveats: coverage is not demand met (no utilisation, pricing, reliability, home/workplace or corridor data), AFDC completeness depends on operator reporting (3.62% last confirmed over a year ago), open-date history is survivor-biased, generalised boundaries misplace border stations, 16 counties have <1,000 EVs. Tests 36/36 pass, coverage 78.84%. Full detail in
 [Day 42](day-42-ev-charging-infrastructure-gap-analyzer/) →
 [`outputs/insights_summary.md`](day-42-ev-charging-infrastructure-gap-analyzer/outputs/insights_summary.md).
+
+Day 43 headline findings (Nazario phishing corpus 2023–2024, CC BY 4.0
+attribution Jose Nazario, 718 kept after dedupe; SpamAssassin ham
+2002–2003, no licence granted and copyright remains with senders,
+2,704 kept; SpamAssassin spam 470 transfer-only; `synthetic: false`):
+TF-IDF logistic regression wins by pre-registered validation PR-AUC
+(0.9896 vs TF-IDF+engineered 0.9878; lexicon baseline test PR-AUC
+0.523, prevalence 0.210). Operating threshold 0.470 chosen on
+validation only (lowest with FPR ≤ 1%); held-out test (685, group-
+disjoint split 2,052/685/685): TP 141, FP 6, TN 535, FN 3, precision
+0.959, recall 0.979, FPR 1.11%, PR-AUC 0.9977, ROC-AUC 0.9994, Brier
+0.0208. False positives concentrate in hard ham (10.42%, 5/48) vs
+easy ham (0.20%, 1/493) — legitimate newsletters are the deployment
+risk. Calibration is poor in absolute terms (ECE 0.100; score 0.1–0.2
+→ 0/179 phishing, 0.7+ → 131/131): ranking plus threshold, not a
+probability. Transfer exposes the era artefact: only 25.5% (120/470)
+of 2003 spam flagged, while 2023→2024 temporal sensitivity holds
+(PR-AUC 0.9928). Caveats: phishing 2023–24 vs legitimate 2002–03 mail
+confounds label with era/source (has_html 98.5% vs 6.0%), hand labels,
+adversarial drift unmeasured; not a production filter. Tests 29/29
+pass, coverage 78.65%. Full detail in
+[Day 43](day-43-ai-phishing-email-detector/) →
+[`outputs/insights_summary.md`](day-43-ai-phishing-email-detector/outputs/insights_summary.md).
 
 ## Roadmap phases
 
