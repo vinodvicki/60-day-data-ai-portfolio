@@ -1,0 +1,13 @@
+Attack_type,train,validation,test,total,train_rows,validation_rows,test_rows,total_rows,kind
+ARP_poisioning,3174,1058,1058,5290,4544,1252,1441,7237,attack
+DDOS_Slowloris,319,106,107,532,320,106,107,533,attack
+DOS_SYN_Hping,34,11,12,57,37292,26003,31364,94659,attack
+MQTT_Publish,2485,828,828,4141,2486,832,828,4146,normal
+Metasploit_Brute_Force_SSH,21,7,7,35,21,7,7,35,attack
+NMAP_FIN_SCAN,3,1,1,5,3,24,1,28,attack
+NMAP_OS_DETECTION,45,15,15,75,1318,342,340,2000,attack
+NMAP_TCP_scan,26,9,9,44,541,314,147,1002,attack
+NMAP_UDP_SCAN,115,38,39,192,1770,42,770,2582,attack
+NMAP_XMAS_TREE_SCAN,48,16,16,80,721,927,362,2010,attack
+Thing_Speak,4555,1518,1519,7592,4818,1595,1608,8021,normal
+Wipro_bulb,131,44,44,219,148,55,50,253,normal

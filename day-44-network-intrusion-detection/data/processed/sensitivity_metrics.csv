@@ -1,0 +1,8 @@
+sensitivity,held_out,n_test,threshold,pr_auc,roc_auc,brier,tp,fp,tn,fn,precision,recall,fpr,accuracy,alerts_per_10000,wilson_low,wilson_high
+no_window_features,"fwd_init_window_size,bwd_init_window_size,fwd_last_window_size",3655,0.466614,0.999499,0.999737,0.005898,1255,22,2369,9,0.982772,0.99288,0.009201,0.991518,3493.844049,,
+no_service,service,3655,0.422894,0.999534,0.999754,0.005872,1258,21,2370,6,0.983581,0.995253,0.008783,0.992613,3499.316005,,
+row_weighted_test,duplicate multiplicity,37025,0.379338,0.999842,0.997822,0.046957,34533,21,2465,6,0.999392,0.999826,0.008447,0.999271,9332.613099,,
+leave_one_attack_type_out,ARP_poisioning,1058,0.00012,,,,748,0,0,310,,0.706994,,,,0.678859,0.733632
+leave_one_attack_type_out,DDOS_Slowloris,107,0.480649,,,,106,0,0,1,,0.990654,,,,0.948949,0.998348
+leave_one_normal_device_out,Thing_Speak,1519,1.0,,,,0,22,1497,0,,,0.014483,,,0.009584,0.021832
+leave_one_normal_device_out,MQTT_Publish,828,0.987014,,,,0,15,813,0,,,0.018116,,,0.011009,0.029674

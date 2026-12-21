@@ -1,0 +1,13 @@
+category,kind,n_test,flagged,flagged_rate,wilson_low,wilson_high,n_test_rows,flagged_rows
+DOS_SYN_Hping,attack,12,12,1.0,0.757499,1.0,31364,31364
+ARP_poisioning,attack,1058,1053,0.995274,0.988985,0.99798,1441,1436
+NMAP_UDP_SCAN,attack,39,39,1.0,0.91033,1.0,770,770
+NMAP_XMAS_TREE_SCAN,attack,16,16,1.0,0.806387,1.0,362,362
+NMAP_OS_DETECTION,attack,15,15,1.0,0.796111,1.0,340,340
+NMAP_TCP_scan,attack,9,9,1.0,0.700847,1.0,147,147
+DDOS_Slowloris,attack,107,106,0.990654,0.948949,0.998348,107,106
+Metasploit_Brute_Force_SSH,attack,7,7,1.0,0.645661,1.0,7,7
+NMAP_FIN_SCAN,attack,1,1,1.0,0.206543,1.0,1,1
+Thing_Speak,normal,1519,17,0.011192,0.006999,0.01785,1608,17
+MQTT_Publish,normal,828,1,0.001208,0.000213,0.006809,828,1
+Wipro_bulb,normal,44,3,0.068182,0.023459,0.182253,50,3
