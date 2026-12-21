@@ -1,0 +1,115 @@
+{
+  "day": 44,
+  "title": "Network Intrusion Detection",
+  "fetched_at_utc": "2026-12-21T14:19:01.202877+00:00",
+  "synthetic": false,
+  "dataset": "RT-IoT2022 (UCI Machine Learning Repository, id 942)",
+  "url": "https://archive.ics.uci.edu/static/public/942/data.csv",
+  "dataset_page": "https://archive.ics.uci.edu/dataset/942/rt-iot2022",
+  "licence": "CC BY 4.0 (verified on UCI dataset page 2026-12-21)",
+  "citation": "S., B. & Nagapadma, R. (2023). RT-IoT2022 [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5P338",
+  "download_sha256": "289632f1b01a317e86a3cce5e276246ad64e1e6ac03ffd3b16202b9d016d7d90",
+  "download_bytes": 43441554,
+  "download_rows": 123117,
+  "download_columns": 85,
+  "extract_parts": [
+    {
+      "file": "rt_iot2022_extract_part1.csv.gz",
+      "bytes": 877978
+    },
+    {
+      "file": "rt_iot2022_extract_part2.csv.gz",
+      "bytes": 239825
+    },
+    {
+      "file": "rt_iot2022_extract_part3.csv.gz",
+      "bytes": 25612
+    },
+    {
+      "file": "rt_iot2022_extract_part4.csv.gz",
+      "bytes": 27369
+    },
+    {
+      "file": "rt_iot2022_extract_part5.csv.gz",
+      "bytes": 43196
+    },
+    {
+      "file": "rt_iot2022_extract_part6.csv.gz",
+      "bytes": 608251
+    },
+    {
+      "file": "rt_iot2022_extract_part7.csv.gz",
+      "bytes": 505864
+    },
+    {
+      "file": "rt_iot2022_extract_part8.csv.gz",
+      "bytes": 26888
+    },
+    {
+      "file": "rt_iot2022_extract_part9.csv.gz",
+      "bytes": 28068
+    },
+    {
+      "file": "rt_iot2022_extract_part10.csv.gz",
+      "bytes": 26441
+    },
+    {
+      "file": "rt_iot2022_extract_part11.csv.gz",
+      "bytes": 29233
+    },
+    {
+      "file": "rt_iot2022_extract_part12.csv.gz",
+      "bytes": 27377
+    },
+    {
+      "file": "rt_iot2022_extract_part13.csv.gz",
+      "bytes": 25673
+    },
+    {
+      "file": "rt_iot2022_extract_part14.csv.gz",
+      "bytes": 25996
+    },
+    {
+      "file": "rt_iot2022_extract_part15.csv.gz",
+      "bytes": 24446
+    },
+    {
+      "file": "rt_iot2022_extract_part16.csv.gz",
+      "bytes": 11288
+    }
+  ],
+  "extract_note": "id/id.orig_p/id.resp_p dropped; floats rounded to 6 dp; all 123117 rows kept in original order (source_row = row position across parts).",
+  "clean_stats": {
+    "rows_in": 123117,
+    "conflicting_groups": 10,
+    "conflicting_rows_dropped": 611,
+    "exact_duplicates_dropped": 104244,
+    "rows_represented": 122506,
+    "rows_kept": 18262
+  },
+  "constant_columns_dropped": [
+    "bwd_URG_flag_count"
+  ],
+  "counts": {
+    "extract_rows": 123117,
+    "kept_rows": 18262,
+    "train": 10956,
+    "validation": 3651,
+    "test": 3655,
+    "normal_kept": 11952,
+    "attack_kept": 6310,
+    "rows_represented": 122506
+  },
+  "model_summary": {
+    "winner": "histgb",
+    "threshold": 0.379338,
+    "prevalence_train": 0.3454728002920774,
+    "ece_test": 0.0031726599179206687,
+    "test_confusion": {
+      "tp": 1258,
+      "fp": 21,
+      "tn": 2370,
+      "fn": 6
+    }
+  }
+}
