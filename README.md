@@ -66,7 +66,8 @@ code, README, requirements, charts and example results.
 | [41](day-41-solar-energy-generation-analyzer/) | Solar Energy Generation Analyzer — SMARD measured PV feed-in (filter 4068, excludes self-consumption) vs ERA5/Open-Meteo weather for 5 cities, 2024-01-01–2026-12-17 (1,082 Berlin days): radiation r = 0.970, cloud −0.636, temperature 0.770; modelled yield at assumed PR 0.80 Munich 2.900 vs Hamburg 2.518 kWh/kWp/day (+15.2%); realised yield 54.75 → 59.63 → 65.92 GWh per kWh/m² (2026 partial); ridge wins chronological holdout, WAPE 9.17% vs OLS 12.78% / seasonal-naïve 29.99%; pytest 36/36 | Energy & Sustainability | ✅ Done (2026-12-18) |
 | [42](day-42-ev-charging-infrastructure-gap-analyzer/) | EV Charging Infrastructure Gap Analyzer — AFDC/NLR WA public stations (3,263 stations, 9,223 ports) x WA DOL registered EVs by county (Nov 2026, 296,925 county sum / 305,661 state file) + OFM population + TIGERweb boundaries, 39 counties: median county 49.44 ports per 1,000 EVs vs state aggregate 30.17 (King 27.92, 47.9% of EVs); shortfall to median benchmark 6,231 ports (King 3,062, 90.8% in five counties); priority composite Garfield #1 on paper (small base), Mason #2/first substantive (11.59, zero DCFC); ridge-Fourier wins 35-month holdout WAPE 6.88%, forecasts 596,023 EVs Nov 2028 (scenario, aggressive extrapolation), +8,762 ports to hold state ratio; coverage is not demand met; pytest 36/36 | Energy & Sustainability | ✅ Done (2026-12-19) |
 | [43](day-43-ai-phishing-email-detector/) | AI Phishing Email Detector — Nazario phishing 2023–24 (CC BY 4.0, 718 kept) vs SpamAssassin ham 2002–03 (no licence, copyright with senders, 2,704 kept), era/source confound front and centre, not a production filter: TF-IDF logistic regression wins validation PR-AUC 0.9896 (lexicon baseline test 0.523, prevalence 0.210); threshold 0.470 from validation FPR≤1% rule; test (685) precision 0.959, recall 0.979, FPR 1.11% (TP141 FP6 TN535 FN3), PR-AUC 0.9977; hard-ham FPR 10.42% vs easy-ham 0.20%; calibration ECE 0.100 (ranking, not probability); only 25.5% of 2003 spam flagged on transfer; pytest 29/29 | Cybersecurity | ✅ Done (2026-12-20) |
-| 44–60 | See the roadmap catalog | — | Planned |
+| [44](day-44-network-intrusion-detection/) | Network Intrusion Detection — RT-IoT2022 (UCI, CC BY 4.0), 123,117 flows but 85.1% exact duplicates after dropping identifiers/ports (DOS flood 94,659 flows = 57 patterns); 18,262 distinct patterns, stratified split: HistGradientBoosting wins validation PR-AUC 0.99927 (simple baseline 0.74061, prevalence 0.34539); threshold 0.379 from validation FPR≤1%; test precision 0.984, recall 0.995, FPR 0.88% (TP1258 FP21 TN2370 FN6), PR-AUC 0.99962; Wipro bulb FPR 6.82% vs MQTT 0.12%; unseen ARP recall 70.7%; scenario precision 0.534 at 1% prevalence, 0.102 at 0.1%; benchmark ≠ production IDS; pytest 26/26 | Cybersecurity | ✅ Done (2026-12-21) |
+| 45–60 | See the roadmap catalog | — | Planned |
 
 ## Live demos
 
@@ -339,6 +340,30 @@ adversarial drift unmeasured; not a production filter. Tests 29/29
 pass, coverage 78.65%. Full detail in
 [Day 43](day-43-ai-phishing-email-detector/) →
 [`outputs/insights_summary.md`](day-43-ai-phishing-email-detector/outputs/insights_summary.md).
+
+Day 44 headline findings (RT-IoT2022 via UCI, CC BY 4.0, 123,117 flows
+fetched 2026-12-21, `synthetic: false`; UNSW-NB15/CICIDS2017/NSL-KDD
+rejected on licence/access, no mirror used): the benchmark is 85.1%
+exact duplicates once identifiers/ports are dropped — the 94,659-flow
+DOS flood is 57 distinct patterns — so the analysis population is
+18,262 distinct patterns (34.5% attack) under a stratified
+60/20/20 split, with row-weighted numbers alongside.
+HistGradientBoosting wins validation PR-AUC 0.99927 (RandomForest
+0.99908, logistic 0.96554, 6-feature simple baseline 0.74061,
+prevalence 0.34539); threshold 0.379 from validation FPR ≤ 1% rule;
+test (3,655 patterns) TP 1,258, FP 21, TN 2,370, FN 6, precision
+0.984, recall 0.995, FPR 0.88%, PR-AUC 0.99962, ECE 0.0032.
+False positives concentrate in Wipro_bulb (6.82%, 3/44) vs
+MQTT_Publish 0.12% (1/828); permutation importance is dominated by
+`flow_iat.min` (0.169 vs next 0.0006, device-vs-tool timing cadence);
+leave-one-attack-out ARP recall drops to 70.7% while Slowloris holds
+99.1%; scenario precision collapses to 0.534 at 1% attack prevalence
+and 0.102 at 0.1% (~88 false alerts per 10,000 flows). Caveats: one
+IoT lab, staged tools, three normal device patterns, inverted flow
+prevalence, fingerprints, tiny rare categories; not a production IDS.
+Tests 26/26 pass, coverage 83.40%. Full detail in
+[Day 44](day-44-network-intrusion-detection/) →
+[`outputs/insights_summary.md`](day-44-network-intrusion-detection/outputs/insights_summary.md).
 
 ## Roadmap phases
 
