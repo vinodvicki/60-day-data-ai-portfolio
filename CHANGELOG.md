@@ -50,6 +50,42 @@ threshold is a floor, not a target. Streamlit `app.py` files are the
 largest uncovered share (they are exercised by the smoke test, not by
 pytest).
 
+## 2026-12-21 — Day 44: Network Intrusion Detection
+
+- RT-IoT2022 via UCI (id 942, **CC BY 4.0**, attribution S., B. &
+  Nagapadma, R. 2023, DOI 10.24432/C5P338), fetched live 2026-12-21
+  (`synthetic: false`): 123,117 flows × 85 columns. UNSW-NB15
+  (academic-only, no redistribution, official download inaccessible),
+  CICIDS2017 (vague licence, leakage) and NSL-KDD (official download
+  withdrawn) verified and rejected; no Kaggle mirror, no synthetic
+  substitute. Central finding: 104,244 of 122,506 non-conflicting
+  flows (85.1%) are exact duplicates after dropping
+  identifiers/ports (611 conflicting-label rows dropped first);
+  DOS_SYN_Hping 94,659 flows = 57 distinct patterns. Analysis
+  population 18,262 distinct patterns (34.5% attack) with duplicate
+  multiplicity retained and row-weighted sensitivity published.
+  Methods: deny-list (id/ports), conflict-drop, dedup,
+  stratified-by-category 60/20/20 split (10,956/3,651/3,655, seed
+  44), prevalence + 6-feature simple logistic baselines, logistic vs
+  HistGradientBoosting vs RandomForest, winner by validation PR-AUC
+  (0.99927), threshold 0.379 from validation FPR≤1% rule,
+  per-category recall, per-device FPR, calibration, permutation
+  importance, fingerprint/leave-one-category-out/prevalence
+  sensitivities. Headlines: test TP1258 FP21 TN2370 FN6, precision
+  0.984, recall 0.995, FPR 0.88%, PR-AUC 0.99962, ROC-AUC 0.99980,
+  Brier 0.00533, ECE 0.0032; simple baseline test PR-AUC 0.72052,
+  recall 0.45174; Wipro_bulb FPR 6.82% (3/44) vs MQTT_Publish 0.12%
+  (1/828); `flow_iat.min` permutation importance 0.169 vs next
+  0.0006; leave-one-attack-out ARP recall 70.7%, Slowloris 99.1%;
+  scenario precision 0.534 at 1% prevalence, 0.102 at 0.1%.
+  Benchmark ≠ production IDS (one IoT lab, staged tools, three
+  normal patterns, inverted flow prevalence). Tester caught
+  run-to-run nondeterminism (hash-seed row order + multithreaded
+  reductions); fixed with `source_row` sort + single-thread pinning,
+  all numbers regenerated. pytest 26/26, coverage 83.40%;
+  black/ruff/mypy clean; orchestrator validate 11/11; offline
+  rebuild byte-identical.
+
 ## 2026-12-20 — Day 43: AI Phishing Email Detector
 
 - Nazario phishing corpus 2023–2024 (CC BY 4.0, attribution Jose
