@@ -50,6 +50,39 @@ threshold is a floor, not a target. Streamlit `app.py` files are the
 largest uncovered share (they are exercised by the smoke test, not by
 pytest).
 
+## 2026-12-22 — Day 45: Login Activity Anomaly Detector
+
+- **Synthetic only** (`synthetic: true`, seed 42, committed generator
+  in `src/data_pipeline.py`, no network fetch): 84,605 events, 400
+  pseudonymous users, IP addresses only from RFC 5737 TEST-NET-1/2/3,
+  fictional regions, simulated timestamps; scored prevalence 2.416%.
+  No number estimates performance on a real identity provider and no
+  threshold should be deployed; circularity caveat front and centre
+  (detector evaluated on the same generator family that produced its
+  training data; S1–S3 probe, not remove, that). Roadmap "NLP" is
+  boilerplate — login logs have no free text; deterministic reason
+  codes are explainability, not NLP. Methods: causal per-user-history
+  features (49 numeric + 2 categorical; current `auth_result`,
+  labels, episode ID, raw IDs, absolute timestamp, archetype and
+  hard-negative tag deny-listed, test-enforced), pre-registered
+  outcome-free rules R1–R7, logistic vs IsolationForest vs
+  HistGradientBoosting, winner by full-validation PR-AUC (HistGB
+  0.962342; logistic 0.822837 calibrated-score vs 0.824251 raw grid,
+  logit-clipping ties disclosed; IsolationForest 0.673976; rules
+  0.271700), Platt calibration on val-A, threshold 0.040582 on val-B
+  (lowest with FPR ≤ 1%), test scored once, per-type/episode recall,
+  archetype FPR, calibration, reason codes, prevalence scenarios and
+  S1 held-out-type / S2 parameter-shift / S3 unseen-user
+  sensitivities. Headlines: test TP349 FP174 TN16551 FN25, precision
+  0.667304, recall 0.933155, FPR 0.010404, PR-AUC 0.944028, ROC-AUC
+  0.996989, Brier 0.003634, ECE 0.001092, 305.87 alerts/10k; T1
+  90/90, T2 69/69, T3 61/84, T4 61/61, T5 68/70, episodes 208/231;
+  S1 spraying 491/507, S2 0.626/0.858, S3 0.707/0.921; scenario
+  precision 0.697 @2.5%, 0.311 @0.5%, 0.082 @0.1%, 0.009 @0.01%.
+  pytest 33/33, coverage 77.03%; black/ruff/mypy clean; notebook 19
+  cells 0 errors; Streamlit smoke port 8503, screenshot 355,935 B;
+  orchestrator validate 11/11; offline rebuild byte-identical.
+
 ## 2026-12-21 — Day 44: Network Intrusion Detection
 
 - RT-IoT2022 via UCI (id 942, **CC BY 4.0**, attribution S., B. &
