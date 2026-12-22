@@ -1,0 +1,221 @@
+{
+  "generator": "src/data_pipeline.py (NumPy PCG64 Generator, seed 42)",
+  "generator_version": "1.0.0",
+  "network_fetch": false,
+  "parameters": {
+    "anomaly_episodes_per_day": {
+      "brute_force_burst": 0.35,
+      "impossible_travel": 3.0,
+      "new_device_new_ip": 2.2,
+      "s1_password_spraying_test_only": 0.18,
+      "success_after_failures": 0.32,
+      "unusual_hour": 3.0
+    },
+    "archetypes": {
+      "night_owl": 40,
+      "office": 220,
+      "shift": 80,
+      "traveller": 60
+    },
+    "daily_rate_weekday_weekend": {
+      "night_owl": [
+        1.6,
+        0.9
+      ],
+      "office": [
+        1.85,
+        0.35
+      ],
+      "shift": [
+        1.7,
+        1.1
+      ],
+      "traveller": [
+        1.7,
+        0.8
+      ]
+    },
+    "hard_negatives": {
+      "device_replacement_p_per_user": 0.25,
+      "dhcp_change_p": 0.003,
+      "legit_travel_start_p_per_user_day": {
+        "others": 0.0015,
+        "traveller": 0.012
+      },
+      "office_late_night_p": 0.02,
+      "vpn_home_egress_p": 0.008,
+      "vpn_neighbour_egress_p": 0.002
+    },
+    "home_regions": {
+      "region_a": 88,
+      "region_b": 72,
+      "region_c": 64,
+      "region_d": 56,
+      "region_e": 48,
+      "region_f": 32,
+      "region_g": 24,
+      "region_h": 16
+    },
+    "known_devices": {
+      "one_device_users": 260,
+      "two_device_users": 140
+    },
+    "s2_seed": 1042,
+    "s3_holdout_seed": 1045,
+    "s3_holdout_users": 80,
+    "typo_failure_p": "Uniform(0.01, 0.06) per user, retry 70%, max 2",
+    "users": 400
+  },
+  "raw_files": [
+    {
+      "bytes": 179735,
+      "path": "data/raw/login_events_part1.csv.gz",
+      "sha256": "1306156205e2ef29e0d3046e4815b23fb97371c75e61ba8b5186f646079d459c"
+    },
+    {
+      "bytes": 180189,
+      "path": "data/raw/login_events_part2.csv.gz",
+      "sha256": "e33d9c894c82f01907c1033cb6fe5f8aca7fc5e2ac1892495a702a443c5b44eb"
+    },
+    {
+      "bytes": 180149,
+      "path": "data/raw/login_events_part3.csv.gz",
+      "sha256": "5384770359cb6542021cd72c80d521a1672a8f658791bfbf9cf82fcc1e50f381"
+    },
+    {
+      "bytes": 181009,
+      "path": "data/raw/login_events_part4.csv.gz",
+      "sha256": "7946332b17b5f654af54fb6cfb3ef51d50257db2cfaeeb7e3277498d82ad93c9"
+    },
+    {
+      "bytes": 181704,
+      "path": "data/raw/login_events_part5.csv.gz",
+      "sha256": "24416f80dbfab399342d259f2b17fd6fc702b543e704d22ceacaa43a96abb07b"
+    },
+    {
+      "bytes": 116276,
+      "path": "data/raw/login_events_part6.csv.gz",
+      "sha256": "5c38570d2c3d4d1c2c6d24c42aec5ae2b9546a1d9b807a533a12de294ed7e975"
+    },
+    {
+      "bytes": 45105,
+      "path": "data/raw/login_labels_part1.csv.gz",
+      "sha256": "1731cfaf6ba933b4210d983d06aad3286579350c55927821ca29c6c59cf2a608"
+    },
+    {
+      "bytes": 45885,
+      "path": "data/raw/login_labels_part2.csv.gz",
+      "sha256": "dd723cc8ed9339f8d0a974a3aba60a3fb81a5ac8a5a6bd5c2b97f911f057481f"
+    },
+    {
+      "bytes": 46235,
+      "path": "data/raw/login_labels_part3.csv.gz",
+      "sha256": "de2342adf1db4884ff8875f447bcf2a9810ab2ad4756be4122cf22563aea6927"
+    },
+    {
+      "bytes": 46078,
+      "path": "data/raw/login_labels_part4.csv.gz",
+      "sha256": "560f800b0d348f4b4b7588cb4a15448c511df1b46e46a344350851d674d51b19"
+    },
+    {
+      "bytes": 46057,
+      "path": "data/raw/login_labels_part5.csv.gz",
+      "sha256": "dcde8d0578e69f51e07b8130e3efa69ede2de5770f31c68b8bfa3fe64532248a"
+    },
+    {
+      "bytes": 29545,
+      "path": "data/raw/login_labels_part6.csv.gz",
+      "sha256": "50f3b4a5106b7b0039807aab8ed6d185bd8275dd81f530f71e970742cc33837f"
+    },
+    {
+      "bytes": 4821,
+      "path": "data/raw/s1_events.csv.gz",
+      "sha256": "85194cec215b72228d957cd70234c47aa29f7c3e12ee30f47be0c6eacc02aed7"
+    },
+    {
+      "bytes": 1560,
+      "path": "data/raw/s1_labels.csv.gz",
+      "sha256": "efb5135cb2406c465d72e25ef9a63838b4fdde7d517c85156c019f20a512896b"
+    }
+  ],
+  "row_counts": {
+    "burn_in": {
+      "anomalies": 0,
+      "by_type": {
+        "brute_force_burst": 0,
+        "impossible_travel": 0,
+        "new_device_new_ip": 0,
+        "success_after_failures": 0,
+        "unusual_hour": 0
+      },
+      "n": 8326,
+      "normal": 8326
+    },
+    "test": {
+      "anomalies": 374,
+      "by_type": {
+        "brute_force_burst": 90,
+        "impossible_travel": 69,
+        "new_device_new_ip": 61,
+        "success_after_failures": 70,
+        "unusual_hour": 84
+      },
+      "n": 17099,
+      "normal": 16725
+    },
+    "train": {
+      "anomalies": 1061,
+      "by_type": {
+        "brute_force_burst": 358,
+        "impossible_travel": 203,
+        "new_device_new_ip": 153,
+        "success_after_failures": 133,
+        "unusual_hour": 214
+      },
+      "n": 42461,
+      "normal": 41400
+    },
+    "validation": {
+      "anomalies": 408,
+      "by_type": {
+        "brute_force_burst": 112,
+        "impossible_travel": 75,
+        "new_device_new_ip": 58,
+        "success_after_failures": 72,
+        "unusual_hour": 91
+      },
+      "n": 16719,
+      "normal": 16311
+    }
+  },
+  "s1_password_spraying_events": 507,
+  "seed": 42,
+  "split_dates": {
+    "burn_in": [
+      "2025-09-01",
+      "2025-09-14"
+    ],
+    "test": [
+      "2025-12-22",
+      "2026-01-18"
+    ],
+    "train": [
+      "2025-09-15",
+      "2025-11-23"
+    ],
+    "validation": [
+      "2025-11-24",
+      "2025-12-21"
+    ],
+    "validation_a": [
+      "2025-11-24",
+      "2025-12-07"
+    ],
+    "validation_b": [
+      "2025-12-08",
+      "2025-12-21"
+    ]
+  },
+  "synthetic": true,
+  "test_net_statement": "All IP addresses are from RFC 5737 documentation blocks 192.0.2.0/24 (TEST-NET-1), 198.51.100.0/24 (TEST-NET-2) and 203.0.113.0/24 (TEST-NET-3); no .0/.255 address is emitted. Users are user_001..user_400, regions region_a..region_h are fictional, timestamps are simulated naive UTC."
+}
