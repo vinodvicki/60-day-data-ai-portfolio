@@ -1,0 +1,7 @@
+anomaly_type,episodes,detected,detection_rate,wilson_low,wilson_high,median_events_to_first_alert,median_minutes_to_first_alert
+brute_force_burst,7,7,1.0,0.645661,1.0,1.0,0.0
+impossible_travel,69,69,1.0,0.947261,1.0,1.0,0.0
+unusual_hour,84,61,0.72619,0.622524,0.810073,1.0,0.0
+new_device_new_ip,61,61,1.0,0.940754,1.0,1.0,0.0
+success_after_failures,10,10,1.0,0.72246,1.0,1.0,0.0
+all_anomalies,231,208,0.900433,0.85503,0.932735,1.0,0.0

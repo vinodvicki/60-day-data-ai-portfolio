@@ -1,0 +1,4 @@
+sensitivity,n,prevalence,threshold,pr_auc,roc_auc,tp,fp,tn,fn,precision,recall,fpr,alerts_per_10000,episodes,episodes_detected
+S1_password_spraying_held_out_type,507,1.0,0.040582,,,491,0,0,16,1.0,0.968442,,9684.418146,5.0,5.0
+S2_parameter_shift_seed1042,16893,0.022968,0.040582,0.878785,0.985147,333,199,16306,55,0.62594,0.858247,0.012057,314.923341,,
+S3_grouped_by_user_holdout80,3303,0.019074,0.054502,0.935817,0.997075,58,24,3216,5,0.707317,0.920635,0.007407,248.259158,,

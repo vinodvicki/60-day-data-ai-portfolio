@@ -1,0 +1,5 @@
+split,start,end,n,normal,anomalies,prevalence,brute_force_burst,impossible_travel,unusual_hour,new_device_new_ip,success_after_failures,hardneg_legit_travel_n,hardneg_legit_travel_share_normal,hardneg_device_replacement_n,hardneg_device_replacement_share_normal,hardneg_vpn_egress_n,hardneg_vpn_egress_share_normal,hardneg_vpn_neighbour_n,hardneg_vpn_neighbour_share_normal,hardneg_dhcp_change_n,hardneg_dhcp_change_share_normal,hardneg_late_night_n,hardneg_late_night_share_normal,hardneg_typo_retry_n,hardneg_typo_retry_share_normal
+burn_in,2025-09-01,2025-09-14,8326,8326,0,0.0,0,0,0,0,0,49,0.005885,13,0.001561,64,0.007687,15,0.001802,24,0.002883,95,0.01141,211,0.025342
+train,2025-09-15,2025-11-23,42461,41400,1061,0.024988,358,203,214,153,133,431,0.010411,56,0.001353,317,0.007657,83,0.002005,135,0.003261,393,0.009493,980,0.023671
+validation,2025-11-24,2025-12-21,16719,16311,408,0.024403,112,75,91,58,72,127,0.007786,23,0.00141,106,0.006499,41,0.002514,47,0.002881,199,0.0122,353,0.021642
+test,2025-12-22,2026-01-18,17099,16725,374,0.021873,90,69,84,61,70,110,0.006577,22,0.001315,137,0.008191,40,0.002392,42,0.002511,173,0.010344,380,0.02272

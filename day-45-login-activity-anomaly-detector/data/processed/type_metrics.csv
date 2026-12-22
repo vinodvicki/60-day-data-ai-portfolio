@@ -1,0 +1,7 @@
+anomaly_type,n_test,flagged,recall,wilson_low,wilson_high
+brute_force_burst,90,90,1.0,0.959063,1.0
+impossible_travel,69,69,1.0,0.947261,1.0
+unusual_hour,84,61,0.72619,0.622524,0.810073
+new_device_new_ip,61,61,1.0,0.940754,1.0
+success_after_failures,70,68,0.971429,0.901676,0.99213
+all_anomalies,374,349,0.933155,0.903186,0.954317
