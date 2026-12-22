@@ -67,7 +67,8 @@ code, README, requirements, charts and example results.
 | [42](day-42-ev-charging-infrastructure-gap-analyzer/) | EV Charging Infrastructure Gap Analyzer — AFDC/NLR WA public stations (3,263 stations, 9,223 ports) x WA DOL registered EVs by county (Nov 2026, 296,925 county sum / 305,661 state file) + OFM population + TIGERweb boundaries, 39 counties: median county 49.44 ports per 1,000 EVs vs state aggregate 30.17 (King 27.92, 47.9% of EVs); shortfall to median benchmark 6,231 ports (King 3,062, 90.8% in five counties); priority composite Garfield #1 on paper (small base), Mason #2/first substantive (11.59, zero DCFC); ridge-Fourier wins 35-month holdout WAPE 6.88%, forecasts 596,023 EVs Nov 2028 (scenario, aggressive extrapolation), +8,762 ports to hold state ratio; coverage is not demand met; pytest 36/36 | Energy & Sustainability | ✅ Done (2026-12-19) |
 | [43](day-43-ai-phishing-email-detector/) | AI Phishing Email Detector — Nazario phishing 2023–24 (CC BY 4.0, 718 kept) vs SpamAssassin ham 2002–03 (no licence, copyright with senders, 2,704 kept), era/source confound front and centre, not a production filter: TF-IDF logistic regression wins validation PR-AUC 0.9896 (lexicon baseline test 0.523, prevalence 0.210); threshold 0.470 from validation FPR≤1% rule; test (685) precision 0.959, recall 0.979, FPR 1.11% (TP141 FP6 TN535 FN3), PR-AUC 0.9977; hard-ham FPR 10.42% vs easy-ham 0.20%; calibration ECE 0.100 (ranking, not probability); only 25.5% of 2003 spam flagged on transfer; pytest 29/29 | Cybersecurity | ✅ Done (2026-12-20) |
 | [44](day-44-network-intrusion-detection/) | Network Intrusion Detection — RT-IoT2022 (UCI, CC BY 4.0), 123,117 flows but 85.1% exact duplicates after dropping identifiers/ports (DOS flood 94,659 flows = 57 patterns); 18,262 distinct patterns, stratified split: HistGradientBoosting wins validation PR-AUC 0.99927 (simple baseline 0.74061, prevalence 0.34539); threshold 0.379 from validation FPR≤1%; test precision 0.984, recall 0.995, FPR 0.88% (TP1258 FP21 TN2370 FN6), PR-AUC 0.99962; Wipro bulb FPR 6.82% vs MQTT 0.12%; unseen ARP recall 70.7%; scenario precision 0.534 at 1% prevalence, 0.102 at 0.1%; benchmark ≠ production IDS; pytest 26/26 | Cybersecurity | ✅ Done (2026-12-21) |
-| 45–60 | See the roadmap catalog | — | Planned |
+| [45](day-45-login-activity-anomaly-detector/) | Login Activity Anomaly Detector — **synthetic only** (seed 42, 400 pseudonymous users, RFC 5737 TEST-NET IPs, fictional regions; no real IdP estimate, circularity caveat): 84,605 events, scored prevalence 2.416%, causal per-user-history features (current `auth_result` excluded), rules R1–R7 vs logistic/IsolationForest/HistGradientBoosting; HistGB wins validation PR-AUC 0.962342 (rules 0.271700); threshold 0.040582 (val-B FPR≤1%, Platt on val-A); test precision 0.667304, recall 0.933155, FPR 0.010404 (TP349 FP174 TN16551 FN25), PR-AUC 0.944028, 305.87 alerts/10k; T3 unusual-hour recall 61/84 vs T1 90/90, T2 69/69, T4 61/61, T5 68/70, episodes 208/231; held-out spraying S1 491/507, shift S2 0.626/0.858, unseen-user S3 0.707/0.921; scenario precision 0.697 @2.5%, 0.311 @0.5%, 0.082 @0.1%, 0.009 @0.01%; pytest 33/33 | Cybersecurity | ✅ Done (2026-12-22) |
+| 46–60 | See the roadmap catalog | — | Planned |
 
 ## Live demos
 
@@ -364,6 +365,35 @@ prevalence, fingerprints, tiny rare categories; not a production IDS.
 Tests 26/26 pass, coverage 83.40%. Full detail in
 [Day 44](day-44-network-intrusion-detection/) →
 [`outputs/insights_summary.md`](day-44-network-intrusion-detection/outputs/insights_summary.md).
+
+Day 45 headline findings (**synthetic only**, seed 42, `synthetic: true`;
+400 pseudonymous users, RFC 5737 TEST-NET documentation IPs, fictional
+regions `region_a`…`region_h`, simulated timestamps — no number here
+estimates performance on a real identity provider and no threshold
+should be deployed; circularity caveat: the detector is evaluated on
+the same generator family that produced its training data, and the
+S1–S3 sensitivities probe that, they do not remove it): 84,605 events,
+scored prevalence 2.416%, causal per-user-history features only (the
+current event's `auth_result` is part of the label definition and is
+excluded; only prior outcomes enter features). HistGradientBoosting
+wins by pre-registered full-validation PR-AUC 0.962342 (logistic
+0.822837 calibrated-score, IsolationForest 0.673976, pre-registered
+rules R1–R7 0.271700, prevalence floor 0.0244); threshold 0.040582
+chosen on val-B only (lowest with FPR ≤ 1%; Platt calibration on
+val-A); held-out test TP 349, FP 174, TN 16,551, FN 25, precision
+0.667304, recall 0.933155, FPR 0.010404, PR-AUC 0.944028, ROC-AUC
+0.996989, Brier 0.003634, calibration ECE 0.001092, 305.87 alerts per
+10,000 logins. Misses concentrate in T3 unusual hour (61/84; 23 of 25
+false negatives) vs T1 brute force 90/90, T2 impossible travel 69/69,
+T4 new device+IP 61/61, T5 success after failures 68/70; episode-level
+detection 208/231. Sensitivities: S1 held-out password spraying
+491/507, S2 parameter shift precision 0.626 / recall 0.858, S3
+unseen users 0.707 / 0.921. Prevalence decides whether analysts drown:
+scenario precision 0.697 at 2.5%, 0.311 at 0.5%, 0.082 at 0.1%, 0.009
+at 0.01%, while false alerts (≈104/10,000) dominate alert volume.
+Tests 33/33 pass, coverage 77.03%. Full detail in
+[Day 45](day-45-login-activity-anomaly-detector/) →
+[`outputs/insights_summary.md`](day-45-login-activity-anomaly-detector/outputs/insights_summary.md).
 
 ## Roadmap phases
 
