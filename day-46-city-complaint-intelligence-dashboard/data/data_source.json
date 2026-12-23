@@ -1,0 +1,225 @@
+{
+  "dataset": "311 Service Requests from 2020 to Present",
+  "dataset_id": "erm2-nwe9",
+  "endpoint": "https://data.cityofnewyork.us/resource/erm2-nwe9.json",
+  "attribution": "Source: NYC Open Data, 311 Service Requests from 2020 to Present (erm2-nwe9), accessed 2026-12-23; filtering/sampling described in data/README.md",
+  "cohort": {
+    "label": "November 2026 cohort, status as of 2026-12-23",
+    "created_from": "2026-11-01T00:00:00",
+    "created_before": "2026-12-01T00:00:00",
+    "where": "created_date >= '2026-11-01T00:00:00' AND created_date < '2026-12-01T00:00:00'"
+  },
+  "fetched_at_utc": "2026-12-23T14:04:58Z",
+  "fetched_at_america_new_york": "2026-12-23T09:04:58",
+  "cohort_rows": 332631,
+  "sample_rule": "unique_key::number % 20 = 0",
+  "sample_rows": 16621,
+  "sample_share": 0.049968,
+  "queries": [
+    {
+      "name": "cohort_count",
+      "raw_file": null,
+      "params": {
+        "$select": "count(*) as n",
+        "$where": "created_date >= '2026-11-01T00:00:00' AND created_date < '2026-12-01T00:00:00'",
+        "$limit": "50000"
+      }
+    },
+    {
+      "name": "agency_status",
+      "raw_file": "agency_status.csv",
+      "params": {
+        "$select": "agency, status, count(*) as n",
+        "$where": "created_date >= '2026-11-01T00:00:00' AND created_date < '2026-12-01T00:00:00'",
+        "$group": "agency, status",
+        "$order": "agency ASC, status ASC",
+        "$limit": "50000"
+      }
+    },
+    {
+      "name": "agency_complaint_raw",
+      "raw_file": "agency_complaint_raw.csv",
+      "params": {
+        "$select": "agency, complaint_type, count(*) as n",
+        "$where": "created_date >= '2026-11-01T00:00:00' AND created_date < '2026-12-01T00:00:00'",
+        "$group": "agency, complaint_type",
+        "$order": "agency ASC, complaint_type ASC",
+        "$limit": "50000"
+      }
+    },
+    {
+      "name": "borough_complaint_raw",
+      "raw_file": "borough_complaint_raw.csv",
+      "params": {
+        "$select": "borough, complaint_type, count(*) as n",
+        "$where": "created_date >= '2026-11-01T00:00:00' AND created_date < '2026-12-01T00:00:00'",
+        "$group": "borough, complaint_type",
+        "$order": "borough ASC, complaint_type ASC",
+        "$limit": "50000"
+      }
+    },
+    {
+      "name": "borough_status",
+      "raw_file": "borough_status.csv",
+      "params": {
+        "$select": "borough, status, count(*) as n",
+        "$where": "created_date >= '2026-11-01T00:00:00' AND created_date < '2026-12-01T00:00:00'",
+        "$group": "borough, status",
+        "$order": "borough ASC, status ASC",
+        "$limit": "50000"
+      }
+    },
+    {
+      "name": "daily_created",
+      "raw_file": "daily_created.csv",
+      "params": {
+        "$select": "date_trunc_ymd(created_date) as day, count(*) as n",
+        "$where": "created_date >= '2026-11-01T00:00:00' AND created_date < '2026-12-01T00:00:00'",
+        "$group": "day",
+        "$order": "day ASC",
+        "$limit": "50000"
+      }
+    },
+    {
+      "name": "zip_counts",
+      "raw_file": "zip_counts.csv",
+      "params": {
+        "$select": "incident_zip, count(*) as n",
+        "$where": "created_date >= '2026-11-01T00:00:00' AND created_date < '2026-12-01T00:00:00'",
+        "$group": "incident_zip",
+        "$order": "incident_zip ASC",
+        "$limit": "50000"
+      }
+    },
+    {
+      "name": "channel_counts",
+      "raw_file": "channel_counts.csv",
+      "params": {
+        "$select": "open_data_channel_type, count(*) as n",
+        "$where": "created_date >= '2026-11-01T00:00:00' AND created_date < '2026-12-01T00:00:00'",
+        "$group": "open_data_channel_type",
+        "$order": "open_data_channel_type ASC",
+        "$limit": "50000"
+      }
+    },
+    {
+      "name": "agency_lookup",
+      "raw_file": "agency_lookup.csv",
+      "params": {
+        "$select": "agency, agency_name, count(*) as n",
+        "$where": "created_date >= '2026-11-01T00:00:00' AND created_date < '2026-12-01T00:00:00'",
+        "$group": "agency, agency_name",
+        "$order": "agency ASC, agency_name ASC",
+        "$limit": "50000"
+      }
+    },
+    {
+      "name": "data_quality_exact",
+      "raw_file": null,
+      "params": {
+        "$select": "sum(case(status = 'Closed' AND closed_date IS NOT NULL AND closed_date < created_date, 1, true, 0)) as closed_before_created, sum(case(status = 'Closed' AND closed_date IS NULL, 1, true, 0)) as closed_without_date, sum(case(status != 'Closed' AND closed_date IS NOT NULL, 1, true, 0)) as not_closed_with_date, sum(case(closed_date > '2026-12-23T09:04:58', 1, true, 0)) as closed_after_fetch, sum(case(latitude IS NULL, 1, true, 0)) as null_latitude, sum(case(incident_zip IS NULL, 1, true, 0)) as null_zip, sum(case(due_date IS NOT NULL, 1, true, 0)) as due_date_present, sum(case(borough = 'Unspecified', 1, true, 0)) as borough_unspecified",
+        "$where": "created_date >= '2026-11-01T00:00:00' AND created_date < '2026-12-01T00:00:00'",
+        "$limit": "50000"
+      }
+    },
+    {
+      "name": "sample_count",
+      "raw_file": null,
+      "params": {
+        "$select": "count(*) as n",
+        "$where": "created_date >= '2026-11-01T00:00:00' AND created_date < '2026-12-01T00:00:00' AND unique_key::number % 20 = 0",
+        "$limit": "50000"
+      }
+    },
+    {
+      "name": "sample_rows",
+      "raw_file": "nyc311_nov2026_sample.csv.gz",
+      "params": {
+        "$select": "unique_key, created_date, closed_date, agency, complaint_type, descriptor, location_type, incident_zip, borough, status, open_data_channel_type, latitude, longitude",
+        "$where": "created_date >= '2026-11-01T00:00:00' AND created_date < '2026-12-01T00:00:00' AND unique_key::number % 20 = 0",
+        "$order": "created_date ASC, unique_key ASC",
+        "$limit": "50000"
+      }
+    }
+  ],
+  "fields_fetched": [
+    "unique_key",
+    "created_date",
+    "closed_date",
+    "agency",
+    "complaint_type",
+    "descriptor",
+    "location_type",
+    "incident_zip",
+    "borough",
+    "status",
+    "open_data_channel_type",
+    "latitude",
+    "longitude"
+  ],
+  "sample_columns_committed": [
+    "unique_key",
+    "created_date",
+    "closed_date",
+    "agency",
+    "complaint_type",
+    "descriptor",
+    "location_type",
+    "incident_zip",
+    "borough",
+    "status",
+    "open_data_channel_type",
+    "latitude_r3",
+    "longitude_r3"
+  ],
+  "fields_excluded_privacy": [
+    "incident_address",
+    "street_name",
+    "cross_street_1",
+    "cross_street_2",
+    "intersection_street_1",
+    "intersection_street_2",
+    "landmark",
+    "park_facility_name",
+    "bbl",
+    "location",
+    "x_coordinate_state_plane",
+    "y_coordinate_state_plane",
+    "taxi_pick_up_location",
+    "resolution_description",
+    "descriptor_2",
+    "city",
+    "address_type",
+    "facility_type",
+    "community_board",
+    "council_district",
+    "police_precinct",
+    "resolution_action_updated_date",
+    "due_date"
+  ],
+  "coordinate_rounding_dp": 3,
+  "synthetic": false,
+  "licence_note": "NYC Local Law 11 of 2012: public datasets available without registration, licence requirement or usage restrictions; metadata licence is null by design. Attribute the source.",
+  "known_drift_note": "NYC corrects records over time; a re-fetch will not byte-match the committed cache. Provenance is this fetch timestamp, the queries and the row counts.",
+  "data_quality_exact": {
+    "closed_before_created": 371,
+    "closed_without_date": 1,
+    "not_closed_with_date": 4241,
+    "closed_after_fetch": 0,
+    "null_latitude": 4723,
+    "null_zip": 3113,
+    "due_date_present": 978,
+    "borough_unspecified": 350,
+    "source": "exact"
+  },
+  "raw_row_counts": {
+    "agency_status": 36,
+    "agency_complaint_raw": 184,
+    "borough_complaint_raw": 819,
+    "borough_status": 33,
+    "daily_created": 30,
+    "zip_counts": 244,
+    "channel_counts": 5,
+    "agency_lookup": 14
+  }
+}
