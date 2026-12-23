@@ -50,6 +50,34 @@ threshold is a floor, not a target. Streamlit `app.py` files are the
 largest uncovered share (they are exercised by the smoke test, not by
 pytest).
 
+## 2026-12-23 — Day 46: City Complaint Intelligence Dashboard
+
+- NYC Open Data, 311 Service Requests from 2020 to Present
+  (erm2-nwe9), fetched live 2026-12-23 (`synthetic: false`):
+  November 2026 cohort of 332,631 requests created
+  2026-11-01–2026-11-30, status as of fetch. Two layers from 12
+  anonymous Socrata requests, every group-by asserted to sum to the
+  cohort count: exact full-cohort aggregates (agency/borough ×
+  status and complaint type, daily, ZIP, channel, data-quality
+  conditional counts) plus a deterministic 5% sample
+  (`unique_key % 20 = 0`, n=16,621) for response-time, backlog-age
+  and grid-cell distributions, validated against exact shares
+  (maximum difference 0.363 pp). Privacy allowlist enforced:
+  addresses/street fields never fetched, coordinates rounded to
+  3 dp before any write, 0.01° grid cells with sampled count <5
+  suppressed, no row-level browsing. Headlines: NYPD+HPD 71.2% of
+  exact volume; Illegal Parking 17.2% and HEAT/HOT WATER 13.4%
+  (case variants merged, disclosed; November heating-season onset,
+  not a typical month); sample median response 0.29d, p90 8.74d
+  among validly closed requests only — censoring caveat, read
+  beside % still open and backlog age, not a league table; exact
+  backlog 37,295 (11.2%), HPD 53.0% of backlog; Brooklyn 32.0% of
+  counts (counts ≠ rates, no population denominator). Closure
+  1/3/7/14-day shares are descriptive benchmarks, not NYC SLA
+  targets. pytest 30/30, coverage 70.14%; black/ruff/mypy clean;
+  notebook 23 cells 0 errors; Streamlit smoke port 8505,
+  full-page screenshot 927,170 B; offline rebuild byte-identical.
+
 ## 2026-12-22 — Day 45: Login Activity Anomaly Detector
 
 - **Synthetic only** (`synthetic: true`, seed 42, committed generator

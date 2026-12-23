@@ -68,7 +68,8 @@ code, README, requirements, charts and example results.
 | [43](day-43-ai-phishing-email-detector/) | AI Phishing Email Detector — Nazario phishing 2023–24 (CC BY 4.0, 718 kept) vs SpamAssassin ham 2002–03 (no licence, copyright with senders, 2,704 kept), era/source confound front and centre, not a production filter: TF-IDF logistic regression wins validation PR-AUC 0.9896 (lexicon baseline test 0.523, prevalence 0.210); threshold 0.470 from validation FPR≤1% rule; test (685) precision 0.959, recall 0.979, FPR 1.11% (TP141 FP6 TN535 FN3), PR-AUC 0.9977; hard-ham FPR 10.42% vs easy-ham 0.20%; calibration ECE 0.100 (ranking, not probability); only 25.5% of 2003 spam flagged on transfer; pytest 29/29 | Cybersecurity | ✅ Done (2026-12-20) |
 | [44](day-44-network-intrusion-detection/) | Network Intrusion Detection — RT-IoT2022 (UCI, CC BY 4.0), 123,117 flows but 85.1% exact duplicates after dropping identifiers/ports (DOS flood 94,659 flows = 57 patterns); 18,262 distinct patterns, stratified split: HistGradientBoosting wins validation PR-AUC 0.99927 (simple baseline 0.74061, prevalence 0.34539); threshold 0.379 from validation FPR≤1%; test precision 0.984, recall 0.995, FPR 0.88% (TP1258 FP21 TN2370 FN6), PR-AUC 0.99962; Wipro bulb FPR 6.82% vs MQTT 0.12%; unseen ARP recall 70.7%; scenario precision 0.534 at 1% prevalence, 0.102 at 0.1%; benchmark ≠ production IDS; pytest 26/26 | Cybersecurity | ✅ Done (2026-12-21) |
 | [45](day-45-login-activity-anomaly-detector/) | Login Activity Anomaly Detector — **synthetic only** (seed 42, 400 pseudonymous users, RFC 5737 TEST-NET IPs, fictional regions; no real IdP estimate, circularity caveat): 84,605 events, scored prevalence 2.416%, causal per-user-history features (current `auth_result` excluded), rules R1–R7 vs logistic/IsolationForest/HistGradientBoosting; HistGB wins validation PR-AUC 0.962342 (rules 0.271700); threshold 0.040582 (val-B FPR≤1%, Platt on val-A); test precision 0.667304, recall 0.933155, FPR 0.010404 (TP349 FP174 TN16551 FN25), PR-AUC 0.944028, 305.87 alerts/10k; T3 unusual-hour recall 61/84 vs T1 90/90, T2 69/69, T4 61/61, T5 68/70, episodes 208/231; held-out spraying S1 491/507, shift S2 0.626/0.858, unseen-user S3 0.707/0.921; scenario precision 0.697 @2.5%, 0.311 @0.5%, 0.082 @0.1%, 0.009 @0.01%; pytest 33/33 | Cybersecurity | ✅ Done (2026-12-22) |
-| 46–60 | See the roadmap catalog | — | Planned |
+| [46](day-46-city-complaint-intelligence-dashboard/) | City Complaint Intelligence Dashboard — NYC Open Data 311 (erm2-nwe9), November 2026 cohort fetched 2026-12-23, 332,631 requests exact + deterministic 5% sample n=16,621 (validation max diff 0.363 pp): NYPD+HPD 71.2% of volume; Illegal Parking 17.2%, HEAT/HOT WATER 13.4% (case variants merged); sample median response 0.29d, p90 8.74d (valid closed only, censoring caveat); backlog 37,295 (11.2%), HPD 53.0% of backlog; Brooklyn 32.0% of counts (counts ≠ rates, no population denominator); pytest 30/30 | Public services | ✅ Done (2026-12-23) |
+| 47–60 | See the roadmap catalog | — | Planned |
 
 ## Live demos
 
@@ -394,6 +395,30 @@ at 0.01%, while false alerts (≈104/10,000) dominate alert volume.
 Tests 33/33 pass, coverage 77.03%. Full detail in
 [Day 45](day-45-login-activity-anomaly-detector/) →
 [`outputs/insights_summary.md`](day-45-login-activity-anomaly-detector/outputs/insights_summary.md).
+
+Day 46 headline findings (NYC Open Data, 311 Service Requests from
+2020 to Present, erm2-nwe9, November 2026 cohort — 332,631 requests
+created 2026-11-01–2026-11-30, status as of the 2026-12-23 fetch,
+`synthetic: false`; exact full-cohort SoQL aggregates for
+volume/mix/backlog plus a deterministic 5% sample
+(`unique_key % 20 = 0`, n=16,621) for response-time, backlog-age and
+grid distributions, validated against exact shares with a maximum
+difference of 0.363 pp): two agencies carry the month — NYPD and HPD
+together are 71.2% of exact volume — and two complaint types lead
+the mix, Illegal Parking at 17.2% and HEAT/HOT WATER at 13.4%
+(case variants merged and disclosed; November is heating-season
+onset, so this cohort describes November, not a typical month).
+Sample median response among validly closed requests is 0.29 days
+with p90 8.74 days, but that flatters slow agencies: still-open
+requests have no response time yet, so it must be read beside %
+still open and backlog age (censoring). The exact backlog at fetch
+is 37,295 requests (11.2% of the cohort), and HPD alone holds
+53.0% of it. Brooklyn accounts for 32.0% of requests by count —
+counts are not rates, as no population denominator is used and
+reporting propensity shapes the map. Tests 30/30 pass, coverage
+70.14%. Full detail in
+[Day 46](day-46-city-complaint-intelligence-dashboard/) →
+[`outputs/insights_summary.md`](day-46-city-complaint-intelligence-dashboard/outputs/insights_summary.md).
 
 ## Roadmap phases
 
