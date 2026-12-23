@@ -1,0 +1,34 @@
+borough,status,n
+BRONX,Assigned,83
+BRONX,Closed,59501
+BRONX,In Progress,1173
+BRONX,Open,6693
+BRONX,Pending,38
+BRONX,Unspecified,7
+BROOKLYN,Assigned,414
+BROOKLYN,Closed,95575
+BROOKLYN,In Progress,3726
+BROOKLYN,Open,6608
+BROOKLYN,Pending,54
+BROOKLYN,Unspecified,6
+MANHATTAN,Assigned,189
+MANHATTAN,Closed,61575
+MANHATTAN,In Progress,3294
+MANHATTAN,Open,6081
+MANHATTAN,Pending,37
+MANHATTAN,Unspecified,3
+QUEENS,Assigned,257
+QUEENS,Closed,68668
+QUEENS,In Progress,3575
+QUEENS,Open,3783
+QUEENS,Pending,13
+QUEENS,Unspecified,2
+STATEN ISLAND,Assigned,95
+STATEN ISLAND,Closed,9830
+STATEN ISLAND,In Progress,496
+STATEN ISLAND,Open,484
+STATEN ISLAND,Pending,21
+Unspecified,Assigned,5
+Unspecified,Closed,187
+Unspecified,In Progress,146
+Unspecified,Open,12

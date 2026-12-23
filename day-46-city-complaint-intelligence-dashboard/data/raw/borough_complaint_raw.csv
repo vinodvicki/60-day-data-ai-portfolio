@@ -1,0 +1,820 @@
+borough,complaint_type,n
+BRONX,Abandoned Bike,3
+BRONX,Abandoned Vehicle,749
+BRONX,AHV Inspection Unit,3
+BRONX,Air Quality,45
+BRONX,Animal-Abuse,185
+BRONX,Animal Facility - No Permit,1
+BRONX,Animal in a Park,18
+BRONX,Appliance,274
+BRONX,APPLIANCE,763
+BRONX,Asbestos,9
+BRONX,Beach/Pool/Sauna Complaint,1
+BRONX,BEST/Site Safety,5
+BRONX,Bike Rack,2
+BRONX,Bike/Roller/Skate,7
+BRONX,Blocked Driveway,2786
+BRONX,Boilers,93
+BRONX,Bridge Condition,1
+BRONX,Broken Parking Meter,27
+BRONX,Building/Use,197
+BRONX,Bus Stop Shelter Complaint,28
+BRONX,Bus Stop Shelter Placement,1
+BRONX,Cannabis Retailer,57
+BRONX,Commercial Disposal Complaint,8
+BRONX,Construction Lead Dust,18
+BRONX,Consumer Complaint,261
+BRONX,Cooling Tower,1
+BRONX,Cranes and Derricks,2
+BRONX,Curb Condition,38
+BRONX,Damaged Tree,338
+BRONX,Day Care,32
+BRONX,Dead Animal,109
+BRONX,Dead/Dying Tree,57
+BRONX,Derelict Vehicles,525
+BRONX,Dirty Condition,751
+BRONX,Door/Window,538
+BRONX,DOOR/WINDOW,1353
+BRONX,Drinking,55
+BRONX,Drinking Water,5
+BRONX,Drug Activity,119
+BRONX,Dumpster Complaint,6
+BRONX,Electric,263
+BRONX,ELECTRIC,747
+BRONX,Electrical,15
+BRONX,Elevator,618
+BRONX,ELEVATOR,61
+BRONX,Emergency Response Team (ERT),42
+BRONX,Encampment,274
+BRONX,E-Scooter,15
+BRONX,Flooring/Stairs,286
+BRONX,FLOORING/STAIRS,685
+BRONX,Food Establishment,128
+BRONX,Food Poisoning,22
+BRONX,For Hire Vehicle Complaint,97
+BRONX,For Hire Vehicle Report,1
+BRONX,General,388
+BRONX,GENERAL,983
+BRONX,General Construction/Plumbing,431
+BRONX,Graffiti,129
+BRONX,Green Infrastructure,4
+BRONX,Green Taxi Complaint,2
+BRONX,Harboring Bees/Wasps,4
+BRONX,Hazardous Material,24
+BRONX,Heat/Hot Water,1919
+BRONX,HEAT/HOT WATER,12787
+BRONX,Highway Condition,83
+BRONX,Highway Sign - Damaged,1
+BRONX,Highway Sign - Dangling,2
+BRONX,Highway Sign - Missing,1
+BRONX,Homeless Person Assistance,193
+BRONX,Illegal Animal Kept as Pet,5
+BRONX,Illegal Animal Sold,1
+BRONX,Illegal Dumping,559
+BRONX,Illegal Fireworks,9
+BRONX,Illegal Parking,8283
+BRONX,Illegal Posting,43
+BRONX,Illegal Tree Damage,51
+BRONX,Incorrect Data,2
+BRONX,Indoor Air Quality,203
+BRONX,Indoor Sewage,11
+BRONX,Industrial Waste,7
+BRONX,Investigations and Discipline (IAD),3
+BRONX,Lead,87
+BRONX,LinkNYC,2
+BRONX,Litter Basket Complaint,19
+BRONX,Litter Basket Request,38
+BRONX,Lost Property,4
+BRONX,Lot Condition,14
+BRONX,Maintenance or Facility,212
+BRONX,Missed Collection,198
+BRONX,Mobile Food Vendor,15
+BRONX,Mold,2
+BRONX,New Tree Request,6
+BRONX,Noise,542
+BRONX,Noise - Commercial,481
+BRONX,Noise - Helicopter,6
+BRONX,Noise - House of Worship,7
+BRONX,Noise - Park,20
+BRONX,Noise - Residential,8290
+BRONX,Noise - Street/Sidewalk,1880
+BRONX,Noise - Vehicle,472
+BRONX,Non-Emergency Police Matter,278
+BRONX,Non-Residential Heat,16
+BRONX,Obstruction,158
+BRONX,Outside Building,7
+BRONX,OUTSIDE BUILDING,32
+BRONX,Overgrown Tree/Branches,118
+BRONX,Paint/Plaster,652
+BRONX,PAINT/PLASTER,1683
+BRONX,Panhandling,309
+BRONX,Pet Sale,11
+BRONX,Plumbing,705
+BRONX,PLUMBING,1775
+BRONX,Posting Advertisement,1
+BRONX,Public Payphone Complaint,2
+BRONX,Real Time Enforcement,48
+BRONX,Recycling Basket Complaint,2
+BRONX,Residential Disposal Complaint,115
+BRONX,Rodent,309
+BRONX,Root/Sewer/Sidewalk Condition,70
+BRONX,Safety,137
+BRONX,SAFETY,367
+BRONX,Sanitation Worker or Vehicle Complaint,30
+BRONX,Scaffold Safety,2
+BRONX,Sewer Maintenance,289
+BRONX,Sidewalk Condition,237
+BRONX,Smoking or Vaping,122
+BRONX,Special Projects Inspection Team (SPIT),30
+BRONX,Street Condition,494
+BRONX,Street Light Condition,1003
+BRONX,Street Sign - Damaged,65
+BRONX,Street Sign - Dangling,50
+BRONX,Street Sign - Missing,43
+BRONX,Street Sweeping Complaint,185
+BRONX,Tattooing,2
+BRONX,Taxi Complaint,8
+BRONX,Tobacco or Non-Tobacco Sale,1
+BRONX,Traffic,56
+BRONX,Traffic Signal Condition,419
+BRONX,Unleashed Dog,15
+BRONX,Unsanitary Animal Facility,2
+BRONX,Unsanitary Animal Pvt Property,53
+BRONX,Unsanitary Condition,1291
+BRONX,UNSANITARY CONDITION,2874
+BRONX,Unsanitary Pigeon Condition,9
+BRONX,Uprooted Stump,2
+BRONX,Urinating in Public,12
+BRONX,Vendor Enforcement,137
+BRONX,Violation of Park Rules,35
+BRONX,Water Conservation,30
+BRONX,Water Leak,498
+BRONX,WATER LEAK,1058
+BRONX,Water Maintenance,473
+BRONX,Water Quality,15
+BRONX,Wayfinding,1
+BRONX,Wood Pile Remaining,10
+BRONX,X-Ray Machine/Equipment,1
+BROOKLYN,Abandoned Bike,88
+BROOKLYN,Abandoned Vehicle,2179
+BROOKLYN,AHV Inspection Unit,5
+BROOKLYN,Air Quality,226
+BROOKLYN,Animal-Abuse,357
+BROOKLYN,Animal Facility - No Permit,6
+BROOKLYN,Animal in a Park,231
+BROOKLYN,Appliance,207
+BROOKLYN,APPLIANCE,572
+BROOKLYN,Asbestos,17
+BROOKLYN,Beach/Pool/Sauna Complaint,4
+BROOKLYN,Bench,4
+BROOKLYN,BEST/Site Safety,39
+BROOKLYN,Bike Rack,22
+BROOKLYN,Bike/Roller/Skate,34
+BROOKLYN,Blocked Driveway,6155
+BROOKLYN,Boilers,130
+BROOKLYN,Borough Office,1
+BROOKLYN,Bridge Condition,13
+BROOKLYN,Broken Parking Meter,60
+BROOKLYN,Building Drinking Water Tank,2
+BROOKLYN,Building/Use,410
+BROOKLYN,Bus Stop Shelter Complaint,23
+BROOKLYN,Bus Stop Shelter Placement,11
+BROOKLYN,Cannabis Retailer,149
+BROOKLYN,Commercial Disposal Complaint,25
+BROOKLYN,Construction Lead Dust,41
+BROOKLYN,Consumer Complaint,538
+BROOKLYN,Cranes and Derricks,4
+BROOKLYN,Curb Condition,252
+BROOKLYN,Damaged Tree,538
+BROOKLYN,Day Care,39
+BROOKLYN,Dead Animal,286
+BROOKLYN,Dead/Dying Tree,164
+BROOKLYN,Derelict Vehicles,921
+BROOKLYN,Dirty Condition,1530
+BROOKLYN,Disorderly Youth,2
+BROOKLYN,Door/Window,523
+BROOKLYN,DOOR/WINDOW,1120
+BROOKLYN,Drinking,77
+BROOKLYN,Drinking Water,10
+BROOKLYN,Drug Activity,121
+BROOKLYN,Dumpster Complaint,62
+BROOKLYN,Electric,263
+BROOKLYN,ELECTRIC,742
+BROOKLYN,Electrical,70
+BROOKLYN,Elevator,365
+BROOKLYN,ELEVATOR,27
+BROOKLYN,Emergency Response Team (ERT),185
+BROOKLYN,Encampment,657
+BROOKLYN,E-Scooter,2
+BROOKLYN,Flooring/Stairs,237
+BROOKLYN,FLOORING/STAIRS,587
+BROOKLYN,Food Establishment,321
+BROOKLYN,Food Poisoning,85
+BROOKLYN,For Hire Vehicle Complaint,490
+BROOKLYN,For Hire Vehicle Report,22
+BROOKLYN,General,323
+BROOKLYN,GENERAL,827
+BROOKLYN,General Construction/Plumbing,1503
+BROOKLYN,Graffiti,367
+BROOKLYN,Green Infrastructure,16
+BROOKLYN,Green Taxi Complaint,9
+BROOKLYN,Green Taxi Report,3
+BROOKLYN,Harboring Bees/Wasps,3
+BROOKLYN,Hazardous Material,77
+BROOKLYN,Heat/Hot Water,1755
+BROOKLYN,HEAT/HOT WATER,10970
+BROOKLYN,Highway Condition,49
+BROOKLYN,Highway Sign - Damaged,3
+BROOKLYN,Highway Sign - Dangling,4
+BROOKLYN,Homeless Person Assistance,692
+BROOKLYN,Illegal Animal Kept as Pet,12
+BROOKLYN,Illegal Animal Sold,1
+BROOKLYN,Illegal Dumping,1089
+BROOKLYN,Illegal Fireworks,40
+BROOKLYN,Illegal Parking,24263
+BROOKLYN,Illegal Posting,67
+BROOKLYN,Illegal Tree Damage,157
+BROOKLYN,Incorrect Data,1
+BROOKLYN,Indoor Air Quality,306
+BROOKLYN,Indoor Sewage,25
+BROOKLYN,Industrial Waste,25
+BROOKLYN,Investigations and Discipline (IAD),28
+BROOKLYN,Lead,576
+BROOKLYN,LinkNYC,7
+BROOKLYN,Litter Basket Complaint,51
+BROOKLYN,Litter Basket Request,131
+BROOKLYN,Lost Property,10
+BROOKLYN,Lot Condition,30
+BROOKLYN,Maintenance or Facility,495
+BROOKLYN,Missed Collection,632
+BROOKLYN,Mobile Food Vendor,46
+BROOKLYN,Mold,8
+BROOKLYN,New Tree Request,37
+BROOKLYN,Noise,1931
+BROOKLYN,Noise - Commercial,1838
+BROOKLYN,Noise - Helicopter,108
+BROOKLYN,Noise - House of Worship,49
+BROOKLYN,Noise - Park,82
+BROOKLYN,Noise - Residential,10155
+BROOKLYN,Noise - Street/Sidewalk,2579
+BROOKLYN,Noise - Vehicle,775
+BROOKLYN,Non-Emergency Police Matter,357
+BROOKLYN,Non-Residential Heat,48
+BROOKLYN,Obstruction,397
+BROOKLYN,Outdoor Dining,66
+BROOKLYN,Outside Building,7
+BROOKLYN,OUTSIDE BUILDING,22
+BROOKLYN,Overgrown Tree/Branches,335
+BROOKLYN,Paint/Plaster,525
+BROOKLYN,PAINT/PLASTER,1392
+BROOKLYN,Panhandling,191
+BROOKLYN,Pet Sale,6
+BROOKLYN,Plumbing,636
+BROOKLYN,PLUMBING,1615
+BROOKLYN,Posting Advertisement,4
+BROOKLYN,Public Toilet,5
+BROOKLYN,Real Time Enforcement,286
+BROOKLYN,Recycling Basket Complaint,2
+BROOKLYN,Residential Disposal Complaint,386
+BROOKLYN,Rodent,781
+BROOKLYN,Root/Sewer/Sidewalk Condition,255
+BROOKLYN,Safety,154
+BROOKLYN,SAFETY,289
+BROOKLYN,Sanitation Worker or Vehicle Complaint,77
+BROOKLYN,Scaffold Safety,3
+BROOKLYN,Sewer Maintenance,1070
+BROOKLYN,Sidewalk Condition,792
+BROOKLYN,Smoking or Vaping,270
+BROOKLYN,Snow or Ice,2
+BROOKLYN,Special Operations,1
+BROOKLYN,Special Projects Inspection Team (SPIT),86
+BROOKLYN,Street Condition,1623
+BROOKLYN,Street Light Condition,1206
+BROOKLYN,Street Sign - Damaged,208
+BROOKLYN,Street Sign - Dangling,88
+BROOKLYN,Street Sign - Missing,88
+BROOKLYN,Street Sweeping Complaint,674
+BROOKLYN,Tattooing,6
+BROOKLYN,Taxi Complaint,31
+BROOKLYN,Taxi Report,2
+BROOKLYN,Tobacco or Non-Tobacco Sale,7
+BROOKLYN,Traffic,180
+BROOKLYN,Traffic Signal Condition,1368
+BROOKLYN,Unleashed Dog,38
+BROOKLYN,Unsanitary Animal Facility,2
+BROOKLYN,Unsanitary Animal Pvt Property,59
+BROOKLYN,Unsanitary Condition,1105
+BROOKLYN,UNSANITARY CONDITION,2736
+BROOKLYN,Unsanitary Pigeon Condition,25
+BROOKLYN,Uprooted Stump,8
+BROOKLYN,Urinating in Public,44
+BROOKLYN,Vendor Enforcement,249
+BROOKLYN,Violation of Park Rules,50
+BROOKLYN,Waste Water Treatment Plant,10
+BROOKLYN,Water Conservation,54
+BROOKLYN,Water Leak,565
+BROOKLYN,WATER LEAK,1203
+BROOKLYN,Water Maintenance,1236
+BROOKLYN,Water Quality,34
+BROOKLYN,Wayfinding,2
+BROOKLYN,Window Guard,1
+BROOKLYN,Wood Pile Remaining,15
+MANHATTAN,Abandoned Bike,45
+MANHATTAN,Abandoned Vehicle,195
+MANHATTAN,AHV Inspection Unit,7
+MANHATTAN,Air Quality,279
+MANHATTAN,Animal-Abuse,179
+MANHATTAN,Animal Facility - No Permit,3
+MANHATTAN,Animal in a Park,148
+MANHATTAN,Appliance,118
+MANHATTAN,APPLIANCE,393
+MANHATTAN,Asbestos,20
+MANHATTAN,Beach/Pool/Sauna Complaint,12
+MANHATTAN,Bench,1
+MANHATTAN,BEST/Site Safety,9
+MANHATTAN,Bike Rack,15
+MANHATTAN,Bike/Roller/Skate,53
+MANHATTAN,Blocked Driveway,448
+MANHATTAN,Boilers,118
+MANHATTAN,Borough Office,4
+MANHATTAN,Bridge Condition,13
+MANHATTAN,Broken Parking Meter,89
+MANHATTAN,Building Drinking Water Tank,5
+MANHATTAN,Building/Use,142
+MANHATTAN,Bus Stop Shelter Complaint,39
+MANHATTAN,Bus Stop Shelter Placement,6
+MANHATTAN,Calorie Labeling,1
+MANHATTAN,Cannabis Retailer,64
+MANHATTAN,Commercial Disposal Complaint,46
+MANHATTAN,Construction Lead Dust,23
+MANHATTAN,Consumer Complaint,526
+MANHATTAN,Cooling Tower,1
+MANHATTAN,Cranes and Derricks,5
+MANHATTAN,Curb Condition,89
+MANHATTAN,Damaged Tree,187
+MANHATTAN,Day Care,23
+MANHATTAN,Dead Animal,65
+MANHATTAN,Dead/Dying Tree,32
+MANHATTAN,DEP Street Condition,1
+MANHATTAN,Derelict Vehicles,172
+MANHATTAN,Dirty Condition,1187
+MANHATTAN,Disorderly Youth,1
+MANHATTAN,Door/Window,286
+MANHATTAN,DOOR/WINDOW,866
+MANHATTAN,Drinking,67
+MANHATTAN,Drinking Water,6
+MANHATTAN,Drug Activity,141
+MANHATTAN,Dumpster Complaint,32
+MANHATTAN,Electric,201
+MANHATTAN,ELECTRIC,536
+MANHATTAN,Electrical,32
+MANHATTAN,Elevator,447
+MANHATTAN,ELEVATOR,27
+MANHATTAN,Emergency Response Team (ERT),123
+MANHATTAN,Encampment,3076
+MANHATTAN,Flooring/Stairs,183
+MANHATTAN,FLOORING/STAIRS,525
+MANHATTAN,Food Establishment,461
+MANHATTAN,Food Poisoning,118
+MANHATTAN,For Hire Vehicle Complaint,655
+MANHATTAN,For Hire Vehicle Report,16
+MANHATTAN,Found Property,3
+MANHATTAN,General,223
+MANHATTAN,GENERAL,798
+MANHATTAN,General Construction/Plumbing,751
+MANHATTAN,Graffiti,562
+MANHATTAN,Green Taxi Complaint,8
+MANHATTAN,Green Taxi Report,1
+MANHATTAN,Harboring Bees/Wasps,4
+MANHATTAN,Hazardous Material,49
+MANHATTAN,Heat/Hot Water,1283
+MANHATTAN,HEAT/HOT WATER,9319
+MANHATTAN,Highway Condition,36
+MANHATTAN,Highway Sign - Damaged,4
+MANHATTAN,Highway Sign - Missing,1
+MANHATTAN,Homeless Person Assistance,2191
+MANHATTAN,Illegal Animal Kept as Pet,8
+MANHATTAN,Illegal Dumping,457
+MANHATTAN,Illegal Fireworks,6
+MANHATTAN,Illegal Parking,6889
+MANHATTAN,Illegal Posting,61
+MANHATTAN,Illegal Tree Damage,58
+MANHATTAN,Incorrect Data,1
+MANHATTAN,Indoor Air Quality,293
+MANHATTAN,Indoor Sewage,10
+MANHATTAN,Industrial Waste,15
+MANHATTAN,Institution Disposal Complaint,1
+MANHATTAN,Investigations and Discipline (IAD),12
+MANHATTAN,Lead,365
+MANHATTAN,LinkNYC,13
+MANHATTAN,Litter Basket Complaint,46
+MANHATTAN,Litter Basket Request,79
+MANHATTAN,Lost Property,435
+MANHATTAN,Lot Condition,9
+MANHATTAN,Maintenance or Facility,591
+MANHATTAN,Missed Collection,176
+MANHATTAN,Mobile Food Vendor,104
+MANHATTAN,Mold,6
+MANHATTAN,New Tree Request,8
+MANHATTAN,Noise,2465
+MANHATTAN,Noise - Commercial,1733
+MANHATTAN,Noise - Helicopter,178
+MANHATTAN,Noise - House of Worship,22
+MANHATTAN,Noise - Park,78
+MANHATTAN,Noise - Residential,5762
+MANHATTAN,Noise - Street/Sidewalk,3640
+MANHATTAN,Noise - Vehicle,973
+MANHATTAN,Non-Emergency Police Matter,540
+MANHATTAN,Non-Residential Heat,34
+MANHATTAN,Obstruction,303
+MANHATTAN,Outdoor Dining,123
+MANHATTAN,Outside Building,10
+MANHATTAN,OUTSIDE BUILDING,25
+MANHATTAN,Overgrown Tree/Branches,35
+MANHATTAN,Paint/Plaster,373
+MANHATTAN,PAINT/PLASTER,1026
+MANHATTAN,Panhandling,497
+MANHATTAN,Pet Sale,7
+MANHATTAN,Plumbing,500
+MANHATTAN,PLUMBING,1454
+MANHATTAN,Posting Advertisement,5
+MANHATTAN,Real Time Enforcement,139
+MANHATTAN,Recycling Basket Complaint,3
+MANHATTAN,Residential Disposal Complaint,215
+MANHATTAN,Rodent,683
+MANHATTAN,Root/Sewer/Sidewalk Condition,31
+MANHATTAN,Safety,73
+MANHATTAN,SAFETY,203
+MANHATTAN,Sanitation Worker or Vehicle Complaint,55
+MANHATTAN,Scaffold Safety,5
+MANHATTAN,Sewer Maintenance,281
+MANHATTAN,Sidewalk Condition,396
+MANHATTAN,Smoking or Vaping,169
+MANHATTAN,Special Projects Inspection Team (SPIT),142
+MANHATTAN,Street Condition,1021
+MANHATTAN,Street Light Condition,886
+MANHATTAN,Street Sign - Damaged,91
+MANHATTAN,Street Sign - Dangling,89
+MANHATTAN,Street Sign - Missing,45
+MANHATTAN,Street Sweeping Complaint,118
+MANHATTAN,Tattooing,4
+MANHATTAN,Taxi Complaint,435
+MANHATTAN,Taxi Compliment,7
+MANHATTAN,Taxi Report,39
+MANHATTAN,Tobacco or Non-Tobacco Sale,2
+MANHATTAN,Traffic,1813
+MANHATTAN,Traffic Signal Condition,913
+MANHATTAN,Unleashed Dog,30
+MANHATTAN,Unsanitary Animal Facility,1
+MANHATTAN,Unsanitary Animal Pvt Property,21
+MANHATTAN,Unsanitary Condition,632
+MANHATTAN,UNSANITARY CONDITION,2196
+MANHATTAN,Unsanitary Pigeon Condition,71
+MANHATTAN,Uprooted Stump,8
+MANHATTAN,Urinating in Public,39
+MANHATTAN,Vendor Enforcement,1159
+MANHATTAN,Violation of Park Rules,81
+MANHATTAN,Waste Water Treatment Plant,2
+MANHATTAN,Water Conservation,27
+MANHATTAN,Water Leak,292
+MANHATTAN,WATER LEAK,820
+MANHATTAN,Water Maintenance,681
+MANHATTAN,Water Quality,23
+MANHATTAN,Wayfinding,2
+MANHATTAN,Wood Pile Remaining,15
+QUEENS,Abandoned Bike,32
+QUEENS,Abandoned Vehicle,2387
+QUEENS,AHV Inspection Unit,1
+QUEENS,Air Quality,155
+QUEENS,Animal-Abuse,236
+QUEENS,Animal Facility - No Permit,2
+QUEENS,Animal in a Park,59
+QUEENS,Appliance,135
+QUEENS,APPLIANCE,214
+QUEENS,Asbestos,12
+QUEENS,Beach/Pool/Sauna Complaint,4
+QUEENS,Bench,1
+QUEENS,BEST/Site Safety,5
+QUEENS,Bike Rack,6
+QUEENS,Bike/Roller/Skate,26
+QUEENS,Blocked Driveway,6895
+QUEENS,Boilers,71
+QUEENS,Borough Office,1
+QUEENS,Bridge Condition,7
+QUEENS,Broken Parking Meter,78
+QUEENS,Building Marshal's Office,1
+QUEENS,Building/Use,976
+QUEENS,Bus Stop Shelter Complaint,32
+QUEENS,Bus Stop Shelter Placement,9
+QUEENS,Cannabis Retailer,64
+QUEENS,Commercial Disposal Complaint,27
+QUEENS,Construction Lead Dust,6
+QUEENS,Consumer Complaint,425
+QUEENS,Cooling Tower,1
+QUEENS,Cranes and Derricks,1
+QUEENS,Curb Condition,212
+QUEENS,Damaged Tree,969
+QUEENS,Day Care,20
+QUEENS,Dead Animal,297
+QUEENS,Dead/Dying Tree,237
+QUEENS,Derelict Vehicles,886
+QUEENS,Dirty Condition,1294
+QUEENS,Disorderly Youth,11
+QUEENS,Door/Window,200
+QUEENS,DOOR/WINDOW,402
+QUEENS,Drinking,88
+QUEENS,Drinking Water,6
+QUEENS,Drug Activity,202
+QUEENS,Dumpster Complaint,39
+QUEENS,Electric,114
+QUEENS,ELECTRIC,391
+QUEENS,Electrical,48
+QUEENS,Elevator,264
+QUEENS,ELEVATOR,16
+QUEENS,Emergency Response Team (ERT),59
+QUEENS,Encampment,318
+QUEENS,E-Scooter,24
+QUEENS,Flooring/Stairs,74
+QUEENS,FLOORING/STAIRS,175
+QUEENS,Food Establishment,258
+QUEENS,Food Poisoning,53
+QUEENS,For Hire Vehicle Complaint,285
+QUEENS,For Hire Vehicle Report,17
+QUEENS,General,140
+QUEENS,GENERAL,950
+QUEENS,General Construction/Plumbing,916
+QUEENS,Graffiti,124
+QUEENS,Green Infrastructure,23
+QUEENS,Green Taxi Complaint,14
+QUEENS,Green Taxi Report,1
+QUEENS,Harboring Bees/Wasps,6
+QUEENS,Hazardous Material,45
+QUEENS,Heat/Hot Water,898
+QUEENS,HEAT/HOT WATER,5218
+QUEENS,Highway Condition,168
+QUEENS,Highway Sign - Damaged,8
+QUEENS,Highway Sign - Dangling,2
+QUEENS,Highway Sign - Missing,4
+QUEENS,Homeless Person Assistance,361
+QUEENS,Illegal Animal Kept as Pet,14
+QUEENS,Illegal Animal Sold,1
+QUEENS,Illegal Dumping,862
+QUEENS,Illegal Fireworks,396
+QUEENS,Illegal Parking,16410
+QUEENS,Illegal Posting,227
+QUEENS,Illegal Tree Damage,110
+QUEENS,Incorrect Data,2
+QUEENS,Indoor Air Quality,241
+QUEENS,Indoor Sewage,16
+QUEENS,Industrial Waste,33
+QUEENS,Institution Disposal Complaint,1
+QUEENS,Investigations and Discipline (IAD),23
+QUEENS,Lead,391
+QUEENS,Lifeguard,1
+QUEENS,LinkNYC,3
+QUEENS,Litter Basket Complaint,43
+QUEENS,Litter Basket Request,41
+QUEENS,Lost Property,94
+QUEENS,Lot Condition,17
+QUEENS,Maintenance or Facility,365
+QUEENS,Missed Collection,662
+QUEENS,Mobile Food Vendor,54
+QUEENS,Mold,3
+QUEENS,New Tree Request,31
+QUEENS,Noise,1068
+QUEENS,Noise - Commercial,1084
+QUEENS,Noise - Helicopter,24
+QUEENS,Noise - House of Worship,16
+QUEENS,Noise - Park,209
+QUEENS,Noise - Residential,6312
+QUEENS,Noise - Street/Sidewalk,1968
+QUEENS,Noise - Vehicle,1523
+QUEENS,Non-Emergency Police Matter,491
+QUEENS,Non-Residential Heat,13
+QUEENS,Obstruction,493
+QUEENS,Outdoor Dining,12
+QUEENS,Outside Building,5
+QUEENS,OUTSIDE BUILDING,10
+QUEENS,Overgrown Tree/Branches,418
+QUEENS,Paint/Plaster,210
+QUEENS,PAINT/PLASTER,494
+QUEENS,Panhandling,147
+QUEENS,Pet Sale,4
+QUEENS,Plumbing,375
+QUEENS,PLUMBING,639
+QUEENS,Poison Ivy,1
+QUEENS,Posting Advertisement,3
+QUEENS,Real Time Enforcement,73
+QUEENS,Recycling Basket Complaint,2
+QUEENS,Residential Disposal Complaint,187
+QUEENS,Rodent,406
+QUEENS,Root/Sewer/Sidewalk Condition,259
+QUEENS,Safety,168
+QUEENS,SAFETY,206
+QUEENS,Sanitation Worker or Vehicle Complaint,81
+QUEENS,Sewer Maintenance,1383
+QUEENS,Sidewalk Condition,656
+QUEENS,Smoking or Vaping,137
+QUEENS,Special Projects Inspection Team (SPIT),53
+QUEENS,Street Condition,2032
+QUEENS,Street Light Condition,959
+QUEENS,Street Sign - Damaged,143
+QUEENS,Street Sign - Dangling,125
+QUEENS,Street Sign - Missing,62
+QUEENS,Street Sweeping Complaint,228
+QUEENS,Tattooing,11
+QUEENS,Taxi Complaint,313
+QUEENS,Taxi Report,30
+QUEENS,Tobacco or Non-Tobacco Sale,2
+QUEENS,Traffic,373
+QUEENS,Traffic Signal Condition,1104
+QUEENS,Unleashed Dog,41
+QUEENS,Unsanitary Animal Facility,2
+QUEENS,Unsanitary Animal Pvt Property,40
+QUEENS,Unsanitary Condition,501
+QUEENS,UNSANITARY CONDITION,1312
+QUEENS,Unsanitary Pigeon Condition,38
+QUEENS,Uprooted Stump,16
+QUEENS,Urinating in Public,47
+QUEENS,Vendor Enforcement,262
+QUEENS,Violation of Park Rules,39
+QUEENS,Waste Water Treatment Plant,31
+QUEENS,Water Conservation,84
+QUEENS,Water Leak,206
+QUEENS,WATER LEAK,371
+QUEENS,Water Maintenance,983
+QUEENS,Water Quality,19
+QUEENS,Wood Pile Remaining,47
+STATEN ISLAND,Abandoned Bike,2
+STATEN ISLAND,Abandoned Vehicle,500
+STATEN ISLAND,Air Quality,21
+STATEN ISLAND,Animal-Abuse,57
+STATEN ISLAND,Animal in a Park,12
+STATEN ISLAND,Appliance,10
+STATEN ISLAND,APPLIANCE,19
+STATEN ISLAND,Asbestos,1
+STATEN ISLAND,Beach/Pool/Sauna Complaint,9
+STATEN ISLAND,Bike/Roller/Skate,18
+STATEN ISLAND,Blocked Driveway,564
+STATEN ISLAND,Boilers,8
+STATEN ISLAND,Broken Parking Meter,1
+STATEN ISLAND,Building/Use,118
+STATEN ISLAND,Bus Stop Shelter Complaint,11
+STATEN ISLAND,Bus Stop Shelter Placement,4
+STATEN ISLAND,Cannabis Retailer,11
+STATEN ISLAND,Construction Lead Dust,2
+STATEN ISLAND,Consumer Complaint,57
+STATEN ISLAND,Curb Condition,40
+STATEN ISLAND,Damaged Tree,256
+STATEN ISLAND,Day Care,6
+STATEN ISLAND,Dead Animal,127
+STATEN ISLAND,Dead/Dying Tree,77
+STATEN ISLAND,Derelict Vehicles,126
+STATEN ISLAND,Dirty Condition,234
+STATEN ISLAND,Disorderly Youth,2
+STATEN ISLAND,Door/Window,26
+STATEN ISLAND,DOOR/WINDOW,56
+STATEN ISLAND,Drinking,26
+STATEN ISLAND,Drinking Water,1
+STATEN ISLAND,Drug Activity,10
+STATEN ISLAND,Dumpster Complaint,9
+STATEN ISLAND,Electric,12
+STATEN ISLAND,ELECTRIC,39
+STATEN ISLAND,Electrical,14
+STATEN ISLAND,Elevator,19
+STATEN ISLAND,ELEVATOR,1
+STATEN ISLAND,Emergency Response Team (ERT),13
+STATEN ISLAND,Encampment,15
+STATEN ISLAND,Flooring/Stairs,12
+STATEN ISLAND,FLOORING/STAIRS,32
+STATEN ISLAND,Food Establishment,48
+STATEN ISLAND,Food Poisoning,5
+STATEN ISLAND,For Hire Vehicle Complaint,15
+STATEN ISLAND,For Hire Vehicle Report,1
+STATEN ISLAND,General,18
+STATEN ISLAND,GENERAL,25
+STATEN ISLAND,General Construction/Plumbing,160
+STATEN ISLAND,Graffiti,49
+STATEN ISLAND,Harboring Bees/Wasps,2
+STATEN ISLAND,Hazardous Material,7
+STATEN ISLAND,Heat/Hot Water,32
+STATEN ISLAND,HEAT/HOT WATER,341
+STATEN ISLAND,Highway Condition,62
+STATEN ISLAND,Highway Sign - Missing,1
+STATEN ISLAND,Homeless Person Assistance,37
+STATEN ISLAND,Illegal Animal Kept as Pet,14
+STATEN ISLAND,Illegal Animal Sold,1
+STATEN ISLAND,Illegal Dumping,163
+STATEN ISLAND,Illegal Fireworks,5
+STATEN ISLAND,Illegal Parking,1453
+STATEN ISLAND,Illegal Posting,214
+STATEN ISLAND,Illegal Tree Damage,31
+STATEN ISLAND,Indoor Air Quality,14
+STATEN ISLAND,Indoor Sewage,5
+STATEN ISLAND,Industrial Waste,16
+STATEN ISLAND,Investigations and Discipline (IAD),7
+STATEN ISLAND,Lead,42
+STATEN ISLAND,LinkNYC,2
+STATEN ISLAND,Litter Basket Complaint,10
+STATEN ISLAND,Litter Basket Request,14
+STATEN ISLAND,Lot Condition,4
+STATEN ISLAND,Maintenance or Facility,56
+STATEN ISLAND,Missed Collection,273
+STATEN ISLAND,Mobile Food Vendor,2
+STATEN ISLAND,Mold,1
+STATEN ISLAND,New Tree Request,4
+STATEN ISLAND,Noise,162
+STATEN ISLAND,Noise - Commercial,63
+STATEN ISLAND,Noise - Helicopter,4
+STATEN ISLAND,Noise - House of Worship,6
+STATEN ISLAND,Noise - Park,7
+STATEN ISLAND,Noise - Residential,937
+STATEN ISLAND,Noise - Street/Sidewalk,140
+STATEN ISLAND,Noise - Vehicle,58
+STATEN ISLAND,Non-Emergency Police Matter,101
+STATEN ISLAND,Non-Residential Heat,1
+STATEN ISLAND,Obstruction,125
+STATEN ISLAND,Outside Building,1
+STATEN ISLAND,OUTSIDE BUILDING,1
+STATEN ISLAND,Overgrown Tree/Branches,144
+STATEN ISLAND,Paint/Plaster,31
+STATEN ISLAND,PAINT/PLASTER,55
+STATEN ISLAND,Panhandling,10
+STATEN ISLAND,Pet Sale,1
+STATEN ISLAND,Plumbing,53
+STATEN ISLAND,PLUMBING,81
+STATEN ISLAND,Poison Ivy,1
+STATEN ISLAND,Posting Advertisement,2
+STATEN ISLAND,Public Toilet,1
+STATEN ISLAND,Real Time Enforcement,2
+STATEN ISLAND,Recycling Basket Complaint,1
+STATEN ISLAND,Residential Disposal Complaint,78
+STATEN ISLAND,Rodent,56
+STATEN ISLAND,Root/Sewer/Sidewalk Condition,128
+STATEN ISLAND,Safety,4
+STATEN ISLAND,SAFETY,12
+STATEN ISLAND,Sanitation Worker or Vehicle Complaint,16
+STATEN ISLAND,Sewer Maintenance,353
+STATEN ISLAND,Sidewalk Condition,153
+STATEN ISLAND,Smoking or Vaping,11
+STATEN ISLAND,Special Natural Area District (SNAD),1
+STATEN ISLAND,Special Projects Inspection Team (SPIT),13
+STATEN ISLAND,Street Condition,361
+STATEN ISLAND,Street Light Condition,676
+STATEN ISLAND,Street Sign - Damaged,33
+STATEN ISLAND,Street Sign - Dangling,45
+STATEN ISLAND,Street Sign - Missing,25
+STATEN ISLAND,Street Sweeping Complaint,3
+STATEN ISLAND,Taxi Complaint,2
+STATEN ISLAND,Taxi Compliment,1
+STATEN ISLAND,Traffic,74
+STATEN ISLAND,Traffic Signal Condition,241
+STATEN ISLAND,Unleashed Dog,19
+STATEN ISLAND,Unsanitary Animal Pvt Property,24
+STATEN ISLAND,Unsanitary Condition,87
+STATEN ISLAND,UNSANITARY CONDITION,117
+STATEN ISLAND,Unsanitary Pigeon Condition,4
+STATEN ISLAND,Uprooted Stump,2
+STATEN ISLAND,Urinating in Public,2
+STATEN ISLAND,Vendor Enforcement,2
+STATEN ISLAND,Violation of Park Rules,5
+STATEN ISLAND,Waste Water Treatment Plant,1
+STATEN ISLAND,Water Conservation,21
+STATEN ISLAND,Water Leak,31
+STATEN ISLAND,WATER LEAK,46
+STATEN ISLAND,Water Maintenance,558
+STATEN ISLAND,Water Quality,8
+STATEN ISLAND,Wood Pile Remaining,13
+Unspecified,Building/Use,1
+Unspecified,Consumer Complaint,19
+Unspecified,Damaged Tree,27
+Unspecified,Dead/Dying Tree,11
+Unspecified,Derelict Vehicles,7
+Unspecified,Ferry Complaint,22
+Unspecified,Ferry Inquiry,39
+Unspecified,Food Establishment,14
+Unspecified,Food Poisoning,1
+Unspecified,For Hire Vehicle Complaint,58
+Unspecified,For Hire Vehicle Report,1
+Unspecified,General Construction/Plumbing,4
+Unspecified,Graffiti,2
+Unspecified,Green Taxi Complaint,4
+Unspecified,Green Taxi Report,1
+Unspecified,Illegal Dumping,3
+Unspecified,Illegal Parking,1
+Unspecified,Illegal Tree Damage,5
+Unspecified,Litter Basket Request,2
+Unspecified,Lost Property,20
+Unspecified,Municipal Parking Facility,2
+Unspecified,Noise - Commercial,1
+Unspecified,Overgrown Tree/Branches,13
+Unspecified,Residential Disposal Complaint,1
+Unspecified,Root/Sewer/Sidewalk Condition,6
+Unspecified,Sanitation Worker or Vehicle Complaint,1
+Unspecified,Street Condition,7
+Unspecified,Street Light Condition,21
+Unspecified,Street Sign - Damaged,1
+Unspecified,Taxi Complaint,28
+Unspecified,Taxi Report,4
+Unspecified,Traffic Signal Condition,22
+Unspecified,Water Maintenance,1

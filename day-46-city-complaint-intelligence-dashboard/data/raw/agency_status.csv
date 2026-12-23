@@ -1,0 +1,37 @@
+agency,status,n
+DCWP,Closed,1241
+DCWP,In Progress,585
+DEP,Closed,15576
+DEP,In Progress,777
+DEP,Unspecified,10
+DHS,Closed,7814
+DOB,Assigned,533
+DOB,Closed,5938
+DOB,Open,3153
+DOHMH,Closed,3802
+DOHMH,In Progress,3122
+DOT,Assigned,510
+DOT,Closed,17306
+DOT,In Progress,531
+DOT,Open,1103
+DOT,Pending,163
+DPR,Closed,4366
+DPR,In Progress,3369
+DPR,Unspecified,1
+DSNY,Closed,21647
+DSNY,In Progress,187
+DSNY,Open,336
+DSNY,Unspecified,4
+EDC,In Progress,320
+HPD,Closed,77458
+HPD,In Progress,698
+HPD,Open,19069
+NYPD,Closed,139466
+NYPD,In Progress,4
+NYPD,Unspecified,1
+OOS,Closed,93
+OOS,In Progress,252
+OTI,Closed,27
+OTI,Unspecified,2
+TLC,Closed,602
+TLC,In Progress,2565
