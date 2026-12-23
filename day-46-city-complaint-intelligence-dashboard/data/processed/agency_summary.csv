@@ -1,0 +1,15 @@
+agency,agency_name,cohort_n,share,closed_n,backlog_n,pct_still_open,open_n,in_progress_n,assigned_n,pending_n,unspecified_n
+NYPD,New York City Police Department,139471,0.419296,139466,5,0.000036,0,4,0,0,1
+HPD,Department of Housing Preservation and Development,97225,0.292291,77458,19767,0.203312,19069,698,0,0,0
+DSNY,Department of Sanitation,22174,0.066662,21647,527,0.023767,336,187,0,0,4
+DOT,Department of Transportation,19613,0.058963,17306,2307,0.117626,1103,531,510,163,0
+DEP,Department of Environmental Protection,16363,0.049193,15576,787,0.048096,0,777,0,0,10
+DOB,Department of Buildings,9624,0.028933,5938,3686,0.383001,3153,0,533,0,0
+DHS,Department of Homeless Services,7814,0.023491,7814,0,0.000000,0,0,0,0,0
+DPR,Department of Parks and Recreation,7736,0.023257,4366,3370,0.435626,0,3369,0,0,1
+DOHMH,Department of Health and Mental Hygiene,6924,0.020816,3802,3122,0.450895,0,3122,0,0,0
+TLC,Taxi and Limousine Commission,3167,0.009521,602,2565,0.809915,0,2565,0,0,0
+DCWP,Department of Consumer and Worker Protection,1826,0.005490,1241,585,0.320372,0,585,0,0,0
+OOS,Office of the Sheriff,345,0.001037,93,252,0.730435,0,252,0,0,0
+EDC,Economic Development Corporation,320,0.000962,0,320,1.000000,0,320,0,0,0
+OTI,Office of Technology and Innovation,29,0.000087,27,2,0.068966,0,0,0,0,2

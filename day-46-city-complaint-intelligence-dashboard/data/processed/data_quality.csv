@@ -1,0 +1,23 @@
+check,source,count,share,note
+closed_before_created,exact,371,0.001115,"status Closed, closed_date < created_date"
+closed_without_date,exact,1,0.000003,"status Closed, closed_date null"
+not_closed_with_date,exact,4241,0.012750,not Closed but closed_date present; status is authoritative
+closed_after_fetch,exact,0,0.000000,closed_date after fetch instant
+null_latitude,exact,4723,0.014199,excluded from grid cells
+null_zip,exact,3113,0.009359,processed as ZIP category Unknown
+due_date_present,exact,978,0.002940,too sparse for SLA analysis; not fetched per row
+borough_unspecified,exact,350,0.001052,kept as its own borough category
+sample_valid_closed,sample,14796,0.890199,5% sample response classification
+sample_closed_before_created,sample,20,0.001203,5% sample response classification
+sample_closed_without_date,sample,0,0.000000,5% sample response classification
+sample_not_closed_with_date,sample,199,0.011973,5% sample response classification
+sample_closed_after_fetch,sample,0,0.000000,5% sample response classification
+sample_not_closed,sample,1606,0.096625,5% sample response classification
+sample_null_coordinates,sample,241,0.014500,excluded from grid cells
+sample_null_zip,sample,144,0.008664,ZIP kept as text; null in sample
+agency_name_variant_rows,exact,0,0.000000,extra agency x agency_name rows beyond one per agency
+grid_suppressed_cells,sample,218,0.013116,0.01-degree cells with sampled count < 5 suppressed
+grid_suppressed_sampled_requests,sample,511,0.030744,sampled requests inside suppressed grid cells
+raw_complaint_types,exact,180,0.000541,distinct raw complaint_type values before normalisation
+normalised_complaint_types,exact,167,0.000502,distinct upper/trim complaint keys after normalisation
+sample_validation_max_abs_diff_pp_x1000,sample,363,0.021840,"max |sample share - exact share| in pp, multiplied by 1000"

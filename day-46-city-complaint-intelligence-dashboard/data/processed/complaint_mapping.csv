@@ -1,0 +1,181 @@
+complaint_type_raw,complaint_key,display_label,cohort_n
+Abandoned Bike,ABANDONED BIKE,Abandoned Bike,170
+Abandoned Vehicle,ABANDONED VEHICLE,Abandoned Vehicle,6010
+AHV Inspection Unit,AHV INSPECTION UNIT,AHV Inspection Unit,16
+Air Quality,AIR QUALITY,Air Quality,726
+Animal Facility - No Permit,ANIMAL FACILITY - NO PERMIT,Animal Facility - No Permit,12
+Animal in a Park,ANIMAL IN A PARK,Animal in a Park,468
+Animal-Abuse,ANIMAL-ABUSE,Animal-Abuse,1014
+APPLIANCE,APPLIANCE,APPLIANCE,1961
+Appliance,APPLIANCE,APPLIANCE,744
+Asbestos,ASBESTOS,Asbestos,59
+Beach/Pool/Sauna Complaint,BEACH/POOL/SAUNA COMPLAINT,Beach/Pool/Sauna Complaint,30
+Bench,BENCH,Bench,6
+BEST/Site Safety,BEST/SITE SAFETY,BEST/Site Safety,58
+Bike Rack,BIKE RACK,Bike Rack,45
+Bike/Roller/Skate,BIKE/ROLLER/SKATE,Bike/Roller/Skate,138
+Blocked Driveway,BLOCKED DRIVEWAY,Blocked Driveway,16848
+Boilers,BOILERS,Boilers,420
+Borough Office,BOROUGH OFFICE,Borough Office,6
+Bridge Condition,BRIDGE CONDITION,Bridge Condition,34
+Broken Parking Meter,BROKEN PARKING METER,Broken Parking Meter,255
+Building Drinking Water Tank,BUILDING DRINKING WATER TANK,Building Drinking Water Tank,7
+Building Marshal's Office,BUILDING MARSHAL'S OFFICE,Building Marshal's Office,1
+Building/Use,BUILDING/USE,Building/Use,1844
+Bus Stop Shelter Complaint,BUS STOP SHELTER COMPLAINT,Bus Stop Shelter Complaint,133
+Bus Stop Shelter Placement,BUS STOP SHELTER PLACEMENT,Bus Stop Shelter Placement,31
+Calorie Labeling,CALORIE LABELING,Calorie Labeling,1
+Cannabis Retailer,CANNABIS RETAILER,Cannabis Retailer,345
+Commercial Disposal Complaint,COMMERCIAL DISPOSAL COMPLAINT,Commercial Disposal Complaint,106
+Construction Lead Dust,CONSTRUCTION LEAD DUST,Construction Lead Dust,90
+Consumer Complaint,CONSUMER COMPLAINT,Consumer Complaint,1826
+Cooling Tower,COOLING TOWER,Cooling Tower,3
+Cranes and Derricks,CRANES AND DERRICKS,Cranes and Derricks,12
+Curb Condition,CURB CONDITION,Curb Condition,631
+Damaged Tree,DAMAGED TREE,Damaged Tree,2315
+Day Care,DAY CARE,Day Care,120
+Dead Animal,DEAD ANIMAL,Dead Animal,884
+Dead/Dying Tree,DEAD/DYING TREE,Dead/Dying Tree,578
+DEP Street Condition,DEP STREET CONDITION,DEP Street Condition,1
+Derelict Vehicles,DERELICT VEHICLES,Derelict Vehicles,2637
+Dirty Condition,DIRTY CONDITION,Dirty Condition,4996
+Disorderly Youth,DISORDERLY YOUTH,Disorderly Youth,16
+DOOR/WINDOW,DOOR/WINDOW,DOOR/WINDOW,3797
+Door/Window,DOOR/WINDOW,DOOR/WINDOW,1573
+Drinking,DRINKING,Drinking,313
+Drinking Water,DRINKING WATER,Drinking Water,28
+Drug Activity,DRUG ACTIVITY,Drug Activity,593
+Dumpster Complaint,DUMPSTER COMPLAINT,Dumpster Complaint,148
+E-Scooter,E-SCOOTER,E-Scooter,41
+ELECTRIC,ELECTRIC,ELECTRIC,2455
+Electric,ELECTRIC,ELECTRIC,853
+Electrical,ELECTRICAL,Electrical,179
+Elevator,ELEVATOR,Elevator,1713
+ELEVATOR,ELEVATOR,Elevator,132
+Emergency Response Team (ERT),EMERGENCY RESPONSE TEAM (ERT),Emergency Response Team (ERT),422
+Encampment,ENCAMPMENT,Encampment,4340
+Ferry Complaint,FERRY COMPLAINT,Ferry Complaint,22
+Ferry Inquiry,FERRY INQUIRY,Ferry Inquiry,39
+FLOORING/STAIRS,FLOORING/STAIRS,FLOORING/STAIRS,2004
+Flooring/Stairs,FLOORING/STAIRS,FLOORING/STAIRS,792
+Food Establishment,FOOD ESTABLISHMENT,Food Establishment,1230
+Food Poisoning,FOOD POISONING,Food Poisoning,284
+For Hire Vehicle Complaint,FOR HIRE VEHICLE COMPLAINT,For Hire Vehicle Complaint,1600
+For Hire Vehicle Report,FOR HIRE VEHICLE REPORT,For Hire Vehicle Report,58
+Found Property,FOUND PROPERTY,Found Property,3
+GENERAL,GENERAL,GENERAL,3583
+General,GENERAL,GENERAL,1092
+General Construction/Plumbing,GENERAL CONSTRUCTION/PLUMBING,General Construction/Plumbing,3765
+Graffiti,GRAFFITI,Graffiti,1233
+Green Infrastructure,GREEN INFRASTRUCTURE,Green Infrastructure,43
+Green Taxi Complaint,GREEN TAXI COMPLAINT,Green Taxi Complaint,37
+Green Taxi Report,GREEN TAXI REPORT,Green Taxi Report,6
+Harboring Bees/Wasps,HARBORING BEES/WASPS,Harboring Bees/Wasps,19
+Hazardous Material,HAZARDOUS MATERIAL,Hazardous Material,202
+HEAT/HOT WATER,HEAT/HOT WATER,HEAT/HOT WATER,38635
+Heat/Hot Water,HEAT/HOT WATER,HEAT/HOT WATER,5887
+Highway Condition,HIGHWAY CONDITION,Highway Condition,398
+Highway Sign - Damaged,HIGHWAY SIGN - DAMAGED,Highway Sign - Damaged,16
+Highway Sign - Dangling,HIGHWAY SIGN - DANGLING,Highway Sign - Dangling,8
+Highway Sign - Missing,HIGHWAY SIGN - MISSING,Highway Sign - Missing,7
+Homeless Person Assistance,HOMELESS PERSON ASSISTANCE,Homeless Person Assistance,3474
+Illegal Animal Kept as Pet,ILLEGAL ANIMAL KEPT AS PET,Illegal Animal Kept as Pet,53
+Illegal Animal Sold,ILLEGAL ANIMAL SOLD,Illegal Animal Sold,4
+Illegal Dumping,ILLEGAL DUMPING,Illegal Dumping,3133
+Illegal Fireworks,ILLEGAL FIREWORKS,Illegal Fireworks,456
+Illegal Parking,ILLEGAL PARKING,Illegal Parking,57299
+Illegal Posting,ILLEGAL POSTING,Illegal Posting,612
+Illegal Tree Damage,ILLEGAL TREE DAMAGE,Illegal Tree Damage,412
+Incorrect Data,INCORRECT DATA,Incorrect Data,6
+Indoor Air Quality,INDOOR AIR QUALITY,Indoor Air Quality,1057
+Indoor Sewage,INDOOR SEWAGE,Indoor Sewage,67
+Industrial Waste,INDUSTRIAL WASTE,Industrial Waste,96
+Institution Disposal Complaint,INSTITUTION DISPOSAL COMPLAINT,Institution Disposal Complaint,2
+Investigations and Discipline (IAD),INVESTIGATIONS AND DISCIPLINE (IAD),Investigations and Discipline (IAD),73
+Lead,LEAD,Lead,1461
+Lifeguard,LIFEGUARD,Lifeguard,1
+LinkNYC,LINKNYC,LinkNYC,27
+Litter Basket Complaint,LITTER BASKET COMPLAINT,Litter Basket Complaint,169
+Litter Basket Request,LITTER BASKET REQUEST,Litter Basket Request,305
+Lost Property,LOST PROPERTY,Lost Property,563
+Lot Condition,LOT CONDITION,Lot Condition,74
+Maintenance or Facility,MAINTENANCE OR FACILITY,Maintenance or Facility,1719
+Missed Collection,MISSED COLLECTION,Missed Collection,1941
+Mobile Food Vendor,MOBILE FOOD VENDOR,Mobile Food Vendor,221
+Mold,MOLD,Mold,20
+Municipal Parking Facility,MUNICIPAL PARKING FACILITY,Municipal Parking Facility,2
+New Tree Request,NEW TREE REQUEST,New Tree Request,86
+Noise,NOISE,Noise,6168
+Noise - Commercial,NOISE - COMMERCIAL,Noise - Commercial,5200
+Noise - Helicopter,NOISE - HELICOPTER,Noise - Helicopter,320
+Noise - House of Worship,NOISE - HOUSE OF WORSHIP,Noise - House of Worship,100
+Noise - Park,NOISE - PARK,Noise - Park,396
+Noise - Residential,NOISE - RESIDENTIAL,Noise - Residential,31456
+Noise - Street/Sidewalk,NOISE - STREET/SIDEWALK,Noise - Street/Sidewalk,10207
+Noise - Vehicle,NOISE - VEHICLE,Noise - Vehicle,3801
+Non-Emergency Police Matter,NON-EMERGENCY POLICE MATTER,Non-Emergency Police Matter,1767
+Non-Residential Heat,NON-RESIDENTIAL HEAT,Non-Residential Heat,112
+Obstruction,OBSTRUCTION,Obstruction,1476
+Outdoor Dining,OUTDOOR DINING,Outdoor Dining,201
+OUTSIDE BUILDING,OUTSIDE BUILDING,OUTSIDE BUILDING,90
+Outside Building,OUTSIDE BUILDING,OUTSIDE BUILDING,30
+Overgrown Tree/Branches,OVERGROWN TREE/BRANCHES,Overgrown Tree/Branches,1063
+PAINT/PLASTER,PAINT/PLASTER,PAINT/PLASTER,4650
+Paint/Plaster,PAINT/PLASTER,PAINT/PLASTER,1791
+Panhandling,PANHANDLING,Panhandling,1154
+Pet Sale,PET SALE,Pet Sale,29
+PLUMBING,PLUMBING,PLUMBING,5564
+Plumbing,PLUMBING,PLUMBING,2269
+Poison Ivy,POISON IVY,Poison Ivy,2
+Posting Advertisement,POSTING ADVERTISEMENT,Posting Advertisement,15
+Public Payphone Complaint,PUBLIC PAYPHONE COMPLAINT,Public Payphone Complaint,2
+Public Toilet,PUBLIC TOILET,Public Toilet,6
+Real Time Enforcement,REAL TIME ENFORCEMENT,Real Time Enforcement,548
+Recycling Basket Complaint,RECYCLING BASKET COMPLAINT,Recycling Basket Complaint,10
+Residential Disposal Complaint,RESIDENTIAL DISPOSAL COMPLAINT,Residential Disposal Complaint,982
+Rodent,RODENT,Rodent,2235
+Root/Sewer/Sidewalk Condition,ROOT/SEWER/SIDEWALK CONDITION,Root/Sewer/Sidewalk Condition,749
+SAFETY,SAFETY,SAFETY,1077
+Safety,SAFETY,SAFETY,536
+Sanitation Worker or Vehicle Complaint,SANITATION WORKER OR VEHICLE COMPLAINT,Sanitation Worker or Vehicle Complaint,260
+Scaffold Safety,SCAFFOLD SAFETY,Scaffold Safety,10
+Sewer Maintenance,SEWER MAINTENANCE,Sewer Maintenance,3376
+Sidewalk Condition,SIDEWALK CONDITION,Sidewalk Condition,2234
+Smoking or Vaping,SMOKING OR VAPING,Smoking or Vaping,709
+Snow or Ice,SNOW OR ICE,Snow or Ice,2
+Special Natural Area District (SNAD),SPECIAL NATURAL AREA DISTRICT (SNAD),Special Natural Area District (SNAD),1
+Special Operations,SPECIAL OPERATIONS,Special Operations,1
+Special Projects Inspection Team (SPIT),SPECIAL PROJECTS INSPECTION TEAM (SPIT),Special Projects Inspection Team (SPIT),324
+Street Condition,STREET CONDITION,Street Condition,5538
+Street Light Condition,STREET LIGHT CONDITION,Street Light Condition,4751
+Street Sign - Damaged,STREET SIGN - DAMAGED,Street Sign - Damaged,541
+Street Sign - Dangling,STREET SIGN - DANGLING,Street Sign - Dangling,397
+Street Sign - Missing,STREET SIGN - MISSING,Street Sign - Missing,263
+Street Sweeping Complaint,STREET SWEEPING COMPLAINT,Street Sweeping Complaint,1208
+Tattooing,TATTOOING,Tattooing,23
+Taxi Complaint,TAXI COMPLAINT,Taxi Complaint,817
+Taxi Compliment,TAXI COMPLIMENT,Taxi Compliment,8
+Taxi Report,TAXI REPORT,Taxi Report,75
+Tobacco or Non-Tobacco Sale,TOBACCO OR NON-TOBACCO SALE,Tobacco or Non-Tobacco Sale,12
+Traffic,TRAFFIC,Traffic,2496
+Traffic Signal Condition,TRAFFIC SIGNAL CONDITION,Traffic Signal Condition,4067
+Unleashed Dog,UNLEASHED DOG,Unleashed Dog,143
+Unsanitary Animal Facility,UNSANITARY ANIMAL FACILITY,Unsanitary Animal Facility,7
+Unsanitary Animal Pvt Property,UNSANITARY ANIMAL PVT PROPERTY,Unsanitary Animal Pvt Property,197
+UNSANITARY CONDITION,UNSANITARY CONDITION,UNSANITARY CONDITION,9235
+Unsanitary Condition,UNSANITARY CONDITION,UNSANITARY CONDITION,3616
+Unsanitary Pigeon Condition,UNSANITARY PIGEON CONDITION,Unsanitary Pigeon Condition,147
+Uprooted Stump,UPROOTED STUMP,Uprooted Stump,36
+Urinating in Public,URINATING IN PUBLIC,Urinating in Public,144
+Vendor Enforcement,VENDOR ENFORCEMENT,Vendor Enforcement,1809
+Violation of Park Rules,VIOLATION OF PARK RULES,Violation of Park Rules,210
+Waste Water Treatment Plant,WASTE WATER TREATMENT PLANT,Waste Water Treatment Plant,44
+Water Conservation,WATER CONSERVATION,Water Conservation,216
+WATER LEAK,WATER LEAK,WATER LEAK,3498
+Water Leak,WATER LEAK,WATER LEAK,1592
+Water Maintenance,WATER MAINTENANCE,Water Maintenance,3932
+Water Quality,WATER QUALITY,Water Quality,99
+Wayfinding,WAYFINDING,Wayfinding,5
+Window Guard,WINDOW GUARD,Window Guard,1
+Wood Pile Remaining,WOOD PILE REMAINING,Wood Pile Remaining,100
+X-Ray Machine/Equipment,X-RAY MACHINE/EQUIPMENT,X-Ray Machine/Equipment,1
