@@ -69,7 +69,8 @@ code, README, requirements, charts and example results.
 | [44](day-44-network-intrusion-detection/) | Network Intrusion Detection — RT-IoT2022 (UCI, CC BY 4.0), 123,117 flows but 85.1% exact duplicates after dropping identifiers/ports (DOS flood 94,659 flows = 57 patterns); 18,262 distinct patterns, stratified split: HistGradientBoosting wins validation PR-AUC 0.99927 (simple baseline 0.74061, prevalence 0.34539); threshold 0.379 from validation FPR≤1%; test precision 0.984, recall 0.995, FPR 0.88% (TP1258 FP21 TN2370 FN6), PR-AUC 0.99962; Wipro bulb FPR 6.82% vs MQTT 0.12%; unseen ARP recall 70.7%; scenario precision 0.534 at 1% prevalence, 0.102 at 0.1%; benchmark ≠ production IDS; pytest 26/26 | Cybersecurity | ✅ Done (2026-12-21) |
 | [45](day-45-login-activity-anomaly-detector/) | Login Activity Anomaly Detector — **synthetic only** (seed 42, 400 pseudonymous users, RFC 5737 TEST-NET IPs, fictional regions; no real IdP estimate, circularity caveat): 84,605 events, scored prevalence 2.416%, causal per-user-history features (current `auth_result` excluded), rules R1–R7 vs logistic/IsolationForest/HistGradientBoosting; HistGB wins validation PR-AUC 0.962342 (rules 0.271700); threshold 0.040582 (val-B FPR≤1%, Platt on val-A); test precision 0.667304, recall 0.933155, FPR 0.010404 (TP349 FP174 TN16551 FN25), PR-AUC 0.944028, 305.87 alerts/10k; T3 unusual-hour recall 61/84 vs T1 90/90, T2 69/69, T4 61/61, T5 68/70, episodes 208/231; held-out spraying S1 491/507, shift S2 0.626/0.858, unseen-user S3 0.707/0.921; scenario precision 0.697 @2.5%, 0.311 @0.5%, 0.082 @0.1%, 0.009 @0.01%; pytest 33/33 | Cybersecurity | ✅ Done (2026-12-22) |
 | [46](day-46-city-complaint-intelligence-dashboard/) | City Complaint Intelligence Dashboard — NYC Open Data 311 (erm2-nwe9), November 2026 cohort fetched 2026-12-23, 332,631 requests exact + deterministic 5% sample n=16,621 (validation max diff 0.363 pp): NYPD+HPD 71.2% of volume; Illegal Parking 17.2%, HEAT/HOT WATER 13.4% (case variants merged); sample median response 0.29d, p90 8.74d (valid closed only, censoring caveat); backlog 37,295 (11.2%), HPD 53.0% of backlog; Brooklyn 32.0% of counts (counts ≠ rates, no population denominator); pytest 30/30 | Public services | ✅ Done (2026-12-23) |
-| 47–60 | See the roadmap catalog | — | Planned |
+| [47](day-47-restaurant-food-safety-inspection-analytics/) | Restaurant Food Safety Inspection Analytics — NYC Open Data DOHMH (43nn-pn8j), Jan 2025–Nov 2026, active establishments only, 174,133 citation rows exact + deterministic 10% CAMIS-cluster sample n=2,637 establishments / 5,463 inspections (validation max diff 1.785 pp Queens, cluster-robust SE 1.175 pp, exact 26.30% inside 95% interval [22.22, 26.83]; gate amended to max standardized diff ≲2, observed 1.73): critical 53.8% of applicable citations (exact) vs 79.4% of coded sample inspections with ≥1 Critical (grains kept apart); top code 10F 14.1%, top-10 codes 64.6% of rows; repeat code 68.7% pooled, 54.9%/80.4%/93.4% at 2/3/4+ inspections; poor Cycle Initials re-inspected median 85 days, 27.7% within 60 days, 259 censored; counts ≠ rates, no safety ranking; pytest 38/38 | Public services | ✅ Done (2026-12-24) |
+| 48–60 | See the roadmap catalog | — | Planned |
 
 ## Live demos
 
@@ -419,6 +420,41 @@ reporting propensity shapes the map. Tests 30/30 pass, coverage
 70.14%. Full detail in
 [Day 46](day-46-city-complaint-intelligence-dashboard/) →
 [`outputs/insights_summary.md`](day-46-city-complaint-intelligence-dashboard/outputs/insights_summary.md).
+
+Day 47 headline findings (NYC Open Data, DOHMH New York City
+Restaurant Inspection Results, 43nn-pn8j, inspections dated Jan
+2025–Nov 2026, extract as of 2026-12-24, active establishments
+only, `synthetic: false`; exact full-window aggregates for
+volume/mix/citations plus a deterministic 10% CAMIS-cluster sample
+(`camis::number % 10 = 0`, n=2,637 establishments / 5,463
+inspections) for inspection-grain grades, repeats, re-inspection
+timing and closures): this describes inspection-system patterns in
+aggregate — it does not rank restaurants, boroughs or cuisines by
+safety and does not estimate foodborne-illness risk, because
+scores/grades are point-in-time visit results under
+outcome-dependent re-inspection (B/C only from re-inspections,
+pending states censor recent months, closed restaurants drop out
+of the rolling extract, counts are not rates). Validation max
+difference is 1.785 pp (Queens sample citation share 24.52% vs
+exact 26.30%), above the original 1.0 pp gate but within
+cluster-robust sampling uncertainty (Queens SE 1.175 pp, exact
+share inside the 95% interval [22.22, 26.83], only 2 of 51 diffs
+>1 pp, max standardized diff 1.73; gate amended to ≲2, residual
+deterministic-modulo caveat published). Monthly citation rows rose
+from 6,652 (Jan 2025) to a 9,539 peak (Aug 2026) at 3.28–3.91
+citations per distinct CAMIS. Critical share is 53.8% of 170,910
+applicable citations (exact, citation grain) vs 79.4% of 5,256
+coded sample inspections carrying ≥1 Critical citation — different
+quantities, never averaged; top code 10F is 14.1% of rows and the
+top-10 codes are 64.6%. Repeat codes affect 68.7% of sample
+establishments with ≥2 inspections pooled, honestly stratified at
+54.9% / 80.4% / 93.4% for 2 / 3 / 4+ inspections. Poor Cycle
+Initials (score ≥14, n=997 with full follow-up) wait: 27.7%
+re-inspected within 60 days, median 85 days among 738 observed
+pairs, 259 censored. Tests 38/38 pass, coverage 76.88%. Full
+detail in
+[Day 47](day-47-restaurant-food-safety-inspection-analytics/) →
+[`outputs/insights_summary.md`](day-47-restaurant-food-safety-inspection-analytics/outputs/insights_summary.md).
 
 ## Roadmap phases
 
