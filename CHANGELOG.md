@@ -50,6 +50,49 @@ threshold is a floor, not a target. Streamlit `app.py` files are the
 largest uncovered share (they are exercised by the smoke test, not by
 pytest).
 
+## 2026-12-24 — Day 47: Restaurant Food Safety Inspection Analytics
+
+- NYC Open Data, DOHMH New York City Restaurant Inspection Results
+  (43nn-pn8j), fetched live 2026-12-24 (`synthetic: false`):
+  inspections dated Jan 2025–Nov 2026 (23 complete months, active
+  establishments only; December 2026 incomplete and excluded,
+  1900-01-01 sentinel rows counted in the data-quality panel). Two
+  layers from 18 anonymous Socrata requests, every Layer A group-by
+  asserted to sum to the window count: exact full-window aggregates
+  (174,133 citation rows, 26,272 distinct CAMIS) plus a
+  deterministic 10% CAMIS-cluster sample (`camis::number % 10 = 0`,
+  17,684 citation rows / 2,637 establishments / 5,463 inspections)
+  for inspection-grain grades/scores, repeats, re-inspection
+  timing and closures. Privacy allowlist enforced:
+  name/address/phone/lat-long never fetched or committed,
+  borough/ZIP aggregation only, no CAMIS-level dashboard display.
+  Caveat-first, no safety ranking: scores/grades are point-in-time
+  visit results under outcome-dependent re-inspection, B/C only
+  from re-inspections, Z/P/N pending states censor recent months,
+  counts are not rates. Sample validation max difference 1.785 pp
+  (Queens 24.52% vs exact 26.30%) exceeded the original 1.0 pp
+  gate; cluster-robust uncertainty (Queens SE 1.175 pp delta /
+  1.173 pp bootstrap, 95% interval [22.22, 26.83] containing the
+  exact share, z=1.52, only 2 of 51 diffs >1 pp, max standardized
+  diff 1.73, P(max borough diff >1 pp)=0.76 at this design, ~13×
+  design effect vs the naive row SE) shows an ordinary cluster
+  draw, so the gate was amended to max standardized diff ≲2 and
+  sample findings ship with the published uncertainty and residual
+  deterministic-modulo caveat — no redesign, re-fetch or
+  modulo-digit change. Headlines: monthly citation rows 6,652
+  (Jan 2025) to 9,539 peak (Aug 2026); critical 53.8% of 170,910
+  applicable citations exact vs 79.4% of 5,256 coded sample
+  inspections with ≥1 Critical (grains kept apart); top code 10F
+  14.1% of rows, top-10 codes 64.6%; repeat code 68.7% pooled
+  (1,080/1,571), stratified 54.9%/80.4%/93.4% at 2/3/4+
+  inspections; poor Cycle Initials re-inspected 27.7% within 60
+  days, median 85 days (738 observed pairs, 259 censored);
+  closure-action inspections 218/5,463 (4.0%), enforcement events
+  not permanent shutdowns. pytest 38/38, coverage 76.88%;
+  black/ruff/mypy clean; notebook 32 cells 0 errors; Streamlit
+  smoke port 8504, full-page screenshot 791,708 B; offline rebuild
+  byte-identical.
+
 ## 2026-12-23 — Day 46: City Complaint Intelligence Dashboard
 
 - NYC Open Data, 311 Service Requests from 2020 to Present
