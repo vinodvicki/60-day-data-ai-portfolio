@@ -1,0 +1,276 @@
+{
+  "attribution": "Source: NYC Open Data, DOHMH New York City Restaurant Inspection Results (43nn-pn8j), accessed 2026-12-24; window/sampling/filtering described in data/README.md",
+  "dataset": "DOHMH New York City Restaurant Inspection Results",
+  "dataset_id": "43nn-pn8j",
+  "endpoint": "https://data.cityofnewyork.us/resource/43nn-pn8j.json",
+  "fetched_at_utc": "2026-12-24T14:16:58Z",
+  "fields_committed": [
+    "camis",
+    "boro",
+    "zipcode",
+    "cuisine_description",
+    "inspection_date",
+    "inspection_type",
+    "action_category",
+    "violation_code",
+    "critical_flag",
+    "score",
+    "grade",
+    "grade_date",
+    "source_row"
+  ],
+  "fields_excluded_privacy": [
+    "dba",
+    "building",
+    "street",
+    "phone",
+    "latitude",
+    "longitude",
+    "location",
+    "bin",
+    "bbl",
+    "nta",
+    "census_tract",
+    "community_board",
+    "council_district",
+    "record_date"
+  ],
+  "fields_fetched": [
+    "camis",
+    "boro",
+    "zipcode",
+    "cuisine_description",
+    "inspection_date",
+    "inspection_type",
+    "action",
+    "violation_code",
+    "critical_flag",
+    "score",
+    "grade",
+    "grade_date"
+  ],
+  "known_drift_note": "Scores are updated after adjudication and the extract updates daily; a re-fetch will not byte-match the committed cache. Provenance is this fetch timestamp, the queries and the row counts; --offline reproduces every processed figure from the cache.",
+  "licence_note": "NYC Local Law 11 of 2012: public datasets available without registration, licence requirement or usage restrictions; metadata licence is null by design. Attribute the source and describe window/sampling/filtering (data/README.md).",
+  "provenance_notes": [],
+  "queries": [
+    {
+      "name": "window_count",
+      "params": {
+        "$limit": "50000",
+        "$select": "count(*) as citation_rows, count(distinct camis) as distinct_camis",
+        "$where": "inspection_date >= '2025-01-01T00:00:00' AND inspection_date < '2026-12-01T00:00:00'"
+      },
+      "raw_file": null
+    },
+    {
+      "name": "monthly_counts",
+      "params": {
+        "$group": "month",
+        "$limit": "50000",
+        "$order": "month ASC",
+        "$select": "date_trunc_ym(inspection_date) as month, count(*) as citation_rows, count(distinct camis) as distinct_camis",
+        "$where": "inspection_date >= '2025-01-01T00:00:00' AND inspection_date < '2026-12-01T00:00:00'"
+      },
+      "raw_file": "monthly_counts.csv"
+    },
+    {
+      "name": "borough_counts",
+      "params": {
+        "$group": "boro",
+        "$limit": "50000",
+        "$order": "boro ASC",
+        "$select": "boro, count(*) as citation_rows, count(distinct camis) as distinct_camis",
+        "$where": "inspection_date >= '2025-01-01T00:00:00' AND inspection_date < '2026-12-01T00:00:00'"
+      },
+      "raw_file": "borough_counts.csv"
+    },
+    {
+      "name": "borough_critical",
+      "params": {
+        "$group": "boro, critical_flag",
+        "$limit": "50000",
+        "$order": "boro ASC, critical_flag ASC",
+        "$select": "boro, critical_flag, count(*) as citation_rows",
+        "$where": "inspection_date >= '2025-01-01T00:00:00' AND inspection_date < '2026-12-01T00:00:00'"
+      },
+      "raw_file": "borough_critical.csv"
+    },
+    {
+      "name": "inspection_type_counts",
+      "params": {
+        "$group": "inspection_type",
+        "$limit": "50000",
+        "$order": "inspection_type ASC",
+        "$select": "inspection_type, count(*) as citation_rows, count(score) as score_present_rows, count(grade) as grade_present_rows",
+        "$where": "inspection_date >= '2025-01-01T00:00:00' AND inspection_date < '2026-12-01T00:00:00'"
+      },
+      "raw_file": "inspection_type_counts.csv"
+    },
+    {
+      "name": "grade_row_counts",
+      "params": {
+        "$group": "grade",
+        "$limit": "50000",
+        "$order": "grade ASC",
+        "$select": "grade, count(*) as citation_rows",
+        "$where": "inspection_date >= '2025-01-01T00:00:00' AND inspection_date < '2026-12-01T00:00:00'"
+      },
+      "raw_file": "grade_row_counts.csv"
+    },
+    {
+      "name": "critical_flag_counts",
+      "params": {
+        "$group": "critical_flag",
+        "$limit": "50000",
+        "$order": "critical_flag ASC",
+        "$select": "critical_flag, count(*) as citation_rows",
+        "$where": "inspection_date >= '2025-01-01T00:00:00' AND inspection_date < '2026-12-01T00:00:00'"
+      },
+      "raw_file": "critical_flag_counts.csv"
+    },
+    {
+      "name": "action_counts",
+      "params": {
+        "$group": "action",
+        "$limit": "50000",
+        "$order": "action ASC",
+        "$select": "action, count(*) as citation_rows",
+        "$where": "inspection_date >= '2025-01-01T00:00:00' AND inspection_date < '2026-12-01T00:00:00'"
+      },
+      "raw_file": "action_counts.csv"
+    },
+    {
+      "name": "violation_code_counts",
+      "params": {
+        "$group": "violation_code, critical_flag",
+        "$limit": "50000",
+        "$order": "violation_code ASC, critical_flag ASC",
+        "$select": "violation_code, critical_flag, count(*) as citation_rows",
+        "$where": "inspection_date >= '2025-01-01T00:00:00' AND inspection_date < '2026-12-01T00:00:00'"
+      },
+      "raw_file": "violation_code_counts.csv"
+    },
+    {
+      "name": "violation_lookup",
+      "params": {
+        "$group": "violation_code, violation_description, critical_flag",
+        "$limit": "50000",
+        "$order": "violation_code ASC, violation_description ASC, critical_flag ASC",
+        "$select": "violation_code, violation_description, critical_flag, count(*) as citation_rows",
+        "$where": "inspection_date >= '2025-01-01T00:00:00' AND inspection_date < '2026-12-01T00:00:00'"
+      },
+      "raw_file": "violation_lookup.csv"
+    },
+    {
+      "name": "cuisine_counts",
+      "params": {
+        "$group": "cuisine_description",
+        "$limit": "50000",
+        "$order": "cuisine_description ASC",
+        "$select": "cuisine_description, count(*) as citation_rows, count(distinct camis) as distinct_camis",
+        "$where": "inspection_date >= '2025-01-01T00:00:00' AND inspection_date < '2026-12-01T00:00:00'"
+      },
+      "raw_file": "cuisine_counts.csv"
+    },
+    {
+      "name": "zip_counts",
+      "params": {
+        "$group": "zipcode",
+        "$limit": "50000",
+        "$order": "zipcode ASC",
+        "$select": "zipcode, count(*) as citation_rows, count(distinct camis) as distinct_camis",
+        "$where": "inspection_date >= '2025-01-01T00:00:00' AND inspection_date < '2026-12-01T00:00:00'"
+      },
+      "raw_file": "zip_counts.csv"
+    },
+    {
+      "name": "month_critical",
+      "params": {
+        "$group": "month, critical_flag",
+        "$limit": "50000",
+        "$order": "month ASC, critical_flag ASC",
+        "$select": "date_trunc_ym(inspection_date) as month, critical_flag, count(*) as citation_rows",
+        "$where": "inspection_date >= '2025-01-01T00:00:00' AND inspection_date < '2026-12-01T00:00:00'"
+      },
+      "raw_file": "month_critical.csv"
+    },
+    {
+      "name": "month_inspection_type",
+      "params": {
+        "$group": "month, inspection_type",
+        "$limit": "50000",
+        "$order": "month ASC, inspection_type ASC",
+        "$select": "date_trunc_ym(inspection_date) as month, inspection_type, count(*) as citation_rows",
+        "$where": "inspection_date >= '2025-01-01T00:00:00' AND inspection_date < '2026-12-01T00:00:00'"
+      },
+      "raw_file": "month_inspection_type.csv"
+    },
+    {
+      "name": "sentinel_count",
+      "params": {
+        "$limit": "50000",
+        "$select": "count(*) as sentinel_rows",
+        "$where": "inspection_date = '1900-01-01T00:00:00'"
+      },
+      "raw_file": null
+    },
+    {
+      "name": "record_date_max",
+      "params": {
+        "$limit": "50000",
+        "$select": "max(record_date) as record_date_max"
+      },
+      "raw_file": null
+    },
+    {
+      "name": "sample_count",
+      "params": {
+        "$limit": "50000",
+        "$select": "count(*) as sample_rows, count(distinct camis) as sample_distinct_camis",
+        "$where": "inspection_date >= '2025-01-01T00:00:00' AND inspection_date < '2026-12-01T00:00:00' AND camis::number % 10 = 0"
+      },
+      "raw_file": null
+    },
+    {
+      "name": "sample_rows",
+      "params": {
+        "$limit": "50000",
+        "$order": "inspection_date ASC, camis ASC, inspection_type ASC, violation_code ASC",
+        "$select": "camis, boro, zipcode, cuisine_description, inspection_date, inspection_type, action, violation_code, critical_flag, score, grade, grade_date",
+        "$where": "inspection_date >= '2025-01-01T00:00:00' AND inspection_date < '2026-12-01T00:00:00' AND camis::number % 10 = 0"
+      },
+      "raw_file": "nyc_restaurant_inspections_sample.csv.gz"
+    }
+  ],
+  "raw_row_counts": {
+    "action_counts": 5,
+    "borough_counts": 6,
+    "borough_critical": 18,
+    "critical_flag_counts": 3,
+    "cuisine_counts": 90,
+    "grade_row_counts": 7,
+    "inspection_type_counts": 32,
+    "month_critical": 69,
+    "month_inspection_type": 518,
+    "monthly_counts": 23,
+    "violation_code_counts": 112,
+    "violation_lookup": 124,
+    "zip_counts": 235
+  },
+  "record_date_max": "2026-12-23",
+  "sample_distinct_camis": 2637,
+  "sample_establishment_share": 0.100373,
+  "sample_row_share": 0.101555,
+  "sample_rows": 17684,
+  "sample_rule": "camis::number % 10 = 0",
+  "sentinel_1900_rows": 4164,
+  "synthetic": false,
+  "window": {
+    "inspection_date_before": "2026-12-01T00:00:00",
+    "inspection_date_from": "2025-01-01T00:00:00",
+    "label": "inspections dated Jan 2025-Nov 2026, extract as of 2026-12-24, active establishments only",
+    "where": "inspection_date >= '2025-01-01T00:00:00' AND inspection_date < '2026-12-01T00:00:00'"
+  },
+  "window_distinct_camis": 26272,
+  "window_rows": 174133
+}
