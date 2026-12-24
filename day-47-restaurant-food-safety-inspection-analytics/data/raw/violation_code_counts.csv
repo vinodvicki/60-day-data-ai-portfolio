@@ -1,0 +1,113 @@
+violation_code,critical_flag,citation_rows
+02A,Critical,164
+02B,Critical,9366
+02C,Critical,187
+02D,Critical,16
+02F,Critical,191
+02G,Critical,11651
+02H,Critical,1499
+02I,Critical,78
+03A,Critical,881
+03B,Critical,144
+03C,Critical,95
+03D,Critical,1
+03E,Critical,30
+03F,Critical,3
+03G,Critical,4
+03I,Critical,232
+04A,Critical,4545
+04B,Critical,6
+04C,Critical,433
+04D,Critical,82
+04E,Critical,133
+04F,Critical,161
+04H,Critical,3570
+04I,Critical,1
+04J,Critical,1244
+04K,Critical,1627
+04L,Critical,7612
+04M,Critical,2845
+04N,Critical,6264
+04O,Critical,286
+04P,Critical,104
+05A,Critical,192
+05B,Critical,67
+05C,Critical,361
+05D,Critical,3485
+05E,Critical,148
+05F,Critical,577
+05H,Critical,584
+06A,Critical,2840
+06B,Critical,655
+06C,Critical,12060
+06D,Critical,10857
+06E,Critical,3198
+06F,Critical,3208
+06G,Critical,94
+06H,Critical,2
+07A,Critical,11
+08A,Not Critical,14127
+08B,Not Critical,1052
+08C,Not Critical,2927
+09A,Critical,190
+09A,Not Critical,438
+09B,Not Critical,1706
+09C,Not Critical,2703
+09D,Not Critical,15
+09E,Not Critical,1626
+10A,Not Critical,558
+10B,Not Critical,11384
+10C,Not Critical,121
+10D,Not Critical,1065
+10E,Not Critical,1406
+10F,Not Critical,24480
+10G,Not Critical,4631
+10H,Not Critical,2300
+15-01,Not Applicable,28
+15-17,Not Applicable,1
+15-21,Not Applicable,83
+15-22,Not Applicable,23
+15-26,Not Applicable,1
+15-27,Not Applicable,74
+15-32,Not Applicable,1
+15-33,Not Applicable,1
+15-37,Not Applicable,56
+15-39,Not Applicable,45
+15-42,Not Applicable,69
+16-01,Not Applicable,1
+16-02,Not Applicable,234
+16-03,Not Applicable,208
+16-04,Not Applicable,95
+16-06,Not Applicable,77
+16-08,Not Applicable,28
+16-09,Not Applicable,1
+16-10,Not Applicable,17
+16-11,Not Applicable,6
+18-11,Not Critical,164
+18-12,Not Critical,7
+18-13,Not Critical,11
+18-14,Not Critical,18
+19-01,Not Critical,2
+19-02,Not Critical,3
+19-03,Not Critical,1
+19-04,Not Critical,20
+19-05,Not Critical,76
+19-06,Not Critical,577
+19-07,Not Critical,133
+19-08,Not Critical,7
+19-10,Not Critical,344
+20-01,Not Critical,464
+20-02,Not Critical,4
+20-03,Not Critical,1
+20-04,Not Critical,1293
+20-05,Not Critical,54
+20-06,Not Critical,1460
+20-07,Not Critical,6
+20-08,Not Critical,1249
+28-01,Not Critical,430
+28-03,Not Critical,128
+28-04,Not Critical,116
+28-05,Not Critical,369
+28-06,Not Critical,1440
+28-07,Not Critical,10
+,Not Applicable,2174

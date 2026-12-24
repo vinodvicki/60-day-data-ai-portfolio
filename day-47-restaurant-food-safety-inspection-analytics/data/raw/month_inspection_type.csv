@@ -1,0 +1,519 @@
+month,inspection_type,citation_rows
+2025-01,Administrative Miscellaneous / Compliance Inspection,3
+2025-01,Administrative Miscellaneous / Initial Inspection,268
+2025-01,Administrative Miscellaneous / Re-inspection,59
+2025-01,Administrative Miscellaneous / Reopening Inspection,1
+2025-01,Administrative Miscellaneous / Second Compliance Inspection,4
+2025-01,Calorie Posting / Compliance Inspection,1
+2025-01,Calorie Posting / Initial Inspection,22
+2025-01,Calorie Posting / Re-inspection,1
+2025-01,Cycle Inspection / Compliance Inspection,45
+2025-01,Cycle Inspection / Initial Inspection,3192
+2025-01,Cycle Inspection / Re-inspection,2193
+2025-01,Cycle Inspection / Reopening Inspection,60
+2025-01,Cycle Inspection / Second Compliance Inspection,10
+2025-01,Pre-permit (Non-operational) / Compliance Inspection,2
+2025-01,Pre-permit (Non-operational) / Initial Inspection,57
+2025-01,Pre-permit (Non-operational) / Re-inspection,8
+2025-01,Pre-permit (Non-operational) / Second Compliance Inspection,4
+2025-01,Pre-permit (Operational) / Compliance Inspection,45
+2025-01,Pre-permit (Operational) / Initial Inspection,474
+2025-01,Pre-permit (Operational) / Re-inspection,160
+2025-01,Pre-permit (Operational) / Reopening Inspection,8
+2025-01,Pre-permit (Operational) / Second Compliance Inspection,8
+2025-01,Smoke-Free Air Act / Initial Inspection,8
+2025-01,Smoke-Free Air Act / Re-inspection,2
+2025-01,Sodium Warning / Initial Inspection,2
+2025-01,Trans Fat / Initial Inspection,11
+2025-01,Trans Fat / Re-inspection,4
+2025-02,Administrative Miscellaneous / Compliance Inspection,3
+2025-02,Administrative Miscellaneous / Initial Inspection,148
+2025-02,Administrative Miscellaneous / Re-inspection,72
+2025-02,Calorie Posting / Initial Inspection,6
+2025-02,Calorie Posting / Re-inspection,7
+2025-02,Cycle Inspection / Compliance Inspection,14
+2025-02,Cycle Inspection / Initial Inspection,1721
+2025-02,Cycle Inspection / Re-inspection,2188
+2025-02,Cycle Inspection / Reopening Inspection,19
+2025-02,Cycle Inspection / Second Compliance Inspection,2
+2025-02,Pre-permit (Non-operational) / Initial Inspection,56
+2025-02,Pre-permit (Operational) / Compliance Inspection,4
+2025-02,Pre-permit (Operational) / Initial Inspection,1029
+2025-02,Pre-permit (Operational) / Re-inspection,82
+2025-02,Pre-permit (Operational) / Reopening Inspection,5
+2025-02,Smoke-Free Air Act / Initial Inspection,16
+2025-02,Smoke-Free Air Act / Re-inspection,2
+2025-02,Sodium Warning / Initial Inspection,3
+2025-02,Sodium Warning / Re-inspection,1
+2025-02,Trans Fat / Initial Inspection,5
+2025-02,Trans Fat / Re-inspection,2
+2025-03,Administrative Miscellaneous / Compliance Inspection,4
+2025-03,Administrative Miscellaneous / Initial Inspection,311
+2025-03,Administrative Miscellaneous / Re-inspection,31
+2025-03,Administrative Miscellaneous / Reopening Inspection,5
+2025-03,Administrative Miscellaneous / Second Compliance Inspection,3
+2025-03,Calorie Posting / Initial Inspection,13
+2025-03,Calorie Posting / Re-inspection,3
+2025-03,Cycle Inspection / Compliance Inspection,53
+2025-03,Cycle Inspection / Initial Inspection,4019
+2025-03,Cycle Inspection / Re-inspection,386
+2025-03,Cycle Inspection / Reopening Inspection,85
+2025-03,Inter-Agency Task Force / Initial Inspection,2
+2025-03,Pre-permit (Non-operational) / Initial Inspection,77
+2025-03,Pre-permit (Non-operational) / Re-inspection,12
+2025-03,Pre-permit (Non-operational) / Second Compliance Inspection,3
+2025-03,Pre-permit (Operational) / Compliance Inspection,58
+2025-03,Pre-permit (Operational) / Initial Inspection,1096
+2025-03,Pre-permit (Operational) / Re-inspection,268
+2025-03,Pre-permit (Operational) / Reopening Inspection,30
+2025-03,Pre-permit (Operational) / Second Compliance Inspection,5
+2025-03,Smoke-Free Air Act / Initial Inspection,8
+2025-03,Sodium Warning / Initial Inspection,2
+2025-03,Trans Fat / Initial Inspection,15
+2025-03,Trans Fat / Re-inspection,1
+2025-04,Administrative Miscellaneous / Compliance Inspection,3
+2025-04,Administrative Miscellaneous / Initial Inspection,300
+2025-04,Administrative Miscellaneous / Re-inspection,51
+2025-04,Administrative Miscellaneous / Reopening Inspection,2
+2025-04,Calorie Posting / Initial Inspection,9
+2025-04,Calorie Posting / Re-inspection,5
+2025-04,Cycle Inspection / Compliance Inspection,45
+2025-04,Cycle Inspection / Initial Inspection,2544
+2025-04,Cycle Inspection / Re-inspection,1453
+2025-04,Cycle Inspection / Reopening Inspection,27
+2025-04,Inter-Agency Task Force / Initial Inspection,27
+2025-04,Pre-permit (Non-operational) / Compliance Inspection,5
+2025-04,Pre-permit (Non-operational) / Initial Inspection,60
+2025-04,Pre-permit (Non-operational) / Re-inspection,22
+2025-04,Pre-permit (Non-operational) / Second Compliance Inspection,1
+2025-04,Pre-permit (Operational) / Compliance Inspection,29
+2025-04,Pre-permit (Operational) / Initial Inspection,2095
+2025-04,Pre-permit (Operational) / Re-inspection,279
+2025-04,Pre-permit (Operational) / Reopening Inspection,24
+2025-04,Pre-permit (Operational) / Second Compliance Inspection,14
+2025-04,Smoke-Free Air Act / Initial Inspection,20
+2025-04,Sodium Warning / Initial Inspection,3
+2025-04,Trans Fat / Initial Inspection,18
+2025-04,Trans Fat / Re-inspection,1
+2025-05,Administrative Miscellaneous / Compliance Inspection,3
+2025-05,Administrative Miscellaneous / Initial Inspection,282
+2025-05,Administrative Miscellaneous / Re-inspection,54
+2025-05,Administrative Miscellaneous / Reopening Inspection,2
+2025-05,Calorie Posting / Initial Inspection,5
+2025-05,Calorie Posting / Re-inspection,5
+2025-05,Cycle Inspection / Compliance Inspection,11
+2025-05,Cycle Inspection / Initial Inspection,4342
+2025-05,Cycle Inspection / Re-inspection,882
+2025-05,Cycle Inspection / Reopening Inspection,59
+2025-05,Inter-Agency Task Force / Initial Inspection,114
+2025-05,Pre-permit (Non-operational) / Compliance Inspection,2
+2025-05,Pre-permit (Non-operational) / Initial Inspection,97
+2025-05,Pre-permit (Non-operational) / Re-inspection,2
+2025-05,Pre-permit (Operational) / Compliance Inspection,5
+2025-05,Pre-permit (Operational) / Initial Inspection,626
+2025-05,Pre-permit (Operational) / Re-inspection,183
+2025-05,Pre-permit (Operational) / Reopening Inspection,13
+2025-05,Pre-permit (Operational) / Second Compliance Inspection,4
+2025-05,Smoke-Free Air Act / Initial Inspection,14
+2025-05,Smoke-Free Air Act / Re-inspection,1
+2025-05,Sodium Warning / Initial Inspection,3
+2025-05,Trans Fat / Initial Inspection,11
+2025-06,Administrative Miscellaneous / Compliance Inspection,6
+2025-06,Administrative Miscellaneous / Initial Inspection,184
+2025-06,Administrative Miscellaneous / Re-inspection,33
+2025-06,Calorie Posting / Initial Inspection,1
+2025-06,Cycle Inspection / Compliance Inspection,32
+2025-06,Cycle Inspection / Initial Inspection,4116
+2025-06,Cycle Inspection / Re-inspection,601
+2025-06,Cycle Inspection / Reopening Inspection,57
+2025-06,Cycle Inspection / Second Compliance Inspection,4
+2025-06,Inter-Agency Task Force / Initial Inspection,68
+2025-06,Pre-permit (Non-operational) / Initial Inspection,72
+2025-06,Pre-permit (Non-operational) / Re-inspection,10
+2025-06,Pre-permit (Operational) / Compliance Inspection,32
+2025-06,Pre-permit (Operational) / Initial Inspection,299
+2025-06,Pre-permit (Operational) / Re-inspection,361
+2025-06,Pre-permit (Operational) / Reopening Inspection,16
+2025-06,Smoke-Free Air Act / Initial Inspection,11
+2025-06,Trans Fat / Initial Inspection,8
+2025-06,Trans Fat / Re-inspection,1
+2025-07,Administrative Miscellaneous / Compliance Inspection,4
+2025-07,Administrative Miscellaneous / Initial Inspection,232
+2025-07,Administrative Miscellaneous / Re-inspection,42
+2025-07,Administrative Miscellaneous / Reopening Inspection,3
+2025-07,Calorie Posting / Initial Inspection,9
+2025-07,Cycle Inspection / Compliance Inspection,11
+2025-07,Cycle Inspection / Initial Inspection,3574
+2025-07,Cycle Inspection / Re-inspection,1966
+2025-07,Cycle Inspection / Reopening Inspection,89
+2025-07,Inter-Agency Task Force / Initial Inspection,31
+2025-07,Pre-permit (Non-operational) / Compliance Inspection,1
+2025-07,Pre-permit (Non-operational) / Initial Inspection,132
+2025-07,Pre-permit (Non-operational) / Re-inspection,37
+2025-07,Pre-permit (Operational) / Compliance Inspection,43
+2025-07,Pre-permit (Operational) / Initial Inspection,958
+2025-07,Pre-permit (Operational) / Re-inspection,292
+2025-07,Pre-permit (Operational) / Reopening Inspection,27
+2025-07,Smoke-Free Air Act / Initial Inspection,8
+2025-07,Smoke-Free Air Act / Re-inspection,3
+2025-07,Trans Fat / Initial Inspection,9
+2025-07,Trans Fat / Re-inspection,4
+2025-08,Administrative Miscellaneous / Compliance Inspection,2
+2025-08,Administrative Miscellaneous / Initial Inspection,198
+2025-08,Administrative Miscellaneous / Re-inspection,81
+2025-08,Administrative Miscellaneous / Reopening Inspection,1
+2025-08,Calorie Posting / Initial Inspection,6
+2025-08,Calorie Posting / Re-inspection,3
+2025-08,Cycle Inspection / Compliance Inspection,37
+2025-08,Cycle Inspection / Initial Inspection,3460
+2025-08,Cycle Inspection / Re-inspection,2645
+2025-08,Cycle Inspection / Reopening Inspection,94
+2025-08,Cycle Inspection / Second Compliance Inspection,9
+2025-08,Inter-Agency Task Force / Initial Inspection,29
+2025-08,Pre-permit (Non-operational) / Compliance Inspection,5
+2025-08,Pre-permit (Non-operational) / Initial Inspection,118
+2025-08,Pre-permit (Non-operational) / Re-inspection,19
+2025-08,Pre-permit (Operational) / Compliance Inspection,28
+2025-08,Pre-permit (Operational) / Initial Inspection,362
+2025-08,Pre-permit (Operational) / Re-inspection,109
+2025-08,Pre-permit (Operational) / Reopening Inspection,23
+2025-08,Pre-permit (Operational) / Second Compliance Inspection,5
+2025-08,Smoke-Free Air Act / Initial Inspection,16
+2025-08,Smoke-Free Air Act / Re-inspection,6
+2025-08,Sodium Warning / Initial Inspection,3
+2025-08,Trans Fat / Initial Inspection,9
+2025-08,Trans Fat / Re-inspection,6
+2025-09,Administrative Miscellaneous / Compliance Inspection,9
+2025-09,Administrative Miscellaneous / Initial Inspection,203
+2025-09,Administrative Miscellaneous / Re-inspection,63
+2025-09,Administrative Miscellaneous / Reopening Inspection,3
+2025-09,Calorie Posting / Compliance Inspection,3
+2025-09,Calorie Posting / Initial Inspection,7
+2025-09,Calorie Posting / Re-inspection,2
+2025-09,Cycle Inspection / Compliance Inspection,45
+2025-09,Cycle Inspection / Initial Inspection,3778
+2025-09,Cycle Inspection / Re-inspection,1888
+2025-09,Cycle Inspection / Reopening Inspection,76
+2025-09,Inter-Agency Task Force / Initial Inspection,64
+2025-09,Inter-Agency Task Force / Re-inspection,1
+2025-09,Pre-permit (Non-operational) / Compliance Inspection,6
+2025-09,Pre-permit (Non-operational) / Initial Inspection,116
+2025-09,Pre-permit (Non-operational) / Re-inspection,17
+2025-09,Pre-permit (Operational) / Compliance Inspection,74
+2025-09,Pre-permit (Operational) / Initial Inspection,502
+2025-09,Pre-permit (Operational) / Re-inspection,194
+2025-09,Pre-permit (Operational) / Reopening Inspection,11
+2025-09,Pre-permit (Operational) / Second Compliance Inspection,23
+2025-09,Smoke-Free Air Act / Compliance Inspection,1
+2025-09,Smoke-Free Air Act / Initial Inspection,15
+2025-09,Smoke-Free Air Act / Re-inspection,1
+2025-09,Sodium Warning / Initial Inspection,2
+2025-09,Trans Fat / Initial Inspection,3
+2025-09,Trans Fat / Re-inspection,4
+2025-10,Administrative Miscellaneous / Compliance Inspection,2
+2025-10,Administrative Miscellaneous / Initial Inspection,228
+2025-10,Administrative Miscellaneous / Re-inspection,56
+2025-10,Calorie Posting / Initial Inspection,20
+2025-10,Calorie Posting / Re-inspection,1
+2025-10,Cycle Inspection / Compliance Inspection,57
+2025-10,Cycle Inspection / Initial Inspection,4166
+2025-10,Cycle Inspection / Re-inspection,1778
+2025-10,Cycle Inspection / Reopening Inspection,80
+2025-10,Cycle Inspection / Second Compliance Inspection,2
+2025-10,Inter-Agency Task Force / Initial Inspection,74
+2025-10,Pre-permit (Non-operational) / Compliance Inspection,2
+2025-10,Pre-permit (Non-operational) / Initial Inspection,142
+2025-10,Pre-permit (Non-operational) / Re-inspection,27
+2025-10,Pre-permit (Non-operational) / Second Compliance Inspection,1
+2025-10,Pre-permit (Operational) / Compliance Inspection,98
+2025-10,Pre-permit (Operational) / Initial Inspection,814
+2025-10,Pre-permit (Operational) / Re-inspection,289
+2025-10,Pre-permit (Operational) / Reopening Inspection,39
+2025-10,Smoke-Free Air Act / Initial Inspection,16
+2025-10,Smoke-Free Air Act / Re-inspection,2
+2025-10,Trans Fat / Initial Inspection,8
+2025-10,Trans Fat / Re-inspection,1
+2025-11,Administrative Miscellaneous / Compliance Inspection,3
+2025-11,Administrative Miscellaneous / Initial Inspection,221
+2025-11,Administrative Miscellaneous / Re-inspection,33
+2025-11,Administrative Miscellaneous / Second Compliance Inspection,1
+2025-11,Calorie Posting / Initial Inspection,9
+2025-11,Cycle Inspection / Compliance Inspection,36
+2025-11,Cycle Inspection / Initial Inspection,4159
+2025-11,Cycle Inspection / Re-inspection,1227
+2025-11,Cycle Inspection / Reopening Inspection,57
+2025-11,Pre-permit (Non-operational) / Compliance Inspection,3
+2025-11,Pre-permit (Non-operational) / Initial Inspection,92
+2025-11,Pre-permit (Non-operational) / Re-inspection,21
+2025-11,Pre-permit (Operational) / Compliance Inspection,75
+2025-11,Pre-permit (Operational) / Initial Inspection,507
+2025-11,Pre-permit (Operational) / Re-inspection,232
+2025-11,Pre-permit (Operational) / Reopening Inspection,13
+2025-11,Pre-permit (Operational) / Second Compliance Inspection,4
+2025-11,Smoke-Free Air Act / Initial Inspection,34
+2025-11,Smoke-Free Air Act / Re-inspection,3
+2025-11,Sodium Warning / Initial Inspection,4
+2025-11,Trans Fat / Initial Inspection,7
+2025-11,Trans Fat / Re-inspection,1
+2025-12,Administrative Miscellaneous / Compliance Inspection,3
+2025-12,Administrative Miscellaneous / Initial Inspection,383
+2025-12,Administrative Miscellaneous / Re-inspection,36
+2025-12,Calorie Posting / Initial Inspection,19
+2025-12,Cycle Inspection / Compliance Inspection,24
+2025-12,Cycle Inspection / Initial Inspection,3891
+2025-12,Cycle Inspection / Re-inspection,938
+2025-12,Cycle Inspection / Reopening Inspection,21
+2025-12,Inter-Agency Task Force / Initial Inspection,5
+2025-12,Pre-permit (Non-operational) / Initial Inspection,73
+2025-12,Pre-permit (Non-operational) / Re-inspection,8
+2025-12,Pre-permit (Non-operational) / Second Compliance Inspection,1
+2025-12,Pre-permit (Operational) / Compliance Inspection,46
+2025-12,Pre-permit (Operational) / Initial Inspection,3192
+2025-12,Pre-permit (Operational) / Re-inspection,280
+2025-12,Pre-permit (Operational) / Reopening Inspection,17
+2025-12,Smoke-Free Air Act / Initial Inspection,20
+2025-12,Sodium Warning / Initial Inspection,4
+2025-12,Trans Fat / Compliance Inspection,1
+2025-12,Trans Fat / Initial Inspection,20
+2025-12,Trans Fat / Re-inspection,1
+2026-01,Administrative Miscellaneous / Initial Inspection,330
+2026-01,Administrative Miscellaneous / Re-inspection,58
+2026-01,Administrative Miscellaneous / Reopening Inspection,1
+2026-01,Calorie Posting / Initial Inspection,21
+2026-01,Calorie Posting / Re-inspection,3
+2026-01,Cycle Inspection / Compliance Inspection,13
+2026-01,Cycle Inspection / Initial Inspection,3376
+2026-01,Cycle Inspection / Re-inspection,871
+2026-01,Cycle Inspection / Reopening Inspection,21
+2026-01,Inter-Agency Task Force / Initial Inspection,7
+2026-01,Pre-permit (Non-operational) / Compliance Inspection,3
+2026-01,Pre-permit (Non-operational) / Initial Inspection,72
+2026-01,Pre-permit (Non-operational) / Re-inspection,31
+2026-01,Pre-permit (Operational) / Compliance Inspection,7
+2026-01,Pre-permit (Operational) / Initial Inspection,1337
+2026-01,Pre-permit (Operational) / Re-inspection,278
+2026-01,Pre-permit (Operational) / Reopening Inspection,32
+2026-01,Smoke-Free Air Act / Initial Inspection,22
+2026-01,Smoke-Free Air Act / Re-inspection,3
+2026-01,Sodium Warning / Initial Inspection,1
+2026-01,Sodium Warning / Re-inspection,1
+2026-01,Trans Fat / Initial Inspection,6
+2026-02,Administrative Miscellaneous / Initial Inspection,269
+2026-02,Administrative Miscellaneous / Re-inspection,31
+2026-02,Administrative Miscellaneous / Reopening Inspection,1
+2026-02,Administrative Miscellaneous / Second Compliance Inspection,1
+2026-02,Calorie Posting / Initial Inspection,22
+2026-02,Calorie Posting / Re-inspection,3
+2026-02,Cycle Inspection / Initial Inspection,3581
+2026-02,Cycle Inspection / Re-inspection,728
+2026-02,Cycle Inspection / Reopening Inspection,35
+2026-02,Inter-Agency Task Force / Initial Inspection,11
+2026-02,Pre-permit (Non-operational) / Compliance Inspection,4
+2026-02,Pre-permit (Non-operational) / Initial Inspection,49
+2026-02,Pre-permit (Non-operational) / Re-inspection,8
+2026-02,Pre-permit (Non-operational) / Second Compliance Inspection,2
+2026-02,Pre-permit (Operational) / Compliance Inspection,10
+2026-02,Pre-permit (Operational) / Initial Inspection,993
+2026-02,Pre-permit (Operational) / Re-inspection,265
+2026-02,Pre-permit (Operational) / Reopening Inspection,37
+2026-02,Pre-permit (Operational) / Second Compliance Inspection,4
+2026-02,Smoke-Free Air Act / Initial Inspection,19
+2026-02,Smoke-Free Air Act / Re-inspection,1
+2026-02,Sodium Warning / Initial Inspection,2
+2026-02,Trans Fat / Initial Inspection,9
+2026-03,Administrative Miscellaneous / Compliance Inspection,3
+2026-03,Administrative Miscellaneous / Initial Inspection,302
+2026-03,Administrative Miscellaneous / Re-inspection,39
+2026-03,Administrative Miscellaneous / Reopening Inspection,5
+2026-03,Calorie Posting / Initial Inspection,28
+2026-03,Calorie Posting / Re-inspection,3
+2026-03,Cycle Inspection / Compliance Inspection,2
+2026-03,Cycle Inspection / Initial Inspection,5137
+2026-03,Cycle Inspection / Re-inspection,1195
+2026-03,Cycle Inspection / Reopening Inspection,61
+2026-03,Pre-permit (Non-operational) / Compliance Inspection,3
+2026-03,Pre-permit (Non-operational) / Initial Inspection,81
+2026-03,Pre-permit (Non-operational) / Re-inspection,5
+2026-03,Pre-permit (Operational) / Compliance Inspection,23
+2026-03,Pre-permit (Operational) / Initial Inspection,655
+2026-03,Pre-permit (Operational) / Re-inspection,272
+2026-03,Pre-permit (Operational) / Reopening Inspection,43
+2026-03,Smoke-Free Air Act / Initial Inspection,17
+2026-03,Smoke-Free Air Act / Re-inspection,4
+2026-03,Sodium Warning / Initial Inspection,1
+2026-03,Trans Fat / Initial Inspection,8
+2026-03,Trans Fat / Re-inspection,1
+2026-04,Administrative Miscellaneous / Compliance Inspection,6
+2026-04,Administrative Miscellaneous / Initial Inspection,370
+2026-04,Administrative Miscellaneous / Re-inspection,57
+2026-04,Administrative Miscellaneous / Reopening Inspection,1
+2026-04,Calorie Posting / Compliance Inspection,1
+2026-04,Calorie Posting / Initial Inspection,30
+2026-04,Calorie Posting / Re-inspection,5
+2026-04,Cycle Inspection / Compliance Inspection,23
+2026-04,Cycle Inspection / Initial Inspection,4531
+2026-04,Cycle Inspection / Re-inspection,1584
+2026-04,Cycle Inspection / Reopening Inspection,56
+2026-04,Inter-Agency Task Force / Initial Inspection,31
+2026-04,Pre-permit (Non-operational) / Initial Inspection,63
+2026-04,Pre-permit (Non-operational) / Re-inspection,23
+2026-04,Pre-permit (Operational) / Compliance Inspection,48
+2026-04,Pre-permit (Operational) / Initial Inspection,1542
+2026-04,Pre-permit (Operational) / Re-inspection,365
+2026-04,Pre-permit (Operational) / Reopening Inspection,47
+2026-04,Pre-permit (Operational) / Second Compliance Inspection,4
+2026-04,Smoke-Free Air Act / Initial Inspection,18
+2026-04,Smoke-Free Air Act / Re-inspection,2
+2026-04,Sodium Warning / Initial Inspection,9
+2026-04,Trans Fat / Initial Inspection,8
+2026-05,Administrative Miscellaneous / Compliance Inspection,1
+2026-05,Administrative Miscellaneous / Initial Inspection,273
+2026-05,Administrative Miscellaneous / Re-inspection,27
+2026-05,Administrative Miscellaneous / Reopening Inspection,4
+2026-05,Calorie Posting / Initial Inspection,13
+2026-05,Cycle Inspection / Compliance Inspection,30
+2026-05,Cycle Inspection / Initial Inspection,4308
+2026-05,Cycle Inspection / Re-inspection,1253
+2026-05,Cycle Inspection / Reopening Inspection,46
+2026-05,Inter-Agency Task Force / Initial Inspection,102
+2026-05,Pre-permit (Non-operational) / Compliance Inspection,4
+2026-05,Pre-permit (Non-operational) / Initial Inspection,128
+2026-05,Pre-permit (Non-operational) / Re-inspection,13
+2026-05,Pre-permit (Operational) / Compliance Inspection,49
+2026-05,Pre-permit (Operational) / Initial Inspection,1325
+2026-05,Pre-permit (Operational) / Re-inspection,297
+2026-05,Pre-permit (Operational) / Reopening Inspection,60
+2026-05,Pre-permit (Operational) / Second Compliance Inspection,4
+2026-05,Smoke-Free Air Act / Initial Inspection,3
+2026-05,Smoke-Free Air Act / Re-inspection,1
+2026-05,Sodium Warning / Initial Inspection,2
+2026-05,Trans Fat / Initial Inspection,9
+2026-05,Trans Fat / Re-inspection,2
+2026-06,Administrative Miscellaneous / Compliance Inspection,4
+2026-06,Administrative Miscellaneous / Initial Inspection,272
+2026-06,Administrative Miscellaneous / Re-inspection,35
+2026-06,Administrative Miscellaneous / Reopening Inspection,3
+2026-06,Calorie Posting / Initial Inspection,13
+2026-06,Calorie Posting / Re-inspection,1
+2026-06,Cycle Inspection / Compliance Inspection,119
+2026-06,Cycle Inspection / Initial Inspection,4566
+2026-06,Cycle Inspection / Re-inspection,1600
+2026-06,Cycle Inspection / Reopening Inspection,68
+2026-06,Inter-Agency Task Force / Initial Inspection,74
+2026-06,Pre-permit (Non-operational) / Initial Inspection,71
+2026-06,Pre-permit (Non-operational) / Re-inspection,21
+2026-06,Pre-permit (Operational) / Compliance Inspection,55
+2026-06,Pre-permit (Operational) / Initial Inspection,1151
+2026-06,Pre-permit (Operational) / Re-inspection,403
+2026-06,Pre-permit (Operational) / Reopening Inspection,26
+2026-06,Smoke-Free Air Act / Initial Inspection,21
+2026-06,Sodium Warning / Initial Inspection,1
+2026-06,Trans Fat / Initial Inspection,10
+2026-06,Trans Fat / Re-inspection,2
+2026-07,Administrative Miscellaneous / Compliance Inspection,8
+2026-07,Administrative Miscellaneous / Initial Inspection,284
+2026-07,Administrative Miscellaneous / Re-inspection,43
+2026-07,Calorie Posting / Initial Inspection,14
+2026-07,Calorie Posting / Re-inspection,4
+2026-07,Cycle Inspection / Compliance Inspection,74
+2026-07,Cycle Inspection / Initial Inspection,5698
+2026-07,Cycle Inspection / Re-inspection,1412
+2026-07,Cycle Inspection / Reopening Inspection,79
+2026-07,Inter-Agency Task Force / Initial Inspection,109
+2026-07,Pre-permit (Non-operational) / Compliance Inspection,3
+2026-07,Pre-permit (Non-operational) / Initial Inspection,67
+2026-07,Pre-permit (Non-operational) / Re-inspection,23
+2026-07,Pre-permit (Operational) / Compliance Inspection,38
+2026-07,Pre-permit (Operational) / Initial Inspection,813
+2026-07,Pre-permit (Operational) / Re-inspection,339
+2026-07,Pre-permit (Operational) / Reopening Inspection,37
+2026-07,Pre-permit (Operational) / Second Compliance Inspection,3
+2026-07,Smoke-Free Air Act / Initial Inspection,6
+2026-07,Sodium Warning / Initial Inspection,1
+2026-07,Trans Fat / Initial Inspection,8
+2026-08,Administrative Miscellaneous / Compliance Inspection,10
+2026-08,Administrative Miscellaneous / Initial Inspection,316
+2026-08,Administrative Miscellaneous / Re-inspection,39
+2026-08,Administrative Miscellaneous / Reopening Inspection,3
+2026-08,Administrative Miscellaneous / Second Compliance Inspection,1
+2026-08,Calorie Posting / Initial Inspection,15
+2026-08,Calorie Posting / Re-inspection,8
+2026-08,Cycle Inspection / Compliance Inspection,218
+2026-08,Cycle Inspection / Initial Inspection,5632
+2026-08,Cycle Inspection / Re-inspection,1528
+2026-08,Cycle Inspection / Reopening Inspection,99
+2026-08,Inter-Agency Task Force / Initial Inspection,14
+2026-08,Pre-permit (Non-operational) / Compliance Inspection,6
+2026-08,Pre-permit (Non-operational) / Initial Inspection,124
+2026-08,Pre-permit (Non-operational) / Re-inspection,7
+2026-08,Pre-permit (Operational) / Compliance Inspection,55
+2026-08,Pre-permit (Operational) / Initial Inspection,1064
+2026-08,Pre-permit (Operational) / Re-inspection,347
+2026-08,Pre-permit (Operational) / Reopening Inspection,22
+2026-08,Pre-permit (Operational) / Second Compliance Inspection,2
+2026-08,Smoke-Free Air Act / Initial Inspection,20
+2026-08,Sodium Warning / Initial Inspection,2
+2026-08,Trans Fat / Initial Inspection,7
+2026-09,Administrative Miscellaneous / Compliance Inspection,5
+2026-09,Administrative Miscellaneous / Initial Inspection,332
+2026-09,Administrative Miscellaneous / Re-inspection,42
+2026-09,Administrative Miscellaneous / Reopening Inspection,2
+2026-09,Calorie Posting / Initial Inspection,12
+2026-09,Cycle Inspection / Compliance Inspection,147
+2026-09,Cycle Inspection / Initial Inspection,5370
+2026-09,Cycle Inspection / Re-inspection,1626
+2026-09,Cycle Inspection / Reopening Inspection,105
+2026-09,Inter-Agency Task Force / Initial Inspection,85
+2026-09,Pre-permit (Non-operational) / Compliance Inspection,7
+2026-09,Pre-permit (Non-operational) / Initial Inspection,43
+2026-09,Pre-permit (Non-operational) / Re-inspection,26
+2026-09,Pre-permit (Operational) / Compliance Inspection,70
+2026-09,Pre-permit (Operational) / Initial Inspection,1147
+2026-09,Pre-permit (Operational) / Re-inspection,419
+2026-09,Pre-permit (Operational) / Reopening Inspection,36
+2026-09,Smoke-Free Air Act / Initial Inspection,13
+2026-09,Smoke-Free Air Act / Re-inspection,4
+2026-09,Sodium Warning / Initial Inspection,1
+2026-09,Trans Fat / Initial Inspection,10
+2026-10,Administrative Miscellaneous / Compliance Inspection,1
+2026-10,Administrative Miscellaneous / Initial Inspection,262
+2026-10,Administrative Miscellaneous / Re-inspection,38
+2026-10,Administrative Miscellaneous / Reopening Inspection,2
+2026-10,Calorie Posting / Initial Inspection,12
+2026-10,Cycle Inspection / Compliance Inspection,158
+2026-10,Cycle Inspection / Initial Inspection,5253
+2026-10,Cycle Inspection / Re-inspection,1659
+2026-10,Cycle Inspection / Reopening Inspection,83
+2026-10,Cycle Inspection / Second Compliance Inspection,11
+2026-10,Inter-Agency Task Force / Initial Inspection,181
+2026-10,Pre-permit (Non-operational) / Initial Inspection,69
+2026-10,Pre-permit (Non-operational) / Re-inspection,17
+2026-10,Pre-permit (Operational) / Compliance Inspection,38
+2026-10,Pre-permit (Operational) / Initial Inspection,968
+2026-10,Pre-permit (Operational) / Re-inspection,239
+2026-10,Pre-permit (Operational) / Reopening Inspection,36
+2026-10,Smoke-Free Air Act / Initial Inspection,15
+2026-10,Smoke-Free Air Act / Re-inspection,1
+2026-10,Sodium Warning / Initial Inspection,1
+2026-10,Trans Fat / Initial Inspection,7
+2026-10,Trans Fat / Re-inspection,1
+2026-11,Administrative Miscellaneous / Compliance Inspection,4
+2026-11,Administrative Miscellaneous / Initial Inspection,188
+2026-11,Administrative Miscellaneous / Re-inspection,22
+2026-11,Calorie Posting / Initial Inspection,16
+2026-11,Calorie Posting / Re-inspection,3
+2026-11,Cycle Inspection / Compliance Inspection,279
+2026-11,Cycle Inspection / Initial Inspection,4280
+2026-11,Cycle Inspection / Re-inspection,1526
+2026-11,Cycle Inspection / Reopening Inspection,19
+2026-11,Cycle Inspection / Second Compliance Inspection,4
+2026-11,Inter-Agency Task Force / Initial Inspection,16
+2026-11,Pre-permit (Non-operational) / Initial Inspection,51
+2026-11,Pre-permit (Non-operational) / Re-inspection,10
+2026-11,Pre-permit (Operational) / Compliance Inspection,31
+2026-11,Pre-permit (Operational) / Initial Inspection,898
+2026-11,Pre-permit (Operational) / Re-inspection,164
+2026-11,Pre-permit (Operational) / Reopening Inspection,2
+2026-11,Smoke-Free Air Act / Initial Inspection,11
+2026-11,Smoke-Free Air Act / Re-inspection,3
+2026-11,Trans Fat / Initial Inspection,5

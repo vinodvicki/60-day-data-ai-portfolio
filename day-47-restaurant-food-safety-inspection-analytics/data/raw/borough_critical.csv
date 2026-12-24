@@ -1,0 +1,19 @@
+boro,critical_flag,citation_rows
+0,Critical,39
+0,Not Applicable,1
+0,Not Critical,32
+Bronx,Critical,8648
+Bronx,Not Applicable,228
+Bronx,Not Critical,7502
+Brooklyn,Critical,22568
+Brooklyn,Not Applicable,782
+Brooklyn,Not Critical,19433
+Manhattan,Critical,33262
+Manhattan,Not Applicable,1484
+Manhattan,Not Critical,29409
+Queens,Critical,24546
+Queens,Not Applicable,682
+Queens,Not Critical,20576
+Staten Island,Critical,2921
+Staten Island,Not Applicable,46
+Staten Island,Not Critical,1974
