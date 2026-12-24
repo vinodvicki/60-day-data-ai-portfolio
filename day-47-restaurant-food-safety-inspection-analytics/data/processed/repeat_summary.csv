@@ -1,0 +1,9 @@
+scope,stratum,establishments_denominator,establishments_with_repeat,repeat_share,se_floor,coded_citation_rows,repeat_citation_rows,repeat_citation_share
+all_types,all_ge2,1571,1080,0.687460,0.011695,17477,5849,0.334668
+all_types,2,872,479,0.549312,0.016850,5362,1403,0.261656
+all_types,3,398,320,0.804020,0.019897,4104,1558,0.379630
+all_types,4+,301,281,0.933555,0.014356,5191,2888,0.556348
+cycle_only,all_ge2,1145,873,0.762445,0.012577,13036,4408,0.338141
+cycle_only,2,808,543,0.672030,0.016516,5633,1757,0.311912
+cycle_only,3,249,242,0.971888,0.010475,2950,1443,0.489153
+cycle_only,4+,88,88,1.000000,0.000000,1793,1208,0.673731

@@ -1,0 +1,105 @@
+metric,value,denominator,share,grain,note
+sentinel_1900_01_01_rows_whole_table,4164,4164,1.000000,exact_whole_table,permit applicants never inspected; excluded by the window
+score_null_rows[Cycle Inspection / Initial Inspection],0,94694,0.000000,citation_exact,"score nulls are structural by inspection type, not missing at random"
+grade_null_rows[Cycle Inspection / Initial Inspection],57945,94694,0.611918,citation_exact,grade-null includes scored >=14 initials awaiting re-inspection
+score_null_rows[Cycle Inspection / Re-inspection],0,33127,0.000000,citation_exact,"score nulls are structural by inspection type, not missing at random"
+grade_null_rows[Cycle Inspection / Re-inspection],1341,33127,0.040481,citation_exact,grade-null includes scored >=14 initials awaiting re-inspection
+score_null_rows[Pre-permit (Operational) / Initial Inspection],0,23847,0.000000,citation_exact,"score nulls are structural by inspection type, not missing at random"
+grade_null_rows[Pre-permit (Operational) / Initial Inspection],12634,23847,0.529794,citation_exact,grade-null includes scored >=14 initials awaiting re-inspection
+score_null_rows[Administrative Miscellaneous / Initial Inspection],6156,6156,1.000000,citation_exact,"score nulls are structural by inspection type, not missing at random"
+grade_null_rows[Administrative Miscellaneous / Initial Inspection],6145,6156,0.998213,citation_exact,grade-null includes scored >=14 initials awaiting re-inspection
+score_null_rows[Pre-permit (Operational) / Re-inspection],0,6117,0.000000,citation_exact,"score nulls are structural by inspection type, not missing at random"
+grade_null_rows[Pre-permit (Operational) / Re-inspection],344,6117,0.056237,citation_exact,grade-null includes scored >=14 initials awaiting re-inspection
+score_null_rows[Pre-permit (Non-operational) / Initial Inspection],0,1910,0.000000,citation_exact,"score nulls are structural by inspection type, not missing at random"
+grade_null_rows[Pre-permit (Non-operational) / Initial Inspection],1135,1910,0.594241,citation_exact,grade-null includes scored >=14 initials awaiting re-inspection
+score_null_rows[Cycle Inspection / Compliance Inspection],0,1473,0.000000,citation_exact,"score nulls are structural by inspection type, not missing at random"
+grade_null_rows[Cycle Inspection / Compliance Inspection],1470,1473,0.997963,citation_exact,grade-null includes scored >=14 initials awaiting re-inspection
+score_null_rows[Cycle Inspection / Reopening Inspection],0,1396,0.000000,citation_exact,"score nulls are structural by inspection type, not missing at random"
+grade_null_rows[Cycle Inspection / Reopening Inspection],800,1396,0.573066,citation_exact,grade-null includes scored >=14 initials awaiting re-inspection
+score_null_rows[Inter-Agency Task Force / Initial Inspection],0,1044,0.000000,citation_exact,"score nulls are structural by inspection type, not missing at random"
+grade_null_rows[Inter-Agency Task Force / Initial Inspection],1003,1044,0.960728,citation_exact,grade-null includes scored >=14 initials awaiting re-inspection
+score_null_rows[Administrative Miscellaneous / Re-inspection],1042,1042,1.000000,citation_exact,"score nulls are structural by inspection type, not missing at random"
+grade_null_rows[Administrative Miscellaneous / Re-inspection],1042,1042,1.000000,citation_exact,grade-null includes scored >=14 initials awaiting re-inspection
+score_null_rows[Pre-permit (Operational) / Compliance Inspection],0,961,0.000000,citation_exact,"score nulls are structural by inspection type, not missing at random"
+grade_null_rows[Pre-permit (Operational) / Compliance Inspection],956,961,0.994797,citation_exact,grade-null includes scored >=14 initials awaiting re-inspection
+score_null_rows[Pre-permit (Operational) / Reopening Inspection],0,604,0.000000,citation_exact,"score nulls are structural by inspection type, not missing at random"
+grade_null_rows[Pre-permit (Operational) / Reopening Inspection],385,604,0.637417,citation_exact,grade-null includes scored >=14 initials awaiting re-inspection
+score_null_rows[Pre-permit (Non-operational) / Re-inspection],0,367,0.000000,citation_exact,"score nulls are structural by inspection type, not missing at random"
+grade_null_rows[Pre-permit (Non-operational) / Re-inspection],164,367,0.446866,citation_exact,grade-null includes scored >=14 initials awaiting re-inspection
+score_null_rows[Smoke-Free Air Act / Initial Inspection],351,351,1.000000,citation_exact,"score nulls are structural by inspection type, not missing at random"
+grade_null_rows[Smoke-Free Air Act / Initial Inspection],351,351,1.000000,citation_exact,grade-null includes scored >=14 initials awaiting re-inspection
+score_null_rows[Calorie Posting / Initial Inspection],322,322,1.000000,citation_exact,"score nulls are structural by inspection type, not missing at random"
+grade_null_rows[Calorie Posting / Initial Inspection],322,322,1.000000,citation_exact,grade-null includes scored >=14 initials awaiting re-inspection
+score_null_rows[Trans Fat / Initial Inspection],211,211,1.000000,citation_exact,"score nulls are structural by inspection type, not missing at random"
+grade_null_rows[Trans Fat / Initial Inspection],211,211,1.000000,citation_exact,grade-null includes scored >=14 initials awaiting re-inspection
+score_null_rows[Administrative Miscellaneous / Compliance Inspection],87,87,1.000000,citation_exact,"score nulls are structural by inspection type, not missing at random"
+grade_null_rows[Administrative Miscellaneous / Compliance Inspection],87,87,1.000000,citation_exact,grade-null includes scored >=14 initials awaiting re-inspection
+score_null_rows[Pre-permit (Operational) / Second Compliance Inspection],0,80,0.000000,citation_exact,"score nulls are structural by inspection type, not missing at random"
+grade_null_rows[Pre-permit (Operational) / Second Compliance Inspection],80,80,1.000000,citation_exact,grade-null includes scored >=14 initials awaiting re-inspection
+score_null_rows[Calorie Posting / Re-inspection],57,57,1.000000,citation_exact,"score nulls are structural by inspection type, not missing at random"
+grade_null_rows[Calorie Posting / Re-inspection],57,57,1.000000,citation_exact,grade-null includes scored >=14 initials awaiting re-inspection
+score_null_rows[Pre-permit (Non-operational) / Compliance Inspection],0,56,0.000000,citation_exact,"score nulls are structural by inspection type, not missing at random"
+grade_null_rows[Pre-permit (Non-operational) / Compliance Inspection],23,56,0.410714,citation_exact,grade-null includes scored >=14 initials awaiting re-inspection
+score_null_rows[Sodium Warning / Initial Inspection],47,47,1.000000,citation_exact,"score nulls are structural by inspection type, not missing at random"
+grade_null_rows[Sodium Warning / Initial Inspection],47,47,1.000000,citation_exact,grade-null includes scored >=14 initials awaiting re-inspection
+score_null_rows[Cycle Inspection / Second Compliance Inspection],0,42,0.000000,citation_exact,"score nulls are structural by inspection type, not missing at random"
+grade_null_rows[Cycle Inspection / Second Compliance Inspection],42,42,1.000000,citation_exact,grade-null includes scored >=14 initials awaiting re-inspection
+score_null_rows[Administrative Miscellaneous / Reopening Inspection],39,39,1.000000,citation_exact,"score nulls are structural by inspection type, not missing at random"
+grade_null_rows[Administrative Miscellaneous / Reopening Inspection],39,39,1.000000,citation_exact,grade-null includes scored >=14 initials awaiting re-inspection
+score_null_rows[Smoke-Free Air Act / Re-inspection],39,39,1.000000,citation_exact,"score nulls are structural by inspection type, not missing at random"
+grade_null_rows[Smoke-Free Air Act / Re-inspection],39,39,1.000000,citation_exact,grade-null includes scored >=14 initials awaiting re-inspection
+score_null_rows[Trans Fat / Re-inspection],32,32,1.000000,citation_exact,"score nulls are structural by inspection type, not missing at random"
+grade_null_rows[Trans Fat / Re-inspection],32,32,1.000000,citation_exact,grade-null includes scored >=14 initials awaiting re-inspection
+score_null_rows[Pre-permit (Non-operational) / Second Compliance Inspection],0,12,0.000000,citation_exact,"score nulls are structural by inspection type, not missing at random"
+grade_null_rows[Pre-permit (Non-operational) / Second Compliance Inspection],7,12,0.583333,citation_exact,grade-null includes scored >=14 initials awaiting re-inspection
+score_null_rows[Administrative Miscellaneous / Second Compliance Inspection],10,10,1.000000,citation_exact,"score nulls are structural by inspection type, not missing at random"
+grade_null_rows[Administrative Miscellaneous / Second Compliance Inspection],10,10,1.000000,citation_exact,grade-null includes scored >=14 initials awaiting re-inspection
+score_null_rows[Calorie Posting / Compliance Inspection],5,5,1.000000,citation_exact,"score nulls are structural by inspection type, not missing at random"
+grade_null_rows[Calorie Posting / Compliance Inspection],5,5,1.000000,citation_exact,grade-null includes scored >=14 initials awaiting re-inspection
+score_null_rows[Sodium Warning / Re-inspection],2,2,1.000000,citation_exact,"score nulls are structural by inspection type, not missing at random"
+grade_null_rows[Sodium Warning / Re-inspection],2,2,1.000000,citation_exact,grade-null includes scored >=14 initials awaiting re-inspection
+score_null_rows[Inter-Agency Task Force / Re-inspection],0,1,0.000000,citation_exact,"score nulls are structural by inspection type, not missing at random"
+grade_null_rows[Inter-Agency Task Force / Re-inspection],1,1,1.000000,citation_exact,grade-null includes scored >=14 initials awaiting re-inspection
+score_null_rows[Smoke-Free Air Act / Compliance Inspection],1,1,1.000000,citation_exact,"score nulls are structural by inspection type, not missing at random"
+grade_null_rows[Smoke-Free Air Act / Compliance Inspection],1,1,1.000000,citation_exact,grade-null includes scored >=14 initials awaiting re-inspection
+score_null_rows[Trans Fat / Compliance Inspection],1,1,1.000000,citation_exact,"score nulls are structural by inspection type, not missing at random"
+grade_null_rows[Trans Fat / Compliance Inspection],1,1,1.000000,citation_exact,grade-null includes scored >=14 initials awaiting re-inspection
+grade_Z_citation_rows,4648,174133,0.026692,citation_exact,"citation-row grain, reconciliation only; not graded inspections"
+grade_P_citation_rows,308,174133,0.001769,citation_exact,"citation-row grain, reconciliation only; not graded inspections"
+grade_N_citation_rows,8582,174133,0.049284,citation_exact,"citation-row grain, reconciliation only; not graded inspections"
+grade_Z_sample_inspections,102,5463,0.018671,inspection_sample,pending states are not grades; shown beside A/B/C everywhere
+grade_P_sample_inspections,39,5463,0.007139,inspection_sample,pending states are not grades; shown beside A/B/C everywhere
+grade_N_sample_inspections,189,5463,0.034596,inspection_sample,pending states are not grades; shown beside A/B/C everywhere
+grade_null_sample_inspections,2228,5463,0.407835,inspection_sample,pending states are not grades; shown beside A/B/C everywhere
+grade_score_band_mismatch_inspections,11,2905,0.003787,inspection_sample,post-adjudication score updates; grade never corrected from score
+duplicate_citation_groups,34,17684,0.001923,citation_sample,same camis/date/type/code cited >1 in one inspection; kept as published
+duplicate_extra_rows,34,17684,0.001923,citation_sample,rows beyond the first in duplicate groups; repeat logic uses distinct inspections so duplicates cannot create a repeat
+field_conflict_inspections[score],0,5463,0.000000,inspection_sample,"inspections with >1 distinct non-null value; most frequent value kept, ties broken by smallest value"
+field_conflict_inspections[grade],0,5463,0.000000,inspection_sample,"inspections with >1 distinct non-null value; most frequent value kept, ties broken by smallest value"
+field_conflict_inspections[action_category],0,5463,0.000000,inspection_sample,"inspections with >1 distinct non-null value; most frequent value kept, ties broken by smallest value"
+field_conflict_inspections[boro],0,5463,0.000000,inspection_sample,"inspections with >1 distinct non-null value; most frequent value kept, ties broken by smallest value"
+field_conflict_inspections[cuisine_description],0,5463,0.000000,inspection_sample,"inspections with >1 distinct non-null value; most frequent value kept, ties broken by smallest value"
+field_conflict_inspections[zipcode],0,5463,0.000000,inspection_sample,"inspections with >1 distinct non-null value; most frequent value kept, ties broken by smallest value"
+field_conflict_inspections[grade_date],0,5463,0.000000,inspection_sample,"inspections with >1 distinct non-null value; most frequent value kept, ties broken by smallest value"
+inspections_with_any_field_conflict,0,5463,0.000000,inspection_sample,has_field_conflict flag on inspections_sample.csv.gz
+boro_coded_0_citation_rows,72,174133,0.000413,citation_exact,"kept as its own category 'Unknown (coded 0)', never remapped"
+boro_coded_0_sample_rows,4,17684,0.000226,citation_sample,sample counterpart of the exact boro='0' count
+violation_code_null_citation_rows,2174,174133,0.012485,citation_exact,no-violation inspections are normally a single code-null row
+not_applicable_citation_rows,3223,174133,0.018509,citation_exact,"excluded from the critical-share denominator, counted beside it"
+sample_code_null_and_not_applicable_rows,207,17684,0.011705,citation_sample,cross-tab cell; code-null and Not Applicable are not assumed 1:1
+sample_code_null_not_not_applicable_rows,0,17684,0.000000,citation_sample,cross-tab cell; code-null rows carrying another critical flag
+sample_not_applicable_with_code_rows,115,17684,0.006503,citation_sample,cross-tab cell; coded rows flagged Not Applicable
+inspections_with_code_null_and_coded_rows,0,5463,0.000000,inspection_sample,code-null row coexisting with coded rows in one inspection
+sample_camis_under_multiple_boroughs,0,2637,0.000000,establishment_sample,a CAMIS can appear under >1 borough value over time
+borough_distinct_camis_sum_excess_over_window,0,26272,0.000000,establishment_exact,group distinct-CAMIS counts overlap; never forced to partition
+violation_codes_with_multiple_critical_flags,1,110,0.009091,citation_exact,"modal flag shown in violation_summary; exceptions kept, not assumed away"
+violation_codes_with_multiple_descriptions,12,110,0.109091,citation_exact,modal description shown; all lookup rows kept in raw
+null_action_citation_rows,0,174133,0.000000,citation_exact,mapped to action_category 'other'
+null_cuisine_citation_rows,0,174133,0.000000,citation_exact,shown as 'Unknown (null)'; cuisine is owner-provided and noisy
+null_zip_citation_rows,1656,174133,0.009510,citation_exact,"shown as 'Unknown (null)', excluded from ZIP ranking"
+null_boro_citation_rows,0,174133,0.000000,citation_exact,shown as 'Unknown (null)'
+sample_rows_score_over_100,220,17684,0.012441,citation_sample,exact count not queried; labelled sample. No mean-score headline
+sample_inspections_negative_score,0,5463,0.000000,inspection_sample,excluded from score-band denominators if present
+same_day_initial_reinspection_pairs,0,1107,0.000000,inspection_sample,same-day re-inspections are not paired (strictly-after rule)
+unexpected_grade_sample_inspections,0,5463,0.000000,inspection_sample,grades outside A/B/C/Z/P/N/null kept as their own row
+sample_validation_max_abs_diff_pp_x1000,1785,17684,0.100939,citation_sample,"max |sample share - exact share| in pp, multiplied by 1000"

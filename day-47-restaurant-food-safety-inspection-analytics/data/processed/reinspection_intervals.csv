@@ -1,0 +1,6 @@
+cohort,subset,index_inspections,observed_pairs,censored_n,within_30d_n,within_30d_share,within_60d_n,within_60d_share,within_365d_n,within_365d_share,median_days,p25_days,p75_days,days_le7_n,days_8_14_n,days_15_30_n,days_31_60_n,days_61_90_n,days_91_plus_n
+poor_initial_ge14,initial_le_2026_10_01,997,738,259,67,0.067202,276,0.276830,735,0.737212,85.000000,45.000000,181.750000,0,14,53,209,109,353
+poor_initial_ge14,initial_le_2026_11_01,1056,746,310,72,0.068182,284,0.268939,743,0.703598,,,,1,14,57,212,109,353
+poor_initial_ge14,all_window_observed,1107,750,357,76,0.068654,288,0.260163,747,0.674797,,,,1,15,60,212,109,353
+a_initial_0_13,initial_le_2025_11_30,673,375,298,0,0.000000,0,0.000000,45,0.066865,458.000000,399.500000,501.500000,0,0,0,0,0,375
+a_initial_0_13,all_window_observed,1645,379,1266,0,0.000000,0,0.000000,49,0.029787,,,,0,0,0,0,0,379

@@ -1,0 +1,37 @@
+grain,slice_type,slice,critical_n,not_critical_n,not_applicable_n,denominator,critical_share
+citation_exact,overall,overall,91984,78926,3223,170910,0.538201
+citation_exact,month,2025-01,3414,3145,93,6559,0.520506
+citation_exact,month,2025-02,2729,2536,120,5265,0.518329
+citation_exact,month,2025-03,3434,2977,79,6411,0.535642
+citation_exact,month,2025-04,3774,3156,107,6930,0.544589
+citation_exact,month,2025-05,3476,3048,196,6524,0.532802
+citation_exact,month,2025-06,3091,2689,132,5780,0.534775
+citation_exact,month,2025-07,4007,3370,98,7377,0.543175
+citation_exact,month,2025-08,3833,3319,122,7152,0.535934
+citation_exact,month,2025-09,3714,3247,150,6961,0.533544
+citation_exact,month,2025-10,4196,3545,162,7741,0.542049
+citation_exact,month,2025-11,3472,3184,86,6656,0.521635
+citation_exact,month,2025-12,4706,4184,93,8890,0.529359
+citation_exact,month,2026-01,3354,3063,77,6417,0.522674
+citation_exact,month,2026-02,3134,2866,85,6000,0.522333
+citation_exact,month,2026-03,4146,3616,126,7762,0.534141
+citation_exact,month,2026-04,4659,3991,174,8650,0.538613
+citation_exact,month,2026-05,4336,3434,184,7770,0.558044
+citation_exact,month,2026-06,4588,3731,197,8319,0.551509
+citation_exact,month,2026-07,4900,3955,208,8855,0.553360
+citation_exact,month,2026-08,5152,4246,141,9398,0.548202
+citation_exact,month,2026-09,5082,4182,238,9264,0.548575
+citation_exact,month,2026-10,4774,4004,274,8778,0.543860
+citation_exact,month,2026-11,4013,3438,81,7451,0.538585
+citation_exact,borough,Bronx,8648,7502,228,16150,0.535480
+citation_exact,borough,Brooklyn,22568,19433,782,42001,0.537321
+citation_exact,borough,Manhattan,33262,29409,1484,62671,0.530740
+citation_exact,borough,Queens,24546,20576,682,45122,0.543992
+citation_exact,borough,Staten Island,2921,1974,46,4895,0.596731
+citation_exact,borough,Unknown (coded 0),39,32,1,71,0.549296
+inspection_sample,overall,overall,4172,1084,207,5256,0.793760
+inspection_sample,inspection_type_group,cycle_initial,2435,307,10,2742,0.888038
+inspection_sample,inspection_type_group,cycle_reinspection,899,86,4,985,0.912690
+inspection_sample,inspection_type_group,prepermit_initial,582,59,3,641,0.907956
+inspection_sample,inspection_type_group,prepermit_reinspection,151,15,0,166,0.909639
+inspection_sample,inspection_type_group,other,105,617,190,722,0.145429

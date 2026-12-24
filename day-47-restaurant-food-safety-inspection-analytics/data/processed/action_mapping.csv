@@ -1,0 +1,7 @@
+mapping_rule,action_category,exact_citation_rows,sample_inspections
+action starts with 'Violations were cited',violations_cited,163255,5061
+action starts with 'Establishment Closed by DOHMH',closed_by_dohmh,7207,110
+action starts with 'No violations were recorded',no_violations,2018,184
+action starts with 'Establishment re-opened',reopened,901,84
+action starts with 'Establishment re-closed',reclosed,752,24
+"anything else, including null action",other,0,0

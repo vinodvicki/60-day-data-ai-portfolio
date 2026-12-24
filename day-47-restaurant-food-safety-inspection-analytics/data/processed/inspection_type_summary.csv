@@ -1,0 +1,33 @@
+inspection_type,inspection_type_group,citation_rows,share_of_window_rows,score_present_rows,score_present_share,grade_present_rows,grade_present_share
+Cycle Inspection / Initial Inspection,cycle_initial,94694,0.543803,94694,1.000000,36749,0.388082
+Cycle Inspection / Re-inspection,cycle_reinspection,33127,0.190240,33127,1.000000,31786,0.959519
+Pre-permit (Operational) / Initial Inspection,prepermit_initial,23847,0.136947,23847,1.000000,11213,0.470206
+Administrative Miscellaneous / Initial Inspection,other,6156,0.035352,0,0.000000,11,0.001787
+Pre-permit (Operational) / Re-inspection,prepermit_reinspection,6117,0.035128,6117,1.000000,5773,0.943763
+Pre-permit (Non-operational) / Initial Inspection,prepermit_initial,1910,0.010969,1910,1.000000,775,0.405759
+Cycle Inspection / Compliance Inspection,other,1473,0.008459,1473,1.000000,3,0.002037
+Cycle Inspection / Reopening Inspection,other,1396,0.008017,1396,1.000000,596,0.426934
+Inter-Agency Task Force / Initial Inspection,other,1044,0.005995,1044,1.000000,41,0.039272
+Administrative Miscellaneous / Re-inspection,other,1042,0.005984,0,0.000000,0,0.000000
+Pre-permit (Operational) / Compliance Inspection,other,961,0.005519,961,1.000000,5,0.005203
+Pre-permit (Operational) / Reopening Inspection,other,604,0.003469,604,1.000000,219,0.362583
+Pre-permit (Non-operational) / Re-inspection,prepermit_reinspection,367,0.002108,367,1.000000,203,0.553134
+Smoke-Free Air Act / Initial Inspection,other,351,0.002016,0,0.000000,0,0.000000
+Calorie Posting / Initial Inspection,other,322,0.001849,0,0.000000,0,0.000000
+Trans Fat / Initial Inspection,other,211,0.001212,0,0.000000,0,0.000000
+Administrative Miscellaneous / Compliance Inspection,other,87,0.000500,0,0.000000,0,0.000000
+Pre-permit (Operational) / Second Compliance Inspection,other,80,0.000459,80,1.000000,0,0.000000
+Calorie Posting / Re-inspection,other,57,0.000327,0,0.000000,0,0.000000
+Pre-permit (Non-operational) / Compliance Inspection,other,56,0.000322,56,1.000000,33,0.589286
+Sodium Warning / Initial Inspection,other,47,0.000270,0,0.000000,0,0.000000
+Cycle Inspection / Second Compliance Inspection,other,42,0.000241,42,1.000000,0,0.000000
+Administrative Miscellaneous / Reopening Inspection,other,39,0.000224,0,0.000000,0,0.000000
+Smoke-Free Air Act / Re-inspection,other,39,0.000224,0,0.000000,0,0.000000
+Trans Fat / Re-inspection,other,32,0.000184,0,0.000000,0,0.000000
+Pre-permit (Non-operational) / Second Compliance Inspection,other,12,0.000069,12,1.000000,5,0.416667
+Administrative Miscellaneous / Second Compliance Inspection,other,10,0.000057,0,0.000000,0,0.000000
+Calorie Posting / Compliance Inspection,other,5,0.000029,0,0.000000,0,0.000000
+Sodium Warning / Re-inspection,other,2,0.000011,0,0.000000,0,0.000000
+Inter-Agency Task Force / Re-inspection,other,1,0.000006,1,1.000000,0,0.000000
+Smoke-Free Air Act / Compliance Inspection,other,1,0.000006,0,0.000000,0,0.000000
+Trans Fat / Compliance Inspection,other,1,0.000006,0,0.000000,0,0.000000
