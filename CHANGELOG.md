@@ -50,6 +50,45 @@ threshold is a floor, not a target. Streamlit `app.py` files are the
 largest uncovered share (they are exercised by the smoke test, not by
 pytest).
 
+## 2026-12-25 — Day 48: Emergency Service Coverage Analyzer
+
+- NYC Open Data, DCP Facilities Database (ji82-xba5, listed Jul
+  2026) + DOHMH Modified Zip Code Tabulation Areas (pri4-ifjk),
+  fetched live 2026-12-25 (`synthetic: false`): 219 firehouses and
+  35 FDNY ambulance stations analysed as two separate layers, never
+  pooled, from a committed 285-row superset so the 31 excluded
+  rows (25 NYCHHC emergency-medical-station rows, role as ambulance
+  bases undocumented; 6 legacy `EMERGENCY MEDICL STN` rows) are
+  counted and auditable, against 178 MODZCTAs, 2018 ACS 5-year
+  residential population 8,443,636 on 2010 boundaries. Six frozen
+  Socrata queries, fetched == count(*) asserted; FDNY Firehouse
+  Listing (hc8x-tcnd) cross-check matches the fire layer exactly
+  (219; Bronx 34 / Brooklyn 66 / Manhattan 48 / Queens 51 /
+  Staten Island 20), no equivalent EMS cross-check. No
+  street-address fields fetched or committed. Geometry branch B:
+  full MODZCTA geometry gzipped to 1,113,969 bytes (≥ 950,000-byte
+  gate), cache not committed, SHA-256 recorded; committed
+  geometric centroids + simplified display polygons (0.0005°,
+  79,949 → 5,879 vertices) carry the analysis, `data/` total
+  280,544 bytes incl. `data/README.md`. Caveat-first, no ranking:
+  every distance is a straight-line (haversine, R = 6,371 km)
+  centroid-to-nearest-listed-station proxy — not travel distance,
+  response time, service quality or safety; longer proxy is never
+  'uncovered' or 'unsafe'. Headlines: population-weighted median
+  proxy fire 0.56 km (mean 0.66) vs EMS 1.73 km (mean 2.18);
+  ≤1.0 km population share 82.6% (6,978,229/8,443,636) vs 19.2%
+  (1,619,308/8,443,636); >2.0 km band 1.3% (107,494, 4 areas) vs
+  42.6% (3,600,289, 88 areas); no listed station within 1 km:
+  17.4% vs 80.8%; assigned-population median per station 31,125
+  (72/219 firehouses assigned zero areas, max 151,806) vs 176,211
+  (0/35 zero, max 599,743); single Staten Island EMS station
+  assigned 474,101 (all 12 Staten Island areas); sensitivity
+  footnote EMS+NYCHHC deduplicated (51 stations) weighted median
+  1.49 km, >2.0 km share 37.6%. pytest 33/33, coverage 73.20%;
+  black/ruff/mypy clean; notebook 17 cells 0 errors; Streamlit
+  smoke port 8513, full-page screenshot 367,974 B; offline rebuild
+  byte-identical.
+
 ## 2026-12-24 — Day 47: Restaurant Food Safety Inspection Analytics
 
 - NYC Open Data, DOHMH New York City Restaurant Inspection Results
