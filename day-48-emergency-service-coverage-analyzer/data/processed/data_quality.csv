@@ -1,0 +1,28 @@
+check,value,detail
+superset_rows,285,"all four factypes, auditable exclusion"
+fire_stations,219,"FIREHOUSE, analysed as the fire layer"
+ems_stations,35,"AMBULANCE STATION, analysed as the EMS layer"
+factype_FIREHOUSE,219,operators: FDNY=219
+factype_AMBULANCE STATION,35,operators: FDNY=35
+factype_EMERGENCY MEDICAL STATION,25,operators: NYCHHC=25
+factype_EMERGENCY MEDICL STN,6,operators: FDNY=2; NYCDOHMH=2; NYCDOT=1; Non-public=1
+excluded_total,31,"counted, never in a primary layer"
+areas,178,MODZCTAs
+population_total,8443636,2018 ACS pop_est sum
+fdny_validation_status,match,"total=219; boroughs={'BRONX': 34, 'BROOKLYN': 66, 'MANHATTAN': 48, 'QUEENS': 51, 'STATEN ISLAND': 20}; error=None"
+marine_1_present,True,uid=ffa39d3ee743d20c6d925eed73e76a7c zipcode=None nta2020=None
+missing_zipcode_rows,1,ffa39d3ee743d20c6d925eed73e76a7c
+missing_nta2020_rows,1,ffa39d3ee743d20c6d925eed73e76a7c
+pop_est_zero_areas,1,99999
+centroid_outside_polygon_areas,6,10024; 10464; 10467; 11370; 11693; 99999
+degenerate_centroid_areas,0,
+duplicate_coordinate_groups_fire,0,
+duplicate_coordinate_groups_ems,0,
+duplicate_coordinate_groups_superset,9,"40.656629,-73.944144:7abafa486c3c075ae3ed6308550f0d02/a5665becddfb20a80a2d7a247647c99b; 40.695498,-73.976819:6555ad25beb66a8eafe2b3ad1067ca75/da69d0006b7da1a5067e8c10b05887a8; 40.699516,-73.942712:4521c14c4c2b4e91746faa3f6c946b9f/b28cabe8376f820e5b572f2e7d7718ac; 40.717777,-73.805293:a40f509cbab4ab09ec2aa3a83ba50a69/ca0cb027bdefb17b41c711f064c683ef; 40.738747,-73.975343:44bfdc5bd6f677dece586f6fbf9e09b4/7347ad879af248151db879ce2211cedd; 40.745121,-73.885641:61087f87c757c50ce43b689037c19a41/b58a9f3ee7fb79d7275785d383322ffe; 40.785054,-73.94496:228913f38e7c7545683443be406cf8e4/bebaef81e404a7ec4c9719782920014c; 40.816758,-73.924478:0f44391b33c5c328f81c8768fa8954d4/39b2ffe4bc55b36cc680992a29d6de6e; 40.855466,-73.84661:4add8722b2e9626feacb771f4bfc6ee7/5a2db68583bfaf2991caa5cee030eb0b"
+exact_nearest_ties_fire,0,lowest uid wins; 
+exact_nearest_ties_ems,0,lowest uid wins; 
+geometry_branch,B,A=cache committed
+simplification_tolerance_degrees,0.0005,display polygons only
+geometry_vertices_before,79949,
+geometry_vertices_after,5879,
+probe_expected_vs_actual,match,"areas: expected 178, actual 178; ems: expected 35, actual 35; fire: expected 219, actual 219; pop_total: expected 8443636, actual 8443636; superset: expected 285, actual 285"
