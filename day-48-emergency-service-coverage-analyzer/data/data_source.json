@@ -1,0 +1,191 @@
+{
+  "centroid_method": {
+    "formula": "area-weighted shoelace centroid, outer rings +|area|, holes -|area|, equirectangular projection",
+    "reference_latitude_degrees": 40.7,
+    "rounding": "centroid rounded to 6 dp; rounded value is the canonical metric input live and offline"
+  },
+  "counts": {
+    "areas": 178,
+    "ems": 35,
+    "excluded_by_factype": {
+      "EMERGENCY MEDICAL STATION": 25,
+      "EMERGENCY MEDICL STN": 6
+    },
+    "fire": 219,
+    "pop_total": 8443636,
+    "probe_expected": {
+      "areas": 178,
+      "ems": 35,
+      "fire": 219,
+      "pop_total": 8443636,
+      "superset": 285
+    },
+    "superset": 285
+  },
+  "datasets": [
+    {
+      "attribution": "NYC Department of City Planning via NYC Open Data",
+      "endpoint": "https://data.cityofnewyork.us/resource/ji82-xba5.json",
+      "id": "ji82-xba5",
+      "name": "Facilities Database (DCP FacDB)",
+      "vintage": "listed Jul 2026"
+    },
+    {
+      "attribution": "NYC Department of Health and Mental Hygiene via NYC Open Data",
+      "endpoint": "https://data.cityofnewyork.us/resource/pri4-ifjk.json",
+      "id": "pri4-ifjk",
+      "name": "Modified Zip Code Tabulation Areas (DOHMH)",
+      "vintage": "2018 ACS 5-year population, 2010 ZCTA boundaries"
+    },
+    {
+      "attribution": "FDNY via NYC Open Data (validation only)",
+      "endpoint": "https://data.cityofnewyork.us/resource/hc8x-tcnd.json",
+      "id": "hc8x-tcnd",
+      "name": "FDNY Firehouse Listing",
+      "vintage": "Apr 2022"
+    }
+  ],
+  "fdny_validation": {
+    "borough_counts": {
+      "BRONX": 34,
+      "BROOKLYN": 66,
+      "MANHATTAN": 48,
+      "QUEENS": 51,
+      "STATEN ISLAND": 20
+    },
+    "error": null,
+    "facdb_fire_borough_counts": {
+      "BRONX": 34,
+      "BROOKLYN": 66,
+      "MANHATTAN": 48,
+      "QUEENS": 51,
+      "STATEN ISLAND": 20
+    },
+    "match": true,
+    "status": "match",
+    "total": 219
+  },
+  "fetched_at_utc": "2026-12-25T14:03:48.171336+00:00",
+  "fields_committed": {
+    "areas": [
+      "modzcta",
+      "label",
+      "zcta",
+      "pop_est",
+      "centroid_lat",
+      "centroid_lon",
+      "centroid_outside_polygon"
+    ],
+    "stations": [
+      "uid",
+      "facname",
+      "factype",
+      "facsubgrp",
+      "boro",
+      "zipcode",
+      "latitude",
+      "longitude",
+      "nta2020",
+      "opabbrev",
+      "opname"
+    ]
+  },
+  "fields_excluded": [
+    "address",
+    "addressnum",
+    "streetname",
+    "capacity",
+    "S3 rows (aggregates only, never committed)"
+  ],
+  "fields_fetched": {
+    "areas": [
+      "modzcta",
+      "label",
+      "zcta",
+      "pop_est",
+      "the_geom"
+    ],
+    "stations": [
+      "uid",
+      "facname",
+      "factype",
+      "facsubgrp",
+      "boro",
+      "zipcode",
+      "latitude",
+      "longitude",
+      "nta2020",
+      "opabbrev",
+      "opname"
+    ]
+  },
+  "geometry": {
+    "branch": "B",
+    "gz_bytes": 1113969,
+    "raw_json_bytes": 3135522,
+    "sha256": "f09bf988cc5eae059b94d77a812dd87121146bf35d4899ea1ebeb3bba64680e7",
+    "simplification_tolerance_degrees": 0.0005,
+    "simplified_geojson_bytes": 141371,
+    "vertices_after": 5879,
+    "vertices_before": 79949
+  },
+  "known_drift_note": "FacDB updates every six months; a re-fetch will not byte-match the committed cache. --offline reproduces every processed figure from the cache.",
+  "licence_note": "NYC Open Data under Local Law 11 of 2012; metadata licence is null by portal design; attribute name, dataset ID and access date.",
+  "queries": [
+    {
+      "dataset": "ji82-xba5",
+      "name": "s1_station_count",
+      "params": {
+        "$limit": "50000",
+        "$select": "count(*)",
+        "$where": "factype in('FIREHOUSE','AMBULANCE STATION','EMERGENCY MEDICAL STATION','EMERGENCY MEDICL STN')"
+      }
+    },
+    {
+      "dataset": "ji82-xba5",
+      "name": "s1_station_rows",
+      "params": {
+        "$limit": "50000",
+        "$order": "uid ASC",
+        "$select": "uid,facname,factype,facsubgrp,boro,zipcode,latitude,longitude,nta2020,opabbrev,opname",
+        "$where": "factype in('FIREHOUSE','AMBULANCE STATION','EMERGENCY MEDICAL STATION','EMERGENCY MEDICL STN')"
+      }
+    },
+    {
+      "dataset": "pri4-ifjk",
+      "name": "s2_area_count",
+      "params": {
+        "$limit": "50000",
+        "$select": "count(*)"
+      }
+    },
+    {
+      "dataset": "pri4-ifjk",
+      "name": "s2_area_rows",
+      "params": {
+        "$limit": "50000",
+        "$order": "modzcta ASC",
+        "$select": "modzcta,label,zcta,pop_est,the_geom"
+      }
+    },
+    {
+      "dataset": "hc8x-tcnd",
+      "name": "s3_fdny_borough_counts",
+      "params": {
+        "$group": "borough",
+        "$limit": "50000",
+        "$order": "borough ASC",
+        "$select": "borough,count(*) as n"
+      }
+    },
+    {
+      "dataset": "hc8x-tcnd",
+      "name": "s3_fdny_count",
+      "params": {
+        "$limit": "50000",
+        "$select": "count(*)"
+      }
+    }
+  ],
+  "synthetic": false
+}
