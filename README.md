@@ -70,7 +70,8 @@ code, README, requirements, charts and example results.
 | [45](day-45-login-activity-anomaly-detector/) | Login Activity Anomaly Detector — **synthetic only** (seed 42, 400 pseudonymous users, RFC 5737 TEST-NET IPs, fictional regions; no real IdP estimate, circularity caveat): 84,605 events, scored prevalence 2.416%, causal per-user-history features (current `auth_result` excluded), rules R1–R7 vs logistic/IsolationForest/HistGradientBoosting; HistGB wins validation PR-AUC 0.962342 (rules 0.271700); threshold 0.040582 (val-B FPR≤1%, Platt on val-A); test precision 0.667304, recall 0.933155, FPR 0.010404 (TP349 FP174 TN16551 FN25), PR-AUC 0.944028, 305.87 alerts/10k; T3 unusual-hour recall 61/84 vs T1 90/90, T2 69/69, T4 61/61, T5 68/70, episodes 208/231; held-out spraying S1 491/507, shift S2 0.626/0.858, unseen-user S3 0.707/0.921; scenario precision 0.697 @2.5%, 0.311 @0.5%, 0.082 @0.1%, 0.009 @0.01%; pytest 33/33 | Cybersecurity | ✅ Done (2026-12-22) |
 | [46](day-46-city-complaint-intelligence-dashboard/) | City Complaint Intelligence Dashboard — NYC Open Data 311 (erm2-nwe9), November 2026 cohort fetched 2026-12-23, 332,631 requests exact + deterministic 5% sample n=16,621 (validation max diff 0.363 pp): NYPD+HPD 71.2% of volume; Illegal Parking 17.2%, HEAT/HOT WATER 13.4% (case variants merged); sample median response 0.29d, p90 8.74d (valid closed only, censoring caveat); backlog 37,295 (11.2%), HPD 53.0% of backlog; Brooklyn 32.0% of counts (counts ≠ rates, no population denominator); pytest 30/30 | Public services | ✅ Done (2026-12-23) |
 | [47](day-47-restaurant-food-safety-inspection-analytics/) | Restaurant Food Safety Inspection Analytics — NYC Open Data DOHMH (43nn-pn8j), Jan 2025–Nov 2026, active establishments only, 174,133 citation rows exact + deterministic 10% CAMIS-cluster sample n=2,637 establishments / 5,463 inspections (validation max diff 1.785 pp Queens, cluster-robust SE 1.175 pp, exact 26.30% inside 95% interval [22.22, 26.83]; gate amended to max standardized diff ≲2, observed 1.73): critical 53.8% of applicable citations (exact) vs 79.4% of coded sample inspections with ≥1 Critical (grains kept apart); top code 10F 14.1%, top-10 codes 64.6% of rows; repeat code 68.7% pooled, 54.9%/80.4%/93.4% at 2/3/4+ inspections; poor Cycle Initials re-inspected median 85 days, 27.7% within 60 days, 259 censored; counts ≠ rates, no safety ranking; pytest 38/38 | Public services | ✅ Done (2026-12-24) |
-| 48–60 | See the roadmap catalog | — | Planned |
+| [48](day-48-emergency-service-coverage-analyzer/) | Emergency Service Coverage Analyzer — NYC Open Data FacDB (ji82-xba5, listed Jul 2026) 219 firehouses + 35 FDNY ambulance stations as separate layers, never pooled (31 excluded rows counted: 25 NYCHHC + 6 legacy), vs DOHMH MODZCTA (pri4-ifjk) 178 areas, 2018 ACS population 8,443,636 on 2010 boundaries; straight-line centroid-to-nearest-listed-station proxy only — not travel distance, response time or safety, no worst-served ranking: population-weighted median proxy fire 0.56 km vs EMS 1.73 km, ≤1.0 km population share 82.6% (6,978,229) vs 19.2% (1,619,308), >2.0 km band 1.3% (107,494, 4 areas) vs 42.6% (3,600,289, 88 areas); assigned-population median per station 31,125 (72/219 firehouses assigned zero areas) vs 176,211, single Staten Island EMS station assigned 474,101; pytest 33/33 | Public services | ✅ Done (2026-12-25) |
+| 49–60 | See the roadmap catalog | — | Planned |
 
 ## Live demos
 
@@ -455,6 +456,42 @@ pairs, 259 censored. Tests 38/38 pass, coverage 76.88%. Full
 detail in
 [Day 47](day-47-restaurant-food-safety-inspection-analytics/) →
 [`outputs/insights_summary.md`](day-47-restaurant-food-safety-inspection-analytics/outputs/insights_summary.md).
+
+Day 48 headline findings (NYC Open Data, DCP Facilities Database
+ji82-xba5 listed Jul 2026 + DOHMH Modified Zip Code Tabulation
+Areas pri4-ifjk, fetched 2026-12-25, `synthetic: false`; 219
+firehouses and 35 FDNY ambulance stations analysed as two separate
+layers and never pooled, with 31 excluded rows counted — 25 NYCHHC
+emergency-medical-station rows whose role as ambulance bases is
+undocumented plus 6 legacy rows — against 178 MODZCTAs holding
+8,443,636 residents, 2018 ACS 5-year population on 2010
+boundaries): every distance is a straight-line (haversine) proxy
+from an area's geometric centroid to the nearest listed station
+point — not a travel distance, not a response time, and not a
+measure of service quality or safety, so longer-proxy areas are
+never labelled 'uncovered' or 'unsafe' and no worst-served ranking
+is published; a station point says nothing about staffing,
+apparatus/ambulances available or call volume. The
+population-weighted median proxy is 0.56 km for fire vs 1.73 km
+for EMS (means 0.66 vs 2.18 km; EMS longer arithmetically given
+about one-sixth as many listed stations, not a measure of EMS
+performance). 82.6% of population (6,978,229/8,443,636) sits in an
+area whose centroid is ≤1.0 km from a listed firehouse vs 19.2%
+(1,619,308/8,443,636) for EMS, and the >2.0 km band holds 1.3%
+for fire (107,494 people, 4 areas) vs 42.6% for EMS (3,600,289
+people, 88 areas) — project-chosen descriptive cut points, no
+FDNY/NFPA standard implied. Whole-area centroid assignment (not a
+catchment or workload) gives a median assigned population per
+station of 31,125 for fire (72 of 219 firehouses assigned zero
+areas) vs 176,211 for EMS, and the single Staten Island EMS
+station is assigned all 12 Staten Island areas (474,101
+residents). Including the 25 excluded NYCHHC rows (deduplicated,
+51 stations) would move the EMS weighted median to 1.49 km and
+the >2.0 km share to 37.6% — the qualitative contrast survives,
+but every EMS figure is definition-sensitive. Tests 33/33 pass,
+coverage 73.20%. Full detail in
+[Day 48](day-48-emergency-service-coverage-analyzer/) →
+[`outputs/insights_summary.md`](day-48-emergency-service-coverage-analyzer/outputs/insights_summary.md).
 
 ## Roadmap phases
 
