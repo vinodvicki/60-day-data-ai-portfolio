@@ -1,0 +1,80 @@
+{
+  "columns": 14,
+  "counts": {
+    "failure_positives": 339,
+    "label_vs_or_mismatch": {
+      "failures_with_no_mode": 9,
+      "mode_flag_but_not_failure": 18,
+      "mode_positives_sum": 373,
+      "per_mode_flag_but_not_failure": {
+        "HDF": 0,
+        "OSF": 0,
+        "PWF": 0,
+        "RNF": 18,
+        "TWF": 0
+      },
+      "rows_with_multiple_modes": 24
+    },
+    "per_mode_positives": {
+      "HDF": 115,
+      "OSF": 98,
+      "PWF": 95,
+      "RNF": 19,
+      "TWF": 46
+    },
+    "prevalence": 0.0339,
+    "type_counts": {
+      "H": 1003,
+      "L": 6000,
+      "M": 2997
+    }
+  },
+  "csv_bytes": 522048,
+  "csv_filename": "ai4i2020.csv",
+  "csv_sha256": "dc6630cd9b1f0f853922fad78a1b6436570d3f1ec863f1dd5c4340ac56bc8a8e",
+  "dataset": {
+    "citation": "S. Matzka (2020), UCI Machine Learning Repository",
+    "doi": "10.24432/C5HS5C",
+    "licence": "CC BY 4.0",
+    "name": "AI4I 2020 Predictive Maintenance Dataset",
+    "paper_doi": "10.1109/AI4I49448.2020.00023",
+    "synthetic": true,
+    "uci_id": 601
+  },
+  "download_url": "https://archive.ics.uci.edu/static/public/601/ai4i+2020+predictive+maintenance+dataset.zip",
+  "fetched_at_utc": "2026-12-26T14:10:39Z",
+  "header": [
+    "UDI",
+    "Product ID",
+    "Type",
+    "Air temperature [K]",
+    "Process temperature [K]",
+    "Rotational speed [rpm]",
+    "Torque [Nm]",
+    "Tool wear [min]",
+    "Machine failure",
+    "TWF",
+    "HDF",
+    "PWF",
+    "OSF",
+    "RNF"
+  ],
+  "known_discrepancies": [
+    "TWF positives 46 in CSV vs 51 documented",
+    "RNF positives 19 in CSV vs 5 documented",
+    "Type counts L 6000/M 2997/H 1003 vs documented 50/30/20",
+    "Machine failure is not exactly the OR of the mode columns",
+    "CSV header UDI vs UCI feature table UID"
+  ],
+  "modifications": "none to raw values; derived columns in processed files only",
+  "offline_note": "--offline reproduces every processed figure from the committed CSV",
+  "rows": 10000,
+  "rule_column_match": {
+    "HDF": true,
+    "OSF": true,
+    "PWF": true
+  },
+  "synthetic": false,
+  "synthetic_note": "synthetic=false means no locally generated fallback data; the AI4I 2020 dataset itself is synthetic simulated records",
+  "zip_bytes": 522170
+}
