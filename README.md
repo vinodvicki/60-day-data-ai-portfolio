@@ -71,7 +71,8 @@ code, README, requirements, charts and example results.
 | [46](day-46-city-complaint-intelligence-dashboard/) | City Complaint Intelligence Dashboard — NYC Open Data 311 (erm2-nwe9), November 2026 cohort fetched 2026-12-23, 332,631 requests exact + deterministic 5% sample n=16,621 (validation max diff 0.363 pp): NYPD+HPD 71.2% of volume; Illegal Parking 17.2%, HEAT/HOT WATER 13.4% (case variants merged); sample median response 0.29d, p90 8.74d (valid closed only, censoring caveat); backlog 37,295 (11.2%), HPD 53.0% of backlog; Brooklyn 32.0% of counts (counts ≠ rates, no population denominator); pytest 30/30 | Public services | ✅ Done (2026-12-23) |
 | [47](day-47-restaurant-food-safety-inspection-analytics/) | Restaurant Food Safety Inspection Analytics — NYC Open Data DOHMH (43nn-pn8j), Jan 2025–Nov 2026, active establishments only, 174,133 citation rows exact + deterministic 10% CAMIS-cluster sample n=2,637 establishments / 5,463 inspections (validation max diff 1.785 pp Queens, cluster-robust SE 1.175 pp, exact 26.30% inside 95% interval [22.22, 26.83]; gate amended to max standardized diff ≲2, observed 1.73): critical 53.8% of applicable citations (exact) vs 79.4% of coded sample inspections with ≥1 Critical (grains kept apart); top code 10F 14.1%, top-10 codes 64.6% of rows; repeat code 68.7% pooled, 54.9%/80.4%/93.4% at 2/3/4+ inspections; poor Cycle Initials re-inspected median 85 days, 27.7% within 60 days, 259 censored; counts ≠ rates, no safety ranking; pytest 38/38 | Public services | ✅ Done (2026-12-24) |
 | [48](day-48-emergency-service-coverage-analyzer/) | Emergency Service Coverage Analyzer — NYC Open Data FacDB (ji82-xba5, listed Jul 2026) 219 firehouses + 35 FDNY ambulance stations as separate layers, never pooled (31 excluded rows counted: 25 NYCHHC + 6 legacy), vs DOHMH MODZCTA (pri4-ifjk) 178 areas, 2018 ACS population 8,443,636 on 2010 boundaries; straight-line centroid-to-nearest-listed-station proxy only — not travel distance, response time or safety, no worst-served ranking: population-weighted median proxy fire 0.56 km vs EMS 1.73 km, ≤1.0 km population share 82.6% (6,978,229) vs 19.2% (1,619,308), >2.0 km band 1.3% (107,494, 4 areas) vs 42.6% (3,600,289, 88 areas); assigned-population median per station 31,125 (72/219 firehouses assigned zero areas) vs 176,211, single Staten Island EMS station assigned 474,101; pytest 33/33 | Public services | ✅ Done (2026-12-25) |
-| 49–60 | See the roadmap catalog | — | Planned |
+| [49](day-49-predictive-machine-maintenance/) | Predictive Machine Maintenance — **synthetic AI4I 2020** (UCI 601, Matzka 2020, CC BY 4.0; simulated milling records, not real machines, no timestamp/machine identity — contemporaneous classification, not forecasting or remaining-useful-life): 10,000 records, failures 339 (3.39%, never-alert accuracy 96.61% catches nothing); three of five failure modes are deterministic published rules, so ML scores largely measure rule recovery — **the rules beat the ML primary at its operating point**: rules strict (HDF/PWF/OSF) test TP 60, FP 0, FN 8, precision 1.000, recall 0.882 of 68 test failures vs random-forest primary test PR-AUC 0.887013 (random baseline 0.034, bootstrap 95% CI [0.806, 0.954]) and at validation-chosen threshold 0.242146 TP 55, FP 3, FN 13, precision 0.948, recall 0.809; alert budget top 5% (100 of 2,000) precision@5% 61/100 = 0.610, recall@5% 61/68 = 0.897 (rules: precision 1.000 with only 60 alerts); engineered features barely help logistic regression (test PR-AUC 0.413 vs 0.409 raw); per-mode primary recall HDF 25/26, PWF 13/15, OSF 18/20, TWF 0/7, RNF 0/0 (unpredictable by construction); Platt calibration did not improve held-out Brier (0.008686 vs 0.008204); documentation discrepancies disclosed, not repaired; pytest 42/42, coverage 83.10% | Manufacturing | ✅ Done (2026-12-26) |
+| 50–60 | See the roadmap catalog | — | Planned |
 
 ## Live demos
 
@@ -492,6 +493,53 @@ but every EMS figure is definition-sensitive. Tests 33/33 pass,
 coverage 73.20%. Full detail in
 [Day 48](day-48-emergency-service-coverage-analyzer/) →
 [`outputs/insights_summary.md`](day-48-emergency-service-coverage-analyzer/outputs/insights_summary.md).
+
+Day 49 headline findings (AI4I 2020 Predictive Maintenance Dataset,
+UCI Machine Learning Repository dataset 601, S. Matzka (2020), DOI
+10.24432/C5HS5C, licence CC BY 4.0, downloaded 2026-12-26; **synthetic,
+simulated milling-process records — not measurements from real
+machines**, so no result describes any real machine, factory or
+failure rate and nothing here is a deployable maintenance system;
+the data have no timestamp and no machine identity, so this is
+contemporaneous classification, not forecasting,
+remaining-useful-life estimation or early warning with lead time):
+failures are 339 of 10,000 records (3.39%; a never-alert model is
+96.61% accurate and catches nothing, so accuracy is never the
+headline), and three of the five failure modes (heat dissipation,
+power, overstrain) are deterministic published rules on the input
+features, so high ML scores largely mean the model recovered the
+simulator's rules. On the held-out test split (2,000 records, 68
+failures) **the published rules beat the ML primary at its operating
+point**: rules strict (HDF or PWF or OSF rule) scores TP 60, FP 0,
+FN 8 — precision 1.000, recall 0.882 — while the primary model
+(random forest, engineered/rule-recovery features, chosen by
+validation PR-AUC 0.847 vs logistic raw 0.407 / engineered 0.424)
+reaches test PR-AUC 0.887013 (bootstrap 95% CI [0.806, 0.954];
+random baseline 0.034) and at the validation-chosen threshold
+0.242146 scores TP 55, FP 3, FN 13 — precision 0.948, recall
+0.809; the forest approximates the rules, it does not beat knowing
+them. Inspecting the primary model's top 5% of test records (100
+of 2,000) catches 61 of 68 failures: precision@5% 61/100 = 0.610,
+recall@5% 0.897 (top 1%: 19/20, precision 0.950), whereas rules
+strict holds precision 1.000 with only 60 alerts. Engineered
+features barely help logistic regression (test PR-AUC 0.413
+engineered vs 0.409 raw, identical config); per-mode primary
+recall is HDF 25/26, PWF 13/15, OSF 18/20, TWF 0/7, RNF 0/0 —
+random failures and part of tool-wear failure are unpredictable
+by construction, so a near-perfect score would indicate leakage,
+not skill. Platt calibration (fitted on validation) did not
+improve held-out Brier (calibrated 0.008686 vs uncalibrated
+0.008204), the operating threshold minimises a labelled
+illustrative 10:1 missed-failure:false-inspection cost (an
+assumption, not measured cost data), and the top-50 priority list
+(48/50 post-hoc failures) ranks anonymous simulated records — a
+demonstration artefact, not a maintenance work-order list.
+Documentation discrepancies (TWF 46 vs 51 documented, RNF 19 vs 5,
+Type mix, `Machine failure` not exactly the OR of modes) are
+disclosed, not repaired. Tests 42/42 pass, coverage 83.10%. Full
+detail in
+[Day 49](day-49-predictive-machine-maintenance/) →
+[`outputs/insights_summary.md`](day-49-predictive-machine-maintenance/outputs/insights_summary.md).
 
 ## Roadmap phases
 
