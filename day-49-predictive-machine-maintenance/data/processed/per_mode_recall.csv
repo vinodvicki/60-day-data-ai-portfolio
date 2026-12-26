@@ -1,0 +1,16 @@
+model,mode,denominator_mode_and_failure,caught,recall,mode_total,mode_and_not_failure
+rules_strict,TWF,7,0,0.000000,7,0
+rules_strict,HDF,26,26,1.000000,26,0
+rules_strict,PWF,15,15,1.000000,15,0
+rules_strict,OSF,20,20,1.000000,20,0
+rules_strict,RNF,0,0,,5,5
+rules_plus_twf,TWF,7,7,1.000000,7,0
+rules_plus_twf,HDF,26,26,1.000000,26,0
+rules_plus_twf,PWF,15,15,1.000000,15,0
+rules_plus_twf,OSF,20,20,1.000000,20,0
+rules_plus_twf,RNF,0,0,,5,5
+random_forest_engineered,TWF,7,0,0.000000,7,0
+random_forest_engineered,HDF,26,25,0.961538,26,0
+random_forest_engineered,PWF,15,13,0.866667,15,0
+random_forest_engineered,OSF,20,18,0.900000,20,0
+random_forest_engineered,RNF,0,0,,5,5

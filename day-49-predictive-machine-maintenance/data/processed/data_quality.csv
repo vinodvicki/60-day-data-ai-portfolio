@@ -1,0 +1,30 @@
+check,value,detail
+shape,10000x14,rows x columns
+header,"UDI,Product ID,Type,Air temperature [K],Process temperature [K],Rotational speed [rpm],Torque [Nm],Tool wear [min],Machine failure,TWF,HDF,PWF,OSF,RNF",exact published header asserted
+missing_values,0,no missing values
+type_count_L,6000,documented mix 50/30/20 percent does not match the CSV
+type_count_M,2997,documented mix 50/30/20 percent does not match the CSV
+type_count_H,1003,documented mix 50/30/20 percent does not match the CSV
+machine_failure_positives,339,3.39% of 10000
+mode_positives_TWF,46,51 documented
+mode_positives_HDF,115,matches documented count
+mode_positives_PWF,95,matches documented count
+mode_positives_OSF,98,matches documented count
+mode_positives_RNF,19,5 documented
+failures_with_no_mode,9,Machine failure=1 but no mode flag; data not repaired
+mode_flag_but_not_failure,18,a mode flag set but Machine failure=0; data not repaired
+mode_TWF_but_not_failure,0,per-mode label-vs-OR mismatch
+mode_HDF_but_not_failure,0,per-mode label-vs-OR mismatch
+mode_PWF_but_not_failure,0,per-mode label-vs-OR mismatch
+mode_OSF_but_not_failure,0,per-mode label-vs-OR mismatch
+mode_RNF_but_not_failure,18,per-mode label-vs-OR mismatch
+rows_with_multiple_modes,24,mode positives sum to 373 > 339 failures
+rule_column_match_HDF,true,computed rule flag exactly equals published column on all rows
+rule_column_match_PWF,true,computed rule flag exactly equals published column on all rows
+rule_column_match_OSF,true,computed rule flag exactly equals published column on all rows
+udi_vs_uid,UDI,CSV header says UDI; UCI feature table says UID (disclosed)
+sensor_range_Air temperature [K],295.3 to 304.5,observed min to max in the published file
+sensor_range_Process temperature [K],305.7 to 313.8,observed min to max in the published file
+sensor_range_Rotational speed [rpm],1168 to 2886,observed min to max in the published file
+sensor_range_Torque [Nm],3.8 to 76.6,observed min to max in the published file
+sensor_range_Tool wear [min],0 to 253,observed min to max in the published file

@@ -1,0 +1,12 @@
+feature,importance_mean,importance_std
+Rotational speed [rpm],0.301302,0.031338
+temp_diff_K,0.188804,0.015264
+overstrain_ratio,0.144394,0.004600
+power_W,0.089099,0.006709
+Tool wear [min],0.044502,0.006288
+Torque [Nm],0.025398,0.013067
+Type_M,0.001052,0.001676
+Type_L,0.000761,0.001158
+Type_H,-0.000553,0.001605
+Air temperature [K],-0.000960,0.004059
+Process temperature [K],-0.002513,0.004451

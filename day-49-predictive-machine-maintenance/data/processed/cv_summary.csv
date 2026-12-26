@@ -1,0 +1,4 @@
+model,fold1_pr_auc,fold2_pr_auc,fold3_pr_auc,fold4_pr_auc,fold5_pr_auc,mean_pr_auc,sd_pr_auc
+logreg_raw,0.475470,0.462448,0.399702,0.464844,0.410479,0.442589,0.034789
+logreg_engineered,0.509320,0.572577,0.428644,0.477341,0.390361,0.475649,0.070737
+random_forest_engineered,0.899819,0.913086,0.829412,0.912877,0.894953,0.890029,0.034815
