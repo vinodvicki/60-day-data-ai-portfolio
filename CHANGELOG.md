@@ -50,6 +50,73 @@ threshold is a floor, not a target. Streamlit `app.py` files are the
 largest uncovered share (they are exercised by the smoke test, not by
 pytest).
 
+## 2026-12-26 — Day 49: Predictive Machine Maintenance
+
+- AI4I 2020 Predictive Maintenance Dataset (UCI Machine Learning
+  Repository dataset 601, S. Matzka (2020), DOI 10.24432/C5HS5C,
+  licence CC BY 4.0; introductory paper DOI
+  10.1109/AI4I49448.2020.00023), downloaded 2026-12-26T14:10:39Z
+  from the UCI static zip; raw `data/raw/ai4i2020.csv` committed
+  byte-for-byte (522,048 bytes, SHA-256
+  `dc6630cd9b1f0f853922fad78a1b6436570d3f1ec863f1dd5c4340ac56bc8a8e`),
+  no raw values modified, MIT `LICENSE` covers code only and does
+  not relicense the dataset. **Synthetic, simulated milling-process
+  records — not measurements from real machines**: no result
+  describes any real machine, factory or failure rate, nothing is
+  a deployable maintenance system, and with no timestamp or machine
+  identity this is contemporaneous classification, not forecasting,
+  remaining-useful-life estimation or early warning with lead time.
+  10,000 records x 14 columns, failures 339/10,000 = 3.39%
+  (never-alert accuracy 96.61% catches nothing; accuracy never the
+  headline; PR-AUC random baseline 0.034). `UDI`, `Product ID` and
+  the five failure-mode columns (TWF/HDF/PWF/OSF/RNF) are never
+  features. Documentation discrepancies disclosed, not repaired:
+  TWF 46 in CSV vs 51 documented, RNF 19 vs 5, Type L 6,000 /
+  M 2,997 / H 1,003 vs documented 50/30/20, `Machine failure` not
+  exactly the OR of modes (9 failures with no mode; 18 mode-flagged
+  non-failures, all RNF; 24 rows with multiple modes), header
+  `UDI` vs UCI table `UID`; computed HDF/PWF/OSF rule flags exactly
+  equal the published columns on all 10,000 rows. Stratified
+  60/20/20 train/validation/test split (seed 42; 203/68/68
+  failures), preprocessing fitted on train only, no resampling
+  (class weights + threshold moving), validation reused for primary
+  selection / Platt calibration / threshold choice (disclosed),
+  test touched once; threshold minimises a labelled illustrative
+  10:1 missed-failure:false-inspection cost on validation (an
+  assumption, not measured cost data; 5:1 picks the same 0.242146,
+  20:1 picks 0.017250). Headline: three of five failure modes are
+  deterministic published rules, so ML scores largely measure rule
+  recovery, and **the published rules beat the ML primary at its
+  operating point** — rules strict (HDF or PWF or OSF) test TP 60,
+  FP 0, FN 8, precision 1.000, recall 0.882 of 68 test failures,
+  vs random-forest primary (engineered/rule-recovery features;
+  validation PR-AUC 0.847 vs logistic raw 0.407, engineered 0.424)
+  test PR-AUC 0.887013 (bootstrap 95% CI [0.806, 0.954]) and at
+  threshold 0.242146 TP 55, FP 3, FN 13, precision 0.948, recall
+  0.809. Alert budget: top 5% (100 of 2,000) precision@5%
+  61/100 = 0.610, recall@5% 61/68 = 0.897; top 1% 19/20,
+  precision 0.950; rules strict precision 1.000 with only 60
+  alerts. Engineered features barely help logistic regression
+  (test PR-AUC 0.413 vs 0.409 raw, identical config). Per-mode
+  primary recall HDF 25/26, PWF 13/15, OSF 18/20, TWF 0/7,
+  RNF 0/0 — random/tool-wear failures unpredictable by
+  construction; a near-perfect score would indicate leakage.
+  Calibration did not improve held-out Brier (calibrated 0.008686
+  vs uncalibrated 0.008204, Platt on validation). Priority list:
+  top 50 held-out test records by calibrated score, 48/50 post-hoc
+  failures — a demonstration artefact ranking anonymous simulated
+  records, not a maintenance work-order list. Score-bearing
+  processed CSVs at 10 decimal places so hand-recomputed PR-AUC
+  from committed scores matches within 1e-4 (verified diff
+  3.01e-07). pytest 42/42, coverage 83.10%; black/ruff/mypy clean
+  (15 files); notebook 15 cells 0 errors; Streamlit smoke ports
+  8503 (tester) / 8504 (optimizer re-capture after KPI label fix),
+  full-page screenshot 332,891 B (1400x2200); offline rebuild
+  byte-identical (13 processed CSVs + `data/data_source.json` +
+  raw CSV SHA-256-identical, no network); orchestrator validate
+  11/11. `data/` total 1,437,541 bytes incl. `data/README.md`
+  (<5 MB), largest file raw CSV 522,048 bytes (<1 MB).
+
 ## 2026-12-25 — Day 48: Emergency Service Coverage Analyzer
 
 - NYC Open Data, DCP Facilities Database (ji82-xba5, listed Jul
