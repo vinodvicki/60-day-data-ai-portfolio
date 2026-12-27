@@ -50,6 +50,31 @@ threshold is a floor, not a target. Streamlit `app.py` files are the
 largest uncovered share (they are exercised by the smoke test, not by
 pytest).
 
+## 2026-12-27 — Day 50: Supply Chain Delivery Delay Predictor
+
+- Cargo 2000 Freight Tracking and Tracing (UCI 382, Metzger 2015,
+  DOI 10.24432/C5559K, CC BY 4.0), downloaded 2026-12-27; raw CSV
+  1,145,229 B committed as deterministic gzip (decompresses
+  byte-identically, SHA-256 da40666b…984). DataCo (Mendeley V5,
+  CC BY 4.0 verified on primary record) rejected on access gate
+  (file host HTTP 403; mirrors not used); Olist (CC BY-NC-SA) and
+  LaDe (CC BY-NC) rejected on licence.
+- Label: outgoing-leg effective total > planned total, 1,105/3,942
+  = 28.03% late. Booking-time planned features only; all actual
+  durations excluded with a leakage-guard test. Stratified 60/20/20
+  split (no timestamps/groups); baselines before ML; primary random
+  forest selected by CV PR-AUC 0.585, test PR-AUC 0.564
+  [0.506, 0.628], ROC-AUC 0.727 vs prevalence 0.280 and hops-rule
+  0.276; precision@10% 59/79 = 0.747; threshold 0.210 from
+  validation (5:1 cost assumption), TP 166 FP 262 FN 55 TN 306;
+  calibration Brier 0.1685 → 0.1684 Platt; per-segment and
+  prevalence-scenario tables; mitigation ideas as hypotheses.
+- 28 tests passed, coverage 86.87%; black/ruff/mypy clean; notebook
+  11 cells 0 errors; offline rebuild byte-identical; Streamlit
+  smoke port 8505 with real screenshot. Caveats: one forwarder,
+  five months, airfreight only, anonymised; "late" = route-map
+  overrun, not customer lateness; not a production system.
+
 ## 2026-12-26 — Day 49: Predictive Machine Maintenance
 
 - AI4I 2020 Predictive Maintenance Dataset (UCI Machine Learning
