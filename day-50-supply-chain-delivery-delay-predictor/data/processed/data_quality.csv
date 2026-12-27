@@ -1,0 +1,15 @@
+check,value
+rows,3942.000000
+columns,98.000000
+late_positives,1105.000000
+late_prevalence,0.280315
+dlv_late_prevalence,0.296043
+any_leg_late_prevalence,0.474378
+median_delay_min_late_only,2766.000000
+median_outgoing_planned_min,7177.500000
+median_outgoing_effective_min,5310.500000
+missing_cells_total,210186.000000
+duplicate_nr,0.000000
+rows_legs_1,1318.000000
+rows_legs_2,1258.000000
+rows_legs_3,1366.000000

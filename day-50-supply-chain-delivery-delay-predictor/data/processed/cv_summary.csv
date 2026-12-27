@@ -1,0 +1,5 @@
+model,feature_set,cv_pr_auc_mean,cv_pr_auc_std,cv_roc_auc_mean,cv_roc_auc_std
+logistic_raw,raw,0.511804,0.023910,0.705528,0.010942
+logistic_engineered,engineered,0.541670,0.036079,0.714175,0.023807
+random_forest_engineered,engineered,0.584840,0.017444,0.745724,0.014386
+hist_gradient_boosting_engineered,engineered,0.569953,0.014243,0.732070,0.010309
