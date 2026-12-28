@@ -73,7 +73,8 @@ code, README, requirements, charts and example results.
 | [48](day-48-emergency-service-coverage-analyzer/) | Emergency Service Coverage Analyzer — NYC Open Data FacDB (ji82-xba5, listed Jul 2026) 219 firehouses + 35 FDNY ambulance stations as separate layers, never pooled (31 excluded rows counted: 25 NYCHHC + 6 legacy), vs DOHMH MODZCTA (pri4-ifjk) 178 areas, 2018 ACS population 8,443,636 on 2010 boundaries; straight-line centroid-to-nearest-listed-station proxy only — not travel distance, response time or safety, no worst-served ranking: population-weighted median proxy fire 0.56 km vs EMS 1.73 km, ≤1.0 km population share 82.6% (6,978,229) vs 19.2% (1,619,308), >2.0 km band 1.3% (107,494, 4 areas) vs 42.6% (3,600,289, 88 areas); assigned-population median per station 31,125 (72/219 firehouses assigned zero areas) vs 176,211, single Staten Island EMS station assigned 474,101; pytest 33/33 | Public services | ✅ Done (2026-12-25) |
 | [49](day-49-predictive-machine-maintenance/) | Predictive Machine Maintenance — **synthetic AI4I 2020** (UCI 601, Matzka 2020, CC BY 4.0; simulated milling records, not real machines, no timestamp/machine identity — contemporaneous classification, not forecasting or remaining-useful-life): 10,000 records, failures 339 (3.39%, never-alert accuracy 96.61% catches nothing); three of five failure modes are deterministic published rules, so ML scores largely measure rule recovery — **the rules beat the ML primary at its operating point**: rules strict (HDF/PWF/OSF) test TP 60, FP 0, FN 8, precision 1.000, recall 0.882 of 68 test failures vs random-forest primary test PR-AUC 0.887013 (random baseline 0.034, bootstrap 95% CI [0.806, 0.954]) and at validation-chosen threshold 0.242146 TP 55, FP 3, FN 13, precision 0.948, recall 0.809; alert budget top 5% (100 of 2,000) precision@5% 61/100 = 0.610, recall@5% 61/68 = 0.897 (rules: precision 1.000 with only 60 alerts); engineered features barely help logistic regression (test PR-AUC 0.413 vs 0.409 raw); per-mode primary recall HDF 25/26, PWF 13/15, OSF 18/20, TWF 0/7, RNF 0/0 (unpredictable by construction); Platt calibration did not improve held-out Brier (0.008686 vs 0.008204); documentation discrepancies disclosed, not repaired; pytest 42/42, coverage 83.10% | Manufacturing | ✅ Done (2026-12-26) |
 | [50](day-50-supply-chain-delivery-delay-predictor/) | Supply Chain Delivery Delay Predictor — Cargo 2000 airfreight (UCI 382, Metzger 2015, CC BY 4.0; one forwarder, five months, anonymised — "late" = outgoing-leg effective total > planned total, route-map overrun not customer lateness), 3,942 shipments, 28.03% late, booking-time planned features only (all actual durations excluded, leakage-guard tested; DataCo CC BY 4.0 evaluated first, file host HTTP 403, Olist/LaDe rejected on NC licences): hop count is not a risk signal (hops≥2 rule test PR-AUC 0.276 < prevalence 0.280), planned stage mix is — random forest (CV-selected) test PR-AUC 0.564 [0.506, 0.628], ROC-AUC 0.727, DLV planned share top feature; shortest-planned quartile late 41.4% vs longest 22.8%, median late overrun 2,766 min; precision@10% 59/79 = 0.747, @5% 30/39 = 0.769; validation threshold 0.210 (5:1 cost assumption) TP166 FP262 FN55 TN306, precision 0.388 recall 0.751; calibration Brier 0.1685→0.1684 Platt; mitigation ideas as hypotheses to A/B test; pytest 28/28, coverage 86.87% | Supply chain | ✅ Done (2026-12-27) |
-| 51–60 | See the roadmap catalog | — | Planned |
+| [51](day-51-manufacturing-defect-analysis/) | Manufacturing Defect Analysis — Steel Plates Faults (UCI 198, Buscema, Terzi & Tastle 2010, CC BY 4.0; faults only, no defect-free plates or production denominator, no timestamps — shares among recorded faults, never defect rates), 1,941 recorded faults, 7 types: Other_Faults catch-all largest at 673 (34.67%), Bumps 402, K_Scatch 391, top-3 75.53%, largest named Bumps + K_Scatch 40.86%; fault mix by steel type Cramér's V 0.586 (A300 Bumps 35.91%, K_Scatch 0.13% = 1; A400 K_Scatch 33.51%), steel/thickness confounded (median 70 vs 40); histogram gradient boosting (CV-selected on train) test macro-F1 0.787 [0.728, 0.831] vs majority dummy 0.074, weakest Bumps F1 0.658, dominant confusion Bumps ↔ Other_Faults; raw-14 ablation test 0.808 (derived indexes do not clearly earn their keep); anomaly review queue descriptive only (12/389 flagged, no ground truth); inspection-signature triage, no causal claims, not production QC; pytest 27/27, coverage 86.90% | Manufacturing | ✅ Done (2026-12-28) |
+| 52–60 | See the roadmap catalog | — | Planned |
 
 ## Live demos
 
@@ -571,6 +572,41 @@ hypotheses to A/B test, not proven fixes. Tests 28/28 pass,
 coverage 86.87%. Full detail in
 [Day 50](day-50-supply-chain-delivery-delay-predictor/) →
 [`outputs/insights_summary.md`](day-50-supply-chain-delivery-delay-predictor/outputs/insights_summary.md).
+
+Day 51 headline findings (Steel Plates Faults, UCI dataset 198,
+Buscema, Terzi & Tastle 2010, DOI 10.24432/C5J88N, CC BY 4.0,
+downloaded 2026-12-28; every one of the 1,941 rows is already a
+fault — there are no defect-free plates and no production
+denominator, so all shares are among recorded faults, never defect
+rates; no timestamps, plate, shift or machine IDs, so no
+time-series or control-chart analysis; nothing here is a production
+QC system): the Pareto is dominated by the heterogeneous
+`Other_Faults` catch-all (673, 34.67%), ahead of Bumps (402,
+20.71%) and K_Scatch (391, 20.14%) — top-3 concentration is
+75.53%, but the first QC action for the top category is to
+split/characterise it, not to "reduce" an undefined bucket; the
+largest named types, Bumps + K_Scatch, together are 40.86%. Fault
+mix differs sharply by steel type (Cramér's V = 0.586: within A300
+Bumps 35.91% and K_Scatch 0.13% — a single fault — vs within A400
+K_Scatch 33.51% and Bumps 10.57%), but steel type and plate
+thickness are confounded (median thickness 70 vs 40), so neither
+association reads in isolation and neither is causal. An
+inspection-signature classifier (histogram gradient boosting,
+selected by 5-fold CV macro-F1 0.808 on train only; the 7 fault
+indicators never enter any feature matrix, leakage-guard tested)
+reaches held-out test macro-F1 0.787 (bootstrap 95% CI
+[0.728, 0.831]) vs a majority-dummy 0.074, with Bumps the weak spot
+(F1 0.658; 24 of 81 Bumps called Other_Faults) — exactly where the
+catch-all hurts. Dropping the 13 derived index features (raw-14)
+scored higher on test (0.808), so they do not clearly earn their
+keep, and the winner's probabilities are overconfident (log loss
+1.022 vs random forest 0.695): use it for argmax triage, not
+calibrated risk. An atypical-fault review queue (IsolationForest
+flags 12/389 test faults, flagged error rate 41.7% vs 21.0%
+unflagged) is descriptive only — no anomaly ground truth exists.
+Tests 27/27 pass, coverage 86.90%. Full detail in
+[Day 51](day-51-manufacturing-defect-analysis/) →
+[`outputs/insights_summary.md`](day-51-manufacturing-defect-analysis/outputs/insights_summary.md).
 
 ## Roadmap phases
 
