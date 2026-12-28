@@ -1,0 +1,11 @@
+model,split,macro_f1,balanced_accuracy,accuracy,macro_pr_auc,log_loss,macro_f1_ci_low,macro_f1_ci_high,is_winner
+majority_dummy,validation,0.073344,0.142857,0.345361,0.142857,23.595588,,,0
+majority_dummy,test,0.073610,0.142857,0.347044,0.142857,23.534930,,,0
+stratified_dummy,validation,0.126817,0.128388,0.224227,0.144414,27.961700,,,0
+stratified_dummy,test,0.126235,0.127693,0.223650,0.144170,27.982476,,,0
+logistic_regression,validation,0.658028,0.747579,0.657216,0.707966,0.911992,,,0
+logistic_regression,test,0.629268,0.715624,0.634961,0.735460,0.961825,,,0
+random_forest,validation,0.782778,0.753157,0.768041,0.849506,0.707676,,,0
+random_forest,test,0.796526,0.750524,0.784062,0.853102,0.695274,,,0
+hist_gradient_boosting,validation,0.791056,0.776646,0.791237,0.864343,1.008452,,,1
+hist_gradient_boosting,test,0.786520,0.779619,0.784062,0.862150,1.022379,0.727921,0.830768,1

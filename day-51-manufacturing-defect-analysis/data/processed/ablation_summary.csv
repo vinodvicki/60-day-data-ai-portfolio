@@ -1,0 +1,4 @@
+model,feature_set,n_features,cv_macro_f1_mean,cv_macro_f1_sd,validation_macro_f1,test_macro_f1,test_macro_f1_delta_vs_all_27
+hist_gradient_boosting,all_27,27,0.807704,0.034721,0.791056,0.786520,0.000000
+hist_gradient_boosting,raw_14,14,0.789918,0.028144,0.821070,0.808135,0.021614
+hist_gradient_boosting,no_position_23,23,0.792294,0.018076,0.775650,0.770746,-0.015775

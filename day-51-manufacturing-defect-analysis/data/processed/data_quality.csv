@@ -1,0 +1,49 @@
+check,value,detail
+rows,1941.000000,recorded faults
+columns,34.000000,27+7
+features,27.000000,
+indicators,7.000000,
+missing_total,0.000000,
+missing_X_Minimum,0.000000,
+missing_X_Maximum,0.000000,
+missing_Y_Minimum,0.000000,
+missing_Y_Maximum,0.000000,
+missing_Pixels_Areas,0.000000,
+missing_X_Perimeter,0.000000,
+missing_Y_Perimeter,0.000000,
+missing_Sum_of_Luminosity,0.000000,
+missing_Minimum_of_Luminosity,0.000000,
+missing_Maximum_of_Luminosity,0.000000,
+missing_Length_of_Conveyer,0.000000,
+missing_TypeOfSteel_A300,0.000000,
+missing_TypeOfSteel_A400,0.000000,
+missing_Steel_Plate_Thickness,0.000000,
+missing_Edges_Index,0.000000,
+missing_Empty_Index,0.000000,
+missing_Square_Index,0.000000,
+missing_Outside_X_Index,0.000000,
+missing_Edges_X_Index,0.000000,
+missing_Edges_Y_Index,0.000000,
+missing_Outside_Global_Index,0.000000,
+missing_LogOfAreas,0.000000,
+missing_Log_X_Index,0.000000,
+missing_Log_Y_Index,0.000000,
+missing_Orientation_Index,0.000000,
+missing_Luminosity_Index,0.000000,
+missing_SigmoidOfAreas,0.000000,
+missing_Pastry,0.000000,
+missing_Z_Scratch,0.000000,
+missing_K_Scatch,0.000000,
+missing_Stains,0.000000,
+missing_Dirtiness,0.000000,
+missing_Bumps,0.000000,
+missing_Other_Faults,0.000000,
+indicator_rowsum_violations,0.000000,rows with indicator sum != 1
+indicator_nonbinary_values,0.000000,"indicator values outside {0, 1}"
+a300_plus_a400_violations,0.000000,steel one-hot pair not complementary
+duplicate_rows,0.000000,exact duplicates across all 34 columns
+constant_columns,0.000000,
+fault_types_present,7.000000,"Bumps, Dirtiness, K_Scatch, Other_Faults, Pastry, Stains, Z_Scratch"
+derived_spearman_top1,0.988656,|Spearman| Outside_X_Index vs Log_X_Index (empirical redundancy)
+derived_spearman_top2,0.976555,|Spearman| LogOfAreas vs SigmoidOfAreas (empirical redundancy)
+derived_spearman_top3,0.909056,|Spearman| LogOfAreas vs Log_Y_Index (empirical redundancy)

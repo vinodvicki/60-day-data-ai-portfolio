@@ -1,0 +1,8 @@
+fault_type,count,share_among_faults_pct,cumulative_share_pct,rank,is_catch_all
+Other_Faults,673,34.672849,34.672849,1,1
+Bumps,402,20.710974,55.383823,2,0
+K_Scatch,391,20.144256,75.528078,3,0
+Z_Scratch,190,9.788769,85.316847,4,0
+Pastry,158,8.140134,93.456981,5,0
+Stains,72,3.709428,97.166409,6,0
+Dirtiness,55,2.833591,100.000000,7,0

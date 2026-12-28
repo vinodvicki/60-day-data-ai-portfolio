@@ -1,0 +1,10 @@
+model,feature_set,n_features,cv_macro_f1_mean,cv_macro_f1_sd,validation_macro_f1
+logistic_regression,all_27,27,0.664170,0.008139,0.658028
+random_forest,all_27,27,0.789761,0.012242,0.782778
+hist_gradient_boosting,all_27,27,0.807704,0.034721,0.791056
+logistic_regression,raw_14,14,0.526568,0.014332,0.542009
+random_forest,raw_14,14,0.778430,0.027911,0.800031
+hist_gradient_boosting,raw_14,14,0.789918,0.028144,0.821070
+logistic_regression,no_position_23,23,0.652166,0.012200,0.651766
+random_forest,no_position_23,23,0.747959,0.019168,0.748987
+hist_gradient_boosting,no_position_23,23,0.792294,0.018076,0.775650

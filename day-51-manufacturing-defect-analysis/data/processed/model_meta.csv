@@ -1,0 +1,16 @@
+key,value
+winner,hist_gradient_boosting
+feature_set,all_27 (27 features; indicators never features)
+selection,5-fold stratified CV macro-F1 on train only
+primary_metric,"test macro-F1 (multiclass argmax, no threshold)"
+seed,42
+train_n,1164
+validation_n,388
+test_n,389
+isolation_forest_threshold_train_p95,0.541716
+mahalanobis_threshold_train_p95,5.135661
+python_version,3.12.3
+scikit_learn_version,1.9.1
+scipy_version,1.18.1
+pandas_version,3.1.1
+numpy_version,2.5.5
