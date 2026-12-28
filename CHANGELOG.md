@@ -50,6 +50,45 @@ threshold is a floor, not a target. Streamlit `app.py` files are the
 largest uncovered share (they are exercised by the smoke test, not by
 pytest).
 
+## 2026-12-28 — Day 51: Manufacturing Defect Analysis
+
+- Steel Plates Faults (UCI 198, Buscema, Terzi & Tastle 2010,
+  DOI 10.24432/C5J88N, CC BY 4.0), downloaded 2026-12-28; raw
+  `Faults.NNA` (299,482 B) and `Faults27x7_var` (497 B) committed
+  verbatim, `synthetic: false`. **Faults only**: all 1,941 rows are
+  already faults — no defect-free plates, no production denominator,
+  shares are among recorded faults, never defect/yield/quality
+  rates; no timestamps or plate/shift/machine IDs, so no
+  time-series/control-chart analysis and row order is never time.
+- Pareto: Other_Faults catch-all 673 (34.67%, largest class),
+  Bumps 402, K_Scatch 391, Z_Scratch 190, Pastry 158, Stains 72,
+  Dirtiness 55; top-3 75.53%, largest named Bumps + K_Scatch
+  40.86%. Fault mix by steel type Cramér's V 0.586 (A300 n=777
+  Bumps 35.91%, K_Scatch 0.13% = 1; A400 n=1,164 K_Scatch 33.51%);
+  steel type/thickness confounded (median 70 vs 40); thickness and
+  conveyor epsilon² 0.334 / 0.203. Associations only, no causal
+  claims; only steel type, thickness and conveyor length are
+  upstream process context, the rest measures the fault itself at
+  inspection.
+- Stratified 60/20/20 split (1,164/388/389, seed 42); baselines
+  first (majority dummy macro-F1 0.074); histogram gradient
+  boosting selected by CV macro-F1 0.808 ± 0.035 on train only,
+  test macro-F1 0.786520, bootstrap 95% CI [0.727921, 0.830768],
+  balanced accuracy 0.780, macro PR-AUC 0.862; weakest Bumps F1
+  0.658, dominant confusion Bumps ↔ Other_Faults; raw-14 ablation
+  test 0.808 (derived indexes do not clearly earn their keep);
+  winner probabilities overconfident (log loss 1.022 vs RF 0.695).
+  Anomaly review queue descriptive only (IsolationForest 12/389,
+  Mahalanobis 12, overlap 6, Jaccard 0.333; no ground truth).
+  Leakage guard: none of the 7 indicators or the label in any
+  feature matrix.
+- 27 tests passed, coverage 86.90%; black/ruff/mypy clean;
+  notebook 18 cells 0 errors; offline rebuild byte-identical;
+  Streamlit smoke port 8504 with real screenshot (84,443 B).
+  Caveats: faults-only/no denominator, no timestamps, catch-all
+  largest class, inspection signature not process prediction, one
+  undocumented 2010 source; not a production QC system.
+
 ## 2026-12-27 — Day 50: Supply Chain Delivery Delay Predictor
 
 - Cargo 2000 Freight Tracking and Tracing (UCI 382, Metzger 2015,
