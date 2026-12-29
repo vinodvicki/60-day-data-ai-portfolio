@@ -74,7 +74,8 @@ code, README, requirements, charts and example results.
 | [49](day-49-predictive-machine-maintenance/) | Predictive Machine Maintenance — **synthetic AI4I 2020** (UCI 601, Matzka 2020, CC BY 4.0; simulated milling records, not real machines, no timestamp/machine identity — contemporaneous classification, not forecasting or remaining-useful-life): 10,000 records, failures 339 (3.39%, never-alert accuracy 96.61% catches nothing); three of five failure modes are deterministic published rules, so ML scores largely measure rule recovery — **the rules beat the ML primary at its operating point**: rules strict (HDF/PWF/OSF) test TP 60, FP 0, FN 8, precision 1.000, recall 0.882 of 68 test failures vs random-forest primary test PR-AUC 0.887013 (random baseline 0.034, bootstrap 95% CI [0.806, 0.954]) and at validation-chosen threshold 0.242146 TP 55, FP 3, FN 13, precision 0.948, recall 0.809; alert budget top 5% (100 of 2,000) precision@5% 61/100 = 0.610, recall@5% 61/68 = 0.897 (rules: precision 1.000 with only 60 alerts); engineered features barely help logistic regression (test PR-AUC 0.413 vs 0.409 raw); per-mode primary recall HDF 25/26, PWF 13/15, OSF 18/20, TWF 0/7, RNF 0/0 (unpredictable by construction); Platt calibration did not improve held-out Brier (0.008686 vs 0.008204); documentation discrepancies disclosed, not repaired; pytest 42/42, coverage 83.10% | Manufacturing | ✅ Done (2026-12-26) |
 | [50](day-50-supply-chain-delivery-delay-predictor/) | Supply Chain Delivery Delay Predictor — Cargo 2000 airfreight (UCI 382, Metzger 2015, CC BY 4.0; one forwarder, five months, anonymised — "late" = outgoing-leg effective total > planned total, route-map overrun not customer lateness), 3,942 shipments, 28.03% late, booking-time planned features only (all actual durations excluded, leakage-guard tested; DataCo CC BY 4.0 evaluated first, file host HTTP 403, Olist/LaDe rejected on NC licences): hop count is not a risk signal (hops≥2 rule test PR-AUC 0.276 < prevalence 0.280), planned stage mix is — random forest (CV-selected) test PR-AUC 0.564 [0.506, 0.628], ROC-AUC 0.727, DLV planned share top feature; shortest-planned quartile late 41.4% vs longest 22.8%, median late overrun 2,766 min; precision@10% 59/79 = 0.747, @5% 30/39 = 0.769; validation threshold 0.210 (5:1 cost assumption) TP166 FP262 FN55 TN306, precision 0.388 recall 0.751; calibration Brier 0.1685→0.1684 Platt; mitigation ideas as hypotheses to A/B test; pytest 28/28, coverage 86.87% | Supply chain | ✅ Done (2026-12-27) |
 | [51](day-51-manufacturing-defect-analysis/) | Manufacturing Defect Analysis — Steel Plates Faults (UCI 198, Buscema, Terzi & Tastle 2010, CC BY 4.0; faults only, no defect-free plates or production denominator, no timestamps — shares among recorded faults, never defect rates), 1,941 recorded faults, 7 types: Other_Faults catch-all largest at 673 (34.67%), Bumps 402, K_Scatch 391, top-3 75.53%, largest named Bumps + K_Scatch 40.86%; fault mix by steel type Cramér's V 0.586 (A300 Bumps 35.91%, K_Scatch 0.13% = 1; A400 K_Scatch 33.51%), steel/thickness confounded (median 70 vs 40); histogram gradient boosting (CV-selected on train) test macro-F1 0.787 [0.728, 0.831] vs majority dummy 0.074, weakest Bumps F1 0.658, dominant confusion Bumps ↔ Other_Faults; raw-14 ablation test 0.808 (derived indexes do not clearly earn their keep); anomaly review queue descriptive only (12/389 flagged, no ground truth); inspection-signature triage, no causal claims, not production QC; pytest 27/27, coverage 86.90% | Manufacturing | ✅ Done (2026-12-28) |
-| 52–60 | See the roadmap catalog | — | Planned |
+| [52](day-52-e-commerce-product-recommendation-engine/) | E-commerce Product Recommendation Engine — Online Retail II (UCI 502, Chen 2012, DOI 10.24432/C5CG6D, CC BY 4.0; **disjoint 2009–2010 cohort only** — sheet `Year 2009-2010`, `InvoiceDate < 2010-12-01`, zero transaction overlap with Days 10–12; one UK wholesale gift-ware retailer, identified customers only, purchase ≠ preference, offline P@k ≠ online uplift), 385,427 cleaned lines / 4,239 customers / 3,998 items / 18,192 invoices, median basket 16 distinct items; temporal next-basket holdout (train <2010-10-01, first basket Oct–Nov 2010, pre-Christmas seasonality inflates popularity), 1,742 eligible: test P@10 popularity 0.075832 vs item-item CF (β=25, 10 neighbours, validation-locked) 0.152985 (+0.077153, bootstrap 95% CI [0.070149, 0.085077]) vs own-code implicit ALS (f=32, α=5, λ=0.1) 0.162629 (+0.086797 [0.079964, 0.094835]), NDCG@10 0.092850 / 0.175012 / 0.197128; new-item discovery slice (1,622 eligible) item-item leads P@10 0.060296 vs ALS 0.055179 vs popularity 0.029038; catalog coverage@10 0.002607 (popularity) vs 0.225756 / 0.225235; cold customers 701/2,443 (28.69%) get popularity fallback, unseen relevant items 4.10% cap recall; CF vs TF-IDF related-items Jaccard@10 mean 0.209; not a production recommender; pytest 26/26, coverage 83.26% | E-commerce | ✅ Done (2026-12-29) |
+| 53–60 | See the roadmap catalog | — | Planned |
 
 ## Live demos
 
@@ -607,6 +608,38 @@ unflagged) is descriptive only — no anomaly ground truth exists.
 Tests 27/27 pass, coverage 86.90%. Full detail in
 [Day 51](day-51-manufacturing-defect-analysis/) →
 [`outputs/insights_summary.md`](day-51-manufacturing-defect-analysis/outputs/insights_summary.md).
+
+Day 52 headline findings (Online Retail II, UCI dataset 502, Chen 2012,
+DOI 10.24432/C5CG6D, CC BY 4.0, downloaded 2026-12-29; **disjoint
+cohort** — only sheet `Year 2009-2010` with `InvoiceDate < 2010-12-01`,
+so zero transactions overlap Days 10–12, at the cost of sparser
+history; one UK wholesale gift-ware retailer, identified customers
+only, baskets median 16 distinct items — next-basket reorder
+prediction, not storefront browsing; purchase is not preference and
+offline precision@k is not online uplift): on a temporal holdout
+(train before 2010-10-01, first basket in Oct–Nov 2010, 1,742 eligible
+customers, mean relevant basket 25.09 items, 30.41% repeats, 4.10%
+unseen in train; pre-Christmas seasonality inflates the popularity
+baseline), personalisation roughly doubles precision@10 — popularity
+0.075832 vs item-item CF 0.152985 (paired bootstrap difference
++0.077153, 95% CI [0.070149, 0.085077]) vs own-code implicit ALS
+0.162629 (+0.086797 [0.079964, 0.094835]); NDCG@10 0.092850 / 0.175012
+/ 0.197128. On the new-item discovery slice (1,622 eligible) the order
+flips between the personalised models: item-item CF leads P@10
+0.060296 vs ALS 0.055179 vs popularity 0.029038 — ALS is the better
+reorder engine, CF the better discovery/related-items engine, and
+their related-items neighbours mostly disagree (mean Jaccard@10 0.209
+vs description TF-IDF, the usable path for a new item with only a
+description). Popularity collapses on catalog coverage@10 (0.002607
+vs 0.225756 / 0.225235), personalisation already helps 1-basket
+customers (ALS P@10 0.148235 vs popularity 0.061882, n=425), and cold
+start is large: 701 of 2,443 test-window customers (28.69%) have no
+train history and get only the popularity fallback. Tuning used
+validation P@10 only (item-item β=25, 10 neighbours; ALS f=32, α=5,
+λ=0.1); test was evaluated once. Tests 26/26 pass, coverage 83.26%.
+Full detail in
+[Day 52](day-52-e-commerce-product-recommendation-engine/) →
+[`outputs/insights_summary.md`](day-52-e-commerce-product-recommendation-engine/outputs/insights_summary.md).
 
 ## Roadmap phases
 
