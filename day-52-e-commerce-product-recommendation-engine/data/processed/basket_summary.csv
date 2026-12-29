@@ -1,0 +1,33 @@
+metric,value,detail
+basket_distinct_items_mean,20.874725,
+basket_distinct_items_median,16.000000,
+basket_distinct_items_p90,46.000000,
+basket_distinct_items_max,250.000000,
+baskets_per_customer_mean,4.291578,
+baskets_per_customer_median,2.000000,
+baskets_per_customer_p90,9.000000,
+baskets_per_customer_max,175.000000,
+items_per_customer_mean,62.903043,
+items_per_customer_median,38.000000,
+items_per_customer_p90,146.200000,
+items_per_customer_max,1712.000000,
+basket_size_bin_1_1,1443.000000,invoices
+basket_size_bin_2_5,2446.000000,invoices
+basket_size_bin_6_10,2669.000000,invoices
+basket_size_bin_11_15,2518.000000,invoices
+basket_size_bin_16_20,2374.000000,invoices
+basket_size_bin_21_30,2876.000000,invoices
+basket_size_bin_31_50,2402.000000,invoices
+basket_size_bin_51_plus,1464.000000,invoices
+cumulative_pair_share_top_1,0.004843,test-train customer-item pairs
+cumulative_pair_share_top_5,0.017104,test-train customer-item pairs
+cumulative_pair_share_top_10,0.029334,test-train customer-item pairs
+cumulative_pair_share_top_20,0.050446,test-train customer-item pairs
+cumulative_pair_share_top_50,0.102672,test-train customer-item pairs
+cumulative_pair_share_top_100,0.171789,test-train customer-item pairs
+cumulative_pair_share_top_200,0.282560,test-train customer-item pairs
+cumulative_pair_share_top_500,0.509373,test-train customer-item pairs
+cumulative_pair_share_top_1000,0.727421,test-train customer-item pairs
+cumulative_pair_share_top_2000,0.920668,test-train customer-item pairs
+top_item_customer_share_test_train,0.269079,85123A
+single_item_basket_share,0.079321,

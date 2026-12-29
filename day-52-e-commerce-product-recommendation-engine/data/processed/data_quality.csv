@@ -1,0 +1,20 @@
+metric,value,detail
+funnel_sheet_year_2009_2010_rows,525461,
+funnel_invoice_date_before_2010_12_01,502938,
+funnel_exact_duplicates_dropped,496394,
+funnel_cancellation_invoices_dropped,486541,
+funnel_quantity_positive,484484,
+funnel_price_positive,483034,
+funnel_customer_id_present,386732,
+funnel_product_stock_codes_only,385427,
+sheet_year_2010_2011_rows_excluded,541910,never read into cohort; overlaps Days 10-12
+dec_2010_rows_excluded,22523,InvoiceDate >= 2010-12-01 in sheet Year 2009-2010
+customer_id_missing_sheet,107927,before cleaning
+description_missing_sheet,2928,before cleaning
+cohort_lines,385427,
+cohort_customers,4239,
+cohort_items,3998,
+cohort_invoices,18192,
+cohort_basket_lines,379756,distinct customer-invoice-item
+extract_max_date_before_2010_12_01,1,max 2010-11-30 19:35:00
+cancellations_treated_as_negative_feedback,0,"excluded, never negative feedback"

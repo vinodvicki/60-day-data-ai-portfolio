@@ -1,0 +1,3 @@
+split,cutoff,window_end_exclusive,train_basket_lines,train_customers,train_items,train_invoices,eligible_customers,cold_customers,window_customers,mean_relevant_basket_size,median_relevant_basket_size,repeat_share_of_relevant,unseen_item_share_of_relevant,new_item_slice_eligible
+validation,2010-08-01,2010-10-01,215418,3136,3689,10579,1282,402,1684,22.625585,17.000000,0.384369,0.055195,1165
+test,2010-10-01,2010-12-01,274585,3538,3836,13514,1742,701,2443,25.085534,19.000000,0.304080,0.041031,1622

@@ -1,0 +1,10 @@
+split,slice,k,history_segment,model,n_customers,precision_at_10,recall_at_10,ndcg_at_10
+test,primary,10,1,als,425,0.148235,0.103413,0.181720
+test,primary,10,1,item_item,425,0.126353,0.073009,0.139834
+test,primary,10,1,popularity,425,0.061882,0.029781,0.072402
+test,primary,10,2-3,als,535,0.164860,0.108729,0.204335
+test,primary,10,2-3,item_item,535,0.156262,0.088172,0.177038
+test,primary,10,2-3,popularity,535,0.073645,0.035858,0.089080
+test,primary,10,4+,als,782,0.168926,0.119648,0.200571
+test,primary,10,4+,item_item,782,0.165217,0.094440,0.192744
+test,primary,10,4+,popularity,782,0.084910,0.046461,0.106543

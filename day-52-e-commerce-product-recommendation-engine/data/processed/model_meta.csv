@@ -1,0 +1,23 @@
+key,value
+validation_cutoff,2010-08-01
+validation_window,"[2010-08-01, 2010-10-01)"
+test_cutoff,2010-10-01
+test_window,"[2010-10-01, 2010-12-01)"
+cohort_end_exclusive,2010-12-01
+seed,42
+selection_metric,validation precision_at_10 primary
+selection_source,validation only; test evaluated once
+candidate_pool,items present in train window
+primary_slice,repeats included
+secondary_slice,"new_item only, owned excluded"
+item_item_beta,25
+item_item_n_neighbours,10
+item_item_neighbours_stored,50
+als_label,als
+als_factors,32
+als_alpha,5
+als_regularisation,0.1
+als_iterations,10
+als_confidence,"1 + alpha * min(invoice_count, 5)"
+runtime_ladder_step,0
+demo_fit_cutoff,2010-10-01 (test-train models)

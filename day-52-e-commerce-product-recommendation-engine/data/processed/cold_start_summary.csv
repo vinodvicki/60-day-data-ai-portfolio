@@ -1,0 +1,18 @@
+metric,value,detail
+cold_customers_test_window,701.000000,no train history; excluded from eligible metrics
+cold_share_of_window_customers,0.286942,
+unseen_relevant_item_instances,1793.000000,unreachable by every model
+unseen_share_of_relevant,0.041031,recall ceiling
+unseen_distinct_items,139.000000,
+catalogue_items_without_description,0.000000,test-train modal description empty
+tfidf_catalogue_coverage,0.999739,share with TF-IDF vector
+popularity_fallback_rank_1,1.000000,85123A WHITE HANGING HEART T-LIGHT HOLDER
+popularity_fallback_rank_2,2.000000,22423 REGENCY CAKESTAND 3 TIER
+popularity_fallback_rank_3,3.000000,21212 PACK OF 72 RETRO SPOT CAKE CASES
+popularity_fallback_rank_4,4.000000,22138 BAKING SET 9 PIECE RETROSPOT
+popularity_fallback_rank_5,5.000000,85099B JUMBO BAG RED RETROSPOT
+popularity_fallback_rank_6,6.000000,20725 LUNCH BAG RED SPOTTY
+popularity_fallback_rank_7,7.000000,84991 60 TEATIME FAIRY CAKE CASES
+popularity_fallback_rank_8,8.000000,21080 SET/20 RED SPOTTY PAPER NAPKINS
+popularity_fallback_rank_9,9.000000,22139 RETRO SPOT TEA SET CERAMIC 11 PC
+popularity_fallback_rank_10,10.000000,21232 STRAWBERRY CERAMIC TRINKET BOX
