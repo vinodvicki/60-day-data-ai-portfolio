@@ -1,0 +1,117 @@
+{
+  "dataset": "Online Retail II",
+  "uci_id": 502,
+  "creator": "Daqing Chen",
+  "citation": "Chen, D. (2012). Online Retail II [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5CG6D",
+  "doi": "10.24432/C5CG6D",
+  "licence": "CC BY 4.0",
+  "download_url": "https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip",
+  "download_date": "2026-12-29",
+  "zip_bytes": 45622418,
+  "zip_sha256": "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb",
+  "xlsx_file": "online_retail_II.xlsx",
+  "xlsx_bytes": 45622278,
+  "xlsx_sha256": "bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980",
+  "synthetic": false,
+  "cohort_restriction": "Sheet Year 2009-2010 only, InvoiceDate < 2010-12-01; zero transaction overlap with Days 10-12 (UCI 352).",
+  "sheet_rows": {
+    "Year 2009-2010": 525461,
+    "Year 2010-2011": 541910
+  },
+  "customer_id_missing_sheet_2009_2010": 107927,
+  "description_missing_sheet_2009_2010": 2928,
+  "funnel": [
+    [
+      "sheet_year_2009_2010_rows",
+      525461
+    ],
+    [
+      "invoice_date_before_2010_12_01",
+      502938
+    ],
+    [
+      "exact_duplicates_dropped",
+      496394
+    ],
+    [
+      "cancellation_invoices_dropped",
+      486541
+    ],
+    [
+      "quantity_positive",
+      484484
+    ],
+    [
+      "price_positive",
+      483034
+    ],
+    [
+      "customer_id_present",
+      386732
+    ],
+    [
+      "product_stock_codes_only",
+      385427
+    ]
+  ],
+  "cohort": {
+    "lines": 385427,
+    "customers": 4239,
+    "items": 3998,
+    "invoices": 18192
+  },
+  "basket_lines": 379756,
+  "extract_inventory": [
+    {
+      "file": "interactions_2009Q4.csv.gz",
+      "rows": 29776,
+      "bytes": 112453
+    },
+    {
+      "file": "interactions_2010Q1.csv.gz",
+      "rows": 75036,
+      "bytes": 277816
+    },
+    {
+      "file": "interactions_2010Q2.csv.gz",
+      "rows": 84373,
+      "bytes": 309709
+    },
+    {
+      "file": "interactions_2010Q3.csv.gz",
+      "rows": 85400,
+      "bytes": 314221
+    },
+    {
+      "file": "interactions_2010Q4.csv.gz",
+      "rows": 105171,
+      "bytes": 378925
+    },
+    {
+      "file": "item_description_counts_2009Q4.csv.gz",
+      "rows": 2729,
+      "bytes": 32180
+    },
+    {
+      "file": "item_description_counts_2010Q1.csv.gz",
+      "rows": 3174,
+      "bytes": 37266
+    },
+    {
+      "file": "item_description_counts_2010Q2.csv.gz",
+      "rows": 3066,
+      "bytes": 36028
+    },
+    {
+      "file": "item_description_counts_2010Q3.csv.gz",
+      "rows": 3232,
+      "bytes": 37377
+    },
+    {
+      "file": "item_description_counts_2010Q4.csv.gz",
+      "rows": 3187,
+      "bytes": 37415
+    }
+  ],
+  "extract_note": "Committed quarterly csv.gz files are a derived extract (offline cache), not the raw workbook; the 45.6 MB workbook is gitignored and SHA-verified on fetch."
+}
