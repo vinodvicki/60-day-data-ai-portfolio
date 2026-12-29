@@ -91,7 +91,12 @@ def item_item_similarity(
         for offset in range(end - start):
             sim[offset, start + offset] = 0.0
         keep = min(top_n, n_items)
-        top = np.argpartition(-sim, keep - 1, axis=1)[:, :keep]
+        # Stable full sort, not argpartition: argpartition picks an
+        # arbitrary subset among tied similarities, and that subset
+        # varies across numpy builds (CI run #725), breaking the
+        # offline byte-identical rebuild. Ties break by item index
+        # ascending (= stock code ascending, columns are sorted).
+        top = np.argsort(-sim, axis=1, kind="stable")[:, :keep]
         for offset in range(end - start):
             cand = top[offset]
             cand = cand[sim[offset, cand] > 0.0]
@@ -118,7 +123,12 @@ def truncate_neighbours(
         row_cols = lil.rows[i]
         row_vals = lil.data[i]
         if len(row_cols) > n_neighbours:
-            order = np.argsort(-np.asarray(row_vals), kind="stable")[:n_neighbours]
+            # Tie-break by column index so the kept set never depends
+            # on sparse storage order.
+            order = sorted(
+                range(len(row_cols)),
+                key=lambda j: (-row_vals[j], row_cols[j]),
+            )[:n_neighbours]
             row_cols = [row_cols[j] for j in order]
             row_vals = [row_vals[j] for j in order]
         rows.extend([i] * len(row_cols))
