@@ -50,6 +50,59 @@ threshold is a floor, not a target. Streamlit `app.py` files are the
 largest uncovered share (they are exercised by the smoke test, not by
 pytest).
 
+## 2026-12-29 — Day 52: E-commerce Product Recommendation Engine
+
+- Online Retail II (UCI 502, Chen 2012, DOI 10.24432/C5CG6D,
+  CC BY 4.0), downloaded 2026-12-29; zip 45,622,418 B SHA-256
+  `572e3627…e67bfb`, xlsx 45,622,278 B SHA-256 `bcbe73b3…2e980`,
+  both verified, workbook gitignored (45.6 MB). Committed derived
+  extract: 5 quarterly interaction `csv.gz` (379,756 basket lines,
+  1,393,124 B) + 5 description-count `csv.gz` (15,388 rows,
+  180,266 B), deterministic gzip; committed `data/` 2,362,799 B,
+  every file <1 MB, `synthetic: false`.
+- **Disjoint cohort decision:** only sheet `Year 2009-2010` with
+  `InvoiceDate < 2010-12-01` (extract max 2010-11-30 19:35), so
+  zero transaction overlap with Days 10–12 (2010–2011, UCI 352);
+  cost is sparser history. Cleaned cohort 385,427 lines / 4,239
+  customers / 3,998 items / 18,192 invoices (plan expected 391,850
+  lines; 6,423 difference is the locked exact-duplicate step).
+  Cancellations excluded, never negative feedback; anonymous lines
+  dropped; quantity/price not preference strength. Wholesale
+  reorder prediction, not consumer storefront recommendation.
+- Temporal next-basket protocol, no random split: validation train
+  <2010-08-01, window [2010-08-01, 2010-10-01), 1,282 eligible;
+  tuning on validation P@10 (primary, repeats included) only, all
+  9 item-item + 4 ALS configs recorded. Locked item-item β=25,
+  n_neighbours=10 (validation P@10 0.197660) and own-code implicit
+  ALS f=32, α=5, λ=0.1, 10 iterations (0.198050) vs popularity
+  0.094852; SVD fallback not triggered, runtime ladder step 0.
+  Test train <2010-10-01, window [2010-10-01, 2010-12-01), 1,742
+  eligible (mean relevant basket 25.085534, median 19, repeat
+  share 0.304080, unseen share 0.041031), evaluated once; demo
+  serves test-train-fitted models, no full-period refit.
+- Test primary slice P@10: popularity 0.075832, item-item CF
+  0.152985, ALS 0.162629 (P@5 0.094948 / 0.173594 / 0.188289;
+  NDCG@10 0.092850 / 0.175012 / 0.197128; Recall@10 0.039135 /
+  0.087286 / 0.112333; HitRate@10 0.481630 / 0.600459 / 0.668197;
+  catalog coverage@10 0.002607 / 0.225756 / 0.225235). Paired
+  bootstrap 95% CIs vs popularity (1,000, seed 42): item-item P@10
+  +0.077153 [0.070149, 0.085077], ALS +0.086797 [0.079964,
+  0.094835]. New-item slice (1,622 eligible) P@10: popularity
+  0.029038, item-item 0.060296 (leads), ALS 0.055179. Segments
+  P@10 (1 basket n=425 / 2–3 n=535 / 4+ n=782): popularity
+  0.061882 / 0.073645 / 0.084910; ALS 0.148235 / 0.164860 /
+  0.168926. Cold customers 701/2,443 (28.69%) served popularity
+  top-10; unseen relevant 1,793 instances (139 distinct) cap
+  recall; CF vs TF-IDF Jaccard@10 mean 0.209, median 0.111.
+- 26 tests passed, coverage 83.26%; black/ruff/mypy clean;
+  notebook 14 cells 0 errors; offline rebuild byte-identical
+  (13/13 processed CSVs); Streamlit smoke port 8504 with real
+  screenshot (105,582 B); hand-validated popularity P@10/NDCG@10
+  exact (customer 12349). Caveats: wholesale, purchase ≠
+  preference, Oct–Nov pre-Christmas seasonality, offline only (no
+  uplift/revenue claim), identified customers, one retailer
+  2009–2010; not a production recommender.
+
 ## 2026-12-28 — Day 51: Manufacturing Defect Analysis
 
 - Steel Plates Faults (UCI 198, Buscema, Terzi & Tastle 2010,
