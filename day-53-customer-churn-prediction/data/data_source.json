@@ -1,0 +1,76 @@
+{
+  "dataset": "Iranian Churn",
+  "uci_id": 563,
+  "citation": "Iranian Churn [Dataset]. (2020). UCI Machine Learning Repository. https://doi.org/10.24432/C5JW3Z",
+  "doi": "10.24432/C5JW3Z",
+  "licence": "CC BY 4.0",
+  "download_url": "https://archive.ics.uci.edu/static/public/563/iranian+churn+dataset.zip",
+  "download_date": "2026-12-30",
+  "zip_bytes": 41943,
+  "zip_sha256": "696c3a1812267980751f30d19193a1b430ac4ad76172bb089e664c96813ead66",
+  "zip_member": "Customer Churn.csv",
+  "raw_csv": "data/raw/customer_churn.csv",
+  "raw_csv_bytes": 131728,
+  "raw_csv_sha256": "90d5fb6bd1630cd4de4b4d28fcf8b4cb92a8f6ab7484605b0799d47386f7dbe1",
+  "rows": 3150,
+  "columns": 14,
+  "positives": 495,
+  "prevalence": 0.157143,
+  "duplicate_rows_beyond_first": 314,
+  "duplicate_groups": 162,
+  "conflicting_label_duplicate_groups": 14,
+  "synthetic": false,
+  "model_meta": {
+    "seed": 42,
+    "split_method": "StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=42) on the 12-column duplicate-group key; fold 0 = locked test",
+    "train_n": 2517,
+    "train_positives": 395,
+    "test_n": 633,
+    "test_positives": 100,
+    "primary_features": [
+      "call_failure",
+      "complains",
+      "subscription_length",
+      "charge_amount",
+      "seconds_of_use",
+      "frequency_of_use",
+      "frequency_of_sms",
+      "distinct_called_numbers",
+      "age_group",
+      "tariff_plan",
+      "status"
+    ],
+    "locked_configs": {
+      "logistic": {
+        "config_id": "lr_c10",
+        "params": "C=10",
+        "oof_pr_auc": 0.756417
+      },
+      "hgb": {
+        "config_id": "hgb_lr0.1_leaves31_minleaf50",
+        "params": "learning_rate=0.1;max_leaf_nodes=31;min_samples_leaf=50",
+        "oof_pr_auc": 0.94518
+      }
+    },
+    "headline_model": "hgb",
+    "headline_oof_pr_auc_gap": 0.188763,
+    "selection_source": "train OOF PR-AUC only; gap < 0.005 -> logistic",
+    "platt_parameters": {
+      "logistic": {
+        "a": 0.969937,
+        "b": -0.036179,
+        "fitted_on": "train out-of-fold predictions"
+      },
+      "hgb": {
+        "a": 0.623464,
+        "b": 0.277764,
+        "fitted_on": "train out-of-fold predictions"
+      }
+    },
+    "logistic_intercept": -2.957825,
+    "thresholds": {
+      "cost_central": 0.25,
+      "conventional": 0.5
+    }
+  }
+}
