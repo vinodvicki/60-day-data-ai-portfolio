@@ -50,6 +50,79 @@ threshold is a floor, not a target. Streamlit `app.py` files are the
 largest uncovered share (they are exercised by the smoke test, not by
 pytest).
 
+## 2026-12-30 — Day 53: Customer Churn Prediction
+
+- Iranian Churn (UCI 563, 2020, DOI 10.24432/C5JW3Z, CC BY 4.0),
+  downloaded 2026-12-30; zip 41,943 B SHA-256 `696c3a18…ead66`,
+  member `Customer Churn.csv` 131,728 B SHA-256 `90d5fb6b…dbe1`,
+  both verified; raw CSV committed byte-identical as
+  `data/raw/customer_churn.csv`, zip gitignored, `synthetic: false`.
+  3,150 rows, 14 columns, 0 missing, no customer-ID column,
+  495 churners (15.71% prevalence = PR-AUC baseline; dummy accuracy
+  84.29% catches nobody). `Age` is a deterministic recode of
+  `Age Group` and is dropped; primary model = 11 features,
+  undisclosed-formula `Customer Value` excluded (ablation only).
+- **Roadmap deviation, deliberate:** the roadmap suggested UCI
+  Online Retail / e-commerce reviews, but Day 52 already used
+  Online Retail II and retail has no churn label — a constructed
+  inactivity label would import right-censoring and an arbitrary
+  window. Iranian telecom churn has a purpose-built label: months
+  1–9 behaviour, 3-month planning gap, recorded churn by month 12.
+  One operator, calendar dates unpublished (donated 2020), label 0
+  = not churned by month 12 (right-censoring), ≥3-month survivors
+  only (left truncation); no transfer claim to retail/SaaS churn.
+  Duplicates disclosed, never deduped: 314 exact-duplicate rows in
+  162 groups (14 conflicting labels), grouped in every split/fold.
+- Duplicate-grouped `StratifiedGroupKFold(5, shuffle, seed 42)`,
+  fold 0 = locked test (633 customers, 100 churners, 15.80%),
+  folds 1–4 pooled train (2,517 / 395). Tuning (logistic C grid,
+  8 gradient-boosting configs, all 12 recorded), Platt calibration,
+  thresholds, permutation importance and ablations use grouped
+  out-of-fold predictions inside train only; locked configs refit
+  on full train, test evaluated once. Locked logistic C = 10 (OOF
+  PR-AUC 0.756417); locked HistGradientBoosting learning_rate 0.1,
+  max_leaf_nodes 31, min_samples_leaf 50 (OOF 0.945180); OOF gap
+  0.188763 ≥ 0.005, so gradient boosting is headline.
+- Test PR-AUC: dummy 0.157978, complains/non-active rule 0.692733,
+  logistic calibrated 0.787634, HGB calibrated **0.971431**
+  (ROC-AUC 0.994250, Brier 0.020984, ECE 0.013651; uncalibrated
+  Brier 0.022130, ECE 0.016876). Paired bootstrap 95% CIs (1,000,
+  seed 42): headline vs dummy +0.813453 [0.784229, 0.843089], vs
+  rule +0.278698 [0.186424, 0.374153], vs logistic +0.183797
+  [0.122742, 0.254406]; calibrated−uncalibrated Brier −0.001146
+  [−0.003449, 0.000925] (includes zero). Alert budgets (test):
+  top 5% k = 32 precision 1.000000, top 10% k = 64 precision
+  0.984375 / recall 0.630000 / lift 6.231094×, top 20% k = 127
+  precision 0.771654 / recall 0.980000. Central labelled cost
+  assumption (cost 10, save rate 20%, margin 200 illustrative
+  units) → threshold 0.25: 113 alerts, TP 97, FP 16, precision
+  0.858407, recall 0.970000, expected net value 2,750 units under
+  the assumed save rate only.
+- Ablations (train OOF): without `Status` HGB ΔPR-AUC −0.014817
+  (0.945180 → 0.930363), logistic −0.003509 — no collapse, so the
+  score is not merely detecting customers already disengaging;
+  with `Customer Value` HGB +0.002382, logistic −0.001651 — the
+  derived value adds essentially nothing. Permutation importance
+  (headline, OOF): grouped usage block drop 0.513865, frequency of
+  use 0.198680, subscription length 0.147680, call failure
+  0.117279, complains 0.115804, status 0.087646, tariff plan
+  −0.000038. Segments: complainers 82.99% churn (241), non-active
+  47.31% (782) vs active 5.28% (2,368), contractual 2.45% (245,
+  only 6 churners, small-cell). Retention waterfall 241 / 624 /
+  0 / 923 / 1,362 = 3,150, with the non-active contractual segment
+  empty in this file (blank rates, never fabricated 0% churn).
+- 30 tests passed, coverage 83.95%; black/ruff/mypy clean;
+  notebook 14 cells 0 errors; offline rebuild byte-identical
+  (16/16 processed CSVs); Streamlit smoke port 8503 with real
+  screenshot (110,152 B, 1400×1600); hand-validated headline test
+  PR-AUC 0.971431 and precision@10% 0.984375 exact; orchestrator
+  validate 11/11. Caveats: **0.971 is unusually separable — a
+  property of this file's 9-month aggregates, not production
+  performance**; offline prioritisation only, no uplift/revenue or
+  causal claim (importance is predictive contribution), suspect
+  `Status`/`Customer Value` timing unauditable without timestamps,
+  one operator/one window, not a production churn system.
+
 ## 2026-12-29 — Day 52: E-commerce Product Recommendation Engine
 
 - Online Retail II (UCI 502, Chen 2012, DOI 10.24432/C5CG6D,
