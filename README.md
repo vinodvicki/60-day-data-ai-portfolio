@@ -75,7 +75,8 @@ code, README, requirements, charts and example results.
 | [50](day-50-supply-chain-delivery-delay-predictor/) | Supply Chain Delivery Delay Predictor — Cargo 2000 airfreight (UCI 382, Metzger 2015, CC BY 4.0; one forwarder, five months, anonymised — "late" = outgoing-leg effective total > planned total, route-map overrun not customer lateness), 3,942 shipments, 28.03% late, booking-time planned features only (all actual durations excluded, leakage-guard tested; DataCo CC BY 4.0 evaluated first, file host HTTP 403, Olist/LaDe rejected on NC licences): hop count is not a risk signal (hops≥2 rule test PR-AUC 0.276 < prevalence 0.280), planned stage mix is — random forest (CV-selected) test PR-AUC 0.564 [0.506, 0.628], ROC-AUC 0.727, DLV planned share top feature; shortest-planned quartile late 41.4% vs longest 22.8%, median late overrun 2,766 min; precision@10% 59/79 = 0.747, @5% 30/39 = 0.769; validation threshold 0.210 (5:1 cost assumption) TP166 FP262 FN55 TN306, precision 0.388 recall 0.751; calibration Brier 0.1685→0.1684 Platt; mitigation ideas as hypotheses to A/B test; pytest 28/28, coverage 86.87% | Supply chain | ✅ Done (2026-12-27) |
 | [51](day-51-manufacturing-defect-analysis/) | Manufacturing Defect Analysis — Steel Plates Faults (UCI 198, Buscema, Terzi & Tastle 2010, CC BY 4.0; faults only, no defect-free plates or production denominator, no timestamps — shares among recorded faults, never defect rates), 1,941 recorded faults, 7 types: Other_Faults catch-all largest at 673 (34.67%), Bumps 402, K_Scatch 391, top-3 75.53%, largest named Bumps + K_Scatch 40.86%; fault mix by steel type Cramér's V 0.586 (A300 Bumps 35.91%, K_Scatch 0.13% = 1; A400 K_Scatch 33.51%), steel/thickness confounded (median 70 vs 40); histogram gradient boosting (CV-selected on train) test macro-F1 0.787 [0.728, 0.831] vs majority dummy 0.074, weakest Bumps F1 0.658, dominant confusion Bumps ↔ Other_Faults; raw-14 ablation test 0.808 (derived indexes do not clearly earn their keep); anomaly review queue descriptive only (12/389 flagged, no ground truth); inspection-signature triage, no causal claims, not production QC; pytest 27/27, coverage 86.90% | Manufacturing | ✅ Done (2026-12-28) |
 | [52](day-52-e-commerce-product-recommendation-engine/) | E-commerce Product Recommendation Engine — Online Retail II (UCI 502, Chen 2012, DOI 10.24432/C5CG6D, CC BY 4.0; **disjoint 2009–2010 cohort only** — sheet `Year 2009-2010`, `InvoiceDate < 2010-12-01`, zero transaction overlap with Days 10–12; one UK wholesale gift-ware retailer, identified customers only, purchase ≠ preference, offline P@k ≠ online uplift), 385,427 cleaned lines / 4,239 customers / 3,998 items / 18,192 invoices, median basket 16 distinct items; temporal next-basket holdout (train <2010-10-01, first basket Oct–Nov 2010, pre-Christmas seasonality inflates popularity), 1,742 eligible: test P@10 popularity 0.075832 vs item-item CF (β=25, 10 neighbours, validation-locked) 0.152985 (+0.077153, bootstrap 95% CI [0.070149, 0.085077]) vs own-code implicit ALS (f=32, α=5, λ=0.1) 0.162629 (+0.086797 [0.079964, 0.094835]), NDCG@10 0.092850 / 0.175012 / 0.197128; new-item discovery slice (1,622 eligible) item-item leads P@10 0.060296 vs ALS 0.055179 vs popularity 0.029038; catalog coverage@10 0.002607 (popularity) vs 0.225756 / 0.225235; cold customers 701/2,443 (28.69%) get popularity fallback, unseen relevant items 4.10% cap recall; CF vs TF-IDF related-items Jaccard@10 mean 0.209; not a production recommender; pytest 26/26, coverage 83.26% | E-commerce | ✅ Done (2026-12-29) |
-| 53–60 | See the roadmap catalog | — | Planned |
+| [53](day-53-customer-churn-prediction/) | Customer Churn Prediction — Iranian Churn (UCI 563, 2020, DOI 10.24432/C5JW3Z, CC BY 4.0; **telecom, not e-commerce** — roadmap suggested Online Retail / e-commerce reviews, but Day 52 already used Online Retail II and retail has no churn label, so a constructed inactivity label would import right-censoring and an arbitrary window; one Iranian operator, months 1–9 behaviour, 3-month planning gap, recorded churn by month 12, calendar dates unpublished, label 0 = not churned by month 12, ≥3-month survivors only, 314 duplicate rows grouped in every split/fold, never deduped), 3,150 customers, 495 churners (15.71%); duplicate-grouped holdout (train 2,517/395, test 633/100, tuning/calibration/thresholds OOF-in-train only, test once): HistGradientBoosting headline (learning_rate 0.1, max_leaf_nodes 31, min_samples_leaf 50; OOF PR-AUC 0.945180 vs logistic C=10 0.756417) test PR-AUC **0.971431** vs prevalence baseline 0.157978, complains/non-active rule 0.692733 (difference +0.278698, bootstrap 95% CI [0.186424, 0.374153]), logistic calibrated 0.787634; ROC-AUC 0.994250, Platt-calibrated Brier 0.020984, ECE 0.013651; alert top 10% (k=64) precision 0.984375, recall 0.630000; ablation without `Status` OOF 0.945180 → 0.930363 (no collapse), adding undisclosed-formula `Customer Value` +0.002382; **0.971 is unusually separable — a property of this file's aggregates, not production performance, uplift, or a causal effect**; pytest 30/30, coverage 83.95% | Telecom | ✅ Done (2026-12-30) |
+| 54–60 | See the roadmap catalog | — | Planned |
 
 ## Live demos
 
@@ -640,6 +641,48 @@ validation P@10 only (item-item β=25, 10 neighbours; ALS f=32, α=5,
 Full detail in
 [Day 52](day-52-e-commerce-product-recommendation-engine/) →
 [`outputs/insights_summary.md`](day-52-e-commerce-product-recommendation-engine/outputs/insights_summary.md).
+
+Day 53 headline findings (Iranian Churn, UCI dataset 563, 2020,
+DOI 10.24432/C5JW3Z, CC BY 4.0, downloaded 2026-12-30; **telecom,
+not e-commerce** — a deliberate deviation from the roadmap's Online
+Retail / e-commerce suggestion, because Day 52 already used Online
+Retail II and retail has no churn label; one Iranian operator,
+3,150 sampled customers, months 1–9 aggregates, a 3-month planning
+gap, recorded churn by month 12, calendar dates unpublished, so
+label 0 is "not churned by month 12" and everyone sampled already
+survived ≥3 months): on a duplicate-grouped holdout (train
+2,517 customers / 395 churners, locked test 633 / 100; tuning,
+Platt calibration, thresholds, importance and ablations all
+out-of-fold inside train, test evaluated once), gradient boosting
+(HistGradientBoosting, learning_rate 0.1, max_leaf_nodes 31,
+min_samples_leaf 50; OOF PR-AUC 0.945180 vs logistic C = 10 at
+0.756417) reaches test PR-AUC 0.971431 against the prevalence
+baseline 0.157978, the transparent complains/non-active rule at
+0.692733 (paired bootstrap difference +0.278698, 95% CI
+[0.186424, 0.374153]) and calibrated logistic at 0.787634
+(+0.183797 [0.122742, 0.254406]); ROC-AUC 0.994250, calibrated
+Brier 0.020984 (uncalibrated 0.022130, difference −0.001146
+[−0.003449, 0.000925], includes zero), ECE 0.013651. Contacting
+the top 10% scored (k = 64) reaches 63 of 100 test churners at
+precision 0.984375; the central labelled cost assumption (offer
+cost 10, save rate 20%, margin 200 illustrative units) sets
+threshold 0.25, alerting 113 of 633 for TP 97, FP 16 — expected
+value 2,750 units only under the assumed save rate, no experiment
+exists in this data. Complainers churn at 82.99% (241 customers)
+and non-active at 47.31% (782) vs active 5.28% (2,368), but
+removing the timing-suspect `Status` only drops OOF PR-AUC to
+0.930363 and adding the undisclosed-formula `Customer Value`
+(excluded from the primary model) adds just +0.002382, so the
+score is not merely detecting customers already disengaging;
+grouped usage permutation drop is 0.513865. The retention
+waterfall (241 / 624 / 0 / 923 / 1,362) includes an empty
+non-active contractual segment recorded blank, never as 0% churn.
+**0.971 is too good to generalise: it is a property of this file's
+aggregates, not production churn performance, uplift, or a causal
+effect, and it does not transfer to retail/SaaS churn.** Tests
+30/30 pass, coverage 83.95%. Full detail in
+[Day 53](day-53-customer-churn-prediction/) →
+[`outputs/insights_summary.md`](day-53-customer-churn-prediction/outputs/insights_summary.md).
 
 ## Roadmap phases
 
