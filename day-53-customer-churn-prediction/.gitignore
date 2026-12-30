@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.env
+*.key
+*.log
+.streamlit/secrets.toml
+.ipynb_checkpoints/
+# Synthetic fallback output is never committed; committed raw CSV IS committed
+data/raw/*_synthetic.json
+# Source zip gitignored; committed raw CSV is the provenance record
+data/raw/*.zip
+.coverage
+.mypy_cache/
