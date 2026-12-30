@@ -1,0 +1,13 @@
+model,feature_or_block,block_type,baseline_oof_pr_auc,mean_drop,std_drop,repeats,rank
+hgb,usage_block,grouped_block,0.945180,0.513865,0.016224,10,1
+hgb,frequency_of_use,single_feature,0.945180,0.198680,0.012205,10,2
+hgb,subscription_length,single_feature,0.945180,0.147680,0.004658,10,3
+hgb,call_failure,single_feature,0.945180,0.117279,0.007299,10,4
+hgb,complains,single_feature,0.945180,0.115804,0.012717,10,5
+hgb,seconds_of_use,single_feature,0.945180,0.094178,0.006243,10,6
+hgb,status,single_feature,0.945180,0.087646,0.006310,10,7
+hgb,frequency_of_sms,single_feature,0.945180,0.064349,0.004990,10,8
+hgb,age_group,single_feature,0.945180,0.061839,0.006463,10,9
+hgb,distinct_called_numbers,single_feature,0.945180,0.053911,0.005039,10,10
+hgb,charge_amount,single_feature,0.945180,0.004701,0.001374,10,11
+hgb,tariff_plan,single_feature,0.945180,-0.000038,0.000014,10,12

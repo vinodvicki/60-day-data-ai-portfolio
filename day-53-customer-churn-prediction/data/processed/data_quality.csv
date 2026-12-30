@@ -1,0 +1,18 @@
+metric,value,expected,note
+age_mapping_deterministic,1,1,age recode of age_group
+charge_amount_level_10_churners,0,0,page says charge 0-9; file has level 10
+charge_amount_level_10_rows,7,7,"kept as ordinal, never currency"
+columns,14,14,13 features + label
+conflicting_label_duplicate_groups_12col,14,14,"identical vectors, different labels"
+conflicting_label_duplicate_groups_13col,14,14,13-feature definition; same grouping
+duplicate_groups_12col,162,162,group key = 12 model-usable columns
+duplicate_groups_13col,162,162,incl. age
+duplicate_rows_beyond_first_12col,314,314,never deduped; grouped in every split
+duplicate_rows_beyond_first_13col,314,314,incl. age
+missing_total,0,0,0 missing in every column
+positives,495,495,churned by month 12
+prevalence,0.157143,0.157143,dummy accuracy 0.842857; PR-AUC baseline
+rows,3150,3150,one row per sampled customer
+split_group_disjoint,1,1,no duplicate group straddles train/test or any fold
+zero_frequency_of_sms_rows,603,603,zero-inflated usage
+zero_seconds_of_use_rows,154,154,zero-inflated usage

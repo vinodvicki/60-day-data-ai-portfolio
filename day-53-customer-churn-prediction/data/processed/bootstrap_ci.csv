@@ -1,0 +1,5 @@
+comparison,metric,estimate,ci_lower,ci_upper,resamples,seed
+hgb_calibrated_vs_dummy,pr_auc,0.813453,0.784229,0.843089,1000,42
+hgb_calibrated_vs_hgb_uncalibrated,brier,-0.001146,-0.003449,0.000925,1000,42
+hgb_calibrated_vs_logistic_calibrated,pr_auc,0.183797,0.122742,0.254406,1000,42
+hgb_calibrated_vs_rule,pr_auc,0.278698,0.186424,0.374153,1000,42

@@ -1,0 +1,9 @@
+model,variant,features_removed,features_added,n_features,oof_pr_auc,oof_roc_auc,oof_brier,delta_pr_auc_vs_primary
+hgb,primary,,,11,0.945180,0.985178,0.031773,0.000000
+hgb,with_customer_value,,customer_value,12,0.947562,0.985545,0.030870,0.002382
+hgb,without_status,status,,10,0.930363,0.982577,0.036710,-0.014817
+hgb,without_status_with_customer_value,status,customer_value,11,0.931689,0.982488,0.035809,-0.013491
+logistic,primary,,,11,0.756417,0.930518,0.070622,0.000000
+logistic,with_customer_value,,customer_value,12,0.754766,0.929762,0.070763,-0.001651
+logistic,without_status,status,,10,0.752908,0.925633,0.072141,-0.003509
+logistic,without_status_with_customer_value,status,customer_value,11,0.751071,0.925100,0.072408,-0.005346

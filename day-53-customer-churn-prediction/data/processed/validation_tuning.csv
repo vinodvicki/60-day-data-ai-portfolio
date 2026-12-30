@@ -1,0 +1,13 @@
+model,config_id,params,oof_pr_auc,oof_roc_auc,oof_brier,selected
+hgb,hgb_lr0.05_leaves15_minleaf20,learning_rate=0.05;max_leaf_nodes=15;min_samples_leaf=20,0.940818,0.984898,0.032439,False
+hgb,hgb_lr0.05_leaves15_minleaf50,learning_rate=0.05;max_leaf_nodes=15;min_samples_leaf=50,0.938848,0.984208,0.032713,False
+hgb,hgb_lr0.05_leaves31_minleaf20,learning_rate=0.05;max_leaf_nodes=31;min_samples_leaf=20,0.941567,0.983562,0.032719,False
+hgb,hgb_lr0.05_leaves31_minleaf50,learning_rate=0.05;max_leaf_nodes=31;min_samples_leaf=50,0.941907,0.985306,0.032027,False
+hgb,hgb_lr0.1_leaves15_minleaf20,learning_rate=0.1;max_leaf_nodes=15;min_samples_leaf=20,0.943703,0.984592,0.032020,False
+hgb,hgb_lr0.1_leaves15_minleaf50,learning_rate=0.1;max_leaf_nodes=15;min_samples_leaf=50,0.942555,0.984752,0.032503,False
+hgb,hgb_lr0.1_leaves31_minleaf20,learning_rate=0.1;max_leaf_nodes=31;min_samples_leaf=20,0.941810,0.983649,0.034898,False
+hgb,hgb_lr0.1_leaves31_minleaf50,learning_rate=0.1;max_leaf_nodes=31;min_samples_leaf=50,0.945180,0.985178,0.031773,True
+logistic,lr_c0.01,C=0.01,0.730973,0.924503,0.074116,False
+logistic,lr_c0.1,C=0.1,0.748160,0.929903,0.071282,False
+logistic,lr_c1,C=1,0.755484,0.930731,0.070600,False
+logistic,lr_c10,C=10,0.756417,0.930518,0.070622,True

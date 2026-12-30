@@ -1,0 +1,4 @@
+split,n,positives,prevalence,duplicate_groups,rows_in_duplicate_groups
+full,3150,495,0.157143,162,476
+test,633,100,0.157978,31,91
+train,2517,395,0.156933,131,385

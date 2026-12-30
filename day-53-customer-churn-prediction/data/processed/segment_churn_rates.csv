@@ -1,0 +1,23 @@
+segment_type,segment,n,positives,churn_rate,share_of_customers,share_of_churners,small_cell_flag
+age_group,age_group=1,123,0,0.000000,0.039048,0.000000,True
+age_group,age_group=2,1037,184,0.177435,0.329206,0.371717,False
+age_group,age_group=3,1425,230,0.161404,0.452381,0.464646,False
+age_group,age_group=4,395,79,0.200000,0.125397,0.159596,False
+age_group,age_group=5,170,2,0.011765,0.053968,0.004040,True
+charge_band,0,1768,421,0.238122,0.561270,0.850505,False
+charge_band,1,617,43,0.069692,0.195873,0.086869,False
+charge_band,2-4,670,31,0.046269,0.212698,0.062626,False
+charge_band,5+,95,0,0.000000,0.030159,0.000000,True
+complains,complains=0,2909,295,0.101409,0.923492,0.595960,False
+complains,complains=1,241,200,0.829876,0.076508,0.404040,False
+complains_x_status,"complains=0, active",2285,66,0.028884,0.725397,0.133333,False
+complains_x_status,"complains=0, non-active",624,229,0.366987,0.198095,0.462626,False
+complains_x_status,"complains=1, active",83,59,0.710843,0.026349,0.119192,True
+complains_x_status,"complains=1, non-active",158,141,0.892405,0.050159,0.284848,False
+status,active (1),2368,125,0.052787,0.751746,0.252525,False
+status,non-active (2),782,370,0.473146,0.248254,0.747475,False
+subscription_band,12-35,1552,239,0.153995,0.492698,0.482828,False
+subscription_band,36+,1477,206,0.139472,0.468889,0.416162,False
+subscription_band,<12,121,50,0.413223,0.038413,0.101010,False
+tariff_plan,contractual (2),245,6,0.024490,0.077778,0.012121,True
+tariff_plan,pay-as-you-go (1),2905,489,0.168330,0.922222,0.987879,False
