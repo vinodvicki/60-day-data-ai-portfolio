@@ -76,7 +76,8 @@ code, README, requirements, charts and example results.
 | [51](day-51-manufacturing-defect-analysis/) | Manufacturing Defect Analysis — Steel Plates Faults (UCI 198, Buscema, Terzi & Tastle 2010, CC BY 4.0; faults only, no defect-free plates or production denominator, no timestamps — shares among recorded faults, never defect rates), 1,941 recorded faults, 7 types: Other_Faults catch-all largest at 673 (34.67%), Bumps 402, K_Scatch 391, top-3 75.53%, largest named Bumps + K_Scatch 40.86%; fault mix by steel type Cramér's V 0.586 (A300 Bumps 35.91%, K_Scatch 0.13% = 1; A400 K_Scatch 33.51%), steel/thickness confounded (median 70 vs 40); histogram gradient boosting (CV-selected on train) test macro-F1 0.787 [0.728, 0.831] vs majority dummy 0.074, weakest Bumps F1 0.658, dominant confusion Bumps ↔ Other_Faults; raw-14 ablation test 0.808 (derived indexes do not clearly earn their keep); anomaly review queue descriptive only (12/389 flagged, no ground truth); inspection-signature triage, no causal claims, not production QC; pytest 27/27, coverage 86.90% | Manufacturing | ✅ Done (2026-12-28) |
 | [52](day-52-e-commerce-product-recommendation-engine/) | E-commerce Product Recommendation Engine — Online Retail II (UCI 502, Chen 2012, DOI 10.24432/C5CG6D, CC BY 4.0; **disjoint 2009–2010 cohort only** — sheet `Year 2009-2010`, `InvoiceDate < 2010-12-01`, zero transaction overlap with Days 10–12; one UK wholesale gift-ware retailer, identified customers only, purchase ≠ preference, offline P@k ≠ online uplift), 385,427 cleaned lines / 4,239 customers / 3,998 items / 18,192 invoices, median basket 16 distinct items; temporal next-basket holdout (train <2010-10-01, first basket Oct–Nov 2010, pre-Christmas seasonality inflates popularity), 1,742 eligible: test P@10 popularity 0.075832 vs item-item CF (β=25, 10 neighbours, validation-locked) 0.152985 (+0.077153, bootstrap 95% CI [0.070149, 0.085077]) vs own-code implicit ALS (f=32, α=5, λ=0.1) 0.162629 (+0.086797 [0.079964, 0.094835]), NDCG@10 0.092850 / 0.175012 / 0.197128; new-item discovery slice (1,622 eligible) item-item leads P@10 0.060296 vs ALS 0.055179 vs popularity 0.029038; catalog coverage@10 0.002607 (popularity) vs 0.225756 / 0.225235; cold customers 701/2,443 (28.69%) get popularity fallback, unseen relevant items 4.10% cap recall; CF vs TF-IDF related-items Jaccard@10 mean 0.209; not a production recommender; pytest 26/26, coverage 83.26% | E-commerce | ✅ Done (2026-12-29) |
 | [53](day-53-customer-churn-prediction/) | Customer Churn Prediction — Iranian Churn (UCI 563, 2020, DOI 10.24432/C5JW3Z, CC BY 4.0; **telecom, not e-commerce** — roadmap suggested Online Retail / e-commerce reviews, but Day 52 already used Online Retail II and retail has no churn label, so a constructed inactivity label would import right-censoring and an arbitrary window; one Iranian operator, months 1–9 behaviour, 3-month planning gap, recorded churn by month 12, calendar dates unpublished, label 0 = not churned by month 12, ≥3-month survivors only, 314 duplicate rows grouped in every split/fold, never deduped), 3,150 customers, 495 churners (15.71%); duplicate-grouped holdout (train 2,517/395, test 633/100, tuning/calibration/thresholds OOF-in-train only, test once): HistGradientBoosting headline (learning_rate 0.1, max_leaf_nodes 31, min_samples_leaf 50; OOF PR-AUC 0.945180 vs logistic C=10 0.756417) test PR-AUC **0.971431** vs prevalence baseline 0.157978, complains/non-active rule 0.692733 (difference +0.278698, bootstrap 95% CI [0.186424, 0.374153]), logistic calibrated 0.787634; ROC-AUC 0.994250, Platt-calibrated Brier 0.020984, ECE 0.013651; alert top 10% (k=64) precision 0.984375, recall 0.630000; ablation without `Status` OOF 0.945180 → 0.930363 (no collapse), adding undisclosed-formula `Customer Value` +0.002382; **0.971 is unusually separable — a property of this file's aggregates, not production performance, uplift, or a causal effect**; pytest 30/30, coverage 83.95% | Telecom | ✅ Done (2026-12-30) |
-| 54–60 | See the roadmap catalog | — | Planned |
+| [54](day-54-ai-product-review-insights/) | AI Product Review Insights — Women's E-Commerce Clothing Reviews (Kaggle `nicapotato` v1, 2018, CC0: Public Domain as granted by the uploader over anonymised data from an unnamed retailer, "Anonymous but real source"; **roadmap deviation** — the roadmap suggested UCI Online Retail / public reviews, but Online Retail has invoice lines only, no review text or ratings, so this day uses public reviews and recommends nothing and predicts no churn; downloaded 2026-12-31 via the AWS S3 mirror, raw 8,483,448 B SHA-256 `bd93cc51…e36ee0` pinned and gitignored by exact path, mirror byte-identity to Kaggle v1 unverified beyond row/schema assertions), 23,486 reviews, text corpus 22,641 (845 empty-text excluded from text analysis only; 4–5★ is 77.06% of the corpus, 82.24% of all rows recommended — positivity skew): original lexicon (101 positive / 102 negative, authored before validation, never tuned, Review Text only, no `recommend*`) vs rating bands (n=19,818, 3★ mixed separate) accuracy **0.858412, below the always-positive majority baseline 0.880412**, coverage 0.926834, covered accuracy 0.926176, macro-F1 0.680071, balanced accuracy 0.614761, negative precision 0.765351 / recall 0.294515 (48.2% of 1–2★ reviews read lexicon-positive); vs Recommended IND (n=22,641) accuracy 0.800627 vs always-recommend 0.818868, macro-F1 0.636265; TF-IDF (1–2 grams, 4,000 features) + joint KMeans k=10 locked a priori (seed 42), silhouette **0.010263** (4,000-review subsample; k12 diagnostic 0.010638) — themes overlap and are descriptive constructs, not discovered truths: largest T1 "Tops: fabric and look, mixed-to-negative" n=5,879, mean 3.808811, 17.09% 1–2★, vs T10 "Compliments received" n=731, mean 4.808482, 98.22% recommended; worst priority cell (n≥100) T1×Dresses n=652, 21.78% 1–2★, mean 3.622699, strength T10×Dresses n=255, 99.22% recommended, mean 4.847059; one anonymised retailer, one undated snapshot, self-selected reviewers — themes describe these reviews only, not the market or current products, nothing causal, no returns/sales/churn estimate, not production; pytest 33/33, coverage 82.77% | E-commerce | ✅ Done (2026-12-31) |
+| 55–60 | See the roadmap catalog | — | Planned |
 
 ## Live demos
 
@@ -683,6 +684,61 @@ effect, and it does not transfer to retail/SaaS churn.** Tests
 30/30 pass, coverage 83.95%. Full detail in
 [Day 53](day-53-customer-churn-prediction/) →
 [`outputs/insights_summary.md`](day-53-customer-churn-prediction/outputs/insights_summary.md).
+
+Day 54 headline findings (Women's E-Commerce Clothing Reviews,
+Kaggle `nicapotato` v1, 2018, CC0: Public Domain as granted by the
+uploader over anonymised data from an unnamed retailer; downloaded
+2026-12-31 via the AWS S3 mirror, raw 8,483,448 B, SHA-256
+`bd93cc51…e36ee0` pinned, raw gitignored by exact path; **roadmap
+deviation, deliberate** — UCI Online Retail has invoice lines only,
+no review text or ratings, so this day uses public reviews; one
+anonymised women's-clothing retailer, one undated snapshot uploaded
+2018, self-selected reviewers, no review dates): 23,486 reviews,
+text corpus 22,641 non-empty review bodies (845 empty excluded from
+text analysis only), 4–5★ is 77.06% of the corpus (17,448/22,641)
+and 82.24% of all rows are recommended, so every accuracy sits
+beside its majority baseline. The original lexicon (101 positive /
+102 negative words, negation/intensifier/diminisher rules, Review
+Text only, no `recommend*` term, authored before validation and
+never tuned against the labels) scores accuracy **0.858412 against
+rating bands (n = 19,818; 1–2★ negative, 4–5★ positive, 3★ mixed
+kept separate) — below the always-positive baseline 0.880412**,
+with coverage 0.926834, covered accuracy 0.926176, macro-F1
+0.680071 and balanced accuracy 0.614761; against Recommended IND
+(n = 22,641) accuracy is 0.800627 vs always-recommend 0.818868
+(macro-F1 0.636265). The informative figures are per-class:
+negative precision 0.765351 but recall only 0.294515 — 48.2% of
+1–2★ reviews read lexicon-positive (praise for fabric, low rating
+for fit) — so the lexicon is a high-precision negative flag with a
+published ceiling, not an accuracy headline, and sentiment is not
+product quality. Ten joint TF-IDF/KMeans themes (k = 10 locked a
+priori, seed 42; silhouette **0.010263** on a 4,000-review
+subsample, k12 diagnostic 0.010638) overlap heavily and are
+descriptive constructs with interpretive labels justified by top
+terms + examples: largest is T1 "Tops: fabric and look,
+mixed-to-negative" (n = 5,879, 26.0% of corpus, mean rating
+3.808811, 17.09% rated 1–2★, 70.61% recommended) against T10
+"Compliments received" (n = 731, mean 4.808482, 98.22%
+recommended), with sizing talk split between T3 problem
+(n = 3,273) and T7 true-to-size praise (n = 1,174, 92.8%
+recommended). The worst priority theme × department cell
+(n ≥ 100 only) is T1×Dresses (n = 652, 21.78% rated 1–2★, mean
+3.622699, 64.72% recommended); the strongest is T10×Dresses
+(n = 255, 99.22% recommended, mean 4.847059). Term contrast
+(min df 100, counts beside every term) puts `cheap`,
+`unflattering`, `disappointed`, `huge` and `returning` on the
+negative side and `compliments` (959 vs 9 docs) and `versatile`
+(534 vs 6) on the positive side, alongside product nouns with zero
+negative-band documents that must be read with their counts.
+**Caveats: themes describe these reviews only — not the clothing
+market, not current products, not non-reviewing customers; the CC0
+chain rests on the uploader's grant over an unnamed retailer's
+anonymised data and mirror byte-identity to Kaggle v1 is unverified
+beyond row/schema assertions and the pinned hash; nothing here is
+causal and nothing estimates return rates, sales impact or churn;
+not production.** Tests 33/33 pass, coverage 82.77%. Full detail in
+[Day 54](day-54-ai-product-review-insights/) →
+[`outputs/insights_summary.md`](day-54-ai-product-review-insights/outputs/insights_summary.md).
 
 ## Roadmap phases
 
