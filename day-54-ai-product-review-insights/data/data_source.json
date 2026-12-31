@@ -1,0 +1,58 @@
+{
+  "dataset": "Women's E-Commerce Clothing Reviews",
+  "citation": "Women's E-Commerce Clothing Reviews (Kaggle, nicapotato, v1, 2018), CC0: Public Domain, https://www.kaggle.com/datasets/nicapotato/womens-ecommerce-clothing-reviews",
+  "licence": "CC0: Public Domain",
+  "record_url": "https://www.kaggle.com/datasets/nicapotato/womens-ecommerce-clothing-reviews",
+  "synthetic": false,
+  "download_route": "aws_s3_mirror",
+  "download_url": "https://sagemaker-sample-files.s3.amazonaws.com/datasets/tabular/womens_clothing_ecommerce/Womens_Clothing_E-Commerce_Reviews.csv",
+  "download_date": "2026-12-31",
+  "zip_member": null,
+  "raw_csv": "data/raw/womens_clothing_reviews.csv",
+  "raw_csv_bytes": 8483448,
+  "raw_csv_sha256": "bd93cc515747ad1f87b8bc863c9e40da758509e6db6506a96d06976e61e36ee0",
+  "rows": 23486,
+  "columns": 10,
+  "model_meta": {
+    "seed": 42,
+    "corpus_n": 22641,
+    "tfidf": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 5,
+      "max_df": 0.4,
+      "max_features": 4000,
+      "sublinear_tf": true,
+      "norm": "l2",
+      "vocabulary_size": 4000
+    },
+    "kmeans": {
+      "k": 10,
+      "n_init": 10,
+      "max_iter": 300,
+      "init": "k-means++"
+    },
+    "lexicon_sizes": {
+      "positive": 101,
+      "negative": 102,
+      "negators": 17,
+      "intensifiers": 8,
+      "diminishers": 4
+    },
+    "rating_bands": "1-2 negative, 3 mixed, 4-5 positive",
+    "theme_labels": {
+      "1": "Tops: fabric and look, mixed-to-negative",
+      "2": "Dresses: love, fit and fabric",
+      "3": "Sizing and ordering (runs small/large)",
+      "4": "Jeans and pants: great fit and comfort",
+      "5": "T-shirts and casual shirts",
+      "6": "Sweaters: softness and colour",
+      "7": "True-to-size fit praise",
+      "8": "Versatility: dressed up or down",
+      "9": "Can't wait to wear it",
+      "10": "Compliments received"
+    }
+  }
+}
