@@ -1,0 +1,3 @@
+label_source,n,accuracy,coverage,accuracy_covered,majority_baseline_accuracy,always_negative_accuracy,macro_f1,balanced_accuracy
+rating_band,19818,0.858412,0.926834,0.926176,0.880412,0.119588,0.680071,0.614761
+recommended,22641,0.800627,0.911886,0.877991,0.818868,0.181132,0.636265,0.583245

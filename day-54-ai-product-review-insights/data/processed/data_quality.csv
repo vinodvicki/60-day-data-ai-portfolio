@@ -1,0 +1,26 @@
+metric,value,expected,note
+age_max,99.000000,,"self-reported, descriptive only"
+age_min,18.000000,,"self-reported, descriptive only"
+class_distinct_values,20,,raw values before normalisation
+columns_named,10,10,plus index column
+department_distinct_values,6,,raw values before normalisation
+distinct_clothing_ids,1206,,never a feature; not in example rows
+division_distinct_values,3,,raw values before normalisation
+duplicate_conflicting_band_groups,0,,duplicate groups spanning rating bands
+duplicate_text_groups,6,,groups with >1 row
+duplicate_text_rows_beyond_first,7,,"normalised text; kept, never deduped"
+empty_review_text,845,,excluded from text corpus
+index_column_is_sequence,1,1,leading index column is a 0-based sequence
+initmates_rows_remapped,1502,,raw rows with Initmates in Division/Department/Class; -> Intimates in processed/display only
+initmates_rows_remapped_corpus,1426,,text-corpus rows with Initmates in Division/Department/Class; -> Intimates in processed/display only
+missing_class,14,,shown as Unknown in breakdowns
+missing_department,14,,shown as Unknown in breakdowns
+missing_division,14,,shown as Unknown in breakdowns
+positive_feedback_max,122.000000,,"descriptive only, never a feature"
+positive_feedback_median,1.000000,,"descriptive only, never a feature"
+rating_4_5_share_all_rows,0.775270,,positivity skew
+recommended_share_all_rows,0.822362,,positivity skew
+rows,23486,23486,all rows in raw CSV
+text_corpus_n,22641,,non-empty Review Text
+title_missing,3810,,all rows
+title_only_rows,1,,empty body with a title; still excluded from text analysis

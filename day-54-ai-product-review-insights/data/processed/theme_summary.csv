@@ -1,0 +1,11 @@
+theme_id,theme_label,n,share,mean_rating,pct_4_5,pct_3,pct_1_2,pct_recommended,pct_lexicon_positive,pct_lexicon_negative,pct_lexicon_neutral,mean_normalised_score,top_terms
+1,"Tops: fabric and look, mixed-to-negative",5879,0.259662,3.808811,0.642116,0.186937,0.170947,0.706072,0.781425,0.100187,0.118387,0.620980,top; not; like; n't; fabric
+2,"Dresses: love, fit and fabric",3763,0.166203,4.086633,0.734786,0.145894,0.119320,0.785543,0.846931,0.062982,0.090088,0.731125,dress; not; love; like; n't
+3,Sizing and ordering (runs small/large),3273,0.144561,4.106019,0.755270,0.148793,0.095936,0.826153,0.805988,0.050412,0.143599,0.708608,small; size; medium; large; ordered
+4,Jeans and pants: great fit and comfort,3237,0.142971,4.656163,0.931727,0.038307,0.029966,0.953043,0.959222,0.014829,0.025950,0.908544,great; jeans; love; pants; fit
+5,T-shirts and casual shirts,1363,0.060201,3.957447,0.692590,0.150404,0.157007,0.754219,0.826853,0.074835,0.098313,0.707480,shirt; love; t shirt; t; love shirt
+6,Sweaters: softness and colour,1363,0.060201,4.153338,0.759354,0.124725,0.115921,0.799707,0.867205,0.063096,0.069699,0.730717,sweater; not; love; soft; color
+7,True-to-size fit praise,1174,0.051853,4.563884,0.898637,0.065588,0.035775,0.927598,0.918228,0.017888,0.063884,0.854686,true size; true; size; fits true; fits
+8,Versatility: dressed up or down,1074,0.047436,4.762570,0.968343,0.021415,0.010242,0.986965,0.952514,0.006518,0.040968,0.916568,can; dressed; can dressed; worn; wear
+9,Can't wait to wear it,784,0.034627,4.331633,0.806122,0.099490,0.094388,0.840561,0.881378,0.056122,0.062500,0.783462,ca n't; ca; n't; n't wait; wait
+10,Compliments received,731,0.032287,4.808482,0.976744,0.015048,0.008208,0.982216,0.986320,0.001368,0.012312,0.949088,compliments; many compliments; many; received; wore

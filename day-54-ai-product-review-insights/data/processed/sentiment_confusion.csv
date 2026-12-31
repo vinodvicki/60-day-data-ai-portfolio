@@ -1,0 +1,13 @@
+label_source,true_label,predicted_label,n,share_of_true
+rating_band,negative,negative,698,0.294515
+rating_band,negative,neutral,530,0.223629
+rating_band,negative,positive,1142,0.481857
+rating_band,positive,negative,214,0.012265
+rating_band,positive,neutral,920,0.052728
+rating_band,positive,positive,16314,0.935007
+recommended,negative,negative,994,0.242380
+recommended,negative,neutral,894,0.217996
+recommended,negative,positive,2213,0.539624
+recommended,positive,negative,306,0.016505
+recommended,positive,neutral,1101,0.059385
+recommended,positive,positive,17133,0.924110

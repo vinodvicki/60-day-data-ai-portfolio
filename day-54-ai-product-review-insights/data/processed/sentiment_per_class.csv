@@ -1,0 +1,5 @@
+label_source,class,precision,recall,f1,support
+rating_band,negative,0.765351,0.294515,0.425350,2370
+rating_band,positive,0.934578,0.935007,0.934793,17448
+recommended,negative,0.764615,0.242380,0.368080,4101
+recommended,positive,0.885609,0.924110,0.904450,18540

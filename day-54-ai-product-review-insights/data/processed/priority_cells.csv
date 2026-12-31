@@ -1,0 +1,21 @@
+direction,rank,theme_id,theme_label,department,n,mean_rating,pct_1_2,pct_recommended,pct_lexicon_negative
+concern,1,1,"Tops: fabric and look, mixed-to-negative",Dresses,652,3.622699,0.217791,0.647239,0.130368
+concern,2,1,"Tops: fabric and look, mixed-to-negative",Jackets,331,3.773414,0.208459,0.679758,0.126888
+concern,3,5,T-shirts and casual shirts,Tops,1234,3.919773,0.169368,0.743922,0.081037
+concern,4,1,"Tops: fabric and look, mixed-to-negative",Tops,3352,3.833831,0.163783,0.711516,0.093675
+concern,5,1,"Tops: fabric and look, mixed-to-negative",Intimate,558,3.930108,0.159498,0.749104,0.091398
+concern,6,1,"Tops: fabric and look, mixed-to-negative",Bottoms,954,3.799790,0.154088,0.712788,0.098532
+concern,7,3,Sizing and ordering (runs small/large),Bottoms,547,3.981718,0.124314,0.787934,0.060329
+concern,8,2,"Dresses: love, fit and fabric",Dresses,3525,4.069787,0.121702,0.782128,0.065248
+concern,9,6,Sweaters: softness and colour,Tops,1198,4.137730,0.120200,0.793823,0.064274
+concern,10,3,Sizing and ordering (runs small/large),Jackets,237,4.206751,0.113924,0.852321,0.075949
+strength,1,10,Compliments received,Dresses,255,4.847059,0.003922,0.992157,0.003922
+strength,2,4,Jeans and pants: great fit and comfort,Tops,1151,4.762815,0.007819,0.990443,0.006082
+strength,3,8,Versatility: dressed up or down,Bottoms,201,4.736318,0.004975,0.990050,0.004975
+strength,4,8,Versatility: dressed up or down,Tops,452,4.787611,0.011062,0.988938,0.000000
+strength,5,8,Versatility: dressed up or down,Dresses,307,4.742671,0.013029,0.983713,0.013029
+strength,6,4,Jeans and pants: great fit and comfort,Jackets,172,4.813953,0.005814,0.982558,0.005814
+strength,7,10,Compliments received,Tops,316,4.800633,0.006329,0.981013,0.000000
+strength,8,4,Jeans and pants: great fit and comfort,Intimate,356,4.707865,0.016854,0.963483,0.002809
+strength,9,4,Jeans and pants: great fit and comfort,Dresses,156,4.692308,0.025641,0.955128,0.000000
+strength,10,7,True-to-size fit praise,Tops,512,4.582031,0.027344,0.935547,0.023438
