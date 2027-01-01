@@ -1,0 +1,31 @@
+skill_order,skill,category,profile_level,gap_rank,analyst_family_mentions,analyst_family_denominator,analyst_family_share,analyst_family_ci_low,analyst_family_ci_high,data_scientist_share,data_scientist_ci_low,data_scientist_ci_high,pooled_share,pooled_denominator,thin,small
+30,Data quality,Practice,learning,1,4,11,0.363636,0.151665,0.646199,0.000000,0.000000,0.277533,0.190476,21,false,true
+24,Experimentation,Methods,none,2,4,11,0.363636,0.151665,0.646199,0.500000,0.236593,0.763407,0.428571,21,false,true
+29,Data modelling,Practice,learning,3,3,11,0.272727,0.097461,0.565645,0.100000,0.017876,0.404150,0.190476,21,false,true
+8,Looker,Spreadsheet & BI,learning,4,3,11,0.272727,0.097461,0.565645,0.200000,0.056682,0.509838,0.238095,21,false,true
+21,A/B testing,Methods,learning,5,2,11,0.181818,0.051368,0.476981,0.400000,0.168180,0.687326,0.285714,21,false,true
+10,BigQuery,Warehouse & cloud,learning,6,2,11,0.181818,0.051368,0.476981,0.100000,0.017876,0.404150,0.142857,21,false,true
+23,Forecasting,Methods,none,7,2,11,0.181818,0.051368,0.476981,0.300000,0.107791,0.603222,0.238095,21,false,true
+11,Redshift,Warehouse & cloud,none,8,2,11,0.181818,0.051368,0.476981,0.000000,0.000000,0.277533,0.095238,21,false,true
+15,dbt,Pipelines & engineering,learning,9,2,11,0.181818,0.051368,0.476981,0.100000,0.017876,0.404150,0.142857,21,false,true
+12,AWS,Warehouse & cloud,learning,10,0,11,0.000000,0.000000,0.258833,0.200000,0.056682,0.509838,0.095238,21,false,true
+16,Airflow,Pipelines & engineering,none,11,0,11,0.000000,0.000000,0.258833,0.100000,0.017876,0.404150,0.047619,21,false,true
+13,Azure,Warehouse & cloud,none,12,0,11,0.000000,0.000000,0.258833,0.000000,0.000000,0.277533,0.000000,21,false,true
+18,ETL/ELT,Pipelines & engineering,none,13,0,11,0.000000,0.000000,0.258833,0.000000,0.000000,0.277533,0.000000,21,false,true
+14,GCP,Warehouse & cloud,none,14,0,11,0.000000,0.000000,0.258833,0.000000,0.000000,0.277533,0.000000,21,false,true
+19,Kafka,Pipelines & engineering,none,15,0,11,0.000000,0.000000,0.258833,0.000000,0.000000,0.277533,0.000000,21,false,true
+22,Machine learning,Methods,none,16,0,11,0.000000,0.000000,0.258833,0.700000,0.396778,0.892209,0.333333,21,false,true
+3,R,Languages & query,learning,17,0,11,0.000000,0.000000,0.258833,0.200000,0.056682,0.509838,0.095238,21,false,true
+4,SAS,Languages & query,none,18,0,11,0.000000,0.000000,0.258833,0.000000,0.000000,0.277533,0.000000,21,false,true
+9,Snowflake,Warehouse & cloud,learning,19,0,11,0.000000,0.000000,0.258833,0.200000,0.056682,0.509838,0.095238,21,false,true
+17,Spark,Pipelines & engineering,none,20,0,11,0.000000,0.000000,0.258833,0.100000,0.017876,0.404150,0.047619,21,false,true
+26,Dashboards & reporting,Practice,have,,9,11,0.818182,0.523019,0.948632,0.200000,0.056682,0.509838,0.523810,21,false,true
+1,SQL,Languages & query,have,,9,11,0.818182,0.523019,0.948632,1.000000,0.722467,1.000000,0.904762,21,false,true
+28,Communication,Practice,have,,6,11,0.545455,0.280092,0.787287,0.800000,0.490162,0.943318,0.666667,21,false,true
+27,Stakeholder,Practice,have,,6,11,0.545455,0.280092,0.787287,0.400000,0.168180,0.687326,0.476190,21,false,true
+20,Statistics,Methods,have,,5,11,0.454545,0.212713,0.719908,0.900000,0.595850,0.982124,0.666667,21,false,true
+5,Excel,Spreadsheet & BI,have,,3,11,0.272727,0.097461,0.565645,0.000000,0.000000,0.277533,0.142857,21,false,true
+2,Python,Languages & query,have,,3,11,0.272727,0.097461,0.565645,1.000000,0.722467,1.000000,0.619048,21,false,true
+25,Git,Practice,have,,2,11,0.181818,0.051368,0.476981,0.200000,0.056682,0.509838,0.190476,21,false,true
+6,Tableau,Spreadsheet & BI,have,,2,11,0.181818,0.051368,0.476981,0.300000,0.107791,0.603222,0.238095,21,false,true
+7,Power BI,Spreadsheet & BI,have,,1,11,0.090909,0.016232,0.377358,0.000000,0.000000,0.277533,0.047619,21,false,true

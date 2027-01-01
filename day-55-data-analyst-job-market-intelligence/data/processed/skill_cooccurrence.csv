@@ -1,0 +1,436 @@
+skill_a,skill_b,mentions_a,mentions_b,both,denominator,jaccard
+SQL,Python,50,49,41,72,0.706897
+SQL,Communication,50,41,27,72,0.421875
+Python,Machine learning,49,32,26,72,0.472727
+Python,Communication,49,41,25,72,0.384615
+SQL,Data modelling,50,25,23,72,0.442308
+Python,Data modelling,49,25,22,72,0.423077
+SQL,Stakeholder,50,27,22,72,0.400000
+SQL,Statistics,50,26,22,72,0.407407
+SQL,Machine learning,50,32,21,72,0.344262
+Stakeholder,Communication,27,41,21,72,0.446809
+Python,Experimentation,49,26,20,72,0.363636
+Python,Statistics,49,26,20,72,0.363636
+SQL,Data quality,50,23,19,72,0.351852
+Experimentation,Communication,26,41,18,72,0.367347
+Machine learning,Communication,32,41,18,72,0.327273
+Python,AWS,49,18,18,72,0.367347
+SQL,Dashboards & reporting,50,20,18,72,0.346154
+SQL,Experimentation,50,26,18,72,0.310345
+Python,Stakeholder,49,27,17,72,0.288136
+SQL,AWS,50,18,17,72,0.333333
+Machine learning,Experimentation,32,26,16,72,0.380952
+Python,Airflow,49,17,16,72,0.320000
+Python,Data quality,49,23,16,72,0.285714
+Python,Snowflake,49,17,16,72,0.320000
+SQL,Snowflake,50,17,16,72,0.313725
+Statistics,Communication,26,41,16,72,0.313725
+SQL,dbt,50,17,15,72,0.288462
+dbt,Data modelling,17,25,15,72,0.555556
+Communication,Data quality,41,23,14,72,0.280000
+Data modelling,Data quality,25,23,14,72,0.411765
+Experimentation,Stakeholder,26,27,14,72,0.358974
+SQL,Airflow,50,17,14,72,0.264151
+Snowflake,Data modelling,17,25,14,72,0.500000
+Statistics,Experimentation,26,26,14,72,0.368421
+Statistics,Machine learning,26,32,14,72,0.318182
+Communication,Data modelling,41,25,13,72,0.245283
+Python,dbt,49,17,13,72,0.245283
+Stakeholder,Data modelling,27,25,13,72,0.333333
+Statistics,Stakeholder,26,27,13,72,0.325000
+Airflow,Data modelling,17,25,12,72,0.400000
+Machine learning,Stakeholder,32,27,12,72,0.255319
+Python,Dashboards & reporting,49,20,12,72,0.210526
+Stakeholder,Data quality,27,23,12,72,0.315789
+Airflow,Data quality,17,23,11,72,0.379310
+Python,ETL/ELT,49,11,11,72,0.224490
+Snowflake,AWS,17,18,11,72,0.458333
+Snowflake,Communication,17,41,11,72,0.234043
+Snowflake,Data quality,17,23,11,72,0.379310
+Snowflake,dbt,17,17,11,72,0.478261
+AWS,Communication,18,41,10,72,0.204082
+AWS,Data quality,18,23,10,72,0.322581
+Dashboards & reporting,Data modelling,20,25,10,72,0.285714
+Dashboards & reporting,Data quality,20,23,10,72,0.303030
+Machine learning,Data modelling,32,25,10,72,0.212766
+Python,Git,49,11,10,72,0.200000
+SQL,ETL/ELT,50,11,10,72,0.196078
+SQL,Git,50,11,10,72,0.196078
+Snowflake,Airflow,17,17,10,72,0.416667
+Statistics,Dashboards & reporting,26,20,10,72,0.277778
+AWS,Data modelling,18,25,9,72,0.264706
+Git,Data modelling,11,25,9,72,0.333333
+Git,Stakeholder,11,27,9,72,0.310345
+Machine learning,Data quality,32,23,9,72,0.195652
+SQL,Tableau,50,10,9,72,0.176471
+Statistics,Data modelling,26,25,9,72,0.214286
+dbt,Airflow,17,17,9,72,0.360000
+AWS,Airflow,18,17,8,72,0.296296
+AWS,ETL/ELT,18,11,8,72,0.380952
+AWS,dbt,18,17,8,72,0.296296
+Airflow,Communication,17,41,8,72,0.160000
+Airflow,Machine learning,17,32,8,72,0.195122
+Dashboards & reporting,Communication,20,41,8,72,0.150943
+Dashboards & reporting,Stakeholder,20,27,8,72,0.205128
+Git,Communication,11,41,8,72,0.181818
+Python,BigQuery,49,9,8,72,0.160000
+Python,Spark,49,8,8,72,0.163265
+Python,Tableau,49,10,8,72,0.156863
+SQL,Forecasting,50,9,8,72,0.156863
+Snowflake,Machine learning,17,32,8,72,0.195122
+Statistics,Data quality,26,23,8,72,0.195122
+Statistics,Forecasting,26,9,8,72,0.296296
+dbt,Communication,17,41,8,72,0.160000
+AWS,Machine learning,18,32,7,72,0.162791
+AWS,Spark,18,8,7,72,0.368421
+Airflow,Stakeholder,17,27,7,72,0.189189
+ETL/ELT,Data modelling,11,25,7,72,0.241379
+ETL/ELT,Data quality,11,23,7,72,0.259259
+Experimentation,Data modelling,26,25,7,72,0.159091
+Kafka,Data modelling,8,25,7,72,0.269231
+Python,Forecasting,49,9,7,72,0.137255
+Python,Kafka,49,8,7,72,0.140000
+SQL,A/B testing,50,7,7,72,0.140000
+SQL,BigQuery,50,9,7,72,0.134615
+SQL,Spark,50,8,7,72,0.137255
+Snowflake,Stakeholder,17,27,7,72,0.189189
+Tableau,Statistics,10,26,7,72,0.241379
+dbt,Dashboards & reporting,17,20,7,72,0.233333
+dbt,Data quality,17,23,7,72,0.212121
+dbt,Machine learning,17,32,7,72,0.166667
+dbt,Stakeholder,17,27,7,72,0.189189
+A/B testing,Experimentation,7,26,6,72,0.222222
+AWS,Statistics,18,26,6,72,0.157895
+Airflow,ETL/ELT,17,11,6,72,0.272727
+Airflow,Kafka,17,8,6,72,0.315789
+BigQuery,Airflow,9,17,6,72,0.300000
+BigQuery,dbt,9,17,6,72,0.300000
+ETL/ELT,Communication,11,41,6,72,0.130435
+Experimentation,Dashboards & reporting,26,20,6,72,0.150000
+Experimentation,Data quality,26,23,6,72,0.139535
+Experimentation,Git,26,11,6,72,0.193548
+Kafka,Data quality,8,23,6,72,0.240000
+Kafka,Machine learning,8,32,6,72,0.176471
+Looker,Stakeholder,7,27,6,72,0.214286
+Machine learning,Git,32,11,6,72,0.162162
+Python,A/B testing,49,7,6,72,0.120000
+Python,Azure,49,6,6,72,0.122449
+SQL,Kafka,50,8,6,72,0.115385
+SQL,Looker,50,7,6,72,0.117647
+Snowflake,ETL/ELT,17,11,6,72,0.272727
+Snowflake,Git,17,11,6,72,0.272727
+Snowflake,Kafka,17,8,6,72,0.315789
+Snowflake,Spark,17,8,6,72,0.315789
+Statistics,A/B testing,26,7,6,72,0.222222
+Tableau,Communication,10,41,6,72,0.133333
+dbt,Git,17,11,6,72,0.272727
+A/B testing,Communication,7,41,5,72,0.116279
+A/B testing,Stakeholder,7,27,5,72,0.172414
+AWS,Experimentation,18,26,5,72,0.128205
+AWS,Kafka,18,8,5,72,0.238095
+Airflow,Dashboards & reporting,17,20,5,72,0.156250
+Airflow,Experimentation,17,26,5,72,0.131579
+Airflow,Git,17,11,5,72,0.217391
+Airflow,Spark,17,8,5,72,0.250000
+Airflow,Statistics,17,26,5,72,0.131579
+Azure,Data modelling,6,25,5,72,0.192308
+BigQuery,Data modelling,9,25,5,72,0.172414
+BigQuery,Statistics,9,26,5,72,0.166667
+Forecasting,Dashboards & reporting,9,20,5,72,0.208333
+Forecasting,Data modelling,9,25,5,72,0.172414
+Git,Data quality,11,23,5,72,0.172414
+Kafka,Communication,8,41,5,72,0.113636
+Looker,Communication,7,41,5,72,0.116279
+Looker,Statistics,7,26,5,72,0.178571
+Machine learning,Dashboards & reporting,32,20,5,72,0.106383
+Python,Looker,49,7,5,72,0.098039
+SQL,Azure,50,6,5,72,0.098039
+SQL,Redshift,50,5,5,72,0.100000
+Snowflake,Azure,17,6,5,72,0.277778
+Snowflake,Statistics,17,26,5,72,0.131579
+Spark,Communication,8,41,5,72,0.113636
+Spark,Data quality,8,23,5,72,0.192308
+Spark,ETL/ELT,8,11,5,72,0.357143
+Statistics,Git,26,11,5,72,0.156250
+Tableau,Dashboards & reporting,10,20,5,72,0.200000
+Tableau,Power BI,10,6,5,72,0.454545
+Tableau,Stakeholder,10,27,5,72,0.156250
+dbt,Kafka,17,8,5,72,0.250000
+dbt,Statistics,17,26,5,72,0.131579
+A/B testing,Dashboards & reporting,7,20,4,72,0.173913
+AWS,GCP,18,4,4,72,0.222222
+AWS,Git,18,11,4,72,0.160000
+Azure,Airflow,6,17,4,72,0.210526
+Azure,Communication,6,41,4,72,0.093023
+BigQuery,Stakeholder,9,27,4,72,0.125000
+ETL/ELT,Stakeholder,11,27,4,72,0.117647
+Excel,Communication,6,41,4,72,0.093023
+Forecasting,Communication,9,41,4,72,0.086957
+Forecasting,Data quality,9,23,4,72,0.142857
+Forecasting,Experimentation,9,26,4,72,0.129032
+Forecasting,Stakeholder,9,27,4,72,0.125000
+Git,Dashboards & reporting,11,20,4,72,0.148148
+Kafka,Statistics,8,26,4,72,0.133333
+Looker,Dashboards & reporting,7,20,4,72,0.173913
+Machine learning,Forecasting,32,9,4,72,0.108108
+Power BI,Communication,6,41,4,72,0.093023
+Python,GCP,49,4,4,72,0.081633
+Python,R,49,4,4,72,0.081633
+Python,Redshift,49,5,4,72,0.080000
+Redshift,Data modelling,5,25,4,72,0.153846
+Redshift,dbt,5,17,4,72,0.222222
+SQL,Power BI,50,6,4,72,0.076923
+Snowflake,Experimentation,17,26,4,72,0.102564
+Snowflake,Forecasting,17,9,4,72,0.181818
+Spark,Data modelling,8,25,4,72,0.137931
+Tableau,A/B testing,10,7,4,72,0.307692
+Tableau,Data modelling,10,25,4,72,0.129032
+Tableau,Experimentation,10,26,4,72,0.125000
+Tableau,Forecasting,10,9,4,72,0.266667
+Tableau,Looker,10,7,4,72,0.307692
+dbt,ETL/ELT,17,11,4,72,0.166667
+dbt,Experimentation,17,26,4,72,0.102564
+A/B testing,Machine learning,7,32,3,72,0.083333
+AWS,Azure,18,6,3,72,0.142857
+AWS,Dashboards & reporting,18,20,3,72,0.085714
+AWS,Forecasting,18,9,3,72,0.125000
+AWS,Stakeholder,18,27,3,72,0.071429
+Azure,Data quality,6,23,3,72,0.115385
+Azure,GCP,6,4,3,72,0.428571
+Azure,Stakeholder,6,27,3,72,0.100000
+Azure,dbt,6,17,3,72,0.150000
+BigQuery,Azure,9,6,3,72,0.250000
+BigQuery,Dashboards & reporting,9,20,3,72,0.115385
+BigQuery,Data quality,9,23,3,72,0.103448
+BigQuery,Experimentation,9,26,3,72,0.093750
+BigQuery,Machine learning,9,32,3,72,0.078947
+ETL/ELT,Kafka,11,8,3,72,0.187500
+Excel,Dashboards & reporting,6,20,3,72,0.130435
+Excel,Stakeholder,6,27,3,72,0.100000
+GCP,Communication,4,41,3,72,0.071429
+Kafka,Dashboards & reporting,8,20,3,72,0.120000
+Kafka,Stakeholder,8,27,3,72,0.093750
+Looker,A/B testing,7,7,3,72,0.272727
+Looker,Data modelling,7,25,3,72,0.103448
+Looker,Experimentation,7,26,3,72,0.100000
+Looker,Forecasting,7,9,3,72,0.230769
+Looker,Git,7,11,3,72,0.200000
+Power BI,Dashboards & reporting,6,20,3,72,0.130435
+Python,Power BI,49,6,3,72,0.057692
+R,Machine learning,4,32,3,72,0.090909
+SQL,Excel,50,6,3,72,0.056604
+SQL,GCP,50,4,3,72,0.058824
+SQL,R,50,4,3,72,0.058824
+Snowflake,BigQuery,17,9,3,72,0.130435
+Snowflake,Dashboards & reporting,17,20,3,72,0.088235
+Snowflake,Redshift,17,5,3,72,0.157895
+Spark,Kafka,8,8,3,72,0.230769
+Spark,Machine learning,8,32,3,72,0.081081
+Spark,Statistics,8,26,3,72,0.096774
+Tableau,Git,10,11,3,72,0.166667
+Tableau,Machine learning,10,32,3,72,0.076923
+dbt,Forecasting,17,9,3,72,0.130435
+A/B testing,Forecasting,7,9,2,72,0.142857
+A/B testing,Git,7,11,2,72,0.125000
+Airflow,Forecasting,17,9,2,72,0.083333
+Azure,Experimentation,6,26,2,72,0.066667
+Azure,Git,6,11,2,72,0.133333
+Azure,Machine learning,6,32,2,72,0.055556
+Azure,Spark,6,8,2,72,0.166667
+BigQuery,AWS,9,18,2,72,0.080000
+BigQuery,Communication,9,41,2,72,0.041667
+BigQuery,ETL/ELT,9,11,2,72,0.111111
+BigQuery,GCP,9,4,2,72,0.181818
+BigQuery,Git,9,11,2,72,0.111111
+BigQuery,Redshift,9,5,2,72,0.166667
+BigQuery,Spark,9,8,2,72,0.133333
+ETL/ELT,Dashboards & reporting,11,20,2,72,0.068966
+ETL/ELT,Git,11,11,2,72,0.100000
+Excel,Data quality,6,23,2,72,0.074074
+Forecasting,Git,9,11,2,72,0.111111
+GCP,Airflow,4,17,2,72,0.105263
+GCP,Data modelling,4,25,2,72,0.074074
+GCP,Data quality,4,23,2,72,0.080000
+GCP,Experimentation,4,26,2,72,0.071429
+GCP,Machine learning,4,32,2,72,0.058824
+GCP,Spark,4,8,2,72,0.200000
+GCP,Stakeholder,4,27,2,72,0.068966
+GCP,Statistics,4,26,2,72,0.071429
+GCP,dbt,4,17,2,72,0.105263
+Kafka,Experimentation,8,26,2,72,0.062500
+Kafka,Forecasting,8,9,2,72,0.133333
+Kafka,Git,8,11,2,72,0.117647
+Looker,Machine learning,7,32,2,72,0.054054
+Looker,Snowflake,7,17,2,72,0.090909
+Looker,dbt,7,17,2,72,0.090909
+Power BI,Data modelling,6,25,2,72,0.068966
+Power BI,Stakeholder,6,27,2,72,0.064516
+Power BI,Statistics,6,26,2,72,0.066667
+R,Stakeholder,4,27,2,72,0.068966
+R,Statistics,4,26,2,72,0.071429
+Redshift,Airflow,5,17,2,72,0.100000
+Redshift,Azure,5,6,2,72,0.222222
+Redshift,Dashboards & reporting,5,20,2,72,0.086957
+Snowflake,GCP,17,4,2,72,0.105263
+Spark,Git,8,11,2,72,0.117647
+Spark,Stakeholder,8,27,2,72,0.060606
+Tableau,Data quality,10,23,2,72,0.064516
+Tableau,Snowflake,10,17,2,72,0.080000
+dbt,Spark,17,8,2,72,0.086957
+A/B testing,Data modelling,7,25,1,72,0.032258
+Azure,ETL/ELT,6,11,1,72,0.062500
+Azure,Kafka,6,8,1,72,0.076923
+Azure,Statistics,6,26,1,72,0.032258
+BigQuery,Kafka,9,8,1,72,0.062500
+ETL/ELT,Experimentation,11,26,1,72,0.027778
+ETL/ELT,Machine learning,11,32,1,72,0.023810
+Excel,Forecasting,6,9,1,72,0.071429
+Excel,Looker,6,7,1,72,0.083333
+Excel,Power BI,6,6,1,72,0.090909
+Excel,Redshift,6,5,1,72,0.100000
+Excel,Tableau,6,10,1,72,0.066667
+Excel,dbt,6,17,1,72,0.045455
+GCP,ETL/ELT,4,11,1,72,0.071429
+GCP,Git,4,11,1,72,0.071429
+GCP,Kafka,4,8,1,72,0.090909
+Looker,BigQuery,7,9,1,72,0.066667
+Looker,Data quality,7,23,1,72,0.034483
+Power BI,AWS,6,18,1,72,0.043478
+Power BI,Data quality,6,23,1,72,0.035714
+Power BI,ETL/ELT,6,11,1,72,0.062500
+Power BI,Experimentation,6,26,1,72,0.032258
+Power BI,Forecasting,6,9,1,72,0.071429
+Power BI,Git,6,11,1,72,0.062500
+Power BI,Looker,6,7,1,72,0.083333
+Power BI,Machine learning,6,32,1,72,0.027027
+Power BI,Snowflake,6,17,1,72,0.045455
+Power BI,dbt,6,17,1,72,0.045455
+R,A/B testing,4,7,1,72,0.100000
+R,Airflow,4,17,1,72,0.050000
+R,Communication,4,41,1,72,0.022727
+R,Dashboards & reporting,4,20,1,72,0.043478
+R,Data modelling,4,25,1,72,0.035714
+R,Data quality,4,23,1,72,0.038462
+R,Experimentation,4,26,1,72,0.034483
+R,Forecasting,4,9,1,72,0.083333
+R,Looker,4,7,1,72,0.100000
+R,Tableau,4,10,1,72,0.076923
+Redshift,A/B testing,5,7,1,72,0.090909
+Redshift,AWS,5,18,1,72,0.045455
+Redshift,Communication,5,41,1,72,0.022222
+Redshift,ETL/ELT,5,11,1,72,0.066667
+Redshift,Experimentation,5,26,1,72,0.033333
+Redshift,Forecasting,5,9,1,72,0.076923
+Redshift,Git,5,11,1,72,0.066667
+Redshift,Kafka,5,8,1,72,0.083333
+Redshift,Spark,5,8,1,72,0.083333
+Redshift,Stakeholder,5,27,1,72,0.032258
+Redshift,Statistics,5,26,1,72,0.033333
+SAS,Communication,1,41,1,72,0.024390
+SAS,Statistics,1,26,1,72,0.038462
+Snowflake,A/B testing,17,7,1,72,0.043478
+Spark,Experimentation,8,26,1,72,0.030303
+Tableau,AWS,10,18,1,72,0.037037
+Tableau,ETL/ELT,10,11,1,72,0.050000
+Tableau,Redshift,10,5,1,72,0.071429
+Tableau,dbt,10,17,1,72,0.038462
+A/B testing,Data quality,7,23,0,72,0.000000
+AWS,A/B testing,18,7,0,72,0.000000
+Airflow,A/B testing,17,7,0,72,0.000000
+Azure,A/B testing,6,7,0,72,0.000000
+Azure,Dashboards & reporting,6,20,0,72,0.000000
+Azure,Forecasting,6,9,0,72,0.000000
+BigQuery,A/B testing,9,7,0,72,0.000000
+BigQuery,Forecasting,9,9,0,72,0.000000
+ETL/ELT,A/B testing,11,7,0,72,0.000000
+ETL/ELT,Forecasting,11,9,0,72,0.000000
+ETL/ELT,Statistics,11,26,0,72,0.000000
+Excel,A/B testing,6,7,0,72,0.000000
+Excel,AWS,6,18,0,72,0.000000
+Excel,Airflow,6,17,0,72,0.000000
+Excel,Azure,6,6,0,72,0.000000
+Excel,BigQuery,6,9,0,72,0.000000
+Excel,Data modelling,6,25,0,72,0.000000
+Excel,ETL/ELT,6,11,0,72,0.000000
+Excel,Experimentation,6,26,0,72,0.000000
+Excel,GCP,6,4,0,72,0.000000
+Excel,Git,6,11,0,72,0.000000
+Excel,Kafka,6,8,0,72,0.000000
+Excel,Machine learning,6,32,0,72,0.000000
+Excel,Snowflake,6,17,0,72,0.000000
+Excel,Spark,6,8,0,72,0.000000
+Excel,Statistics,6,26,0,72,0.000000
+GCP,A/B testing,4,7,0,72,0.000000
+GCP,Dashboards & reporting,4,20,0,72,0.000000
+GCP,Forecasting,4,9,0,72,0.000000
+Kafka,A/B testing,8,7,0,72,0.000000
+Looker,AWS,7,18,0,72,0.000000
+Looker,Airflow,7,17,0,72,0.000000
+Looker,Azure,7,6,0,72,0.000000
+Looker,ETL/ELT,7,11,0,72,0.000000
+Looker,GCP,7,4,0,72,0.000000
+Looker,Kafka,7,8,0,72,0.000000
+Looker,Redshift,7,5,0,72,0.000000
+Looker,Spark,7,8,0,72,0.000000
+Power BI,A/B testing,6,7,0,72,0.000000
+Power BI,Airflow,6,17,0,72,0.000000
+Power BI,Azure,6,6,0,72,0.000000
+Power BI,BigQuery,6,9,0,72,0.000000
+Power BI,GCP,6,4,0,72,0.000000
+Power BI,Kafka,6,8,0,72,0.000000
+Power BI,Redshift,6,5,0,72,0.000000
+Power BI,Spark,6,8,0,72,0.000000
+Python,Excel,49,6,0,72,0.000000
+Python,SAS,49,1,0,72,0.000000
+R,AWS,4,18,0,72,0.000000
+R,Azure,4,6,0,72,0.000000
+R,BigQuery,4,9,0,72,0.000000
+R,ETL/ELT,4,11,0,72,0.000000
+R,Excel,4,6,0,72,0.000000
+R,GCP,4,4,0,72,0.000000
+R,Git,4,11,0,72,0.000000
+R,Kafka,4,8,0,72,0.000000
+R,Power BI,4,6,0,72,0.000000
+R,Redshift,4,5,0,72,0.000000
+R,SAS,4,1,0,72,0.000000
+R,Snowflake,4,17,0,72,0.000000
+R,Spark,4,8,0,72,0.000000
+R,dbt,4,17,0,72,0.000000
+Redshift,Data quality,5,23,0,72,0.000000
+Redshift,GCP,5,4,0,72,0.000000
+Redshift,Machine learning,5,32,0,72,0.000000
+SAS,A/B testing,1,7,0,72,0.000000
+SAS,AWS,1,18,0,72,0.000000
+SAS,Airflow,1,17,0,72,0.000000
+SAS,Azure,1,6,0,72,0.000000
+SAS,BigQuery,1,9,0,72,0.000000
+SAS,Dashboards & reporting,1,20,0,72,0.000000
+SAS,Data modelling,1,25,0,72,0.000000
+SAS,Data quality,1,23,0,72,0.000000
+SAS,ETL/ELT,1,11,0,72,0.000000
+SAS,Excel,1,6,0,72,0.000000
+SAS,Experimentation,1,26,0,72,0.000000
+SAS,Forecasting,1,9,0,72,0.000000
+SAS,GCP,1,4,0,72,0.000000
+SAS,Git,1,11,0,72,0.000000
+SAS,Kafka,1,8,0,72,0.000000
+SAS,Looker,1,7,0,72,0.000000
+SAS,Machine learning,1,32,0,72,0.000000
+SAS,Power BI,1,6,0,72,0.000000
+SAS,Redshift,1,5,0,72,0.000000
+SAS,Snowflake,1,17,0,72,0.000000
+SAS,Spark,1,8,0,72,0.000000
+SAS,Stakeholder,1,27,0,72,0.000000
+SAS,Tableau,1,10,0,72,0.000000
+SAS,dbt,1,17,0,72,0.000000
+SQL,SAS,50,1,0,72,0.000000
+Spark,A/B testing,8,7,0,72,0.000000
+Spark,Dashboards & reporting,8,20,0,72,0.000000
+Spark,Forecasting,8,9,0,72,0.000000
+Tableau,Airflow,10,17,0,72,0.000000
+Tableau,Azure,10,6,0,72,0.000000
+Tableau,BigQuery,10,9,0,72,0.000000
+Tableau,GCP,10,4,0,72,0.000000
+Tableau,Kafka,10,8,0,72,0.000000
+Tableau,Spark,10,8,0,72,0.000000
+dbt,A/B testing,17,7,0,72,0.000000

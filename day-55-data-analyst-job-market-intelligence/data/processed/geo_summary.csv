@@ -1,0 +1,26 @@
+geo_token,n_postings,denominator,share,ci_low,ci_high,is_region_token,thin,small
+USA,36,72,0.500000,0.387471,0.612529,false,false,false
+UK,12,72,0.166667,0.097994,0.269107,false,false,false
+Canada,7,72,0.097222,0.047896,0.187350,false,false,false
+Europe,5,72,0.069444,0.030025,0.152480,true,false,false
+Portugal,5,72,0.069444,0.030025,0.152480,false,false,false
+Spain,5,72,0.069444,0.030025,0.152480,false,false,false
+Ireland,4,72,0.055556,0.021814,0.134320,false,false,false
+Poland,4,72,0.055556,0.021814,0.134320,false,false,false
+APAC,3,72,0.041667,0.014271,0.115493,true,false,false
+Brazil,2,72,0.027778,0.007651,0.095742,false,false,false
+Denmark,2,72,0.027778,0.007651,0.095742,false,false,false
+EMEA,2,72,0.027778,0.007651,0.095742,true,false,false
+LATAM,2,72,0.027778,0.007651,0.095742,true,false,false
+Australia,1,72,0.013889,0.002456,0.074566,false,false,false
+China,1,72,0.013889,0.002456,0.074566,false,false,false
+France,1,72,0.013889,0.002456,0.074566,false,false,false
+Hungary,1,72,0.013889,0.002456,0.074566,false,false,false
+Israel,1,72,0.013889,0.002456,0.074566,false,false,false
+Mexico,1,72,0.013889,0.002456,0.074566,false,false,false
+Netherlands,1,72,0.013889,0.002456,0.074566,false,false,false
+Romania,1,72,0.013889,0.002456,0.074566,false,false,false
+Serbia,1,72,0.013889,0.002456,0.074566,false,false,false
+Singapore,1,72,0.013889,0.002456,0.074566,false,false,false
+Slovakia,1,72,0.013889,0.002456,0.074566,false,false,false
+South Korea,1,72,0.013889,0.002456,0.074566,false,false,false

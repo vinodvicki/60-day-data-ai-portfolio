@@ -1,0 +1,42 @@
+metric,value,notes
+funnel_s0_raw_records,72,Records across all pages
+funnel_s1_duplicate_ids_dropped,0,"Exact duplicate id, keep first"
+funnel_s2_excluded_missing_title,0,Missing or blank jobTitle
+funnel_s2_excluded_missing_description,0,Missing or blank stripped description
+funnel_s2_analysis_universe,72,Role geo salary denominator
+funnel_s3_excluded_short_description,0,Stripped description under 200 chars
+funnel_s3_skill_denominator,72,Skill share denominator
+unique_ids,72,Distinct id in raw records
+unique_title_company_pairs,72,Normalised pairs in analysis universe
+duplicate_title_company_postings,0,"Flagged, kept as separate postings"
+multi_role_titles,5,Titles matching multiple role patterns
+complete_id,72,Non-empty in unique-id records
+complete_url,72,Non-empty in unique-id records
+complete_jobTitle,72,Non-empty in unique-id records
+complete_companyName,72,Non-empty in unique-id records
+complete_companySlug,72,Non-empty in unique-id records
+complete_companyLogo,72,Non-empty in unique-id records
+complete_jobIndustry,72,Non-empty in unique-id records
+complete_jobType,72,Non-empty in unique-id records
+complete_jobTypeSlugs,72,Non-empty in unique-id records
+complete_jobLevel,72,Non-empty in unique-id records
+complete_jobLevelSlugs,53,Non-empty in unique-id records
+complete_jobGeo,72,Non-empty in unique-id records
+complete_jobExcerpt,72,Non-empty in unique-id records
+complete_jobDescription,72,Non-empty in unique-id records
+complete_jobSlug,72,Non-empty in unique-id records
+complete_pubDate,72,Non-empty in unique-id records
+complete_expiryDate,72,Non-empty in unique-id records
+complete_salaryMin,38,Non-empty in unique-id records
+complete_salaryMax,38,Non-empty in unique-id records
+complete_salaryCurrency,38,Non-empty in unique-id records
+complete_salaryPeriod,38,Non-empty in unique-id records
+salary_disclosed,38,Min or max present positive
+salary_complete,38,"Both positive, max at least min"
+salary_disclosed_incomplete_or_invalid,0,Single-sided zero negative or inverted
+description_chars_min,2097,"Stripped description chars, universe"
+description_chars_median,6210.5,"Stripped description chars, universe"
+description_chars_max,15895,"Stripped description chars, universe"
+pub_date_min_utc,2026-12-25T20:21:08Z,"Earliest publication, universe"
+pub_date_max_utc,2027-01-01T06:17:18Z,"Latest publication, universe"
+sensitivity_max_abs_share_diff_collapsed,0.000000,"Duplicate pairs collapsed, universe skills"

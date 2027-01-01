@@ -1,0 +1,301 @@
+scope,skill_order,skill,category,mentions,denominator,share,ci_low,ci_high,thin,small,status
+universe,1,SQL,Languages & query,50,72,0.694444,0.580458,0.788734,false,false,ok
+universe,2,Python,Languages & query,49,72,0.680556,0.566077,0.776744,false,false,ok
+universe,28,Communication,Practice,41,72,0.569444,0.454433,0.677421,false,false,ok
+universe,22,Machine learning,Methods,32,72,0.444444,0.335391,0.559126,false,false,ok
+universe,27,Stakeholder,Practice,27,72,0.375000,0.272192,0.490471,false,false,ok
+universe,24,Experimentation,Methods,26,72,0.361111,0.259817,0.476475,false,false,ok
+universe,20,Statistics,Methods,26,72,0.361111,0.259817,0.476475,false,false,ok
+universe,29,Data modelling,Practice,25,72,0.347222,0.247534,0.462387,false,false,ok
+universe,30,Data quality,Practice,23,72,0.319444,0.223256,0.433923,false,false,ok
+universe,26,Dashboards & reporting,Practice,20,72,0.277778,0.187603,0.390464,false,false,ok
+universe,12,AWS,Warehouse & cloud,18,72,0.250000,0.164391,0.360935,false,false,ok
+universe,16,Airflow,Pipelines & engineering,17,72,0.236111,0.152967,0.345988,false,false,ok
+universe,9,Snowflake,Warehouse & cloud,17,72,0.236111,0.152967,0.345988,false,false,ok
+universe,15,dbt,Pipelines & engineering,17,72,0.236111,0.152967,0.345988,false,false,ok
+universe,18,ETL/ELT,Pipelines & engineering,11,72,0.152778,0.087507,0.253223,false,false,ok
+universe,25,Git,Practice,11,72,0.152778,0.087507,0.253223,false,false,ok
+universe,6,Tableau,Spreadsheet & BI,10,72,0.138889,0.077227,0.237132,false,false,ok
+universe,10,BigQuery,Warehouse & cloud,9,72,0.125000,0.067178,0.220811,false,false,ok
+universe,23,Forecasting,Methods,9,72,0.125000,0.067178,0.220811,false,false,ok
+universe,19,Kafka,Pipelines & engineering,8,72,0.111111,0.057388,0.204229,false,false,ok
+universe,17,Spark,Pipelines & engineering,8,72,0.111111,0.057388,0.204229,false,false,ok
+universe,21,A/B testing,Methods,7,72,0.097222,0.047896,0.187350,false,false,ok
+universe,8,Looker,Spreadsheet & BI,7,72,0.097222,0.047896,0.187350,false,false,ok
+universe,13,Azure,Warehouse & cloud,6,72,0.083333,0.038752,0.170124,false,false,ok
+universe,5,Excel,Spreadsheet & BI,6,72,0.083333,0.038752,0.170124,false,false,ok
+universe,7,Power BI,Spreadsheet & BI,6,72,0.083333,0.038752,0.170124,false,false,ok
+universe,11,Redshift,Warehouse & cloud,5,72,0.069444,0.030025,0.152480,false,false,ok
+universe,14,GCP,Warehouse & cloud,4,72,0.055556,0.021814,0.134320,false,false,ok
+universe,3,R,Languages & query,4,72,0.055556,0.021814,0.134320,false,false,ok
+universe,4,SAS,Languages & query,1,72,0.013889,0.002456,0.074566,false,false,ok
+analyst_family,26,Dashboards & reporting,Practice,9,11,0.818182,0.523019,0.948632,false,true,small
+analyst_family,1,SQL,Languages & query,9,11,0.818182,0.523019,0.948632,false,true,small
+analyst_family,28,Communication,Practice,6,11,0.545455,0.280092,0.787287,false,true,small
+analyst_family,27,Stakeholder,Practice,6,11,0.545455,0.280092,0.787287,false,true,small
+analyst_family,20,Statistics,Methods,5,11,0.454545,0.212713,0.719908,false,true,small
+analyst_family,30,Data quality,Practice,4,11,0.363636,0.151665,0.646199,false,true,small
+analyst_family,24,Experimentation,Methods,4,11,0.363636,0.151665,0.646199,false,true,small
+analyst_family,29,Data modelling,Practice,3,11,0.272727,0.097461,0.565645,false,true,small
+analyst_family,5,Excel,Spreadsheet & BI,3,11,0.272727,0.097461,0.565645,false,true,small
+analyst_family,8,Looker,Spreadsheet & BI,3,11,0.272727,0.097461,0.565645,false,true,small
+analyst_family,2,Python,Languages & query,3,11,0.272727,0.097461,0.565645,false,true,small
+analyst_family,21,A/B testing,Methods,2,11,0.181818,0.051368,0.476981,false,true,small
+analyst_family,10,BigQuery,Warehouse & cloud,2,11,0.181818,0.051368,0.476981,false,true,small
+analyst_family,23,Forecasting,Methods,2,11,0.181818,0.051368,0.476981,false,true,small
+analyst_family,25,Git,Practice,2,11,0.181818,0.051368,0.476981,false,true,small
+analyst_family,11,Redshift,Warehouse & cloud,2,11,0.181818,0.051368,0.476981,false,true,small
+analyst_family,6,Tableau,Spreadsheet & BI,2,11,0.181818,0.051368,0.476981,false,true,small
+analyst_family,15,dbt,Pipelines & engineering,2,11,0.181818,0.051368,0.476981,false,true,small
+analyst_family,7,Power BI,Spreadsheet & BI,1,11,0.090909,0.016232,0.377358,false,true,small
+analyst_family,12,AWS,Warehouse & cloud,0,11,0.000000,0.000000,0.258833,false,true,small
+analyst_family,16,Airflow,Pipelines & engineering,0,11,0.000000,0.000000,0.258833,false,true,small
+analyst_family,13,Azure,Warehouse & cloud,0,11,0.000000,0.000000,0.258833,false,true,small
+analyst_family,18,ETL/ELT,Pipelines & engineering,0,11,0.000000,0.000000,0.258833,false,true,small
+analyst_family,14,GCP,Warehouse & cloud,0,11,0.000000,0.000000,0.258833,false,true,small
+analyst_family,19,Kafka,Pipelines & engineering,0,11,0.000000,0.000000,0.258833,false,true,small
+analyst_family,22,Machine learning,Methods,0,11,0.000000,0.000000,0.258833,false,true,small
+analyst_family,3,R,Languages & query,0,11,0.000000,0.000000,0.258833,false,true,small
+analyst_family,4,SAS,Languages & query,0,11,0.000000,0.000000,0.258833,false,true,small
+analyst_family,9,Snowflake,Warehouse & cloud,0,11,0.000000,0.000000,0.258833,false,true,small
+analyst_family,17,Spark,Pipelines & engineering,0,11,0.000000,0.000000,0.258833,false,true,small
+data_analyst,26,Dashboards & reporting,Practice,4,4,1.000000,0.510109,1.000000,true,false,thin
+data_analyst,1,SQL,Languages & query,4,4,1.000000,0.510109,1.000000,true,false,thin
+data_analyst,24,Experimentation,Methods,3,4,0.750000,0.300642,0.954413,true,false,thin
+data_analyst,27,Stakeholder,Practice,3,4,0.750000,0.300642,0.954413,true,false,thin
+data_analyst,20,Statistics,Methods,3,4,0.750000,0.300642,0.954413,true,false,thin
+data_analyst,10,BigQuery,Warehouse & cloud,2,4,0.500000,0.150039,0.849961,true,false,thin
+data_analyst,29,Data modelling,Practice,2,4,0.500000,0.150039,0.849961,true,false,thin
+data_analyst,30,Data quality,Practice,2,4,0.500000,0.150039,0.849961,true,false,thin
+data_analyst,25,Git,Practice,2,4,0.500000,0.150039,0.849961,true,false,thin
+data_analyst,2,Python,Languages & query,2,4,0.500000,0.150039,0.849961,true,false,thin
+data_analyst,21,A/B testing,Methods,1,4,0.250000,0.045587,0.699358,true,false,thin
+data_analyst,28,Communication,Practice,1,4,0.250000,0.045587,0.699358,true,false,thin
+data_analyst,5,Excel,Spreadsheet & BI,1,4,0.250000,0.045587,0.699358,true,false,thin
+data_analyst,23,Forecasting,Methods,1,4,0.250000,0.045587,0.699358,true,false,thin
+data_analyst,8,Looker,Spreadsheet & BI,1,4,0.250000,0.045587,0.699358,true,false,thin
+data_analyst,11,Redshift,Warehouse & cloud,1,4,0.250000,0.045587,0.699358,true,false,thin
+data_analyst,6,Tableau,Spreadsheet & BI,1,4,0.250000,0.045587,0.699358,true,false,thin
+data_analyst,15,dbt,Pipelines & engineering,1,4,0.250000,0.045587,0.699358,true,false,thin
+data_analyst,12,AWS,Warehouse & cloud,0,4,0.000000,0.000000,0.489891,true,false,thin
+data_analyst,16,Airflow,Pipelines & engineering,0,4,0.000000,0.000000,0.489891,true,false,thin
+data_analyst,13,Azure,Warehouse & cloud,0,4,0.000000,0.000000,0.489891,true,false,thin
+data_analyst,18,ETL/ELT,Pipelines & engineering,0,4,0.000000,0.000000,0.489891,true,false,thin
+data_analyst,14,GCP,Warehouse & cloud,0,4,0.000000,0.000000,0.489891,true,false,thin
+data_analyst,19,Kafka,Pipelines & engineering,0,4,0.000000,0.000000,0.489891,true,false,thin
+data_analyst,22,Machine learning,Methods,0,4,0.000000,0.000000,0.489891,true,false,thin
+data_analyst,7,Power BI,Spreadsheet & BI,0,4,0.000000,0.000000,0.489891,true,false,thin
+data_analyst,3,R,Languages & query,0,4,0.000000,0.000000,0.489891,true,false,thin
+data_analyst,4,SAS,Languages & query,0,4,0.000000,0.000000,0.489891,true,false,thin
+data_analyst,9,Snowflake,Warehouse & cloud,0,4,0.000000,0.000000,0.489891,true,false,thin
+data_analyst,17,Spark,Pipelines & engineering,0,4,0.000000,0.000000,0.489891,true,false,thin
+bi_analyst,21,A/B testing,Methods,0,0,,,,false,false,no_postings
+bi_analyst,12,AWS,Warehouse & cloud,0,0,,,,false,false,no_postings
+bi_analyst,16,Airflow,Pipelines & engineering,0,0,,,,false,false,no_postings
+bi_analyst,13,Azure,Warehouse & cloud,0,0,,,,false,false,no_postings
+bi_analyst,10,BigQuery,Warehouse & cloud,0,0,,,,false,false,no_postings
+bi_analyst,28,Communication,Practice,0,0,,,,false,false,no_postings
+bi_analyst,26,Dashboards & reporting,Practice,0,0,,,,false,false,no_postings
+bi_analyst,29,Data modelling,Practice,0,0,,,,false,false,no_postings
+bi_analyst,30,Data quality,Practice,0,0,,,,false,false,no_postings
+bi_analyst,18,ETL/ELT,Pipelines & engineering,0,0,,,,false,false,no_postings
+bi_analyst,5,Excel,Spreadsheet & BI,0,0,,,,false,false,no_postings
+bi_analyst,24,Experimentation,Methods,0,0,,,,false,false,no_postings
+bi_analyst,23,Forecasting,Methods,0,0,,,,false,false,no_postings
+bi_analyst,14,GCP,Warehouse & cloud,0,0,,,,false,false,no_postings
+bi_analyst,25,Git,Practice,0,0,,,,false,false,no_postings
+bi_analyst,19,Kafka,Pipelines & engineering,0,0,,,,false,false,no_postings
+bi_analyst,8,Looker,Spreadsheet & BI,0,0,,,,false,false,no_postings
+bi_analyst,22,Machine learning,Methods,0,0,,,,false,false,no_postings
+bi_analyst,7,Power BI,Spreadsheet & BI,0,0,,,,false,false,no_postings
+bi_analyst,2,Python,Languages & query,0,0,,,,false,false,no_postings
+bi_analyst,3,R,Languages & query,0,0,,,,false,false,no_postings
+bi_analyst,11,Redshift,Warehouse & cloud,0,0,,,,false,false,no_postings
+bi_analyst,4,SAS,Languages & query,0,0,,,,false,false,no_postings
+bi_analyst,1,SQL,Languages & query,0,0,,,,false,false,no_postings
+bi_analyst,9,Snowflake,Warehouse & cloud,0,0,,,,false,false,no_postings
+bi_analyst,17,Spark,Pipelines & engineering,0,0,,,,false,false,no_postings
+bi_analyst,27,Stakeholder,Practice,0,0,,,,false,false,no_postings
+bi_analyst,20,Statistics,Methods,0,0,,,,false,false,no_postings
+bi_analyst,6,Tableau,Spreadsheet & BI,0,0,,,,false,false,no_postings
+bi_analyst,15,dbt,Pipelines & engineering,0,0,,,,false,false,no_postings
+other_analyst,28,Communication,Practice,5,7,0.714286,0.358934,0.917781,true,false,thin
+other_analyst,26,Dashboards & reporting,Practice,5,7,0.714286,0.358934,0.917781,true,false,thin
+other_analyst,1,SQL,Languages & query,5,7,0.714286,0.358934,0.917781,true,false,thin
+other_analyst,27,Stakeholder,Practice,3,7,0.428571,0.158220,0.749542,true,false,thin
+other_analyst,30,Data quality,Practice,2,7,0.285714,0.082219,0.641066,true,false,thin
+other_analyst,5,Excel,Spreadsheet & BI,2,7,0.285714,0.082219,0.641066,true,false,thin
+other_analyst,8,Looker,Spreadsheet & BI,2,7,0.285714,0.082219,0.641066,true,false,thin
+other_analyst,20,Statistics,Methods,2,7,0.285714,0.082219,0.641066,true,false,thin
+other_analyst,21,A/B testing,Methods,1,7,0.142857,0.025680,0.513128,true,false,thin
+other_analyst,29,Data modelling,Practice,1,7,0.142857,0.025680,0.513128,true,false,thin
+other_analyst,24,Experimentation,Methods,1,7,0.142857,0.025680,0.513128,true,false,thin
+other_analyst,23,Forecasting,Methods,1,7,0.142857,0.025680,0.513128,true,false,thin
+other_analyst,7,Power BI,Spreadsheet & BI,1,7,0.142857,0.025680,0.513128,true,false,thin
+other_analyst,2,Python,Languages & query,1,7,0.142857,0.025680,0.513128,true,false,thin
+other_analyst,11,Redshift,Warehouse & cloud,1,7,0.142857,0.025680,0.513128,true,false,thin
+other_analyst,6,Tableau,Spreadsheet & BI,1,7,0.142857,0.025680,0.513128,true,false,thin
+other_analyst,15,dbt,Pipelines & engineering,1,7,0.142857,0.025680,0.513128,true,false,thin
+other_analyst,12,AWS,Warehouse & cloud,0,7,0.000000,0.000000,0.354330,true,false,thin
+other_analyst,16,Airflow,Pipelines & engineering,0,7,0.000000,0.000000,0.354330,true,false,thin
+other_analyst,13,Azure,Warehouse & cloud,0,7,0.000000,0.000000,0.354330,true,false,thin
+other_analyst,10,BigQuery,Warehouse & cloud,0,7,0.000000,0.000000,0.354330,true,false,thin
+other_analyst,18,ETL/ELT,Pipelines & engineering,0,7,0.000000,0.000000,0.354330,true,false,thin
+other_analyst,14,GCP,Warehouse & cloud,0,7,0.000000,0.000000,0.354330,true,false,thin
+other_analyst,25,Git,Practice,0,7,0.000000,0.000000,0.354330,true,false,thin
+other_analyst,19,Kafka,Pipelines & engineering,0,7,0.000000,0.000000,0.354330,true,false,thin
+other_analyst,22,Machine learning,Methods,0,7,0.000000,0.000000,0.354330,true,false,thin
+other_analyst,3,R,Languages & query,0,7,0.000000,0.000000,0.354330,true,false,thin
+other_analyst,4,SAS,Languages & query,0,7,0.000000,0.000000,0.354330,true,false,thin
+other_analyst,9,Snowflake,Warehouse & cloud,0,7,0.000000,0.000000,0.354330,true,false,thin
+other_analyst,17,Spark,Pipelines & engineering,0,7,0.000000,0.000000,0.354330,true,false,thin
+data_scientist,2,Python,Languages & query,10,10,1.000000,0.722467,1.000000,false,true,small
+data_scientist,1,SQL,Languages & query,10,10,1.000000,0.722467,1.000000,false,true,small
+data_scientist,20,Statistics,Methods,9,10,0.900000,0.595850,0.982124,false,true,small
+data_scientist,28,Communication,Practice,8,10,0.800000,0.490162,0.943318,false,true,small
+data_scientist,22,Machine learning,Methods,7,10,0.700000,0.396778,0.892209,false,true,small
+data_scientist,24,Experimentation,Methods,5,10,0.500000,0.236593,0.763407,false,true,small
+data_scientist,21,A/B testing,Methods,4,10,0.400000,0.168180,0.687326,false,true,small
+data_scientist,27,Stakeholder,Practice,4,10,0.400000,0.168180,0.687326,false,true,small
+data_scientist,23,Forecasting,Methods,3,10,0.300000,0.107791,0.603222,false,true,small
+data_scientist,6,Tableau,Spreadsheet & BI,3,10,0.300000,0.107791,0.603222,false,true,small
+data_scientist,12,AWS,Warehouse & cloud,2,10,0.200000,0.056682,0.509838,false,true,small
+data_scientist,26,Dashboards & reporting,Practice,2,10,0.200000,0.056682,0.509838,false,true,small
+data_scientist,25,Git,Practice,2,10,0.200000,0.056682,0.509838,false,true,small
+data_scientist,8,Looker,Spreadsheet & BI,2,10,0.200000,0.056682,0.509838,false,true,small
+data_scientist,3,R,Languages & query,2,10,0.200000,0.056682,0.509838,false,true,small
+data_scientist,9,Snowflake,Warehouse & cloud,2,10,0.200000,0.056682,0.509838,false,true,small
+data_scientist,16,Airflow,Pipelines & engineering,1,10,0.100000,0.017876,0.404150,false,true,small
+data_scientist,10,BigQuery,Warehouse & cloud,1,10,0.100000,0.017876,0.404150,false,true,small
+data_scientist,29,Data modelling,Practice,1,10,0.100000,0.017876,0.404150,false,true,small
+data_scientist,17,Spark,Pipelines & engineering,1,10,0.100000,0.017876,0.404150,false,true,small
+data_scientist,15,dbt,Pipelines & engineering,1,10,0.100000,0.017876,0.404150,false,true,small
+data_scientist,13,Azure,Warehouse & cloud,0,10,0.000000,0.000000,0.277533,false,true,small
+data_scientist,30,Data quality,Practice,0,10,0.000000,0.000000,0.277533,false,true,small
+data_scientist,18,ETL/ELT,Pipelines & engineering,0,10,0.000000,0.000000,0.277533,false,true,small
+data_scientist,5,Excel,Spreadsheet & BI,0,10,0.000000,0.000000,0.277533,false,true,small
+data_scientist,14,GCP,Warehouse & cloud,0,10,0.000000,0.000000,0.277533,false,true,small
+data_scientist,19,Kafka,Pipelines & engineering,0,10,0.000000,0.000000,0.277533,false,true,small
+data_scientist,7,Power BI,Spreadsheet & BI,0,10,0.000000,0.000000,0.277533,false,true,small
+data_scientist,11,Redshift,Warehouse & cloud,0,10,0.000000,0.000000,0.277533,false,true,small
+data_scientist,4,SAS,Languages & query,0,10,0.000000,0.000000,0.277533,false,true,small
+analytics_engineer,12,AWS,Warehouse & cloud,1,1,1.000000,0.206549,1.000000,true,false,thin
+analytics_engineer,16,Airflow,Pipelines & engineering,1,1,1.000000,0.206549,1.000000,true,false,thin
+analytics_engineer,28,Communication,Practice,1,1,1.000000,0.206549,1.000000,true,false,thin
+analytics_engineer,26,Dashboards & reporting,Practice,1,1,1.000000,0.206549,1.000000,true,false,thin
+analytics_engineer,29,Data modelling,Practice,1,1,1.000000,0.206549,1.000000,true,false,thin
+analytics_engineer,30,Data quality,Practice,1,1,1.000000,0.206549,1.000000,true,false,thin
+analytics_engineer,25,Git,Practice,1,1,1.000000,0.206549,1.000000,true,false,thin
+analytics_engineer,2,Python,Languages & query,1,1,1.000000,0.206549,1.000000,true,false,thin
+analytics_engineer,1,SQL,Languages & query,1,1,1.000000,0.206549,1.000000,true,false,thin
+analytics_engineer,9,Snowflake,Warehouse & cloud,1,1,1.000000,0.206549,1.000000,true,false,thin
+analytics_engineer,15,dbt,Pipelines & engineering,1,1,1.000000,0.206549,1.000000,true,false,thin
+analytics_engineer,21,A/B testing,Methods,0,1,0.000000,0.000000,0.793451,true,false,thin
+analytics_engineer,13,Azure,Warehouse & cloud,0,1,0.000000,0.000000,0.793451,true,false,thin
+analytics_engineer,10,BigQuery,Warehouse & cloud,0,1,0.000000,0.000000,0.793451,true,false,thin
+analytics_engineer,18,ETL/ELT,Pipelines & engineering,0,1,0.000000,0.000000,0.793451,true,false,thin
+analytics_engineer,5,Excel,Spreadsheet & BI,0,1,0.000000,0.000000,0.793451,true,false,thin
+analytics_engineer,24,Experimentation,Methods,0,1,0.000000,0.000000,0.793451,true,false,thin
+analytics_engineer,23,Forecasting,Methods,0,1,0.000000,0.000000,0.793451,true,false,thin
+analytics_engineer,14,GCP,Warehouse & cloud,0,1,0.000000,0.000000,0.793451,true,false,thin
+analytics_engineer,19,Kafka,Pipelines & engineering,0,1,0.000000,0.000000,0.793451,true,false,thin
+analytics_engineer,8,Looker,Spreadsheet & BI,0,1,0.000000,0.000000,0.793451,true,false,thin
+analytics_engineer,22,Machine learning,Methods,0,1,0.000000,0.000000,0.793451,true,false,thin
+analytics_engineer,7,Power BI,Spreadsheet & BI,0,1,0.000000,0.000000,0.793451,true,false,thin
+analytics_engineer,3,R,Languages & query,0,1,0.000000,0.000000,0.793451,true,false,thin
+analytics_engineer,11,Redshift,Warehouse & cloud,0,1,0.000000,0.000000,0.793451,true,false,thin
+analytics_engineer,4,SAS,Languages & query,0,1,0.000000,0.000000,0.793451,true,false,thin
+analytics_engineer,17,Spark,Pipelines & engineering,0,1,0.000000,0.000000,0.793451,true,false,thin
+analytics_engineer,27,Stakeholder,Practice,0,1,0.000000,0.000000,0.793451,true,false,thin
+analytics_engineer,20,Statistics,Methods,0,1,0.000000,0.000000,0.793451,true,false,thin
+analytics_engineer,6,Tableau,Spreadsheet & BI,0,1,0.000000,0.000000,0.793451,true,false,thin
+data_engineer,2,Python,Languages & query,11,11,1.000000,0.741167,1.000000,false,true,small
+data_engineer,1,SQL,Languages & query,10,11,0.909091,0.622642,0.983768,false,true,small
+data_engineer,29,Data modelling,Practice,9,11,0.818182,0.523019,0.948632,false,true,small
+data_engineer,16,Airflow,Pipelines & engineering,7,11,0.636364,0.353801,0.848335,false,true,small
+data_engineer,30,Data quality,Practice,7,11,0.636364,0.353801,0.848335,false,true,small
+data_engineer,12,AWS,Warehouse & cloud,6,11,0.545455,0.280092,0.787287,false,true,small
+data_engineer,9,Snowflake,Warehouse & cloud,6,11,0.545455,0.280092,0.787287,false,true,small
+data_engineer,15,dbt,Pipelines & engineering,6,11,0.545455,0.280092,0.787287,false,true,small
+data_engineer,18,ETL/ELT,Pipelines & engineering,5,11,0.454545,0.212713,0.719908,false,true,small
+data_engineer,26,Dashboards & reporting,Practice,4,11,0.363636,0.151665,0.646199,false,true,small
+data_engineer,19,Kafka,Pipelines & engineering,4,11,0.363636,0.151665,0.646199,false,true,small
+data_engineer,10,BigQuery,Warehouse & cloud,3,11,0.272727,0.097461,0.565645,false,true,small
+data_engineer,28,Communication,Practice,3,11,0.272727,0.097461,0.565645,false,true,small
+data_engineer,22,Machine learning,Methods,3,11,0.272727,0.097461,0.565645,false,true,small
+data_engineer,11,Redshift,Warehouse & cloud,3,11,0.272727,0.097461,0.565645,false,true,small
+data_engineer,13,Azure,Warehouse & cloud,2,11,0.181818,0.051368,0.476981,false,true,small
+data_engineer,23,Forecasting,Methods,2,11,0.181818,0.051368,0.476981,false,true,small
+data_engineer,17,Spark,Pipelines & engineering,2,11,0.181818,0.051368,0.476981,false,true,small
+data_engineer,27,Stakeholder,Practice,2,11,0.181818,0.051368,0.476981,false,true,small
+data_engineer,20,Statistics,Methods,2,11,0.181818,0.051368,0.476981,false,true,small
+data_engineer,25,Git,Practice,1,11,0.090909,0.016232,0.377358,false,true,small
+data_engineer,7,Power BI,Spreadsheet & BI,1,11,0.090909,0.016232,0.377358,false,true,small
+data_engineer,3,R,Languages & query,1,11,0.090909,0.016232,0.377358,false,true,small
+data_engineer,6,Tableau,Spreadsheet & BI,1,11,0.090909,0.016232,0.377358,false,true,small
+data_engineer,21,A/B testing,Methods,0,11,0.000000,0.000000,0.258833,false,true,small
+data_engineer,5,Excel,Spreadsheet & BI,0,11,0.000000,0.000000,0.258833,false,true,small
+data_engineer,24,Experimentation,Methods,0,11,0.000000,0.000000,0.258833,false,true,small
+data_engineer,14,GCP,Warehouse & cloud,0,11,0.000000,0.000000,0.258833,false,true,small
+data_engineer,8,Looker,Spreadsheet & BI,0,11,0.000000,0.000000,0.258833,false,true,small
+data_engineer,4,SAS,Languages & query,0,11,0.000000,0.000000,0.258833,false,true,small
+ml_ai_engineer,22,Machine learning,Methods,6,6,1.000000,0.609666,1.000000,true,false,thin
+ml_ai_engineer,2,Python,Languages & query,6,6,1.000000,0.609666,1.000000,true,false,thin
+ml_ai_engineer,24,Experimentation,Methods,5,6,0.833333,0.436497,0.969947,true,false,thin
+ml_ai_engineer,28,Communication,Practice,4,6,0.666667,0.299993,0.903229,true,false,thin
+ml_ai_engineer,16,Airflow,Pipelines & engineering,3,6,0.500000,0.187616,0.812384,true,false,thin
+ml_ai_engineer,20,Statistics,Methods,3,6,0.500000,0.187616,0.812384,true,false,thin
+ml_ai_engineer,19,Kafka,Pipelines & engineering,2,6,0.333333,0.096771,0.700007,true,false,thin
+ml_ai_engineer,1,SQL,Languages & query,2,6,0.333333,0.096771,0.700007,true,false,thin
+ml_ai_engineer,17,Spark,Pipelines & engineering,2,6,0.333333,0.096771,0.700007,true,false,thin
+ml_ai_engineer,27,Stakeholder,Practice,2,6,0.333333,0.096771,0.700007,true,false,thin
+ml_ai_engineer,12,AWS,Warehouse & cloud,1,6,0.166667,0.030053,0.563503,true,false,thin
+ml_ai_engineer,13,Azure,Warehouse & cloud,1,6,0.166667,0.030053,0.563503,true,false,thin
+ml_ai_engineer,10,BigQuery,Warehouse & cloud,1,6,0.166667,0.030053,0.563503,true,false,thin
+ml_ai_engineer,29,Data modelling,Practice,1,6,0.166667,0.030053,0.563503,true,false,thin
+ml_ai_engineer,30,Data quality,Practice,1,6,0.166667,0.030053,0.563503,true,false,thin
+ml_ai_engineer,14,GCP,Warehouse & cloud,1,6,0.166667,0.030053,0.563503,true,false,thin
+ml_ai_engineer,25,Git,Practice,1,6,0.166667,0.030053,0.563503,true,false,thin
+ml_ai_engineer,3,R,Languages & query,1,6,0.166667,0.030053,0.563503,true,false,thin
+ml_ai_engineer,9,Snowflake,Warehouse & cloud,1,6,0.166667,0.030053,0.563503,true,false,thin
+ml_ai_engineer,21,A/B testing,Methods,0,6,0.000000,0.000000,0.390334,true,false,thin
+ml_ai_engineer,26,Dashboards & reporting,Practice,0,6,0.000000,0.000000,0.390334,true,false,thin
+ml_ai_engineer,18,ETL/ELT,Pipelines & engineering,0,6,0.000000,0.000000,0.390334,true,false,thin
+ml_ai_engineer,5,Excel,Spreadsheet & BI,0,6,0.000000,0.000000,0.390334,true,false,thin
+ml_ai_engineer,23,Forecasting,Methods,0,6,0.000000,0.000000,0.390334,true,false,thin
+ml_ai_engineer,8,Looker,Spreadsheet & BI,0,6,0.000000,0.000000,0.390334,true,false,thin
+ml_ai_engineer,7,Power BI,Spreadsheet & BI,0,6,0.000000,0.000000,0.390334,true,false,thin
+ml_ai_engineer,11,Redshift,Warehouse & cloud,0,6,0.000000,0.000000,0.390334,true,false,thin
+ml_ai_engineer,4,SAS,Languages & query,0,6,0.000000,0.000000,0.390334,true,false,thin
+ml_ai_engineer,6,Tableau,Spreadsheet & BI,0,6,0.000000,0.000000,0.390334,true,false,thin
+ml_ai_engineer,15,dbt,Pipelines & engineering,0,6,0.000000,0.000000,0.390334,true,false,thin
+other_data_role,28,Communication,Practice,19,33,0.575758,0.408073,0.727644,false,false,ok
+other_data_role,2,Python,Languages & query,18,33,0.545455,0.379859,0.701571,false,false,ok
+other_data_role,1,SQL,Languages & query,18,33,0.545455,0.379859,0.701571,false,false,ok
+other_data_role,22,Machine learning,Methods,16,33,0.484848,0.325040,0.647816,false,false,ok
+other_data_role,27,Stakeholder,Practice,13,33,0.393939,0.246831,0.563166,false,false,ok
+other_data_role,24,Experimentation,Methods,12,33,0.363636,0.221872,0.533838,false,false,ok
+other_data_role,29,Data modelling,Practice,10,33,0.303030,0.173755,0.473381,false,false,ok
+other_data_role,30,Data quality,Practice,10,33,0.303030,0.173755,0.473381,false,false,ok
+other_data_role,12,AWS,Warehouse & cloud,8,33,0.242424,0.128317,0.410246,false,false,ok
+other_data_role,9,Snowflake,Warehouse & cloud,7,33,0.212121,0.106760,0.377516,false,false,ok
+other_data_role,20,Statistics,Methods,7,33,0.212121,0.106760,0.377516,false,false,ok
+other_data_role,15,dbt,Pipelines & engineering,7,33,0.212121,0.106760,0.377516,false,false,ok
+other_data_role,18,ETL/ELT,Pipelines & engineering,6,33,0.181818,0.086108,0.343882,false,false,ok
+other_data_role,16,Airflow,Pipelines & engineering,5,33,0.151515,0.066505,0.309199,false,false,ok
+other_data_role,26,Dashboards & reporting,Practice,4,33,0.121212,0.048162,0.273255,false,false,ok
+other_data_role,25,Git,Practice,4,33,0.121212,0.048162,0.273255,false,false,ok
+other_data_role,7,Power BI,Spreadsheet & BI,4,33,0.121212,0.048162,0.273255,false,false,ok
+other_data_role,6,Tableau,Spreadsheet & BI,4,33,0.121212,0.048162,0.273255,false,false,ok
+other_data_role,13,Azure,Warehouse & cloud,3,33,0.090909,0.031404,0.235726,false,false,ok
+other_data_role,5,Excel,Spreadsheet & BI,3,33,0.090909,0.031404,0.235726,false,false,ok
+other_data_role,14,GCP,Warehouse & cloud,3,33,0.090909,0.031404,0.235726,false,false,ok
+other_data_role,17,Spark,Pipelines & engineering,3,33,0.090909,0.031404,0.235726,false,false,ok
+other_data_role,10,BigQuery,Warehouse & cloud,2,33,0.060606,0.016781,0.196062,false,false,ok
+other_data_role,23,Forecasting,Methods,2,33,0.060606,0.016781,0.196062,false,false,ok
+other_data_role,19,Kafka,Pipelines & engineering,2,33,0.060606,0.016781,0.196062,false,false,ok
+other_data_role,8,Looker,Spreadsheet & BI,2,33,0.060606,0.016781,0.196062,false,false,ok
+other_data_role,21,A/B testing,Methods,1,33,0.030303,0.005369,0.153187,false,false,ok
+other_data_role,4,SAS,Languages & query,1,33,0.030303,0.005369,0.153187,false,false,ok
+other_data_role,3,R,Languages & query,0,33,0.000000,0.000000,0.104270,false,false,ok
+other_data_role,11,Redshift,Warehouse & cloud,0,33,0.000000,0.000000,0.104270,false,false,ok

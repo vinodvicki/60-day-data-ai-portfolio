@@ -1,0 +1,2161 @@
+posting_id,role,is_analyst_family,skill_order,skill,category,mentioned
+171626,Other data role,false,1,SQL,Languages & query,1
+171626,Other data role,false,2,Python,Languages & query,1
+171626,Other data role,false,3,R,Languages & query,0
+171626,Other data role,false,4,SAS,Languages & query,0
+171626,Other data role,false,5,Excel,Spreadsheet & BI,0
+171626,Other data role,false,6,Tableau,Spreadsheet & BI,0
+171626,Other data role,false,7,Power BI,Spreadsheet & BI,0
+171626,Other data role,false,8,Looker,Spreadsheet & BI,0
+171626,Other data role,false,9,Snowflake,Warehouse & cloud,0
+171626,Other data role,false,10,BigQuery,Warehouse & cloud,0
+171626,Other data role,false,11,Redshift,Warehouse & cloud,0
+171626,Other data role,false,12,AWS,Warehouse & cloud,0
+171626,Other data role,false,13,Azure,Warehouse & cloud,0
+171626,Other data role,false,14,GCP,Warehouse & cloud,0
+171626,Other data role,false,15,dbt,Pipelines & engineering,0
+171626,Other data role,false,16,Airflow,Pipelines & engineering,0
+171626,Other data role,false,17,Spark,Pipelines & engineering,0
+171626,Other data role,false,18,ETL/ELT,Pipelines & engineering,0
+171626,Other data role,false,19,Kafka,Pipelines & engineering,0
+171626,Other data role,false,20,Statistics,Methods,0
+171626,Other data role,false,21,A/B testing,Methods,1
+171626,Other data role,false,22,Machine learning,Methods,1
+171626,Other data role,false,23,Forecasting,Methods,0
+171626,Other data role,false,24,Experimentation,Methods,1
+171626,Other data role,false,25,Git,Practice,0
+171626,Other data role,false,26,Dashboards & reporting,Practice,1
+171626,Other data role,false,27,Stakeholder,Practice,0
+171626,Other data role,false,28,Communication,Practice,0
+171626,Other data role,false,29,Data modelling,Practice,0
+171626,Other data role,false,30,Data quality,Practice,0
+171631,Data Scientist,false,1,SQL,Languages & query,1
+171631,Data Scientist,false,2,Python,Languages & query,1
+171631,Data Scientist,false,3,R,Languages & query,0
+171631,Data Scientist,false,4,SAS,Languages & query,0
+171631,Data Scientist,false,5,Excel,Spreadsheet & BI,0
+171631,Data Scientist,false,6,Tableau,Spreadsheet & BI,0
+171631,Data Scientist,false,7,Power BI,Spreadsheet & BI,0
+171631,Data Scientist,false,8,Looker,Spreadsheet & BI,0
+171631,Data Scientist,false,9,Snowflake,Warehouse & cloud,0
+171631,Data Scientist,false,10,BigQuery,Warehouse & cloud,0
+171631,Data Scientist,false,11,Redshift,Warehouse & cloud,0
+171631,Data Scientist,false,12,AWS,Warehouse & cloud,0
+171631,Data Scientist,false,13,Azure,Warehouse & cloud,0
+171631,Data Scientist,false,14,GCP,Warehouse & cloud,0
+171631,Data Scientist,false,15,dbt,Pipelines & engineering,0
+171631,Data Scientist,false,16,Airflow,Pipelines & engineering,0
+171631,Data Scientist,false,17,Spark,Pipelines & engineering,0
+171631,Data Scientist,false,18,ETL/ELT,Pipelines & engineering,0
+171631,Data Scientist,false,19,Kafka,Pipelines & engineering,0
+171631,Data Scientist,false,20,Statistics,Methods,0
+171631,Data Scientist,false,21,A/B testing,Methods,0
+171631,Data Scientist,false,22,Machine learning,Methods,1
+171631,Data Scientist,false,23,Forecasting,Methods,0
+171631,Data Scientist,false,24,Experimentation,Methods,0
+171631,Data Scientist,false,25,Git,Practice,0
+171631,Data Scientist,false,26,Dashboards & reporting,Practice,1
+171631,Data Scientist,false,27,Stakeholder,Practice,0
+171631,Data Scientist,false,28,Communication,Practice,0
+171631,Data Scientist,false,29,Data modelling,Practice,0
+171631,Data Scientist,false,30,Data quality,Practice,0
+171652,Data Analyst,true,1,SQL,Languages & query,1
+171652,Data Analyst,true,2,Python,Languages & query,0
+171652,Data Analyst,true,3,R,Languages & query,0
+171652,Data Analyst,true,4,SAS,Languages & query,0
+171652,Data Analyst,true,5,Excel,Spreadsheet & BI,1
+171652,Data Analyst,true,6,Tableau,Spreadsheet & BI,0
+171652,Data Analyst,true,7,Power BI,Spreadsheet & BI,0
+171652,Data Analyst,true,8,Looker,Spreadsheet & BI,0
+171652,Data Analyst,true,9,Snowflake,Warehouse & cloud,0
+171652,Data Analyst,true,10,BigQuery,Warehouse & cloud,0
+171652,Data Analyst,true,11,Redshift,Warehouse & cloud,0
+171652,Data Analyst,true,12,AWS,Warehouse & cloud,0
+171652,Data Analyst,true,13,Azure,Warehouse & cloud,0
+171652,Data Analyst,true,14,GCP,Warehouse & cloud,0
+171652,Data Analyst,true,15,dbt,Pipelines & engineering,0
+171652,Data Analyst,true,16,Airflow,Pipelines & engineering,0
+171652,Data Analyst,true,17,Spark,Pipelines & engineering,0
+171652,Data Analyst,true,18,ETL/ELT,Pipelines & engineering,0
+171652,Data Analyst,true,19,Kafka,Pipelines & engineering,0
+171652,Data Analyst,true,20,Statistics,Methods,0
+171652,Data Analyst,true,21,A/B testing,Methods,0
+171652,Data Analyst,true,22,Machine learning,Methods,0
+171652,Data Analyst,true,23,Forecasting,Methods,0
+171652,Data Analyst,true,24,Experimentation,Methods,0
+171652,Data Analyst,true,25,Git,Practice,0
+171652,Data Analyst,true,26,Dashboards & reporting,Practice,1
+171652,Data Analyst,true,27,Stakeholder,Practice,1
+171652,Data Analyst,true,28,Communication,Practice,1
+171652,Data Analyst,true,29,Data modelling,Practice,0
+171652,Data Analyst,true,30,Data quality,Practice,1
+171686,Other Analyst,true,1,SQL,Languages & query,1
+171686,Other Analyst,true,2,Python,Languages & query,1
+171686,Other Analyst,true,3,R,Languages & query,0
+171686,Other Analyst,true,4,SAS,Languages & query,0
+171686,Other Analyst,true,5,Excel,Spreadsheet & BI,0
+171686,Other Analyst,true,6,Tableau,Spreadsheet & BI,1
+171686,Other Analyst,true,7,Power BI,Spreadsheet & BI,0
+171686,Other Analyst,true,8,Looker,Spreadsheet & BI,1
+171686,Other Analyst,true,9,Snowflake,Warehouse & cloud,0
+171686,Other Analyst,true,10,BigQuery,Warehouse & cloud,0
+171686,Other Analyst,true,11,Redshift,Warehouse & cloud,0
+171686,Other Analyst,true,12,AWS,Warehouse & cloud,0
+171686,Other Analyst,true,13,Azure,Warehouse & cloud,0
+171686,Other Analyst,true,14,GCP,Warehouse & cloud,0
+171686,Other Analyst,true,15,dbt,Pipelines & engineering,0
+171686,Other Analyst,true,16,Airflow,Pipelines & engineering,0
+171686,Other Analyst,true,17,Spark,Pipelines & engineering,0
+171686,Other Analyst,true,18,ETL/ELT,Pipelines & engineering,0
+171686,Other Analyst,true,19,Kafka,Pipelines & engineering,0
+171686,Other Analyst,true,20,Statistics,Methods,1
+171686,Other Analyst,true,21,A/B testing,Methods,0
+171686,Other Analyst,true,22,Machine learning,Methods,0
+171686,Other Analyst,true,23,Forecasting,Methods,1
+171686,Other Analyst,true,24,Experimentation,Methods,0
+171686,Other Analyst,true,25,Git,Practice,0
+171686,Other Analyst,true,26,Dashboards & reporting,Practice,1
+171686,Other Analyst,true,27,Stakeholder,Practice,0
+171686,Other Analyst,true,28,Communication,Practice,0
+171686,Other Analyst,true,29,Data modelling,Practice,1
+171686,Other Analyst,true,30,Data quality,Practice,1
+171691,Other data role,false,1,SQL,Languages & query,1
+171691,Other data role,false,2,Python,Languages & query,0
+171691,Other data role,false,3,R,Languages & query,0
+171691,Other data role,false,4,SAS,Languages & query,0
+171691,Other data role,false,5,Excel,Spreadsheet & BI,0
+171691,Other data role,false,6,Tableau,Spreadsheet & BI,0
+171691,Other data role,false,7,Power BI,Spreadsheet & BI,0
+171691,Other data role,false,8,Looker,Spreadsheet & BI,0
+171691,Other data role,false,9,Snowflake,Warehouse & cloud,0
+171691,Other data role,false,10,BigQuery,Warehouse & cloud,0
+171691,Other data role,false,11,Redshift,Warehouse & cloud,0
+171691,Other data role,false,12,AWS,Warehouse & cloud,0
+171691,Other data role,false,13,Azure,Warehouse & cloud,0
+171691,Other data role,false,14,GCP,Warehouse & cloud,0
+171691,Other data role,false,15,dbt,Pipelines & engineering,1
+171691,Other data role,false,16,Airflow,Pipelines & engineering,0
+171691,Other data role,false,17,Spark,Pipelines & engineering,0
+171691,Other data role,false,18,ETL/ELT,Pipelines & engineering,0
+171691,Other data role,false,19,Kafka,Pipelines & engineering,0
+171691,Other data role,false,20,Statistics,Methods,0
+171691,Other data role,false,21,A/B testing,Methods,0
+171691,Other data role,false,22,Machine learning,Methods,1
+171691,Other data role,false,23,Forecasting,Methods,0
+171691,Other data role,false,24,Experimentation,Methods,0
+171691,Other data role,false,25,Git,Practice,0
+171691,Other data role,false,26,Dashboards & reporting,Practice,1
+171691,Other data role,false,27,Stakeholder,Practice,0
+171691,Other data role,false,28,Communication,Practice,0
+171691,Other data role,false,29,Data modelling,Practice,1
+171691,Other data role,false,30,Data quality,Practice,0
+171695,Other data role,false,1,SQL,Languages & query,1
+171695,Other data role,false,2,Python,Languages & query,1
+171695,Other data role,false,3,R,Languages & query,0
+171695,Other data role,false,4,SAS,Languages & query,0
+171695,Other data role,false,5,Excel,Spreadsheet & BI,0
+171695,Other data role,false,6,Tableau,Spreadsheet & BI,0
+171695,Other data role,false,7,Power BI,Spreadsheet & BI,0
+171695,Other data role,false,8,Looker,Spreadsheet & BI,0
+171695,Other data role,false,9,Snowflake,Warehouse & cloud,1
+171695,Other data role,false,10,BigQuery,Warehouse & cloud,0
+171695,Other data role,false,11,Redshift,Warehouse & cloud,0
+171695,Other data role,false,12,AWS,Warehouse & cloud,0
+171695,Other data role,false,13,Azure,Warehouse & cloud,1
+171695,Other data role,false,14,GCP,Warehouse & cloud,0
+171695,Other data role,false,15,dbt,Pipelines & engineering,0
+171695,Other data role,false,16,Airflow,Pipelines & engineering,0
+171695,Other data role,false,17,Spark,Pipelines & engineering,0
+171695,Other data role,false,18,ETL/ELT,Pipelines & engineering,0
+171695,Other data role,false,19,Kafka,Pipelines & engineering,0
+171695,Other data role,false,20,Statistics,Methods,0
+171695,Other data role,false,21,A/B testing,Methods,0
+171695,Other data role,false,22,Machine learning,Methods,1
+171695,Other data role,false,23,Forecasting,Methods,0
+171695,Other data role,false,24,Experimentation,Methods,0
+171695,Other data role,false,25,Git,Practice,1
+171695,Other data role,false,26,Dashboards & reporting,Practice,0
+171695,Other data role,false,27,Stakeholder,Practice,1
+171695,Other data role,false,28,Communication,Practice,1
+171695,Other data role,false,29,Data modelling,Practice,1
+171695,Other data role,false,30,Data quality,Practice,1
+171738,Other data role,false,1,SQL,Languages & query,0
+171738,Other data role,false,2,Python,Languages & query,0
+171738,Other data role,false,3,R,Languages & query,0
+171738,Other data role,false,4,SAS,Languages & query,0
+171738,Other data role,false,5,Excel,Spreadsheet & BI,1
+171738,Other data role,false,6,Tableau,Spreadsheet & BI,0
+171738,Other data role,false,7,Power BI,Spreadsheet & BI,0
+171738,Other data role,false,8,Looker,Spreadsheet & BI,0
+171738,Other data role,false,9,Snowflake,Warehouse & cloud,0
+171738,Other data role,false,10,BigQuery,Warehouse & cloud,0
+171738,Other data role,false,11,Redshift,Warehouse & cloud,0
+171738,Other data role,false,12,AWS,Warehouse & cloud,0
+171738,Other data role,false,13,Azure,Warehouse & cloud,0
+171738,Other data role,false,14,GCP,Warehouse & cloud,0
+171738,Other data role,false,15,dbt,Pipelines & engineering,0
+171738,Other data role,false,16,Airflow,Pipelines & engineering,0
+171738,Other data role,false,17,Spark,Pipelines & engineering,0
+171738,Other data role,false,18,ETL/ELT,Pipelines & engineering,0
+171738,Other data role,false,19,Kafka,Pipelines & engineering,0
+171738,Other data role,false,20,Statistics,Methods,0
+171738,Other data role,false,21,A/B testing,Methods,0
+171738,Other data role,false,22,Machine learning,Methods,0
+171738,Other data role,false,23,Forecasting,Methods,0
+171738,Other data role,false,24,Experimentation,Methods,0
+171738,Other data role,false,25,Git,Practice,0
+171738,Other data role,false,26,Dashboards & reporting,Practice,0
+171738,Other data role,false,27,Stakeholder,Practice,0
+171738,Other data role,false,28,Communication,Practice,0
+171738,Other data role,false,29,Data modelling,Practice,0
+171738,Other data role,false,30,Data quality,Practice,0
+171807,Other data role,false,1,SQL,Languages & query,1
+171807,Other data role,false,2,Python,Languages & query,1
+171807,Other data role,false,3,R,Languages & query,0
+171807,Other data role,false,4,SAS,Languages & query,0
+171807,Other data role,false,5,Excel,Spreadsheet & BI,0
+171807,Other data role,false,6,Tableau,Spreadsheet & BI,0
+171807,Other data role,false,7,Power BI,Spreadsheet & BI,0
+171807,Other data role,false,8,Looker,Spreadsheet & BI,0
+171807,Other data role,false,9,Snowflake,Warehouse & cloud,0
+171807,Other data role,false,10,BigQuery,Warehouse & cloud,0
+171807,Other data role,false,11,Redshift,Warehouse & cloud,0
+171807,Other data role,false,12,AWS,Warehouse & cloud,1
+171807,Other data role,false,13,Azure,Warehouse & cloud,0
+171807,Other data role,false,14,GCP,Warehouse & cloud,0
+171807,Other data role,false,15,dbt,Pipelines & engineering,0
+171807,Other data role,false,16,Airflow,Pipelines & engineering,0
+171807,Other data role,false,17,Spark,Pipelines & engineering,0
+171807,Other data role,false,18,ETL/ELT,Pipelines & engineering,1
+171807,Other data role,false,19,Kafka,Pipelines & engineering,0
+171807,Other data role,false,20,Statistics,Methods,0
+171807,Other data role,false,21,A/B testing,Methods,0
+171807,Other data role,false,22,Machine learning,Methods,0
+171807,Other data role,false,23,Forecasting,Methods,0
+171807,Other data role,false,24,Experimentation,Methods,0
+171807,Other data role,false,25,Git,Practice,0
+171807,Other data role,false,26,Dashboards & reporting,Practice,0
+171807,Other data role,false,27,Stakeholder,Practice,0
+171807,Other data role,false,28,Communication,Practice,1
+171807,Other data role,false,29,Data modelling,Practice,0
+171807,Other data role,false,30,Data quality,Practice,0
+171809,Other Analyst,true,1,SQL,Languages & query,1
+171809,Other Analyst,true,2,Python,Languages & query,0
+171809,Other Analyst,true,3,R,Languages & query,0
+171809,Other Analyst,true,4,SAS,Languages & query,0
+171809,Other Analyst,true,5,Excel,Spreadsheet & BI,0
+171809,Other Analyst,true,6,Tableau,Spreadsheet & BI,0
+171809,Other Analyst,true,7,Power BI,Spreadsheet & BI,0
+171809,Other Analyst,true,8,Looker,Spreadsheet & BI,1
+171809,Other Analyst,true,9,Snowflake,Warehouse & cloud,0
+171809,Other Analyst,true,10,BigQuery,Warehouse & cloud,0
+171809,Other Analyst,true,11,Redshift,Warehouse & cloud,0
+171809,Other Analyst,true,12,AWS,Warehouse & cloud,0
+171809,Other Analyst,true,13,Azure,Warehouse & cloud,0
+171809,Other Analyst,true,14,GCP,Warehouse & cloud,0
+171809,Other Analyst,true,15,dbt,Pipelines & engineering,0
+171809,Other Analyst,true,16,Airflow,Pipelines & engineering,0
+171809,Other Analyst,true,17,Spark,Pipelines & engineering,0
+171809,Other Analyst,true,18,ETL/ELT,Pipelines & engineering,0
+171809,Other Analyst,true,19,Kafka,Pipelines & engineering,0
+171809,Other Analyst,true,20,Statistics,Methods,1
+171809,Other Analyst,true,21,A/B testing,Methods,1
+171809,Other Analyst,true,22,Machine learning,Methods,0
+171809,Other Analyst,true,23,Forecasting,Methods,0
+171809,Other Analyst,true,24,Experimentation,Methods,1
+171809,Other Analyst,true,25,Git,Practice,0
+171809,Other Analyst,true,26,Dashboards & reporting,Practice,1
+171809,Other Analyst,true,27,Stakeholder,Practice,1
+171809,Other Analyst,true,28,Communication,Practice,1
+171809,Other Analyst,true,29,Data modelling,Practice,0
+171809,Other Analyst,true,30,Data quality,Practice,0
+171818,Data Engineer,false,1,SQL,Languages & query,1
+171818,Data Engineer,false,2,Python,Languages & query,1
+171818,Data Engineer,false,3,R,Languages & query,1
+171818,Data Engineer,false,4,SAS,Languages & query,0
+171818,Data Engineer,false,5,Excel,Spreadsheet & BI,0
+171818,Data Engineer,false,6,Tableau,Spreadsheet & BI,0
+171818,Data Engineer,false,7,Power BI,Spreadsheet & BI,0
+171818,Data Engineer,false,8,Looker,Spreadsheet & BI,0
+171818,Data Engineer,false,9,Snowflake,Warehouse & cloud,0
+171818,Data Engineer,false,10,BigQuery,Warehouse & cloud,0
+171818,Data Engineer,false,11,Redshift,Warehouse & cloud,0
+171818,Data Engineer,false,12,AWS,Warehouse & cloud,0
+171818,Data Engineer,false,13,Azure,Warehouse & cloud,0
+171818,Data Engineer,false,14,GCP,Warehouse & cloud,0
+171818,Data Engineer,false,15,dbt,Pipelines & engineering,0
+171818,Data Engineer,false,16,Airflow,Pipelines & engineering,1
+171818,Data Engineer,false,17,Spark,Pipelines & engineering,0
+171818,Data Engineer,false,18,ETL/ELT,Pipelines & engineering,0
+171818,Data Engineer,false,19,Kafka,Pipelines & engineering,0
+171818,Data Engineer,false,20,Statistics,Methods,0
+171818,Data Engineer,false,21,A/B testing,Methods,0
+171818,Data Engineer,false,22,Machine learning,Methods,1
+171818,Data Engineer,false,23,Forecasting,Methods,0
+171818,Data Engineer,false,24,Experimentation,Methods,0
+171818,Data Engineer,false,25,Git,Practice,0
+171818,Data Engineer,false,26,Dashboards & reporting,Practice,0
+171818,Data Engineer,false,27,Stakeholder,Practice,1
+171818,Data Engineer,false,28,Communication,Practice,0
+171818,Data Engineer,false,29,Data modelling,Practice,1
+171818,Data Engineer,false,30,Data quality,Practice,1
+171821,Data Scientist,false,1,SQL,Languages & query,1
+171821,Data Scientist,false,2,Python,Languages & query,1
+171821,Data Scientist,false,3,R,Languages & query,1
+171821,Data Scientist,false,4,SAS,Languages & query,0
+171821,Data Scientist,false,5,Excel,Spreadsheet & BI,0
+171821,Data Scientist,false,6,Tableau,Spreadsheet & BI,0
+171821,Data Scientist,false,7,Power BI,Spreadsheet & BI,0
+171821,Data Scientist,false,8,Looker,Spreadsheet & BI,0
+171821,Data Scientist,false,9,Snowflake,Warehouse & cloud,0
+171821,Data Scientist,false,10,BigQuery,Warehouse & cloud,0
+171821,Data Scientist,false,11,Redshift,Warehouse & cloud,0
+171821,Data Scientist,false,12,AWS,Warehouse & cloud,0
+171821,Data Scientist,false,13,Azure,Warehouse & cloud,0
+171821,Data Scientist,false,14,GCP,Warehouse & cloud,0
+171821,Data Scientist,false,15,dbt,Pipelines & engineering,0
+171821,Data Scientist,false,16,Airflow,Pipelines & engineering,0
+171821,Data Scientist,false,17,Spark,Pipelines & engineering,0
+171821,Data Scientist,false,18,ETL/ELT,Pipelines & engineering,0
+171821,Data Scientist,false,19,Kafka,Pipelines & engineering,0
+171821,Data Scientist,false,20,Statistics,Methods,1
+171821,Data Scientist,false,21,A/B testing,Methods,0
+171821,Data Scientist,false,22,Machine learning,Methods,1
+171821,Data Scientist,false,23,Forecasting,Methods,1
+171821,Data Scientist,false,24,Experimentation,Methods,0
+171821,Data Scientist,false,25,Git,Practice,0
+171821,Data Scientist,false,26,Dashboards & reporting,Practice,0
+171821,Data Scientist,false,27,Stakeholder,Practice,0
+171821,Data Scientist,false,28,Communication,Practice,0
+171821,Data Scientist,false,29,Data modelling,Practice,0
+171821,Data Scientist,false,30,Data quality,Practice,0
+171841,ML/AI Engineer,false,1,SQL,Languages & query,0
+171841,ML/AI Engineer,false,2,Python,Languages & query,1
+171841,ML/AI Engineer,false,3,R,Languages & query,0
+171841,ML/AI Engineer,false,4,SAS,Languages & query,0
+171841,ML/AI Engineer,false,5,Excel,Spreadsheet & BI,0
+171841,ML/AI Engineer,false,6,Tableau,Spreadsheet & BI,0
+171841,ML/AI Engineer,false,7,Power BI,Spreadsheet & BI,0
+171841,ML/AI Engineer,false,8,Looker,Spreadsheet & BI,0
+171841,ML/AI Engineer,false,9,Snowflake,Warehouse & cloud,0
+171841,ML/AI Engineer,false,10,BigQuery,Warehouse & cloud,1
+171841,ML/AI Engineer,false,11,Redshift,Warehouse & cloud,0
+171841,ML/AI Engineer,false,12,AWS,Warehouse & cloud,0
+171841,ML/AI Engineer,false,13,Azure,Warehouse & cloud,0
+171841,ML/AI Engineer,false,14,GCP,Warehouse & cloud,0
+171841,ML/AI Engineer,false,15,dbt,Pipelines & engineering,0
+171841,ML/AI Engineer,false,16,Airflow,Pipelines & engineering,1
+171841,ML/AI Engineer,false,17,Spark,Pipelines & engineering,1
+171841,ML/AI Engineer,false,18,ETL/ELT,Pipelines & engineering,0
+171841,ML/AI Engineer,false,19,Kafka,Pipelines & engineering,1
+171841,ML/AI Engineer,false,20,Statistics,Methods,1
+171841,ML/AI Engineer,false,21,A/B testing,Methods,0
+171841,ML/AI Engineer,false,22,Machine learning,Methods,1
+171841,ML/AI Engineer,false,23,Forecasting,Methods,0
+171841,ML/AI Engineer,false,24,Experimentation,Methods,0
+171841,ML/AI Engineer,false,25,Git,Practice,0
+171841,ML/AI Engineer,false,26,Dashboards & reporting,Practice,0
+171841,ML/AI Engineer,false,27,Stakeholder,Practice,0
+171841,ML/AI Engineer,false,28,Communication,Practice,0
+171841,ML/AI Engineer,false,29,Data modelling,Practice,0
+171841,ML/AI Engineer,false,30,Data quality,Practice,0
+171843,Data Scientist,false,1,SQL,Languages & query,1
+171843,Data Scientist,false,2,Python,Languages & query,1
+171843,Data Scientist,false,3,R,Languages & query,0
+171843,Data Scientist,false,4,SAS,Languages & query,0
+171843,Data Scientist,false,5,Excel,Spreadsheet & BI,0
+171843,Data Scientist,false,6,Tableau,Spreadsheet & BI,0
+171843,Data Scientist,false,7,Power BI,Spreadsheet & BI,0
+171843,Data Scientist,false,8,Looker,Spreadsheet & BI,0
+171843,Data Scientist,false,9,Snowflake,Warehouse & cloud,0
+171843,Data Scientist,false,10,BigQuery,Warehouse & cloud,0
+171843,Data Scientist,false,11,Redshift,Warehouse & cloud,0
+171843,Data Scientist,false,12,AWS,Warehouse & cloud,0
+171843,Data Scientist,false,13,Azure,Warehouse & cloud,0
+171843,Data Scientist,false,14,GCP,Warehouse & cloud,0
+171843,Data Scientist,false,15,dbt,Pipelines & engineering,0
+171843,Data Scientist,false,16,Airflow,Pipelines & engineering,0
+171843,Data Scientist,false,17,Spark,Pipelines & engineering,0
+171843,Data Scientist,false,18,ETL/ELT,Pipelines & engineering,0
+171843,Data Scientist,false,19,Kafka,Pipelines & engineering,0
+171843,Data Scientist,false,20,Statistics,Methods,1
+171843,Data Scientist,false,21,A/B testing,Methods,1
+171843,Data Scientist,false,22,Machine learning,Methods,0
+171843,Data Scientist,false,23,Forecasting,Methods,0
+171843,Data Scientist,false,24,Experimentation,Methods,1
+171843,Data Scientist,false,25,Git,Practice,0
+171843,Data Scientist,false,26,Dashboards & reporting,Practice,0
+171843,Data Scientist,false,27,Stakeholder,Practice,1
+171843,Data Scientist,false,28,Communication,Practice,1
+171843,Data Scientist,false,29,Data modelling,Practice,0
+171843,Data Scientist,false,30,Data quality,Practice,0
+171845,Analytics Engineer,false,1,SQL,Languages & query,1
+171845,Analytics Engineer,false,2,Python,Languages & query,1
+171845,Analytics Engineer,false,3,R,Languages & query,0
+171845,Analytics Engineer,false,4,SAS,Languages & query,0
+171845,Analytics Engineer,false,5,Excel,Spreadsheet & BI,0
+171845,Analytics Engineer,false,6,Tableau,Spreadsheet & BI,0
+171845,Analytics Engineer,false,7,Power BI,Spreadsheet & BI,0
+171845,Analytics Engineer,false,8,Looker,Spreadsheet & BI,0
+171845,Analytics Engineer,false,9,Snowflake,Warehouse & cloud,1
+171845,Analytics Engineer,false,10,BigQuery,Warehouse & cloud,0
+171845,Analytics Engineer,false,11,Redshift,Warehouse & cloud,0
+171845,Analytics Engineer,false,12,AWS,Warehouse & cloud,1
+171845,Analytics Engineer,false,13,Azure,Warehouse & cloud,0
+171845,Analytics Engineer,false,14,GCP,Warehouse & cloud,0
+171845,Analytics Engineer,false,15,dbt,Pipelines & engineering,1
+171845,Analytics Engineer,false,16,Airflow,Pipelines & engineering,1
+171845,Analytics Engineer,false,17,Spark,Pipelines & engineering,0
+171845,Analytics Engineer,false,18,ETL/ELT,Pipelines & engineering,0
+171845,Analytics Engineer,false,19,Kafka,Pipelines & engineering,0
+171845,Analytics Engineer,false,20,Statistics,Methods,0
+171845,Analytics Engineer,false,21,A/B testing,Methods,0
+171845,Analytics Engineer,false,22,Machine learning,Methods,0
+171845,Analytics Engineer,false,23,Forecasting,Methods,0
+171845,Analytics Engineer,false,24,Experimentation,Methods,0
+171845,Analytics Engineer,false,25,Git,Practice,1
+171845,Analytics Engineer,false,26,Dashboards & reporting,Practice,1
+171845,Analytics Engineer,false,27,Stakeholder,Practice,0
+171845,Analytics Engineer,false,28,Communication,Practice,1
+171845,Analytics Engineer,false,29,Data modelling,Practice,1
+171845,Analytics Engineer,false,30,Data quality,Practice,1
+171887,ML/AI Engineer,false,1,SQL,Languages & query,0
+171887,ML/AI Engineer,false,2,Python,Languages & query,1
+171887,ML/AI Engineer,false,3,R,Languages & query,0
+171887,ML/AI Engineer,false,4,SAS,Languages & query,0
+171887,ML/AI Engineer,false,5,Excel,Spreadsheet & BI,0
+171887,ML/AI Engineer,false,6,Tableau,Spreadsheet & BI,0
+171887,ML/AI Engineer,false,7,Power BI,Spreadsheet & BI,0
+171887,ML/AI Engineer,false,8,Looker,Spreadsheet & BI,0
+171887,ML/AI Engineer,false,9,Snowflake,Warehouse & cloud,0
+171887,ML/AI Engineer,false,10,BigQuery,Warehouse & cloud,0
+171887,ML/AI Engineer,false,11,Redshift,Warehouse & cloud,0
+171887,ML/AI Engineer,false,12,AWS,Warehouse & cloud,0
+171887,ML/AI Engineer,false,13,Azure,Warehouse & cloud,0
+171887,ML/AI Engineer,false,14,GCP,Warehouse & cloud,0
+171887,ML/AI Engineer,false,15,dbt,Pipelines & engineering,0
+171887,ML/AI Engineer,false,16,Airflow,Pipelines & engineering,0
+171887,ML/AI Engineer,false,17,Spark,Pipelines & engineering,0
+171887,ML/AI Engineer,false,18,ETL/ELT,Pipelines & engineering,0
+171887,ML/AI Engineer,false,19,Kafka,Pipelines & engineering,0
+171887,ML/AI Engineer,false,20,Statistics,Methods,0
+171887,ML/AI Engineer,false,21,A/B testing,Methods,0
+171887,ML/AI Engineer,false,22,Machine learning,Methods,1
+171887,ML/AI Engineer,false,23,Forecasting,Methods,0
+171887,ML/AI Engineer,false,24,Experimentation,Methods,1
+171887,ML/AI Engineer,false,25,Git,Practice,0
+171887,ML/AI Engineer,false,26,Dashboards & reporting,Practice,0
+171887,ML/AI Engineer,false,27,Stakeholder,Practice,0
+171887,ML/AI Engineer,false,28,Communication,Practice,1
+171887,ML/AI Engineer,false,29,Data modelling,Practice,0
+171887,ML/AI Engineer,false,30,Data quality,Practice,0
+172010,Other data role,false,1,SQL,Languages & query,1
+172010,Other data role,false,2,Python,Languages & query,1
+172010,Other data role,false,3,R,Languages & query,0
+172010,Other data role,false,4,SAS,Languages & query,0
+172010,Other data role,false,5,Excel,Spreadsheet & BI,0
+172010,Other data role,false,6,Tableau,Spreadsheet & BI,0
+172010,Other data role,false,7,Power BI,Spreadsheet & BI,0
+172010,Other data role,false,8,Looker,Spreadsheet & BI,0
+172010,Other data role,false,9,Snowflake,Warehouse & cloud,0
+172010,Other data role,false,10,BigQuery,Warehouse & cloud,0
+172010,Other data role,false,11,Redshift,Warehouse & cloud,0
+172010,Other data role,false,12,AWS,Warehouse & cloud,0
+172010,Other data role,false,13,Azure,Warehouse & cloud,0
+172010,Other data role,false,14,GCP,Warehouse & cloud,0
+172010,Other data role,false,15,dbt,Pipelines & engineering,0
+172010,Other data role,false,16,Airflow,Pipelines & engineering,0
+172010,Other data role,false,17,Spark,Pipelines & engineering,0
+172010,Other data role,false,18,ETL/ELT,Pipelines & engineering,0
+172010,Other data role,false,19,Kafka,Pipelines & engineering,0
+172010,Other data role,false,20,Statistics,Methods,0
+172010,Other data role,false,21,A/B testing,Methods,0
+172010,Other data role,false,22,Machine learning,Methods,1
+172010,Other data role,false,23,Forecasting,Methods,0
+172010,Other data role,false,24,Experimentation,Methods,1
+172010,Other data role,false,25,Git,Practice,0
+172010,Other data role,false,26,Dashboards & reporting,Practice,0
+172010,Other data role,false,27,Stakeholder,Practice,1
+172010,Other data role,false,28,Communication,Practice,0
+172010,Other data role,false,29,Data modelling,Practice,0
+172010,Other data role,false,30,Data quality,Practice,0
+172022,Other data role,false,1,SQL,Languages & query,0
+172022,Other data role,false,2,Python,Languages & query,0
+172022,Other data role,false,3,R,Languages & query,0
+172022,Other data role,false,4,SAS,Languages & query,0
+172022,Other data role,false,5,Excel,Spreadsheet & BI,0
+172022,Other data role,false,6,Tableau,Spreadsheet & BI,0
+172022,Other data role,false,7,Power BI,Spreadsheet & BI,0
+172022,Other data role,false,8,Looker,Spreadsheet & BI,0
+172022,Other data role,false,9,Snowflake,Warehouse & cloud,0
+172022,Other data role,false,10,BigQuery,Warehouse & cloud,0
+172022,Other data role,false,11,Redshift,Warehouse & cloud,0
+172022,Other data role,false,12,AWS,Warehouse & cloud,0
+172022,Other data role,false,13,Azure,Warehouse & cloud,0
+172022,Other data role,false,14,GCP,Warehouse & cloud,0
+172022,Other data role,false,15,dbt,Pipelines & engineering,0
+172022,Other data role,false,16,Airflow,Pipelines & engineering,0
+172022,Other data role,false,17,Spark,Pipelines & engineering,0
+172022,Other data role,false,18,ETL/ELT,Pipelines & engineering,0
+172022,Other data role,false,19,Kafka,Pipelines & engineering,0
+172022,Other data role,false,20,Statistics,Methods,0
+172022,Other data role,false,21,A/B testing,Methods,0
+172022,Other data role,false,22,Machine learning,Methods,1
+172022,Other data role,false,23,Forecasting,Methods,0
+172022,Other data role,false,24,Experimentation,Methods,0
+172022,Other data role,false,25,Git,Practice,0
+172022,Other data role,false,26,Dashboards & reporting,Practice,0
+172022,Other data role,false,27,Stakeholder,Practice,0
+172022,Other data role,false,28,Communication,Practice,1
+172022,Other data role,false,29,Data modelling,Practice,0
+172022,Other data role,false,30,Data quality,Practice,1
+172024,Other data role,false,1,SQL,Languages & query,1
+172024,Other data role,false,2,Python,Languages & query,1
+172024,Other data role,false,3,R,Languages & query,0
+172024,Other data role,false,4,SAS,Languages & query,0
+172024,Other data role,false,5,Excel,Spreadsheet & BI,0
+172024,Other data role,false,6,Tableau,Spreadsheet & BI,0
+172024,Other data role,false,7,Power BI,Spreadsheet & BI,0
+172024,Other data role,false,8,Looker,Spreadsheet & BI,0
+172024,Other data role,false,9,Snowflake,Warehouse & cloud,1
+172024,Other data role,false,10,BigQuery,Warehouse & cloud,1
+172024,Other data role,false,11,Redshift,Warehouse & cloud,0
+172024,Other data role,false,12,AWS,Warehouse & cloud,1
+172024,Other data role,false,13,Azure,Warehouse & cloud,1
+172024,Other data role,false,14,GCP,Warehouse & cloud,1
+172024,Other data role,false,15,dbt,Pipelines & engineering,1
+172024,Other data role,false,16,Airflow,Pipelines & engineering,1
+172024,Other data role,false,17,Spark,Pipelines & engineering,1
+172024,Other data role,false,18,ETL/ELT,Pipelines & engineering,1
+172024,Other data role,false,19,Kafka,Pipelines & engineering,0
+172024,Other data role,false,20,Statistics,Methods,0
+172024,Other data role,false,21,A/B testing,Methods,0
+172024,Other data role,false,22,Machine learning,Methods,0
+172024,Other data role,false,23,Forecasting,Methods,0
+172024,Other data role,false,24,Experimentation,Methods,0
+172024,Other data role,false,25,Git,Practice,0
+172024,Other data role,false,26,Dashboards & reporting,Practice,0
+172024,Other data role,false,27,Stakeholder,Practice,1
+172024,Other data role,false,28,Communication,Practice,1
+172024,Other data role,false,29,Data modelling,Practice,1
+172024,Other data role,false,30,Data quality,Practice,1
+172025,Data Analyst,true,1,SQL,Languages & query,1
+172025,Data Analyst,true,2,Python,Languages & query,1
+172025,Data Analyst,true,3,R,Languages & query,0
+172025,Data Analyst,true,4,SAS,Languages & query,0
+172025,Data Analyst,true,5,Excel,Spreadsheet & BI,0
+172025,Data Analyst,true,6,Tableau,Spreadsheet & BI,1
+172025,Data Analyst,true,7,Power BI,Spreadsheet & BI,0
+172025,Data Analyst,true,8,Looker,Spreadsheet & BI,0
+172025,Data Analyst,true,9,Snowflake,Warehouse & cloud,0
+172025,Data Analyst,true,10,BigQuery,Warehouse & cloud,0
+172025,Data Analyst,true,11,Redshift,Warehouse & cloud,1
+172025,Data Analyst,true,12,AWS,Warehouse & cloud,0
+172025,Data Analyst,true,13,Azure,Warehouse & cloud,0
+172025,Data Analyst,true,14,GCP,Warehouse & cloud,0
+172025,Data Analyst,true,15,dbt,Pipelines & engineering,0
+172025,Data Analyst,true,16,Airflow,Pipelines & engineering,0
+172025,Data Analyst,true,17,Spark,Pipelines & engineering,0
+172025,Data Analyst,true,18,ETL/ELT,Pipelines & engineering,0
+172025,Data Analyst,true,19,Kafka,Pipelines & engineering,0
+172025,Data Analyst,true,20,Statistics,Methods,1
+172025,Data Analyst,true,21,A/B testing,Methods,1
+172025,Data Analyst,true,22,Machine learning,Methods,0
+172025,Data Analyst,true,23,Forecasting,Methods,1
+172025,Data Analyst,true,24,Experimentation,Methods,1
+172025,Data Analyst,true,25,Git,Practice,1
+172025,Data Analyst,true,26,Dashboards & reporting,Practice,1
+172025,Data Analyst,true,27,Stakeholder,Practice,1
+172025,Data Analyst,true,28,Communication,Practice,0
+172025,Data Analyst,true,29,Data modelling,Practice,1
+172025,Data Analyst,true,30,Data quality,Practice,0
+172069,Other data role,false,1,SQL,Languages & query,0
+172069,Other data role,false,2,Python,Languages & query,0
+172069,Other data role,false,3,R,Languages & query,0
+172069,Other data role,false,4,SAS,Languages & query,0
+172069,Other data role,false,5,Excel,Spreadsheet & BI,1
+172069,Other data role,false,6,Tableau,Spreadsheet & BI,1
+172069,Other data role,false,7,Power BI,Spreadsheet & BI,1
+172069,Other data role,false,8,Looker,Spreadsheet & BI,0
+172069,Other data role,false,9,Snowflake,Warehouse & cloud,0
+172069,Other data role,false,10,BigQuery,Warehouse & cloud,0
+172069,Other data role,false,11,Redshift,Warehouse & cloud,0
+172069,Other data role,false,12,AWS,Warehouse & cloud,0
+172069,Other data role,false,13,Azure,Warehouse & cloud,0
+172069,Other data role,false,14,GCP,Warehouse & cloud,0
+172069,Other data role,false,15,dbt,Pipelines & engineering,0
+172069,Other data role,false,16,Airflow,Pipelines & engineering,0
+172069,Other data role,false,17,Spark,Pipelines & engineering,0
+172069,Other data role,false,18,ETL/ELT,Pipelines & engineering,0
+172069,Other data role,false,19,Kafka,Pipelines & engineering,0
+172069,Other data role,false,20,Statistics,Methods,0
+172069,Other data role,false,21,A/B testing,Methods,0
+172069,Other data role,false,22,Machine learning,Methods,0
+172069,Other data role,false,23,Forecasting,Methods,0
+172069,Other data role,false,24,Experimentation,Methods,0
+172069,Other data role,false,25,Git,Practice,0
+172069,Other data role,false,26,Dashboards & reporting,Practice,0
+172069,Other data role,false,27,Stakeholder,Practice,0
+172069,Other data role,false,28,Communication,Practice,1
+172069,Other data role,false,29,Data modelling,Practice,0
+172069,Other data role,false,30,Data quality,Practice,0
+172075,Other data role,false,1,SQL,Languages & query,0
+172075,Other data role,false,2,Python,Languages & query,1
+172075,Other data role,false,3,R,Languages & query,0
+172075,Other data role,false,4,SAS,Languages & query,0
+172075,Other data role,false,5,Excel,Spreadsheet & BI,0
+172075,Other data role,false,6,Tableau,Spreadsheet & BI,0
+172075,Other data role,false,7,Power BI,Spreadsheet & BI,0
+172075,Other data role,false,8,Looker,Spreadsheet & BI,0
+172075,Other data role,false,9,Snowflake,Warehouse & cloud,0
+172075,Other data role,false,10,BigQuery,Warehouse & cloud,0
+172075,Other data role,false,11,Redshift,Warehouse & cloud,0
+172075,Other data role,false,12,AWS,Warehouse & cloud,0
+172075,Other data role,false,13,Azure,Warehouse & cloud,0
+172075,Other data role,false,14,GCP,Warehouse & cloud,0
+172075,Other data role,false,15,dbt,Pipelines & engineering,0
+172075,Other data role,false,16,Airflow,Pipelines & engineering,0
+172075,Other data role,false,17,Spark,Pipelines & engineering,0
+172075,Other data role,false,18,ETL/ELT,Pipelines & engineering,0
+172075,Other data role,false,19,Kafka,Pipelines & engineering,0
+172075,Other data role,false,20,Statistics,Methods,0
+172075,Other data role,false,21,A/B testing,Methods,0
+172075,Other data role,false,22,Machine learning,Methods,1
+172075,Other data role,false,23,Forecasting,Methods,0
+172075,Other data role,false,24,Experimentation,Methods,1
+172075,Other data role,false,25,Git,Practice,0
+172075,Other data role,false,26,Dashboards & reporting,Practice,0
+172075,Other data role,false,27,Stakeholder,Practice,0
+172075,Other data role,false,28,Communication,Practice,0
+172075,Other data role,false,29,Data modelling,Practice,0
+172075,Other data role,false,30,Data quality,Practice,0
+172098,Other Analyst,true,1,SQL,Languages & query,0
+172098,Other Analyst,true,2,Python,Languages & query,0
+172098,Other Analyst,true,3,R,Languages & query,0
+172098,Other Analyst,true,4,SAS,Languages & query,0
+172098,Other Analyst,true,5,Excel,Spreadsheet & BI,0
+172098,Other Analyst,true,6,Tableau,Spreadsheet & BI,0
+172098,Other Analyst,true,7,Power BI,Spreadsheet & BI,1
+172098,Other Analyst,true,8,Looker,Spreadsheet & BI,0
+172098,Other Analyst,true,9,Snowflake,Warehouse & cloud,0
+172098,Other Analyst,true,10,BigQuery,Warehouse & cloud,0
+172098,Other Analyst,true,11,Redshift,Warehouse & cloud,0
+172098,Other Analyst,true,12,AWS,Warehouse & cloud,0
+172098,Other Analyst,true,13,Azure,Warehouse & cloud,0
+172098,Other Analyst,true,14,GCP,Warehouse & cloud,0
+172098,Other Analyst,true,15,dbt,Pipelines & engineering,0
+172098,Other Analyst,true,16,Airflow,Pipelines & engineering,0
+172098,Other Analyst,true,17,Spark,Pipelines & engineering,0
+172098,Other Analyst,true,18,ETL/ELT,Pipelines & engineering,0
+172098,Other Analyst,true,19,Kafka,Pipelines & engineering,0
+172098,Other Analyst,true,20,Statistics,Methods,0
+172098,Other Analyst,true,21,A/B testing,Methods,0
+172098,Other Analyst,true,22,Machine learning,Methods,0
+172098,Other Analyst,true,23,Forecasting,Methods,0
+172098,Other Analyst,true,24,Experimentation,Methods,0
+172098,Other Analyst,true,25,Git,Practice,0
+172098,Other Analyst,true,26,Dashboards & reporting,Practice,1
+172098,Other Analyst,true,27,Stakeholder,Practice,0
+172098,Other Analyst,true,28,Communication,Practice,1
+172098,Other Analyst,true,29,Data modelling,Practice,0
+172098,Other Analyst,true,30,Data quality,Practice,0
+172101,Other data role,false,1,SQL,Languages & query,1
+172101,Other data role,false,2,Python,Languages & query,1
+172101,Other data role,false,3,R,Languages & query,0
+172101,Other data role,false,4,SAS,Languages & query,0
+172101,Other data role,false,5,Excel,Spreadsheet & BI,0
+172101,Other data role,false,6,Tableau,Spreadsheet & BI,0
+172101,Other data role,false,7,Power BI,Spreadsheet & BI,0
+172101,Other data role,false,8,Looker,Spreadsheet & BI,0
+172101,Other data role,false,9,Snowflake,Warehouse & cloud,0
+172101,Other data role,false,10,BigQuery,Warehouse & cloud,0
+172101,Other data role,false,11,Redshift,Warehouse & cloud,0
+172101,Other data role,false,12,AWS,Warehouse & cloud,0
+172101,Other data role,false,13,Azure,Warehouse & cloud,0
+172101,Other data role,false,14,GCP,Warehouse & cloud,0
+172101,Other data role,false,15,dbt,Pipelines & engineering,0
+172101,Other data role,false,16,Airflow,Pipelines & engineering,0
+172101,Other data role,false,17,Spark,Pipelines & engineering,0
+172101,Other data role,false,18,ETL/ELT,Pipelines & engineering,1
+172101,Other data role,false,19,Kafka,Pipelines & engineering,0
+172101,Other data role,false,20,Statistics,Methods,0
+172101,Other data role,false,21,A/B testing,Methods,0
+172101,Other data role,false,22,Machine learning,Methods,0
+172101,Other data role,false,23,Forecasting,Methods,0
+172101,Other data role,false,24,Experimentation,Methods,0
+172101,Other data role,false,25,Git,Practice,0
+172101,Other data role,false,26,Dashboards & reporting,Practice,0
+172101,Other data role,false,27,Stakeholder,Practice,1
+172101,Other data role,false,28,Communication,Practice,0
+172101,Other data role,false,29,Data modelling,Practice,1
+172101,Other data role,false,30,Data quality,Practice,0
+172103,Other data role,false,1,SQL,Languages & query,1
+172103,Other data role,false,2,Python,Languages & query,0
+172103,Other data role,false,3,R,Languages & query,0
+172103,Other data role,false,4,SAS,Languages & query,0
+172103,Other data role,false,5,Excel,Spreadsheet & BI,0
+172103,Other data role,false,6,Tableau,Spreadsheet & BI,1
+172103,Other data role,false,7,Power BI,Spreadsheet & BI,1
+172103,Other data role,false,8,Looker,Spreadsheet & BI,0
+172103,Other data role,false,9,Snowflake,Warehouse & cloud,0
+172103,Other data role,false,10,BigQuery,Warehouse & cloud,0
+172103,Other data role,false,11,Redshift,Warehouse & cloud,0
+172103,Other data role,false,12,AWS,Warehouse & cloud,0
+172103,Other data role,false,13,Azure,Warehouse & cloud,0
+172103,Other data role,false,14,GCP,Warehouse & cloud,0
+172103,Other data role,false,15,dbt,Pipelines & engineering,0
+172103,Other data role,false,16,Airflow,Pipelines & engineering,0
+172103,Other data role,false,17,Spark,Pipelines & engineering,0
+172103,Other data role,false,18,ETL/ELT,Pipelines & engineering,0
+172103,Other data role,false,19,Kafka,Pipelines & engineering,0
+172103,Other data role,false,20,Statistics,Methods,1
+172103,Other data role,false,21,A/B testing,Methods,0
+172103,Other data role,false,22,Machine learning,Methods,0
+172103,Other data role,false,23,Forecasting,Methods,1
+172103,Other data role,false,24,Experimentation,Methods,1
+172103,Other data role,false,25,Git,Practice,0
+172103,Other data role,false,26,Dashboards & reporting,Practice,1
+172103,Other data role,false,27,Stakeholder,Practice,1
+172103,Other data role,false,28,Communication,Practice,1
+172103,Other data role,false,29,Data modelling,Practice,0
+172103,Other data role,false,30,Data quality,Practice,1
+172145,Other Analyst,true,1,SQL,Languages & query,0
+172145,Other Analyst,true,2,Python,Languages & query,0
+172145,Other Analyst,true,3,R,Languages & query,0
+172145,Other Analyst,true,4,SAS,Languages & query,0
+172145,Other Analyst,true,5,Excel,Spreadsheet & BI,0
+172145,Other Analyst,true,6,Tableau,Spreadsheet & BI,0
+172145,Other Analyst,true,7,Power BI,Spreadsheet & BI,0
+172145,Other Analyst,true,8,Looker,Spreadsheet & BI,0
+172145,Other Analyst,true,9,Snowflake,Warehouse & cloud,0
+172145,Other Analyst,true,10,BigQuery,Warehouse & cloud,0
+172145,Other Analyst,true,11,Redshift,Warehouse & cloud,0
+172145,Other Analyst,true,12,AWS,Warehouse & cloud,0
+172145,Other Analyst,true,13,Azure,Warehouse & cloud,0
+172145,Other Analyst,true,14,GCP,Warehouse & cloud,0
+172145,Other Analyst,true,15,dbt,Pipelines & engineering,0
+172145,Other Analyst,true,16,Airflow,Pipelines & engineering,0
+172145,Other Analyst,true,17,Spark,Pipelines & engineering,0
+172145,Other Analyst,true,18,ETL/ELT,Pipelines & engineering,0
+172145,Other Analyst,true,19,Kafka,Pipelines & engineering,0
+172145,Other Analyst,true,20,Statistics,Methods,0
+172145,Other Analyst,true,21,A/B testing,Methods,0
+172145,Other Analyst,true,22,Machine learning,Methods,0
+172145,Other Analyst,true,23,Forecasting,Methods,0
+172145,Other Analyst,true,24,Experimentation,Methods,0
+172145,Other Analyst,true,25,Git,Practice,0
+172145,Other Analyst,true,26,Dashboards & reporting,Practice,0
+172145,Other Analyst,true,27,Stakeholder,Practice,0
+172145,Other Analyst,true,28,Communication,Practice,1
+172145,Other Analyst,true,29,Data modelling,Practice,0
+172145,Other Analyst,true,30,Data quality,Practice,0
+172282,Other data role,false,1,SQL,Languages & query,1
+172282,Other data role,false,2,Python,Languages & query,1
+172282,Other data role,false,3,R,Languages & query,0
+172282,Other data role,false,4,SAS,Languages & query,0
+172282,Other data role,false,5,Excel,Spreadsheet & BI,0
+172282,Other data role,false,6,Tableau,Spreadsheet & BI,0
+172282,Other data role,false,7,Power BI,Spreadsheet & BI,0
+172282,Other data role,false,8,Looker,Spreadsheet & BI,0
+172282,Other data role,false,9,Snowflake,Warehouse & cloud,0
+172282,Other data role,false,10,BigQuery,Warehouse & cloud,0
+172282,Other data role,false,11,Redshift,Warehouse & cloud,0
+172282,Other data role,false,12,AWS,Warehouse & cloud,1
+172282,Other data role,false,13,Azure,Warehouse & cloud,0
+172282,Other data role,false,14,GCP,Warehouse & cloud,0
+172282,Other data role,false,15,dbt,Pipelines & engineering,0
+172282,Other data role,false,16,Airflow,Pipelines & engineering,0
+172282,Other data role,false,17,Spark,Pipelines & engineering,0
+172282,Other data role,false,18,ETL/ELT,Pipelines & engineering,0
+172282,Other data role,false,19,Kafka,Pipelines & engineering,0
+172282,Other data role,false,20,Statistics,Methods,0
+172282,Other data role,false,21,A/B testing,Methods,0
+172282,Other data role,false,22,Machine learning,Methods,1
+172282,Other data role,false,23,Forecasting,Methods,0
+172282,Other data role,false,24,Experimentation,Methods,1
+172282,Other data role,false,25,Git,Practice,0
+172282,Other data role,false,26,Dashboards & reporting,Practice,0
+172282,Other data role,false,27,Stakeholder,Practice,0
+172282,Other data role,false,28,Communication,Practice,0
+172282,Other data role,false,29,Data modelling,Practice,0
+172282,Other data role,false,30,Data quality,Practice,0
+172311,Other data role,false,1,SQL,Languages & query,0
+172311,Other data role,false,2,Python,Languages & query,1
+172311,Other data role,false,3,R,Languages & query,0
+172311,Other data role,false,4,SAS,Languages & query,0
+172311,Other data role,false,5,Excel,Spreadsheet & BI,0
+172311,Other data role,false,6,Tableau,Spreadsheet & BI,0
+172311,Other data role,false,7,Power BI,Spreadsheet & BI,0
+172311,Other data role,false,8,Looker,Spreadsheet & BI,0
+172311,Other data role,false,9,Snowflake,Warehouse & cloud,0
+172311,Other data role,false,10,BigQuery,Warehouse & cloud,0
+172311,Other data role,false,11,Redshift,Warehouse & cloud,0
+172311,Other data role,false,12,AWS,Warehouse & cloud,1
+172311,Other data role,false,13,Azure,Warehouse & cloud,1
+172311,Other data role,false,14,GCP,Warehouse & cloud,1
+172311,Other data role,false,15,dbt,Pipelines & engineering,0
+172311,Other data role,false,16,Airflow,Pipelines & engineering,0
+172311,Other data role,false,17,Spark,Pipelines & engineering,0
+172311,Other data role,false,18,ETL/ELT,Pipelines & engineering,0
+172311,Other data role,false,19,Kafka,Pipelines & engineering,0
+172311,Other data role,false,20,Statistics,Methods,0
+172311,Other data role,false,21,A/B testing,Methods,0
+172311,Other data role,false,22,Machine learning,Methods,0
+172311,Other data role,false,23,Forecasting,Methods,0
+172311,Other data role,false,24,Experimentation,Methods,1
+172311,Other data role,false,25,Git,Practice,0
+172311,Other data role,false,26,Dashboards & reporting,Practice,0
+172311,Other data role,false,27,Stakeholder,Practice,0
+172311,Other data role,false,28,Communication,Practice,1
+172311,Other data role,false,29,Data modelling,Practice,0
+172311,Other data role,false,30,Data quality,Practice,0
+172362,Other data role,false,1,SQL,Languages & query,1
+172362,Other data role,false,2,Python,Languages & query,1
+172362,Other data role,false,3,R,Languages & query,0
+172362,Other data role,false,4,SAS,Languages & query,0
+172362,Other data role,false,5,Excel,Spreadsheet & BI,0
+172362,Other data role,false,6,Tableau,Spreadsheet & BI,0
+172362,Other data role,false,7,Power BI,Spreadsheet & BI,0
+172362,Other data role,false,8,Looker,Spreadsheet & BI,0
+172362,Other data role,false,9,Snowflake,Warehouse & cloud,0
+172362,Other data role,false,10,BigQuery,Warehouse & cloud,1
+172362,Other data role,false,11,Redshift,Warehouse & cloud,0
+172362,Other data role,false,12,AWS,Warehouse & cloud,1
+172362,Other data role,false,13,Azure,Warehouse & cloud,0
+172362,Other data role,false,14,GCP,Warehouse & cloud,1
+172362,Other data role,false,15,dbt,Pipelines & engineering,1
+172362,Other data role,false,16,Airflow,Pipelines & engineering,0
+172362,Other data role,false,17,Spark,Pipelines & engineering,0
+172362,Other data role,false,18,ETL/ELT,Pipelines & engineering,0
+172362,Other data role,false,19,Kafka,Pipelines & engineering,0
+172362,Other data role,false,20,Statistics,Methods,1
+172362,Other data role,false,21,A/B testing,Methods,0
+172362,Other data role,false,22,Machine learning,Methods,1
+172362,Other data role,false,23,Forecasting,Methods,0
+172362,Other data role,false,24,Experimentation,Methods,0
+172362,Other data role,false,25,Git,Practice,0
+172362,Other data role,false,26,Dashboards & reporting,Practice,0
+172362,Other data role,false,27,Stakeholder,Practice,0
+172362,Other data role,false,28,Communication,Practice,0
+172362,Other data role,false,29,Data modelling,Practice,0
+172362,Other data role,false,30,Data quality,Practice,0
+172389,Data Scientist,false,1,SQL,Languages & query,1
+172389,Data Scientist,false,2,Python,Languages & query,1
+172389,Data Scientist,false,3,R,Languages & query,0
+172389,Data Scientist,false,4,SAS,Languages & query,0
+172389,Data Scientist,false,5,Excel,Spreadsheet & BI,0
+172389,Data Scientist,false,6,Tableau,Spreadsheet & BI,0
+172389,Data Scientist,false,7,Power BI,Spreadsheet & BI,0
+172389,Data Scientist,false,8,Looker,Spreadsheet & BI,0
+172389,Data Scientist,false,9,Snowflake,Warehouse & cloud,0
+172389,Data Scientist,false,10,BigQuery,Warehouse & cloud,0
+172389,Data Scientist,false,11,Redshift,Warehouse & cloud,0
+172389,Data Scientist,false,12,AWS,Warehouse & cloud,0
+172389,Data Scientist,false,13,Azure,Warehouse & cloud,0
+172389,Data Scientist,false,14,GCP,Warehouse & cloud,0
+172389,Data Scientist,false,15,dbt,Pipelines & engineering,0
+172389,Data Scientist,false,16,Airflow,Pipelines & engineering,0
+172389,Data Scientist,false,17,Spark,Pipelines & engineering,0
+172389,Data Scientist,false,18,ETL/ELT,Pipelines & engineering,0
+172389,Data Scientist,false,19,Kafka,Pipelines & engineering,0
+172389,Data Scientist,false,20,Statistics,Methods,1
+172389,Data Scientist,false,21,A/B testing,Methods,0
+172389,Data Scientist,false,22,Machine learning,Methods,1
+172389,Data Scientist,false,23,Forecasting,Methods,0
+172389,Data Scientist,false,24,Experimentation,Methods,0
+172389,Data Scientist,false,25,Git,Practice,0
+172389,Data Scientist,false,26,Dashboards & reporting,Practice,0
+172389,Data Scientist,false,27,Stakeholder,Practice,0
+172389,Data Scientist,false,28,Communication,Practice,1
+172389,Data Scientist,false,29,Data modelling,Practice,0
+172389,Data Scientist,false,30,Data quality,Practice,0
+172392,Other data role,false,1,SQL,Languages & query,0
+172392,Other data role,false,2,Python,Languages & query,0
+172392,Other data role,false,3,R,Languages & query,0
+172392,Other data role,false,4,SAS,Languages & query,0
+172392,Other data role,false,5,Excel,Spreadsheet & BI,0
+172392,Other data role,false,6,Tableau,Spreadsheet & BI,0
+172392,Other data role,false,7,Power BI,Spreadsheet & BI,0
+172392,Other data role,false,8,Looker,Spreadsheet & BI,0
+172392,Other data role,false,9,Snowflake,Warehouse & cloud,0
+172392,Other data role,false,10,BigQuery,Warehouse & cloud,0
+172392,Other data role,false,11,Redshift,Warehouse & cloud,0
+172392,Other data role,false,12,AWS,Warehouse & cloud,0
+172392,Other data role,false,13,Azure,Warehouse & cloud,0
+172392,Other data role,false,14,GCP,Warehouse & cloud,0
+172392,Other data role,false,15,dbt,Pipelines & engineering,0
+172392,Other data role,false,16,Airflow,Pipelines & engineering,0
+172392,Other data role,false,17,Spark,Pipelines & engineering,0
+172392,Other data role,false,18,ETL/ELT,Pipelines & engineering,0
+172392,Other data role,false,19,Kafka,Pipelines & engineering,0
+172392,Other data role,false,20,Statistics,Methods,1
+172392,Other data role,false,21,A/B testing,Methods,0
+172392,Other data role,false,22,Machine learning,Methods,1
+172392,Other data role,false,23,Forecasting,Methods,0
+172392,Other data role,false,24,Experimentation,Methods,0
+172392,Other data role,false,25,Git,Practice,0
+172392,Other data role,false,26,Dashboards & reporting,Practice,0
+172392,Other data role,false,27,Stakeholder,Practice,1
+172392,Other data role,false,28,Communication,Practice,1
+172392,Other data role,false,29,Data modelling,Practice,0
+172392,Other data role,false,30,Data quality,Practice,0
+172490,ML/AI Engineer,false,1,SQL,Languages & query,1
+172490,ML/AI Engineer,false,2,Python,Languages & query,1
+172490,ML/AI Engineer,false,3,R,Languages & query,0
+172490,ML/AI Engineer,false,4,SAS,Languages & query,0
+172490,ML/AI Engineer,false,5,Excel,Spreadsheet & BI,0
+172490,ML/AI Engineer,false,6,Tableau,Spreadsheet & BI,0
+172490,ML/AI Engineer,false,7,Power BI,Spreadsheet & BI,0
+172490,ML/AI Engineer,false,8,Looker,Spreadsheet & BI,0
+172490,ML/AI Engineer,false,9,Snowflake,Warehouse & cloud,1
+172490,ML/AI Engineer,false,10,BigQuery,Warehouse & cloud,0
+172490,ML/AI Engineer,false,11,Redshift,Warehouse & cloud,0
+172490,ML/AI Engineer,false,12,AWS,Warehouse & cloud,1
+172490,ML/AI Engineer,false,13,Azure,Warehouse & cloud,1
+172490,ML/AI Engineer,false,14,GCP,Warehouse & cloud,1
+172490,ML/AI Engineer,false,15,dbt,Pipelines & engineering,0
+172490,ML/AI Engineer,false,16,Airflow,Pipelines & engineering,1
+172490,ML/AI Engineer,false,17,Spark,Pipelines & engineering,1
+172490,ML/AI Engineer,false,18,ETL/ELT,Pipelines & engineering,0
+172490,ML/AI Engineer,false,19,Kafka,Pipelines & engineering,1
+172490,ML/AI Engineer,false,20,Statistics,Methods,1
+172490,ML/AI Engineer,false,21,A/B testing,Methods,0
+172490,ML/AI Engineer,false,22,Machine learning,Methods,1
+172490,ML/AI Engineer,false,23,Forecasting,Methods,0
+172490,ML/AI Engineer,false,24,Experimentation,Methods,1
+172490,ML/AI Engineer,false,25,Git,Practice,1
+172490,ML/AI Engineer,false,26,Dashboards & reporting,Practice,0
+172490,ML/AI Engineer,false,27,Stakeholder,Practice,1
+172490,ML/AI Engineer,false,28,Communication,Practice,1
+172490,ML/AI Engineer,false,29,Data modelling,Practice,1
+172490,ML/AI Engineer,false,30,Data quality,Practice,1
+172501,Other Analyst,true,1,SQL,Languages & query,1
+172501,Other Analyst,true,2,Python,Languages & query,0
+172501,Other Analyst,true,3,R,Languages & query,0
+172501,Other Analyst,true,4,SAS,Languages & query,0
+172501,Other Analyst,true,5,Excel,Spreadsheet & BI,0
+172501,Other Analyst,true,6,Tableau,Spreadsheet & BI,0
+172501,Other Analyst,true,7,Power BI,Spreadsheet & BI,0
+172501,Other Analyst,true,8,Looker,Spreadsheet & BI,0
+172501,Other Analyst,true,9,Snowflake,Warehouse & cloud,0
+172501,Other Analyst,true,10,BigQuery,Warehouse & cloud,0
+172501,Other Analyst,true,11,Redshift,Warehouse & cloud,0
+172501,Other Analyst,true,12,AWS,Warehouse & cloud,0
+172501,Other Analyst,true,13,Azure,Warehouse & cloud,0
+172501,Other Analyst,true,14,GCP,Warehouse & cloud,0
+172501,Other Analyst,true,15,dbt,Pipelines & engineering,0
+172501,Other Analyst,true,16,Airflow,Pipelines & engineering,0
+172501,Other Analyst,true,17,Spark,Pipelines & engineering,0
+172501,Other Analyst,true,18,ETL/ELT,Pipelines & engineering,0
+172501,Other Analyst,true,19,Kafka,Pipelines & engineering,0
+172501,Other Analyst,true,20,Statistics,Methods,0
+172501,Other Analyst,true,21,A/B testing,Methods,0
+172501,Other Analyst,true,22,Machine learning,Methods,0
+172501,Other Analyst,true,23,Forecasting,Methods,0
+172501,Other Analyst,true,24,Experimentation,Methods,0
+172501,Other Analyst,true,25,Git,Practice,0
+172501,Other Analyst,true,26,Dashboards & reporting,Practice,0
+172501,Other Analyst,true,27,Stakeholder,Practice,1
+172501,Other Analyst,true,28,Communication,Practice,1
+172501,Other Analyst,true,29,Data modelling,Practice,0
+172501,Other Analyst,true,30,Data quality,Practice,0
+172614,Data Scientist,false,1,SQL,Languages & query,1
+172614,Data Scientist,false,2,Python,Languages & query,1
+172614,Data Scientist,false,3,R,Languages & query,1
+172614,Data Scientist,false,4,SAS,Languages & query,0
+172614,Data Scientist,false,5,Excel,Spreadsheet & BI,0
+172614,Data Scientist,false,6,Tableau,Spreadsheet & BI,1
+172614,Data Scientist,false,7,Power BI,Spreadsheet & BI,0
+172614,Data Scientist,false,8,Looker,Spreadsheet & BI,1
+172614,Data Scientist,false,9,Snowflake,Warehouse & cloud,0
+172614,Data Scientist,false,10,BigQuery,Warehouse & cloud,0
+172614,Data Scientist,false,11,Redshift,Warehouse & cloud,0
+172614,Data Scientist,false,12,AWS,Warehouse & cloud,0
+172614,Data Scientist,false,13,Azure,Warehouse & cloud,0
+172614,Data Scientist,false,14,GCP,Warehouse & cloud,0
+172614,Data Scientist,false,15,dbt,Pipelines & engineering,0
+172614,Data Scientist,false,16,Airflow,Pipelines & engineering,0
+172614,Data Scientist,false,17,Spark,Pipelines & engineering,0
+172614,Data Scientist,false,18,ETL/ELT,Pipelines & engineering,0
+172614,Data Scientist,false,19,Kafka,Pipelines & engineering,0
+172614,Data Scientist,false,20,Statistics,Methods,1
+172614,Data Scientist,false,21,A/B testing,Methods,1
+172614,Data Scientist,false,22,Machine learning,Methods,0
+172614,Data Scientist,false,23,Forecasting,Methods,0
+172614,Data Scientist,false,24,Experimentation,Methods,0
+172614,Data Scientist,false,25,Git,Practice,0
+172614,Data Scientist,false,26,Dashboards & reporting,Practice,1
+172614,Data Scientist,false,27,Stakeholder,Practice,1
+172614,Data Scientist,false,28,Communication,Practice,1
+172614,Data Scientist,false,29,Data modelling,Practice,0
+172614,Data Scientist,false,30,Data quality,Practice,0
+172902,Other data role,false,1,SQL,Languages & query,0
+172902,Other data role,false,2,Python,Languages & query,0
+172902,Other data role,false,3,R,Languages & query,0
+172902,Other data role,false,4,SAS,Languages & query,0
+172902,Other data role,false,5,Excel,Spreadsheet & BI,0
+172902,Other data role,false,6,Tableau,Spreadsheet & BI,0
+172902,Other data role,false,7,Power BI,Spreadsheet & BI,0
+172902,Other data role,false,8,Looker,Spreadsheet & BI,0
+172902,Other data role,false,9,Snowflake,Warehouse & cloud,0
+172902,Other data role,false,10,BigQuery,Warehouse & cloud,0
+172902,Other data role,false,11,Redshift,Warehouse & cloud,0
+172902,Other data role,false,12,AWS,Warehouse & cloud,0
+172902,Other data role,false,13,Azure,Warehouse & cloud,0
+172902,Other data role,false,14,GCP,Warehouse & cloud,0
+172902,Other data role,false,15,dbt,Pipelines & engineering,0
+172902,Other data role,false,16,Airflow,Pipelines & engineering,0
+172902,Other data role,false,17,Spark,Pipelines & engineering,0
+172902,Other data role,false,18,ETL/ELT,Pipelines & engineering,0
+172902,Other data role,false,19,Kafka,Pipelines & engineering,0
+172902,Other data role,false,20,Statistics,Methods,0
+172902,Other data role,false,21,A/B testing,Methods,0
+172902,Other data role,false,22,Machine learning,Methods,1
+172902,Other data role,false,23,Forecasting,Methods,0
+172902,Other data role,false,24,Experimentation,Methods,0
+172902,Other data role,false,25,Git,Practice,0
+172902,Other data role,false,26,Dashboards & reporting,Practice,0
+172902,Other data role,false,27,Stakeholder,Practice,0
+172902,Other data role,false,28,Communication,Practice,0
+172902,Other data role,false,29,Data modelling,Practice,0
+172902,Other data role,false,30,Data quality,Practice,0
+172948,Data Engineer,false,1,SQL,Languages & query,1
+172948,Data Engineer,false,2,Python,Languages & query,1
+172948,Data Engineer,false,3,R,Languages & query,0
+172948,Data Engineer,false,4,SAS,Languages & query,0
+172948,Data Engineer,false,5,Excel,Spreadsheet & BI,0
+172948,Data Engineer,false,6,Tableau,Spreadsheet & BI,0
+172948,Data Engineer,false,7,Power BI,Spreadsheet & BI,0
+172948,Data Engineer,false,8,Looker,Spreadsheet & BI,0
+172948,Data Engineer,false,9,Snowflake,Warehouse & cloud,0
+172948,Data Engineer,false,10,BigQuery,Warehouse & cloud,0
+172948,Data Engineer,false,11,Redshift,Warehouse & cloud,0
+172948,Data Engineer,false,12,AWS,Warehouse & cloud,1
+172948,Data Engineer,false,13,Azure,Warehouse & cloud,0
+172948,Data Engineer,false,14,GCP,Warehouse & cloud,0
+172948,Data Engineer,false,15,dbt,Pipelines & engineering,0
+172948,Data Engineer,false,16,Airflow,Pipelines & engineering,0
+172948,Data Engineer,false,17,Spark,Pipelines & engineering,0
+172948,Data Engineer,false,18,ETL/ELT,Pipelines & engineering,0
+172948,Data Engineer,false,19,Kafka,Pipelines & engineering,0
+172948,Data Engineer,false,20,Statistics,Methods,0
+172948,Data Engineer,false,21,A/B testing,Methods,0
+172948,Data Engineer,false,22,Machine learning,Methods,0
+172948,Data Engineer,false,23,Forecasting,Methods,0
+172948,Data Engineer,false,24,Experimentation,Methods,0
+172948,Data Engineer,false,25,Git,Practice,0
+172948,Data Engineer,false,26,Dashboards & reporting,Practice,0
+172948,Data Engineer,false,27,Stakeholder,Practice,0
+172948,Data Engineer,false,28,Communication,Practice,0
+172948,Data Engineer,false,29,Data modelling,Practice,0
+172948,Data Engineer,false,30,Data quality,Practice,1
+172968,Data Engineer,false,1,SQL,Languages & query,1
+172968,Data Engineer,false,2,Python,Languages & query,1
+172968,Data Engineer,false,3,R,Languages & query,0
+172968,Data Engineer,false,4,SAS,Languages & query,0
+172968,Data Engineer,false,5,Excel,Spreadsheet & BI,0
+172968,Data Engineer,false,6,Tableau,Spreadsheet & BI,0
+172968,Data Engineer,false,7,Power BI,Spreadsheet & BI,0
+172968,Data Engineer,false,8,Looker,Spreadsheet & BI,0
+172968,Data Engineer,false,9,Snowflake,Warehouse & cloud,0
+172968,Data Engineer,false,10,BigQuery,Warehouse & cloud,0
+172968,Data Engineer,false,11,Redshift,Warehouse & cloud,0
+172968,Data Engineer,false,12,AWS,Warehouse & cloud,0
+172968,Data Engineer,false,13,Azure,Warehouse & cloud,0
+172968,Data Engineer,false,14,GCP,Warehouse & cloud,0
+172968,Data Engineer,false,15,dbt,Pipelines & engineering,0
+172968,Data Engineer,false,16,Airflow,Pipelines & engineering,1
+172968,Data Engineer,false,17,Spark,Pipelines & engineering,0
+172968,Data Engineer,false,18,ETL/ELT,Pipelines & engineering,1
+172968,Data Engineer,false,19,Kafka,Pipelines & engineering,1
+172968,Data Engineer,false,20,Statistics,Methods,0
+172968,Data Engineer,false,21,A/B testing,Methods,0
+172968,Data Engineer,false,22,Machine learning,Methods,0
+172968,Data Engineer,false,23,Forecasting,Methods,0
+172968,Data Engineer,false,24,Experimentation,Methods,0
+172968,Data Engineer,false,25,Git,Practice,0
+172968,Data Engineer,false,26,Dashboards & reporting,Practice,1
+172968,Data Engineer,false,27,Stakeholder,Practice,0
+172968,Data Engineer,false,28,Communication,Practice,1
+172968,Data Engineer,false,29,Data modelling,Practice,1
+172968,Data Engineer,false,30,Data quality,Practice,1
+172975,Data Scientist,false,1,SQL,Languages & query,1
+172975,Data Scientist,false,2,Python,Languages & query,1
+172975,Data Scientist,false,3,R,Languages & query,0
+172975,Data Scientist,false,4,SAS,Languages & query,0
+172975,Data Scientist,false,5,Excel,Spreadsheet & BI,0
+172975,Data Scientist,false,6,Tableau,Spreadsheet & BI,1
+172975,Data Scientist,false,7,Power BI,Spreadsheet & BI,0
+172975,Data Scientist,false,8,Looker,Spreadsheet & BI,1
+172975,Data Scientist,false,9,Snowflake,Warehouse & cloud,1
+172975,Data Scientist,false,10,BigQuery,Warehouse & cloud,0
+172975,Data Scientist,false,11,Redshift,Warehouse & cloud,0
+172975,Data Scientist,false,12,AWS,Warehouse & cloud,0
+172975,Data Scientist,false,13,Azure,Warehouse & cloud,0
+172975,Data Scientist,false,14,GCP,Warehouse & cloud,0
+172975,Data Scientist,false,15,dbt,Pipelines & engineering,0
+172975,Data Scientist,false,16,Airflow,Pipelines & engineering,0
+172975,Data Scientist,false,17,Spark,Pipelines & engineering,0
+172975,Data Scientist,false,18,ETL/ELT,Pipelines & engineering,0
+172975,Data Scientist,false,19,Kafka,Pipelines & engineering,0
+172975,Data Scientist,false,20,Statistics,Methods,1
+172975,Data Scientist,false,21,A/B testing,Methods,1
+172975,Data Scientist,false,22,Machine learning,Methods,1
+172975,Data Scientist,false,23,Forecasting,Methods,1
+172975,Data Scientist,false,24,Experimentation,Methods,1
+172975,Data Scientist,false,25,Git,Practice,1
+172975,Data Scientist,false,26,Dashboards & reporting,Practice,0
+172975,Data Scientist,false,27,Stakeholder,Practice,1
+172975,Data Scientist,false,28,Communication,Practice,1
+172975,Data Scientist,false,29,Data modelling,Practice,0
+172975,Data Scientist,false,30,Data quality,Practice,0
+172995,Data Engineer,false,1,SQL,Languages & query,1
+172995,Data Engineer,false,2,Python,Languages & query,1
+172995,Data Engineer,false,3,R,Languages & query,0
+172995,Data Engineer,false,4,SAS,Languages & query,0
+172995,Data Engineer,false,5,Excel,Spreadsheet & BI,0
+172995,Data Engineer,false,6,Tableau,Spreadsheet & BI,0
+172995,Data Engineer,false,7,Power BI,Spreadsheet & BI,0
+172995,Data Engineer,false,8,Looker,Spreadsheet & BI,0
+172995,Data Engineer,false,9,Snowflake,Warehouse & cloud,1
+172995,Data Engineer,false,10,BigQuery,Warehouse & cloud,0
+172995,Data Engineer,false,11,Redshift,Warehouse & cloud,0
+172995,Data Engineer,false,12,AWS,Warehouse & cloud,1
+172995,Data Engineer,false,13,Azure,Warehouse & cloud,0
+172995,Data Engineer,false,14,GCP,Warehouse & cloud,0
+172995,Data Engineer,false,15,dbt,Pipelines & engineering,1
+172995,Data Engineer,false,16,Airflow,Pipelines & engineering,1
+172995,Data Engineer,false,17,Spark,Pipelines & engineering,0
+172995,Data Engineer,false,18,ETL/ELT,Pipelines & engineering,0
+172995,Data Engineer,false,19,Kafka,Pipelines & engineering,1
+172995,Data Engineer,false,20,Statistics,Methods,1
+172995,Data Engineer,false,21,A/B testing,Methods,0
+172995,Data Engineer,false,22,Machine learning,Methods,1
+172995,Data Engineer,false,23,Forecasting,Methods,1
+172995,Data Engineer,false,24,Experimentation,Methods,0
+172995,Data Engineer,false,25,Git,Practice,0
+172995,Data Engineer,false,26,Dashboards & reporting,Practice,1
+172995,Data Engineer,false,27,Stakeholder,Practice,0
+172995,Data Engineer,false,28,Communication,Practice,0
+172995,Data Engineer,false,29,Data modelling,Practice,1
+172995,Data Engineer,false,30,Data quality,Practice,1
+172996,Other data role,false,1,SQL,Languages & query,0
+172996,Other data role,false,2,Python,Languages & query,0
+172996,Other data role,false,3,R,Languages & query,0
+172996,Other data role,false,4,SAS,Languages & query,1
+172996,Other data role,false,5,Excel,Spreadsheet & BI,0
+172996,Other data role,false,6,Tableau,Spreadsheet & BI,0
+172996,Other data role,false,7,Power BI,Spreadsheet & BI,0
+172996,Other data role,false,8,Looker,Spreadsheet & BI,0
+172996,Other data role,false,9,Snowflake,Warehouse & cloud,0
+172996,Other data role,false,10,BigQuery,Warehouse & cloud,0
+172996,Other data role,false,11,Redshift,Warehouse & cloud,0
+172996,Other data role,false,12,AWS,Warehouse & cloud,0
+172996,Other data role,false,13,Azure,Warehouse & cloud,0
+172996,Other data role,false,14,GCP,Warehouse & cloud,0
+172996,Other data role,false,15,dbt,Pipelines & engineering,0
+172996,Other data role,false,16,Airflow,Pipelines & engineering,0
+172996,Other data role,false,17,Spark,Pipelines & engineering,0
+172996,Other data role,false,18,ETL/ELT,Pipelines & engineering,0
+172996,Other data role,false,19,Kafka,Pipelines & engineering,0
+172996,Other data role,false,20,Statistics,Methods,1
+172996,Other data role,false,21,A/B testing,Methods,0
+172996,Other data role,false,22,Machine learning,Methods,0
+172996,Other data role,false,23,Forecasting,Methods,0
+172996,Other data role,false,24,Experimentation,Methods,0
+172996,Other data role,false,25,Git,Practice,0
+172996,Other data role,false,26,Dashboards & reporting,Practice,0
+172996,Other data role,false,27,Stakeholder,Practice,0
+172996,Other data role,false,28,Communication,Practice,1
+172996,Other data role,false,29,Data modelling,Practice,0
+172996,Other data role,false,30,Data quality,Practice,0
+172999,Data Engineer,false,1,SQL,Languages & query,1
+172999,Data Engineer,false,2,Python,Languages & query,1
+172999,Data Engineer,false,3,R,Languages & query,0
+172999,Data Engineer,false,4,SAS,Languages & query,0
+172999,Data Engineer,false,5,Excel,Spreadsheet & BI,0
+172999,Data Engineer,false,6,Tableau,Spreadsheet & BI,0
+172999,Data Engineer,false,7,Power BI,Spreadsheet & BI,0
+172999,Data Engineer,false,8,Looker,Spreadsheet & BI,0
+172999,Data Engineer,false,9,Snowflake,Warehouse & cloud,1
+172999,Data Engineer,false,10,BigQuery,Warehouse & cloud,0
+172999,Data Engineer,false,11,Redshift,Warehouse & cloud,0
+172999,Data Engineer,false,12,AWS,Warehouse & cloud,1
+172999,Data Engineer,false,13,Azure,Warehouse & cloud,0
+172999,Data Engineer,false,14,GCP,Warehouse & cloud,0
+172999,Data Engineer,false,15,dbt,Pipelines & engineering,1
+172999,Data Engineer,false,16,Airflow,Pipelines & engineering,1
+172999,Data Engineer,false,17,Spark,Pipelines & engineering,0
+172999,Data Engineer,false,18,ETL/ELT,Pipelines & engineering,0
+172999,Data Engineer,false,19,Kafka,Pipelines & engineering,1
+172999,Data Engineer,false,20,Statistics,Methods,1
+172999,Data Engineer,false,21,A/B testing,Methods,0
+172999,Data Engineer,false,22,Machine learning,Methods,1
+172999,Data Engineer,false,23,Forecasting,Methods,1
+172999,Data Engineer,false,24,Experimentation,Methods,0
+172999,Data Engineer,false,25,Git,Practice,0
+172999,Data Engineer,false,26,Dashboards & reporting,Practice,1
+172999,Data Engineer,false,27,Stakeholder,Practice,0
+172999,Data Engineer,false,28,Communication,Practice,0
+172999,Data Engineer,false,29,Data modelling,Practice,1
+172999,Data Engineer,false,30,Data quality,Practice,1
+173099,Data Engineer,false,1,SQL,Languages & query,1
+173099,Data Engineer,false,2,Python,Languages & query,1
+173099,Data Engineer,false,3,R,Languages & query,0
+173099,Data Engineer,false,4,SAS,Languages & query,0
+173099,Data Engineer,false,5,Excel,Spreadsheet & BI,0
+173099,Data Engineer,false,6,Tableau,Spreadsheet & BI,0
+173099,Data Engineer,false,7,Power BI,Spreadsheet & BI,0
+173099,Data Engineer,false,8,Looker,Spreadsheet & BI,0
+173099,Data Engineer,false,9,Snowflake,Warehouse & cloud,1
+173099,Data Engineer,false,10,BigQuery,Warehouse & cloud,0
+173099,Data Engineer,false,11,Redshift,Warehouse & cloud,1
+173099,Data Engineer,false,12,AWS,Warehouse & cloud,1
+173099,Data Engineer,false,13,Azure,Warehouse & cloud,0
+173099,Data Engineer,false,14,GCP,Warehouse & cloud,0
+173099,Data Engineer,false,15,dbt,Pipelines & engineering,1
+173099,Data Engineer,false,16,Airflow,Pipelines & engineering,0
+173099,Data Engineer,false,17,Spark,Pipelines & engineering,1
+173099,Data Engineer,false,18,ETL/ELT,Pipelines & engineering,1
+173099,Data Engineer,false,19,Kafka,Pipelines & engineering,1
+173099,Data Engineer,false,20,Statistics,Methods,0
+173099,Data Engineer,false,21,A/B testing,Methods,0
+173099,Data Engineer,false,22,Machine learning,Methods,0
+173099,Data Engineer,false,23,Forecasting,Methods,0
+173099,Data Engineer,false,24,Experimentation,Methods,0
+173099,Data Engineer,false,25,Git,Practice,0
+173099,Data Engineer,false,26,Dashboards & reporting,Practice,0
+173099,Data Engineer,false,27,Stakeholder,Practice,0
+173099,Data Engineer,false,28,Communication,Practice,1
+173099,Data Engineer,false,29,Data modelling,Practice,1
+173099,Data Engineer,false,30,Data quality,Practice,0
+173142,ML/AI Engineer,false,1,SQL,Languages & query,0
+173142,ML/AI Engineer,false,2,Python,Languages & query,1
+173142,ML/AI Engineer,false,3,R,Languages & query,0
+173142,ML/AI Engineer,false,4,SAS,Languages & query,0
+173142,ML/AI Engineer,false,5,Excel,Spreadsheet & BI,0
+173142,ML/AI Engineer,false,6,Tableau,Spreadsheet & BI,0
+173142,ML/AI Engineer,false,7,Power BI,Spreadsheet & BI,0
+173142,ML/AI Engineer,false,8,Looker,Spreadsheet & BI,0
+173142,ML/AI Engineer,false,9,Snowflake,Warehouse & cloud,0
+173142,ML/AI Engineer,false,10,BigQuery,Warehouse & cloud,0
+173142,ML/AI Engineer,false,11,Redshift,Warehouse & cloud,0
+173142,ML/AI Engineer,false,12,AWS,Warehouse & cloud,0
+173142,ML/AI Engineer,false,13,Azure,Warehouse & cloud,0
+173142,ML/AI Engineer,false,14,GCP,Warehouse & cloud,0
+173142,ML/AI Engineer,false,15,dbt,Pipelines & engineering,0
+173142,ML/AI Engineer,false,16,Airflow,Pipelines & engineering,1
+173142,ML/AI Engineer,false,17,Spark,Pipelines & engineering,0
+173142,ML/AI Engineer,false,18,ETL/ELT,Pipelines & engineering,0
+173142,ML/AI Engineer,false,19,Kafka,Pipelines & engineering,0
+173142,ML/AI Engineer,false,20,Statistics,Methods,0
+173142,ML/AI Engineer,false,21,A/B testing,Methods,0
+173142,ML/AI Engineer,false,22,Machine learning,Methods,1
+173142,ML/AI Engineer,false,23,Forecasting,Methods,0
+173142,ML/AI Engineer,false,24,Experimentation,Methods,1
+173142,ML/AI Engineer,false,25,Git,Practice,0
+173142,ML/AI Engineer,false,26,Dashboards & reporting,Practice,0
+173142,ML/AI Engineer,false,27,Stakeholder,Practice,0
+173142,ML/AI Engineer,false,28,Communication,Practice,1
+173142,ML/AI Engineer,false,29,Data modelling,Practice,0
+173142,ML/AI Engineer,false,30,Data quality,Practice,0
+173193,ML/AI Engineer,false,1,SQL,Languages & query,1
+173193,ML/AI Engineer,false,2,Python,Languages & query,1
+173193,ML/AI Engineer,false,3,R,Languages & query,0
+173193,ML/AI Engineer,false,4,SAS,Languages & query,0
+173193,ML/AI Engineer,false,5,Excel,Spreadsheet & BI,0
+173193,ML/AI Engineer,false,6,Tableau,Spreadsheet & BI,0
+173193,ML/AI Engineer,false,7,Power BI,Spreadsheet & BI,0
+173193,ML/AI Engineer,false,8,Looker,Spreadsheet & BI,0
+173193,ML/AI Engineer,false,9,Snowflake,Warehouse & cloud,0
+173193,ML/AI Engineer,false,10,BigQuery,Warehouse & cloud,0
+173193,ML/AI Engineer,false,11,Redshift,Warehouse & cloud,0
+173193,ML/AI Engineer,false,12,AWS,Warehouse & cloud,0
+173193,ML/AI Engineer,false,13,Azure,Warehouse & cloud,0
+173193,ML/AI Engineer,false,14,GCP,Warehouse & cloud,0
+173193,ML/AI Engineer,false,15,dbt,Pipelines & engineering,0
+173193,ML/AI Engineer,false,16,Airflow,Pipelines & engineering,0
+173193,ML/AI Engineer,false,17,Spark,Pipelines & engineering,0
+173193,ML/AI Engineer,false,18,ETL/ELT,Pipelines & engineering,0
+173193,ML/AI Engineer,false,19,Kafka,Pipelines & engineering,0
+173193,ML/AI Engineer,false,20,Statistics,Methods,1
+173193,ML/AI Engineer,false,21,A/B testing,Methods,0
+173193,ML/AI Engineer,false,22,Machine learning,Methods,1
+173193,ML/AI Engineer,false,23,Forecasting,Methods,0
+173193,ML/AI Engineer,false,24,Experimentation,Methods,1
+173193,ML/AI Engineer,false,25,Git,Practice,0
+173193,ML/AI Engineer,false,26,Dashboards & reporting,Practice,0
+173193,ML/AI Engineer,false,27,Stakeholder,Practice,1
+173193,ML/AI Engineer,false,28,Communication,Practice,1
+173193,ML/AI Engineer,false,29,Data modelling,Practice,0
+173193,ML/AI Engineer,false,30,Data quality,Practice,0
+173223,Other data role,false,1,SQL,Languages & query,1
+173223,Other data role,false,2,Python,Languages & query,1
+173223,Other data role,false,3,R,Languages & query,0
+173223,Other data role,false,4,SAS,Languages & query,0
+173223,Other data role,false,5,Excel,Spreadsheet & BI,0
+173223,Other data role,false,6,Tableau,Spreadsheet & BI,0
+173223,Other data role,false,7,Power BI,Spreadsheet & BI,0
+173223,Other data role,false,8,Looker,Spreadsheet & BI,0
+173223,Other data role,false,9,Snowflake,Warehouse & cloud,1
+173223,Other data role,false,10,BigQuery,Warehouse & cloud,0
+173223,Other data role,false,11,Redshift,Warehouse & cloud,0
+173223,Other data role,false,12,AWS,Warehouse & cloud,1
+173223,Other data role,false,13,Azure,Warehouse & cloud,0
+173223,Other data role,false,14,GCP,Warehouse & cloud,0
+173223,Other data role,false,15,dbt,Pipelines & engineering,1
+173223,Other data role,false,16,Airflow,Pipelines & engineering,1
+173223,Other data role,false,17,Spark,Pipelines & engineering,0
+173223,Other data role,false,18,ETL/ELT,Pipelines & engineering,1
+173223,Other data role,false,19,Kafka,Pipelines & engineering,1
+173223,Other data role,false,20,Statistics,Methods,0
+173223,Other data role,false,21,A/B testing,Methods,0
+173223,Other data role,false,22,Machine learning,Methods,1
+173223,Other data role,false,23,Forecasting,Methods,0
+173223,Other data role,false,24,Experimentation,Methods,1
+173223,Other data role,false,25,Git,Practice,1
+173223,Other data role,false,26,Dashboards & reporting,Practice,0
+173223,Other data role,false,27,Stakeholder,Practice,1
+173223,Other data role,false,28,Communication,Practice,1
+173223,Other data role,false,29,Data modelling,Practice,1
+173223,Other data role,false,30,Data quality,Practice,1
+173343,Other data role,false,1,SQL,Languages & query,1
+173343,Other data role,false,2,Python,Languages & query,1
+173343,Other data role,false,3,R,Languages & query,0
+173343,Other data role,false,4,SAS,Languages & query,0
+173343,Other data role,false,5,Excel,Spreadsheet & BI,0
+173343,Other data role,false,6,Tableau,Spreadsheet & BI,1
+173343,Other data role,false,7,Power BI,Spreadsheet & BI,1
+173343,Other data role,false,8,Looker,Spreadsheet & BI,1
+173343,Other data role,false,9,Snowflake,Warehouse & cloud,1
+173343,Other data role,false,10,BigQuery,Warehouse & cloud,0
+173343,Other data role,false,11,Redshift,Warehouse & cloud,0
+173343,Other data role,false,12,AWS,Warehouse & cloud,0
+173343,Other data role,false,13,Azure,Warehouse & cloud,0
+173343,Other data role,false,14,GCP,Warehouse & cloud,0
+173343,Other data role,false,15,dbt,Pipelines & engineering,1
+173343,Other data role,false,16,Airflow,Pipelines & engineering,0
+173343,Other data role,false,17,Spark,Pipelines & engineering,0
+173343,Other data role,false,18,ETL/ELT,Pipelines & engineering,0
+173343,Other data role,false,19,Kafka,Pipelines & engineering,0
+173343,Other data role,false,20,Statistics,Methods,0
+173343,Other data role,false,21,A/B testing,Methods,0
+173343,Other data role,false,22,Machine learning,Methods,1
+173343,Other data role,false,23,Forecasting,Methods,0
+173343,Other data role,false,24,Experimentation,Methods,0
+173343,Other data role,false,25,Git,Practice,1
+173343,Other data role,false,26,Dashboards & reporting,Practice,0
+173343,Other data role,false,27,Stakeholder,Practice,1
+173343,Other data role,false,28,Communication,Practice,1
+173343,Other data role,false,29,Data modelling,Practice,1
+173343,Other data role,false,30,Data quality,Practice,0
+173363,Other data role,false,1,SQL,Languages & query,1
+173363,Other data role,false,2,Python,Languages & query,1
+173363,Other data role,false,3,R,Languages & query,0
+173363,Other data role,false,4,SAS,Languages & query,0
+173363,Other data role,false,5,Excel,Spreadsheet & BI,0
+173363,Other data role,false,6,Tableau,Spreadsheet & BI,1
+173363,Other data role,false,7,Power BI,Spreadsheet & BI,1
+173363,Other data role,false,8,Looker,Spreadsheet & BI,0
+173363,Other data role,false,9,Snowflake,Warehouse & cloud,0
+173363,Other data role,false,10,BigQuery,Warehouse & cloud,0
+173363,Other data role,false,11,Redshift,Warehouse & cloud,0
+173363,Other data role,false,12,AWS,Warehouse & cloud,0
+173363,Other data role,false,13,Azure,Warehouse & cloud,0
+173363,Other data role,false,14,GCP,Warehouse & cloud,0
+173363,Other data role,false,15,dbt,Pipelines & engineering,0
+173363,Other data role,false,16,Airflow,Pipelines & engineering,0
+173363,Other data role,false,17,Spark,Pipelines & engineering,0
+173363,Other data role,false,18,ETL/ELT,Pipelines & engineering,0
+173363,Other data role,false,19,Kafka,Pipelines & engineering,0
+173363,Other data role,false,20,Statistics,Methods,1
+173363,Other data role,false,21,A/B testing,Methods,0
+173363,Other data role,false,22,Machine learning,Methods,0
+173363,Other data role,false,23,Forecasting,Methods,0
+173363,Other data role,false,24,Experimentation,Methods,0
+173363,Other data role,false,25,Git,Practice,0
+173363,Other data role,false,26,Dashboards & reporting,Practice,1
+173363,Other data role,false,27,Stakeholder,Practice,0
+173363,Other data role,false,28,Communication,Practice,0
+173363,Other data role,false,29,Data modelling,Practice,1
+173363,Other data role,false,30,Data quality,Practice,0
+173365,Data Scientist,false,1,SQL,Languages & query,1
+173365,Data Scientist,false,2,Python,Languages & query,1
+173365,Data Scientist,false,3,R,Languages & query,0
+173365,Data Scientist,false,4,SAS,Languages & query,0
+173365,Data Scientist,false,5,Excel,Spreadsheet & BI,0
+173365,Data Scientist,false,6,Tableau,Spreadsheet & BI,0
+173365,Data Scientist,false,7,Power BI,Spreadsheet & BI,0
+173365,Data Scientist,false,8,Looker,Spreadsheet & BI,0
+173365,Data Scientist,false,9,Snowflake,Warehouse & cloud,1
+173365,Data Scientist,false,10,BigQuery,Warehouse & cloud,0
+173365,Data Scientist,false,11,Redshift,Warehouse & cloud,0
+173365,Data Scientist,false,12,AWS,Warehouse & cloud,1
+173365,Data Scientist,false,13,Azure,Warehouse & cloud,0
+173365,Data Scientist,false,14,GCP,Warehouse & cloud,0
+173365,Data Scientist,false,15,dbt,Pipelines & engineering,1
+173365,Data Scientist,false,16,Airflow,Pipelines & engineering,0
+173365,Data Scientist,false,17,Spark,Pipelines & engineering,0
+173365,Data Scientist,false,18,ETL/ELT,Pipelines & engineering,0
+173365,Data Scientist,false,19,Kafka,Pipelines & engineering,0
+173365,Data Scientist,false,20,Statistics,Methods,1
+173365,Data Scientist,false,21,A/B testing,Methods,0
+173365,Data Scientist,false,22,Machine learning,Methods,0
+173365,Data Scientist,false,23,Forecasting,Methods,1
+173365,Data Scientist,false,24,Experimentation,Methods,1
+173365,Data Scientist,false,25,Git,Practice,0
+173365,Data Scientist,false,26,Dashboards & reporting,Practice,0
+173365,Data Scientist,false,27,Stakeholder,Practice,0
+173365,Data Scientist,false,28,Communication,Practice,1
+173365,Data Scientist,false,29,Data modelling,Practice,1
+173365,Data Scientist,false,30,Data quality,Practice,0
+173373,Data Analyst,true,1,SQL,Languages & query,1
+173373,Data Analyst,true,2,Python,Languages & query,0
+173373,Data Analyst,true,3,R,Languages & query,0
+173373,Data Analyst,true,4,SAS,Languages & query,0
+173373,Data Analyst,true,5,Excel,Spreadsheet & BI,0
+173373,Data Analyst,true,6,Tableau,Spreadsheet & BI,0
+173373,Data Analyst,true,7,Power BI,Spreadsheet & BI,0
+173373,Data Analyst,true,8,Looker,Spreadsheet & BI,0
+173373,Data Analyst,true,9,Snowflake,Warehouse & cloud,0
+173373,Data Analyst,true,10,BigQuery,Warehouse & cloud,1
+173373,Data Analyst,true,11,Redshift,Warehouse & cloud,0
+173373,Data Analyst,true,12,AWS,Warehouse & cloud,0
+173373,Data Analyst,true,13,Azure,Warehouse & cloud,0
+173373,Data Analyst,true,14,GCP,Warehouse & cloud,0
+173373,Data Analyst,true,15,dbt,Pipelines & engineering,0
+173373,Data Analyst,true,16,Airflow,Pipelines & engineering,0
+173373,Data Analyst,true,17,Spark,Pipelines & engineering,0
+173373,Data Analyst,true,18,ETL/ELT,Pipelines & engineering,0
+173373,Data Analyst,true,19,Kafka,Pipelines & engineering,0
+173373,Data Analyst,true,20,Statistics,Methods,1
+173373,Data Analyst,true,21,A/B testing,Methods,0
+173373,Data Analyst,true,22,Machine learning,Methods,0
+173373,Data Analyst,true,23,Forecasting,Methods,0
+173373,Data Analyst,true,24,Experimentation,Methods,1
+173373,Data Analyst,true,25,Git,Practice,0
+173373,Data Analyst,true,26,Dashboards & reporting,Practice,1
+173373,Data Analyst,true,27,Stakeholder,Practice,0
+173373,Data Analyst,true,28,Communication,Practice,0
+173373,Data Analyst,true,29,Data modelling,Practice,0
+173373,Data Analyst,true,30,Data quality,Practice,1
+173403,Data Scientist,false,1,SQL,Languages & query,1
+173403,Data Scientist,false,2,Python,Languages & query,1
+173403,Data Scientist,false,3,R,Languages & query,0
+173403,Data Scientist,false,4,SAS,Languages & query,0
+173403,Data Scientist,false,5,Excel,Spreadsheet & BI,0
+173403,Data Scientist,false,6,Tableau,Spreadsheet & BI,1
+173403,Data Scientist,false,7,Power BI,Spreadsheet & BI,0
+173403,Data Scientist,false,8,Looker,Spreadsheet & BI,0
+173403,Data Scientist,false,9,Snowflake,Warehouse & cloud,0
+173403,Data Scientist,false,10,BigQuery,Warehouse & cloud,0
+173403,Data Scientist,false,11,Redshift,Warehouse & cloud,0
+173403,Data Scientist,false,12,AWS,Warehouse & cloud,0
+173403,Data Scientist,false,13,Azure,Warehouse & cloud,0
+173403,Data Scientist,false,14,GCP,Warehouse & cloud,0
+173403,Data Scientist,false,15,dbt,Pipelines & engineering,0
+173403,Data Scientist,false,16,Airflow,Pipelines & engineering,0
+173403,Data Scientist,false,17,Spark,Pipelines & engineering,0
+173403,Data Scientist,false,18,ETL/ELT,Pipelines & engineering,0
+173403,Data Scientist,false,19,Kafka,Pipelines & engineering,0
+173403,Data Scientist,false,20,Statistics,Methods,1
+173403,Data Scientist,false,21,A/B testing,Methods,1
+173403,Data Scientist,false,22,Machine learning,Methods,1
+173403,Data Scientist,false,23,Forecasting,Methods,0
+173403,Data Scientist,false,24,Experimentation,Methods,1
+173403,Data Scientist,false,25,Git,Practice,0
+173403,Data Scientist,false,26,Dashboards & reporting,Practice,0
+173403,Data Scientist,false,27,Stakeholder,Practice,0
+173403,Data Scientist,false,28,Communication,Practice,1
+173403,Data Scientist,false,29,Data modelling,Practice,0
+173403,Data Scientist,false,30,Data quality,Practice,0
+173416,Other Analyst,true,1,SQL,Languages & query,1
+173416,Other Analyst,true,2,Python,Languages & query,0
+173416,Other Analyst,true,3,R,Languages & query,0
+173416,Other Analyst,true,4,SAS,Languages & query,0
+173416,Other Analyst,true,5,Excel,Spreadsheet & BI,1
+173416,Other Analyst,true,6,Tableau,Spreadsheet & BI,0
+173416,Other Analyst,true,7,Power BI,Spreadsheet & BI,0
+173416,Other Analyst,true,8,Looker,Spreadsheet & BI,0
+173416,Other Analyst,true,9,Snowflake,Warehouse & cloud,0
+173416,Other Analyst,true,10,BigQuery,Warehouse & cloud,0
+173416,Other Analyst,true,11,Redshift,Warehouse & cloud,1
+173416,Other Analyst,true,12,AWS,Warehouse & cloud,0
+173416,Other Analyst,true,13,Azure,Warehouse & cloud,0
+173416,Other Analyst,true,14,GCP,Warehouse & cloud,0
+173416,Other Analyst,true,15,dbt,Pipelines & engineering,1
+173416,Other Analyst,true,16,Airflow,Pipelines & engineering,0
+173416,Other Analyst,true,17,Spark,Pipelines & engineering,0
+173416,Other Analyst,true,18,ETL/ELT,Pipelines & engineering,0
+173416,Other Analyst,true,19,Kafka,Pipelines & engineering,0
+173416,Other Analyst,true,20,Statistics,Methods,0
+173416,Other Analyst,true,21,A/B testing,Methods,0
+173416,Other Analyst,true,22,Machine learning,Methods,0
+173416,Other Analyst,true,23,Forecasting,Methods,0
+173416,Other Analyst,true,24,Experimentation,Methods,0
+173416,Other Analyst,true,25,Git,Practice,0
+173416,Other Analyst,true,26,Dashboards & reporting,Practice,1
+173416,Other Analyst,true,27,Stakeholder,Practice,0
+173416,Other Analyst,true,28,Communication,Practice,0
+173416,Other Analyst,true,29,Data modelling,Practice,0
+173416,Other Analyst,true,30,Data quality,Practice,0
+173452,Data Engineer,false,1,SQL,Languages & query,1
+173452,Data Engineer,false,2,Python,Languages & query,1
+173452,Data Engineer,false,3,R,Languages & query,0
+173452,Data Engineer,false,4,SAS,Languages & query,0
+173452,Data Engineer,false,5,Excel,Spreadsheet & BI,0
+173452,Data Engineer,false,6,Tableau,Spreadsheet & BI,1
+173452,Data Engineer,false,7,Power BI,Spreadsheet & BI,1
+173452,Data Engineer,false,8,Looker,Spreadsheet & BI,0
+173452,Data Engineer,false,9,Snowflake,Warehouse & cloud,0
+173452,Data Engineer,false,10,BigQuery,Warehouse & cloud,0
+173452,Data Engineer,false,11,Redshift,Warehouse & cloud,0
+173452,Data Engineer,false,12,AWS,Warehouse & cloud,1
+173452,Data Engineer,false,13,Azure,Warehouse & cloud,0
+173452,Data Engineer,false,14,GCP,Warehouse & cloud,0
+173452,Data Engineer,false,15,dbt,Pipelines & engineering,0
+173452,Data Engineer,false,16,Airflow,Pipelines & engineering,0
+173452,Data Engineer,false,17,Spark,Pipelines & engineering,0
+173452,Data Engineer,false,18,ETL/ELT,Pipelines & engineering,1
+173452,Data Engineer,false,19,Kafka,Pipelines & engineering,0
+173452,Data Engineer,false,20,Statistics,Methods,0
+173452,Data Engineer,false,21,A/B testing,Methods,0
+173452,Data Engineer,false,22,Machine learning,Methods,0
+173452,Data Engineer,false,23,Forecasting,Methods,0
+173452,Data Engineer,false,24,Experimentation,Methods,0
+173452,Data Engineer,false,25,Git,Practice,0
+173452,Data Engineer,false,26,Dashboards & reporting,Practice,0
+173452,Data Engineer,false,27,Stakeholder,Practice,0
+173452,Data Engineer,false,28,Communication,Practice,0
+173452,Data Engineer,false,29,Data modelling,Practice,0
+173452,Data Engineer,false,30,Data quality,Practice,0
+173457,Other data role,false,1,SQL,Languages & query,1
+173457,Other data role,false,2,Python,Languages & query,1
+173457,Other data role,false,3,R,Languages & query,0
+173457,Other data role,false,4,SAS,Languages & query,0
+173457,Other data role,false,5,Excel,Spreadsheet & BI,0
+173457,Other data role,false,6,Tableau,Spreadsheet & BI,0
+173457,Other data role,false,7,Power BI,Spreadsheet & BI,0
+173457,Other data role,false,8,Looker,Spreadsheet & BI,0
+173457,Other data role,false,9,Snowflake,Warehouse & cloud,0
+173457,Other data role,false,10,BigQuery,Warehouse & cloud,0
+173457,Other data role,false,11,Redshift,Warehouse & cloud,0
+173457,Other data role,false,12,AWS,Warehouse & cloud,0
+173457,Other data role,false,13,Azure,Warehouse & cloud,0
+173457,Other data role,false,14,GCP,Warehouse & cloud,0
+173457,Other data role,false,15,dbt,Pipelines & engineering,0
+173457,Other data role,false,16,Airflow,Pipelines & engineering,0
+173457,Other data role,false,17,Spark,Pipelines & engineering,0
+173457,Other data role,false,18,ETL/ELT,Pipelines & engineering,0
+173457,Other data role,false,19,Kafka,Pipelines & engineering,0
+173457,Other data role,false,20,Statistics,Methods,0
+173457,Other data role,false,21,A/B testing,Methods,0
+173457,Other data role,false,22,Machine learning,Methods,0
+173457,Other data role,false,23,Forecasting,Methods,0
+173457,Other data role,false,24,Experimentation,Methods,0
+173457,Other data role,false,25,Git,Practice,0
+173457,Other data role,false,26,Dashboards & reporting,Practice,0
+173457,Other data role,false,27,Stakeholder,Practice,0
+173457,Other data role,false,28,Communication,Practice,1
+173457,Other data role,false,29,Data modelling,Practice,0
+173457,Other data role,false,30,Data quality,Practice,0
+173464,Other data role,false,1,SQL,Languages & query,0
+173464,Other data role,false,2,Python,Languages & query,0
+173464,Other data role,false,3,R,Languages & query,0
+173464,Other data role,false,4,SAS,Languages & query,0
+173464,Other data role,false,5,Excel,Spreadsheet & BI,0
+173464,Other data role,false,6,Tableau,Spreadsheet & BI,0
+173464,Other data role,false,7,Power BI,Spreadsheet & BI,0
+173464,Other data role,false,8,Looker,Spreadsheet & BI,0
+173464,Other data role,false,9,Snowflake,Warehouse & cloud,0
+173464,Other data role,false,10,BigQuery,Warehouse & cloud,0
+173464,Other data role,false,11,Redshift,Warehouse & cloud,0
+173464,Other data role,false,12,AWS,Warehouse & cloud,0
+173464,Other data role,false,13,Azure,Warehouse & cloud,0
+173464,Other data role,false,14,GCP,Warehouse & cloud,0
+173464,Other data role,false,15,dbt,Pipelines & engineering,0
+173464,Other data role,false,16,Airflow,Pipelines & engineering,0
+173464,Other data role,false,17,Spark,Pipelines & engineering,0
+173464,Other data role,false,18,ETL/ELT,Pipelines & engineering,0
+173464,Other data role,false,19,Kafka,Pipelines & engineering,0
+173464,Other data role,false,20,Statistics,Methods,0
+173464,Other data role,false,21,A/B testing,Methods,0
+173464,Other data role,false,22,Machine learning,Methods,0
+173464,Other data role,false,23,Forecasting,Methods,0
+173464,Other data role,false,24,Experimentation,Methods,0
+173464,Other data role,false,25,Git,Practice,0
+173464,Other data role,false,26,Dashboards & reporting,Practice,0
+173464,Other data role,false,27,Stakeholder,Practice,0
+173464,Other data role,false,28,Communication,Practice,0
+173464,Other data role,false,29,Data modelling,Practice,0
+173464,Other data role,false,30,Data quality,Practice,0
+173465,Other data role,false,1,SQL,Languages & query,0
+173465,Other data role,false,2,Python,Languages & query,1
+173465,Other data role,false,3,R,Languages & query,0
+173465,Other data role,false,4,SAS,Languages & query,0
+173465,Other data role,false,5,Excel,Spreadsheet & BI,0
+173465,Other data role,false,6,Tableau,Spreadsheet & BI,0
+173465,Other data role,false,7,Power BI,Spreadsheet & BI,0
+173465,Other data role,false,8,Looker,Spreadsheet & BI,0
+173465,Other data role,false,9,Snowflake,Warehouse & cloud,0
+173465,Other data role,false,10,BigQuery,Warehouse & cloud,0
+173465,Other data role,false,11,Redshift,Warehouse & cloud,0
+173465,Other data role,false,12,AWS,Warehouse & cloud,0
+173465,Other data role,false,13,Azure,Warehouse & cloud,0
+173465,Other data role,false,14,GCP,Warehouse & cloud,0
+173465,Other data role,false,15,dbt,Pipelines & engineering,0
+173465,Other data role,false,16,Airflow,Pipelines & engineering,0
+173465,Other data role,false,17,Spark,Pipelines & engineering,0
+173465,Other data role,false,18,ETL/ELT,Pipelines & engineering,0
+173465,Other data role,false,19,Kafka,Pipelines & engineering,0
+173465,Other data role,false,20,Statistics,Methods,0
+173465,Other data role,false,21,A/B testing,Methods,0
+173465,Other data role,false,22,Machine learning,Methods,1
+173465,Other data role,false,23,Forecasting,Methods,0
+173465,Other data role,false,24,Experimentation,Methods,1
+173465,Other data role,false,25,Git,Practice,0
+173465,Other data role,false,26,Dashboards & reporting,Practice,0
+173465,Other data role,false,27,Stakeholder,Practice,0
+173465,Other data role,false,28,Communication,Practice,1
+173465,Other data role,false,29,Data modelling,Practice,0
+173465,Other data role,false,30,Data quality,Practice,0
+173467,Data Engineer,false,1,SQL,Languages & query,1
+173467,Data Engineer,false,2,Python,Languages & query,1
+173467,Data Engineer,false,3,R,Languages & query,0
+173467,Data Engineer,false,4,SAS,Languages & query,0
+173467,Data Engineer,false,5,Excel,Spreadsheet & BI,0
+173467,Data Engineer,false,6,Tableau,Spreadsheet & BI,0
+173467,Data Engineer,false,7,Power BI,Spreadsheet & BI,0
+173467,Data Engineer,false,8,Looker,Spreadsheet & BI,0
+173467,Data Engineer,false,9,Snowflake,Warehouse & cloud,1
+173467,Data Engineer,false,10,BigQuery,Warehouse & cloud,1
+173467,Data Engineer,false,11,Redshift,Warehouse & cloud,1
+173467,Data Engineer,false,12,AWS,Warehouse & cloud,0
+173467,Data Engineer,false,13,Azure,Warehouse & cloud,1
+173467,Data Engineer,false,14,GCP,Warehouse & cloud,0
+173467,Data Engineer,false,15,dbt,Pipelines & engineering,1
+173467,Data Engineer,false,16,Airflow,Pipelines & engineering,1
+173467,Data Engineer,false,17,Spark,Pipelines & engineering,0
+173467,Data Engineer,false,18,ETL/ELT,Pipelines & engineering,0
+173467,Data Engineer,false,19,Kafka,Pipelines & engineering,0
+173467,Data Engineer,false,20,Statistics,Methods,0
+173467,Data Engineer,false,21,A/B testing,Methods,0
+173467,Data Engineer,false,22,Machine learning,Methods,0
+173467,Data Engineer,false,23,Forecasting,Methods,0
+173467,Data Engineer,false,24,Experimentation,Methods,0
+173467,Data Engineer,false,25,Git,Practice,0
+173467,Data Engineer,false,26,Dashboards & reporting,Practice,0
+173467,Data Engineer,false,27,Stakeholder,Practice,0
+173467,Data Engineer,false,28,Communication,Practice,0
+173467,Data Engineer,false,29,Data modelling,Practice,1
+173467,Data Engineer,false,30,Data quality,Practice,0
+173469,Data Engineer,false,1,SQL,Languages & query,1
+173469,Data Engineer,false,2,Python,Languages & query,1
+173469,Data Engineer,false,3,R,Languages & query,0
+173469,Data Engineer,false,4,SAS,Languages & query,0
+173469,Data Engineer,false,5,Excel,Spreadsheet & BI,0
+173469,Data Engineer,false,6,Tableau,Spreadsheet & BI,0
+173469,Data Engineer,false,7,Power BI,Spreadsheet & BI,0
+173469,Data Engineer,false,8,Looker,Spreadsheet & BI,0
+173469,Data Engineer,false,9,Snowflake,Warehouse & cloud,1
+173469,Data Engineer,false,10,BigQuery,Warehouse & cloud,1
+173469,Data Engineer,false,11,Redshift,Warehouse & cloud,1
+173469,Data Engineer,false,12,AWS,Warehouse & cloud,0
+173469,Data Engineer,false,13,Azure,Warehouse & cloud,1
+173469,Data Engineer,false,14,GCP,Warehouse & cloud,0
+173469,Data Engineer,false,15,dbt,Pipelines & engineering,1
+173469,Data Engineer,false,16,Airflow,Pipelines & engineering,1
+173469,Data Engineer,false,17,Spark,Pipelines & engineering,0
+173469,Data Engineer,false,18,ETL/ELT,Pipelines & engineering,0
+173469,Data Engineer,false,19,Kafka,Pipelines & engineering,0
+173469,Data Engineer,false,20,Statistics,Methods,0
+173469,Data Engineer,false,21,A/B testing,Methods,0
+173469,Data Engineer,false,22,Machine learning,Methods,0
+173469,Data Engineer,false,23,Forecasting,Methods,0
+173469,Data Engineer,false,24,Experimentation,Methods,0
+173469,Data Engineer,false,25,Git,Practice,0
+173469,Data Engineer,false,26,Dashboards & reporting,Practice,0
+173469,Data Engineer,false,27,Stakeholder,Practice,0
+173469,Data Engineer,false,28,Communication,Practice,0
+173469,Data Engineer,false,29,Data modelling,Practice,1
+173469,Data Engineer,false,30,Data quality,Practice,0
+173473,ML/AI Engineer,false,1,SQL,Languages & query,0
+173473,ML/AI Engineer,false,2,Python,Languages & query,1
+173473,ML/AI Engineer,false,3,R,Languages & query,1
+173473,ML/AI Engineer,false,4,SAS,Languages & query,0
+173473,ML/AI Engineer,false,5,Excel,Spreadsheet & BI,0
+173473,ML/AI Engineer,false,6,Tableau,Spreadsheet & BI,0
+173473,ML/AI Engineer,false,7,Power BI,Spreadsheet & BI,0
+173473,ML/AI Engineer,false,8,Looker,Spreadsheet & BI,0
+173473,ML/AI Engineer,false,9,Snowflake,Warehouse & cloud,0
+173473,ML/AI Engineer,false,10,BigQuery,Warehouse & cloud,0
+173473,ML/AI Engineer,false,11,Redshift,Warehouse & cloud,0
+173473,ML/AI Engineer,false,12,AWS,Warehouse & cloud,0
+173473,ML/AI Engineer,false,13,Azure,Warehouse & cloud,0
+173473,ML/AI Engineer,false,14,GCP,Warehouse & cloud,0
+173473,ML/AI Engineer,false,15,dbt,Pipelines & engineering,0
+173473,ML/AI Engineer,false,16,Airflow,Pipelines & engineering,0
+173473,ML/AI Engineer,false,17,Spark,Pipelines & engineering,0
+173473,ML/AI Engineer,false,18,ETL/ELT,Pipelines & engineering,0
+173473,ML/AI Engineer,false,19,Kafka,Pipelines & engineering,0
+173473,ML/AI Engineer,false,20,Statistics,Methods,0
+173473,ML/AI Engineer,false,21,A/B testing,Methods,0
+173473,ML/AI Engineer,false,22,Machine learning,Methods,1
+173473,ML/AI Engineer,false,23,Forecasting,Methods,0
+173473,ML/AI Engineer,false,24,Experimentation,Methods,1
+173473,ML/AI Engineer,false,25,Git,Practice,0
+173473,ML/AI Engineer,false,26,Dashboards & reporting,Practice,0
+173473,ML/AI Engineer,false,27,Stakeholder,Practice,0
+173473,ML/AI Engineer,false,28,Communication,Practice,0
+173473,ML/AI Engineer,false,29,Data modelling,Practice,0
+173473,ML/AI Engineer,false,30,Data quality,Practice,0
+173496,Data Engineer,false,1,SQL,Languages & query,0
+173496,Data Engineer,false,2,Python,Languages & query,1
+173496,Data Engineer,false,3,R,Languages & query,0
+173496,Data Engineer,false,4,SAS,Languages & query,0
+173496,Data Engineer,false,5,Excel,Spreadsheet & BI,0
+173496,Data Engineer,false,6,Tableau,Spreadsheet & BI,0
+173496,Data Engineer,false,7,Power BI,Spreadsheet & BI,0
+173496,Data Engineer,false,8,Looker,Spreadsheet & BI,0
+173496,Data Engineer,false,9,Snowflake,Warehouse & cloud,0
+173496,Data Engineer,false,10,BigQuery,Warehouse & cloud,1
+173496,Data Engineer,false,11,Redshift,Warehouse & cloud,0
+173496,Data Engineer,false,12,AWS,Warehouse & cloud,0
+173496,Data Engineer,false,13,Azure,Warehouse & cloud,0
+173496,Data Engineer,false,14,GCP,Warehouse & cloud,0
+173496,Data Engineer,false,15,dbt,Pipelines & engineering,1
+173496,Data Engineer,false,16,Airflow,Pipelines & engineering,1
+173496,Data Engineer,false,17,Spark,Pipelines & engineering,0
+173496,Data Engineer,false,18,ETL/ELT,Pipelines & engineering,1
+173496,Data Engineer,false,19,Kafka,Pipelines & engineering,0
+173496,Data Engineer,false,20,Statistics,Methods,0
+173496,Data Engineer,false,21,A/B testing,Methods,0
+173496,Data Engineer,false,22,Machine learning,Methods,0
+173496,Data Engineer,false,23,Forecasting,Methods,0
+173496,Data Engineer,false,24,Experimentation,Methods,0
+173496,Data Engineer,false,25,Git,Practice,1
+173496,Data Engineer,false,26,Dashboards & reporting,Practice,1
+173496,Data Engineer,false,27,Stakeholder,Practice,1
+173496,Data Engineer,false,28,Communication,Practice,0
+173496,Data Engineer,false,29,Data modelling,Practice,1
+173496,Data Engineer,false,30,Data quality,Practice,1
+173497,Data Analyst,true,1,SQL,Languages & query,1
+173497,Data Analyst,true,2,Python,Languages & query,1
+173497,Data Analyst,true,3,R,Languages & query,0
+173497,Data Analyst,true,4,SAS,Languages & query,0
+173497,Data Analyst,true,5,Excel,Spreadsheet & BI,0
+173497,Data Analyst,true,6,Tableau,Spreadsheet & BI,0
+173497,Data Analyst,true,7,Power BI,Spreadsheet & BI,0
+173497,Data Analyst,true,8,Looker,Spreadsheet & BI,1
+173497,Data Analyst,true,9,Snowflake,Warehouse & cloud,0
+173497,Data Analyst,true,10,BigQuery,Warehouse & cloud,1
+173497,Data Analyst,true,11,Redshift,Warehouse & cloud,0
+173497,Data Analyst,true,12,AWS,Warehouse & cloud,0
+173497,Data Analyst,true,13,Azure,Warehouse & cloud,0
+173497,Data Analyst,true,14,GCP,Warehouse & cloud,0
+173497,Data Analyst,true,15,dbt,Pipelines & engineering,1
+173497,Data Analyst,true,16,Airflow,Pipelines & engineering,0
+173497,Data Analyst,true,17,Spark,Pipelines & engineering,0
+173497,Data Analyst,true,18,ETL/ELT,Pipelines & engineering,0
+173497,Data Analyst,true,19,Kafka,Pipelines & engineering,0
+173497,Data Analyst,true,20,Statistics,Methods,1
+173497,Data Analyst,true,21,A/B testing,Methods,0
+173497,Data Analyst,true,22,Machine learning,Methods,0
+173497,Data Analyst,true,23,Forecasting,Methods,0
+173497,Data Analyst,true,24,Experimentation,Methods,1
+173497,Data Analyst,true,25,Git,Practice,1
+173497,Data Analyst,true,26,Dashboards & reporting,Practice,1
+173497,Data Analyst,true,27,Stakeholder,Practice,1
+173497,Data Analyst,true,28,Communication,Practice,0
+173497,Data Analyst,true,29,Data modelling,Practice,1
+173497,Data Analyst,true,30,Data quality,Practice,0
+173572,Other data role,false,1,SQL,Languages & query,0
+173572,Other data role,false,2,Python,Languages & query,0
+173572,Other data role,false,3,R,Languages & query,0
+173572,Other data role,false,4,SAS,Languages & query,0
+173572,Other data role,false,5,Excel,Spreadsheet & BI,1
+173572,Other data role,false,6,Tableau,Spreadsheet & BI,0
+173572,Other data role,false,7,Power BI,Spreadsheet & BI,0
+173572,Other data role,false,8,Looker,Spreadsheet & BI,1
+173572,Other data role,false,9,Snowflake,Warehouse & cloud,0
+173572,Other data role,false,10,BigQuery,Warehouse & cloud,0
+173572,Other data role,false,11,Redshift,Warehouse & cloud,0
+173572,Other data role,false,12,AWS,Warehouse & cloud,0
+173572,Other data role,false,13,Azure,Warehouse & cloud,0
+173572,Other data role,false,14,GCP,Warehouse & cloud,0
+173572,Other data role,false,15,dbt,Pipelines & engineering,0
+173572,Other data role,false,16,Airflow,Pipelines & engineering,0
+173572,Other data role,false,17,Spark,Pipelines & engineering,0
+173572,Other data role,false,18,ETL/ELT,Pipelines & engineering,0
+173572,Other data role,false,19,Kafka,Pipelines & engineering,0
+173572,Other data role,false,20,Statistics,Methods,0
+173572,Other data role,false,21,A/B testing,Methods,0
+173572,Other data role,false,22,Machine learning,Methods,0
+173572,Other data role,false,23,Forecasting,Methods,1
+173572,Other data role,false,24,Experimentation,Methods,0
+173572,Other data role,false,25,Git,Practice,0
+173572,Other data role,false,26,Dashboards & reporting,Practice,0
+173572,Other data role,false,27,Stakeholder,Practice,1
+173572,Other data role,false,28,Communication,Practice,1
+173572,Other data role,false,29,Data modelling,Practice,0
+173572,Other data role,false,30,Data quality,Practice,0
+173605,Data Scientist,false,1,SQL,Languages & query,1
+173605,Data Scientist,false,2,Python,Languages & query,1
+173605,Data Scientist,false,3,R,Languages & query,0
+173605,Data Scientist,false,4,SAS,Languages & query,0
+173605,Data Scientist,false,5,Excel,Spreadsheet & BI,0
+173605,Data Scientist,false,6,Tableau,Spreadsheet & BI,0
+173605,Data Scientist,false,7,Power BI,Spreadsheet & BI,0
+173605,Data Scientist,false,8,Looker,Spreadsheet & BI,0
+173605,Data Scientist,false,9,Snowflake,Warehouse & cloud,0
+173605,Data Scientist,false,10,BigQuery,Warehouse & cloud,0
+173605,Data Scientist,false,11,Redshift,Warehouse & cloud,0
+173605,Data Scientist,false,12,AWS,Warehouse & cloud,1
+173605,Data Scientist,false,13,Azure,Warehouse & cloud,0
+173605,Data Scientist,false,14,GCP,Warehouse & cloud,0
+173605,Data Scientist,false,15,dbt,Pipelines & engineering,0
+173605,Data Scientist,false,16,Airflow,Pipelines & engineering,0
+173605,Data Scientist,false,17,Spark,Pipelines & engineering,1
+173605,Data Scientist,false,18,ETL/ELT,Pipelines & engineering,0
+173605,Data Scientist,false,19,Kafka,Pipelines & engineering,0
+173605,Data Scientist,false,20,Statistics,Methods,1
+173605,Data Scientist,false,21,A/B testing,Methods,0
+173605,Data Scientist,false,22,Machine learning,Methods,1
+173605,Data Scientist,false,23,Forecasting,Methods,0
+173605,Data Scientist,false,24,Experimentation,Methods,0
+173605,Data Scientist,false,25,Git,Practice,1
+173605,Data Scientist,false,26,Dashboards & reporting,Practice,0
+173605,Data Scientist,false,27,Stakeholder,Practice,0
+173605,Data Scientist,false,28,Communication,Practice,1
+173605,Data Scientist,false,29,Data modelling,Practice,0
+173605,Data Scientist,false,30,Data quality,Practice,0
+173616,Data Engineer,false,1,SQL,Languages & query,1
+173616,Data Engineer,false,2,Python,Languages & query,1
+173616,Data Engineer,false,3,R,Languages & query,0
+173616,Data Engineer,false,4,SAS,Languages & query,0
+173616,Data Engineer,false,5,Excel,Spreadsheet & BI,0
+173616,Data Engineer,false,6,Tableau,Spreadsheet & BI,0
+173616,Data Engineer,false,7,Power BI,Spreadsheet & BI,0
+173616,Data Engineer,false,8,Looker,Spreadsheet & BI,0
+173616,Data Engineer,false,9,Snowflake,Warehouse & cloud,1
+173616,Data Engineer,false,10,BigQuery,Warehouse & cloud,0
+173616,Data Engineer,false,11,Redshift,Warehouse & cloud,0
+173616,Data Engineer,false,12,AWS,Warehouse & cloud,1
+173616,Data Engineer,false,13,Azure,Warehouse & cloud,0
+173616,Data Engineer,false,14,GCP,Warehouse & cloud,0
+173616,Data Engineer,false,15,dbt,Pipelines & engineering,0
+173616,Data Engineer,false,16,Airflow,Pipelines & engineering,0
+173616,Data Engineer,false,17,Spark,Pipelines & engineering,1
+173616,Data Engineer,false,18,ETL/ELT,Pipelines & engineering,1
+173616,Data Engineer,false,19,Kafka,Pipelines & engineering,0
+173616,Data Engineer,false,20,Statistics,Methods,0
+173616,Data Engineer,false,21,A/B testing,Methods,0
+173616,Data Engineer,false,22,Machine learning,Methods,0
+173616,Data Engineer,false,23,Forecasting,Methods,0
+173616,Data Engineer,false,24,Experimentation,Methods,0
+173616,Data Engineer,false,25,Git,Practice,0
+173616,Data Engineer,false,26,Dashboards & reporting,Practice,0
+173616,Data Engineer,false,27,Stakeholder,Practice,0
+173616,Data Engineer,false,28,Communication,Practice,1
+173616,Data Engineer,false,29,Data modelling,Practice,1
+173616,Data Engineer,false,30,Data quality,Practice,1
+173621,Other data role,false,1,SQL,Languages & query,1
+173621,Other data role,false,2,Python,Languages & query,1
+173621,Other data role,false,3,R,Languages & query,0
+173621,Other data role,false,4,SAS,Languages & query,0
+173621,Other data role,false,5,Excel,Spreadsheet & BI,0
+173621,Other data role,false,6,Tableau,Spreadsheet & BI,0
+173621,Other data role,false,7,Power BI,Spreadsheet & BI,0
+173621,Other data role,false,8,Looker,Spreadsheet & BI,0
+173621,Other data role,false,9,Snowflake,Warehouse & cloud,1
+173621,Other data role,false,10,BigQuery,Warehouse & cloud,0
+173621,Other data role,false,11,Redshift,Warehouse & cloud,0
+173621,Other data role,false,12,AWS,Warehouse & cloud,1
+173621,Other data role,false,13,Azure,Warehouse & cloud,0
+173621,Other data role,false,14,GCP,Warehouse & cloud,0
+173621,Other data role,false,15,dbt,Pipelines & engineering,0
+173621,Other data role,false,16,Airflow,Pipelines & engineering,1
+173621,Other data role,false,17,Spark,Pipelines & engineering,1
+173621,Other data role,false,18,ETL/ELT,Pipelines & engineering,1
+173621,Other data role,false,19,Kafka,Pipelines & engineering,0
+173621,Other data role,false,20,Statistics,Methods,0
+173621,Other data role,false,21,A/B testing,Methods,0
+173621,Other data role,false,22,Machine learning,Methods,0
+173621,Other data role,false,23,Forecasting,Methods,0
+173621,Other data role,false,24,Experimentation,Methods,0
+173621,Other data role,false,25,Git,Practice,0
+173621,Other data role,false,26,Dashboards & reporting,Practice,0
+173621,Other data role,false,27,Stakeholder,Practice,0
+173621,Other data role,false,28,Communication,Practice,0
+173621,Other data role,false,29,Data modelling,Practice,0
+173621,Other data role,false,30,Data quality,Practice,1
+173634,Other data role,false,1,SQL,Languages & query,1
+173634,Other data role,false,2,Python,Languages & query,1
+173634,Other data role,false,3,R,Languages & query,0
+173634,Other data role,false,4,SAS,Languages & query,0
+173634,Other data role,false,5,Excel,Spreadsheet & BI,0
+173634,Other data role,false,6,Tableau,Spreadsheet & BI,0
+173634,Other data role,false,7,Power BI,Spreadsheet & BI,0
+173634,Other data role,false,8,Looker,Spreadsheet & BI,0
+173634,Other data role,false,9,Snowflake,Warehouse & cloud,1
+173634,Other data role,false,10,BigQuery,Warehouse & cloud,0
+173634,Other data role,false,11,Redshift,Warehouse & cloud,0
+173634,Other data role,false,12,AWS,Warehouse & cloud,1
+173634,Other data role,false,13,Azure,Warehouse & cloud,0
+173634,Other data role,false,14,GCP,Warehouse & cloud,0
+173634,Other data role,false,15,dbt,Pipelines & engineering,0
+173634,Other data role,false,16,Airflow,Pipelines & engineering,1
+173634,Other data role,false,17,Spark,Pipelines & engineering,1
+173634,Other data role,false,18,ETL/ELT,Pipelines & engineering,1
+173634,Other data role,false,19,Kafka,Pipelines & engineering,0
+173634,Other data role,false,20,Statistics,Methods,0
+173634,Other data role,false,21,A/B testing,Methods,0
+173634,Other data role,false,22,Machine learning,Methods,0
+173634,Other data role,false,23,Forecasting,Methods,0
+173634,Other data role,false,24,Experimentation,Methods,0
+173634,Other data role,false,25,Git,Practice,0
+173634,Other data role,false,26,Dashboards & reporting,Practice,0
+173634,Other data role,false,27,Stakeholder,Practice,0
+173634,Other data role,false,28,Communication,Practice,0
+173634,Other data role,false,29,Data modelling,Practice,0
+173634,Other data role,false,30,Data quality,Practice,1
+173751,Other data role,false,1,SQL,Languages & query,0
+173751,Other data role,false,2,Python,Languages & query,0
+173751,Other data role,false,3,R,Languages & query,0
+173751,Other data role,false,4,SAS,Languages & query,0
+173751,Other data role,false,5,Excel,Spreadsheet & BI,0
+173751,Other data role,false,6,Tableau,Spreadsheet & BI,0
+173751,Other data role,false,7,Power BI,Spreadsheet & BI,0
+173751,Other data role,false,8,Looker,Spreadsheet & BI,0
+173751,Other data role,false,9,Snowflake,Warehouse & cloud,0
+173751,Other data role,false,10,BigQuery,Warehouse & cloud,0
+173751,Other data role,false,11,Redshift,Warehouse & cloud,0
+173751,Other data role,false,12,AWS,Warehouse & cloud,0
+173751,Other data role,false,13,Azure,Warehouse & cloud,0
+173751,Other data role,false,14,GCP,Warehouse & cloud,0
+173751,Other data role,false,15,dbt,Pipelines & engineering,0
+173751,Other data role,false,16,Airflow,Pipelines & engineering,0
+173751,Other data role,false,17,Spark,Pipelines & engineering,0
+173751,Other data role,false,18,ETL/ELT,Pipelines & engineering,0
+173751,Other data role,false,19,Kafka,Pipelines & engineering,0
+173751,Other data role,false,20,Statistics,Methods,0
+173751,Other data role,false,21,A/B testing,Methods,0
+173751,Other data role,false,22,Machine learning,Methods,0
+173751,Other data role,false,23,Forecasting,Methods,0
+173751,Other data role,false,24,Experimentation,Methods,0
+173751,Other data role,false,25,Git,Practice,0
+173751,Other data role,false,26,Dashboards & reporting,Practice,0
+173751,Other data role,false,27,Stakeholder,Practice,0
+173751,Other data role,false,28,Communication,Practice,0
+173751,Other data role,false,29,Data modelling,Practice,0
+173751,Other data role,false,30,Data quality,Practice,0
+173852,Other data role,false,1,SQL,Languages & query,0
+173852,Other data role,false,2,Python,Languages & query,0
+173852,Other data role,false,3,R,Languages & query,0
+173852,Other data role,false,4,SAS,Languages & query,0
+173852,Other data role,false,5,Excel,Spreadsheet & BI,0
+173852,Other data role,false,6,Tableau,Spreadsheet & BI,0
+173852,Other data role,false,7,Power BI,Spreadsheet & BI,0
+173852,Other data role,false,8,Looker,Spreadsheet & BI,0
+173852,Other data role,false,9,Snowflake,Warehouse & cloud,0
+173852,Other data role,false,10,BigQuery,Warehouse & cloud,0
+173852,Other data role,false,11,Redshift,Warehouse & cloud,0
+173852,Other data role,false,12,AWS,Warehouse & cloud,0
+173852,Other data role,false,13,Azure,Warehouse & cloud,0
+173852,Other data role,false,14,GCP,Warehouse & cloud,0
+173852,Other data role,false,15,dbt,Pipelines & engineering,0
+173852,Other data role,false,16,Airflow,Pipelines & engineering,0
+173852,Other data role,false,17,Spark,Pipelines & engineering,0
+173852,Other data role,false,18,ETL/ELT,Pipelines & engineering,0
+173852,Other data role,false,19,Kafka,Pipelines & engineering,0
+173852,Other data role,false,20,Statistics,Methods,0
+173852,Other data role,false,21,A/B testing,Methods,0
+173852,Other data role,false,22,Machine learning,Methods,1
+173852,Other data role,false,23,Forecasting,Methods,0
+173852,Other data role,false,24,Experimentation,Methods,1
+173852,Other data role,false,25,Git,Practice,0
+173852,Other data role,false,26,Dashboards & reporting,Practice,0
+173852,Other data role,false,27,Stakeholder,Practice,0
+173852,Other data role,false,28,Communication,Practice,1
+173852,Other data role,false,29,Data modelling,Practice,0
+173852,Other data role,false,30,Data quality,Practice,0
+173908,Other data role,false,1,SQL,Languages & query,0
+173908,Other data role,false,2,Python,Languages & query,0
+173908,Other data role,false,3,R,Languages & query,0
+173908,Other data role,false,4,SAS,Languages & query,0
+173908,Other data role,false,5,Excel,Spreadsheet & BI,0
+173908,Other data role,false,6,Tableau,Spreadsheet & BI,0
+173908,Other data role,false,7,Power BI,Spreadsheet & BI,0
+173908,Other data role,false,8,Looker,Spreadsheet & BI,0
+173908,Other data role,false,9,Snowflake,Warehouse & cloud,0
+173908,Other data role,false,10,BigQuery,Warehouse & cloud,0
+173908,Other data role,false,11,Redshift,Warehouse & cloud,0
+173908,Other data role,false,12,AWS,Warehouse & cloud,0
+173908,Other data role,false,13,Azure,Warehouse & cloud,0
+173908,Other data role,false,14,GCP,Warehouse & cloud,0
+173908,Other data role,false,15,dbt,Pipelines & engineering,0
+173908,Other data role,false,16,Airflow,Pipelines & engineering,0
+173908,Other data role,false,17,Spark,Pipelines & engineering,0
+173908,Other data role,false,18,ETL/ELT,Pipelines & engineering,0
+173908,Other data role,false,19,Kafka,Pipelines & engineering,0
+173908,Other data role,false,20,Statistics,Methods,1
+173908,Other data role,false,21,A/B testing,Methods,0
+173908,Other data role,false,22,Machine learning,Methods,0
+173908,Other data role,false,23,Forecasting,Methods,0
+173908,Other data role,false,24,Experimentation,Methods,1
+173908,Other data role,false,25,Git,Practice,0
+173908,Other data role,false,26,Dashboards & reporting,Practice,0
+173908,Other data role,false,27,Stakeholder,Practice,1
+173908,Other data role,false,28,Communication,Practice,1
+173908,Other data role,false,29,Data modelling,Practice,0
+173908,Other data role,false,30,Data quality,Practice,1
+174068,Data Scientist,false,1,SQL,Languages & query,1
+174068,Data Scientist,false,2,Python,Languages & query,1
+174068,Data Scientist,false,3,R,Languages & query,0
+174068,Data Scientist,false,4,SAS,Languages & query,0
+174068,Data Scientist,false,5,Excel,Spreadsheet & BI,0
+174068,Data Scientist,false,6,Tableau,Spreadsheet & BI,0
+174068,Data Scientist,false,7,Power BI,Spreadsheet & BI,0
+174068,Data Scientist,false,8,Looker,Spreadsheet & BI,0
+174068,Data Scientist,false,9,Snowflake,Warehouse & cloud,0
+174068,Data Scientist,false,10,BigQuery,Warehouse & cloud,1
+174068,Data Scientist,false,11,Redshift,Warehouse & cloud,0
+174068,Data Scientist,false,12,AWS,Warehouse & cloud,0
+174068,Data Scientist,false,13,Azure,Warehouse & cloud,0
+174068,Data Scientist,false,14,GCP,Warehouse & cloud,0
+174068,Data Scientist,false,15,dbt,Pipelines & engineering,0
+174068,Data Scientist,false,16,Airflow,Pipelines & engineering,1
+174068,Data Scientist,false,17,Spark,Pipelines & engineering,0
+174068,Data Scientist,false,18,ETL/ELT,Pipelines & engineering,0
+174068,Data Scientist,false,19,Kafka,Pipelines & engineering,0
+174068,Data Scientist,false,20,Statistics,Methods,1
+174068,Data Scientist,false,21,A/B testing,Methods,0
+174068,Data Scientist,false,22,Machine learning,Methods,1
+174068,Data Scientist,false,23,Forecasting,Methods,0
+174068,Data Scientist,false,24,Experimentation,Methods,1
+174068,Data Scientist,false,25,Git,Practice,0
+174068,Data Scientist,false,26,Dashboards & reporting,Practice,0
+174068,Data Scientist,false,27,Stakeholder,Practice,1
+174068,Data Scientist,false,28,Communication,Practice,1
+174068,Data Scientist,false,29,Data modelling,Practice,0
+174068,Data Scientist,false,30,Data quality,Practice,0
+174069,Other data role,false,1,SQL,Languages & query,1
+174069,Other data role,false,2,Python,Languages & query,0
+174069,Other data role,false,3,R,Languages & query,0
+174069,Other data role,false,4,SAS,Languages & query,0
+174069,Other data role,false,5,Excel,Spreadsheet & BI,0
+174069,Other data role,false,6,Tableau,Spreadsheet & BI,0
+174069,Other data role,false,7,Power BI,Spreadsheet & BI,0
+174069,Other data role,false,8,Looker,Spreadsheet & BI,0
+174069,Other data role,false,9,Snowflake,Warehouse & cloud,0
+174069,Other data role,false,10,BigQuery,Warehouse & cloud,0
+174069,Other data role,false,11,Redshift,Warehouse & cloud,0
+174069,Other data role,false,12,AWS,Warehouse & cloud,0
+174069,Other data role,false,13,Azure,Warehouse & cloud,0
+174069,Other data role,false,14,GCP,Warehouse & cloud,0
+174069,Other data role,false,15,dbt,Pipelines & engineering,1
+174069,Other data role,false,16,Airflow,Pipelines & engineering,1
+174069,Other data role,false,17,Spark,Pipelines & engineering,0
+174069,Other data role,false,18,ETL/ELT,Pipelines & engineering,0
+174069,Other data role,false,19,Kafka,Pipelines & engineering,0
+174069,Other data role,false,20,Statistics,Methods,0
+174069,Other data role,false,21,A/B testing,Methods,0
+174069,Other data role,false,22,Machine learning,Methods,0
+174069,Other data role,false,23,Forecasting,Methods,0
+174069,Other data role,false,24,Experimentation,Methods,1
+174069,Other data role,false,25,Git,Practice,1
+174069,Other data role,false,26,Dashboards & reporting,Practice,0
+174069,Other data role,false,27,Stakeholder,Practice,1
+174069,Other data role,false,28,Communication,Practice,1
+174069,Other data role,false,29,Data modelling,Practice,1
+174069,Other data role,false,30,Data quality,Practice,0
+174088,Other Analyst,true,1,SQL,Languages & query,1
+174088,Other Analyst,true,2,Python,Languages & query,0
+174088,Other Analyst,true,3,R,Languages & query,0
+174088,Other Analyst,true,4,SAS,Languages & query,0
+174088,Other Analyst,true,5,Excel,Spreadsheet & BI,1
+174088,Other Analyst,true,6,Tableau,Spreadsheet & BI,0
+174088,Other Analyst,true,7,Power BI,Spreadsheet & BI,0
+174088,Other Analyst,true,8,Looker,Spreadsheet & BI,0
+174088,Other Analyst,true,9,Snowflake,Warehouse & cloud,0
+174088,Other Analyst,true,10,BigQuery,Warehouse & cloud,0
+174088,Other Analyst,true,11,Redshift,Warehouse & cloud,0
+174088,Other Analyst,true,12,AWS,Warehouse & cloud,0
+174088,Other Analyst,true,13,Azure,Warehouse & cloud,0
+174088,Other Analyst,true,14,GCP,Warehouse & cloud,0
+174088,Other Analyst,true,15,dbt,Pipelines & engineering,0
+174088,Other Analyst,true,16,Airflow,Pipelines & engineering,0
+174088,Other Analyst,true,17,Spark,Pipelines & engineering,0
+174088,Other Analyst,true,18,ETL/ELT,Pipelines & engineering,0
+174088,Other Analyst,true,19,Kafka,Pipelines & engineering,0
+174088,Other Analyst,true,20,Statistics,Methods,0
+174088,Other Analyst,true,21,A/B testing,Methods,0
+174088,Other Analyst,true,22,Machine learning,Methods,0
+174088,Other Analyst,true,23,Forecasting,Methods,0
+174088,Other Analyst,true,24,Experimentation,Methods,0
+174088,Other Analyst,true,25,Git,Practice,0
+174088,Other Analyst,true,26,Dashboards & reporting,Practice,1
+174088,Other Analyst,true,27,Stakeholder,Practice,1
+174088,Other Analyst,true,28,Communication,Practice,1
+174088,Other Analyst,true,29,Data modelling,Practice,0
+174088,Other Analyst,true,30,Data quality,Practice,1
+174123,Other data role,false,1,SQL,Languages & query,1
+174123,Other data role,false,2,Python,Languages & query,1
+174123,Other data role,false,3,R,Languages & query,0
+174123,Other data role,false,4,SAS,Languages & query,0
+174123,Other data role,false,5,Excel,Spreadsheet & BI,0
+174123,Other data role,false,6,Tableau,Spreadsheet & BI,0
+174123,Other data role,false,7,Power BI,Spreadsheet & BI,0
+174123,Other data role,false,8,Looker,Spreadsheet & BI,0
+174123,Other data role,false,9,Snowflake,Warehouse & cloud,0
+174123,Other data role,false,10,BigQuery,Warehouse & cloud,0
+174123,Other data role,false,11,Redshift,Warehouse & cloud,0
+174123,Other data role,false,12,AWS,Warehouse & cloud,0
+174123,Other data role,false,13,Azure,Warehouse & cloud,0
+174123,Other data role,false,14,GCP,Warehouse & cloud,0
+174123,Other data role,false,15,dbt,Pipelines & engineering,0
+174123,Other data role,false,16,Airflow,Pipelines & engineering,0
+174123,Other data role,false,17,Spark,Pipelines & engineering,0
+174123,Other data role,false,18,ETL/ELT,Pipelines & engineering,0
+174123,Other data role,false,19,Kafka,Pipelines & engineering,0
+174123,Other data role,false,20,Statistics,Methods,1
+174123,Other data role,false,21,A/B testing,Methods,0
+174123,Other data role,false,22,Machine learning,Methods,1
+174123,Other data role,false,23,Forecasting,Methods,0
+174123,Other data role,false,24,Experimentation,Methods,1
+174123,Other data role,false,25,Git,Practice,0
+174123,Other data role,false,26,Dashboards & reporting,Practice,0
+174123,Other data role,false,27,Stakeholder,Practice,1
+174123,Other data role,false,28,Communication,Practice,1
+174123,Other data role,false,29,Data modelling,Practice,1
+174123,Other data role,false,30,Data quality,Practice,1
+174146,Other data role,false,1,SQL,Languages & query,0
+174146,Other data role,false,2,Python,Languages & query,0
+174146,Other data role,false,3,R,Languages & query,0
+174146,Other data role,false,4,SAS,Languages & query,0
+174146,Other data role,false,5,Excel,Spreadsheet & BI,0
+174146,Other data role,false,6,Tableau,Spreadsheet & BI,0
+174146,Other data role,false,7,Power BI,Spreadsheet & BI,0
+174146,Other data role,false,8,Looker,Spreadsheet & BI,0
+174146,Other data role,false,9,Snowflake,Warehouse & cloud,1
+174146,Other data role,false,10,BigQuery,Warehouse & cloud,0
+174146,Other data role,false,11,Redshift,Warehouse & cloud,0
+174146,Other data role,false,12,AWS,Warehouse & cloud,0
+174146,Other data role,false,13,Azure,Warehouse & cloud,0
+174146,Other data role,false,14,GCP,Warehouse & cloud,0
+174146,Other data role,false,15,dbt,Pipelines & engineering,1
+174146,Other data role,false,16,Airflow,Pipelines & engineering,0
+174146,Other data role,false,17,Spark,Pipelines & engineering,0
+174146,Other data role,false,18,ETL/ELT,Pipelines & engineering,0
+174146,Other data role,false,19,Kafka,Pipelines & engineering,1
+174146,Other data role,false,20,Statistics,Methods,0
+174146,Other data role,false,21,A/B testing,Methods,0
+174146,Other data role,false,22,Machine learning,Methods,1
+174146,Other data role,false,23,Forecasting,Methods,0
+174146,Other data role,false,24,Experimentation,Methods,0
+174146,Other data role,false,25,Git,Practice,0
+174146,Other data role,false,26,Dashboards & reporting,Practice,0
+174146,Other data role,false,27,Stakeholder,Practice,1
+174146,Other data role,false,28,Communication,Practice,1
+174146,Other data role,false,29,Data modelling,Practice,1
+174146,Other data role,false,30,Data quality,Practice,1

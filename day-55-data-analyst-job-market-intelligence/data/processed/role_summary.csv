@@ -1,0 +1,11 @@
+scope,scope_label,n_postings,share_of_universe,share_ci_low,share_ci_high,n_skill_denominator,n_salary_disclosed,salary_disclosure_rate,disclosure_ci_low,disclosure_ci_high,n_senior_or_director,thin,small,status
+analytics_engineer,Analytics Engineer,1,0.013889,0.002456,0.074566,1,1,1.000000,0.206549,1.000000,1,true,false,thin
+bi_analyst,BI Analyst,0,0.000000,0.000000,0.050651,0,0,,,,0,false,false,no_postings
+data_scientist,Data Scientist,10,0.138889,0.077227,0.237132,10,6,0.600000,0.312674,0.831820,10,false,true,small
+data_analyst,Data Analyst,4,0.055556,0.021814,0.134320,4,3,0.750000,0.300642,0.954413,3,true,false,thin
+data_engineer,Data Engineer,11,0.152778,0.087507,0.253223,11,3,0.272727,0.097461,0.565645,6,false,true,small
+ml_ai_engineer,ML/AI Engineer,6,0.083333,0.038752,0.170124,6,4,0.666667,0.299993,0.903229,4,true,false,thin
+other_analyst,Other Analyst,7,0.097222,0.047896,0.187350,7,3,0.428571,0.158220,0.749542,4,true,false,thin
+other_data_role,Other data role,33,0.458333,0.348286,0.572601,33,18,0.545455,0.379859,0.701571,23,false,false,ok
+analyst_family,Analyst family,11,0.152778,0.087507,0.253223,11,6,0.545455,0.280092,0.787287,7,false,true,small
+universe,Universe (all snapshot postings),72,1.000000,0.949349,1.000000,72,38,0.527778,0.414007,0.638735,51,false,false,ok
