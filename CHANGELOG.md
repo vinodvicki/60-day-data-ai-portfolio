@@ -50,6 +50,89 @@ threshold is a floor, not a target. Streamlit `app.py` files are the
 largest uncovered share (they are exercised by the smoke test, not by
 pytest).
 
+## 2027-01-01 — Day 55: Data Analyst Job Market Intelligence
+
+- Jobicy public Jobs API snapshot (`GET https://jobicy.com/api/jobs`
+  `?count=100&industry=data-science`, "Data Science & Analytics",
+  API v2.4.1, 1 page), retrieved 2027-01-01T14:32:02Z, postings
+  published 2026-12-25T20:21:08Z–2027-01-01T06:17:18Z (Christmas–
+  New Year week). Job listings data: Jobicy (https://jobicy.com)
+  via its public Jobs API (https://jobicy.com/jobs-rss-feed).
+  Listings are a dated historical snapshot and may be expired —
+  check Jobicy for current status. Terms expressly permit storing,
+  caching, processing, redistributing and AI-analysing listings to
+  extract skills, with Jobicy credited and per-listing links to the
+  original Jobicy URL; listings are not presented as own postings.
+  Raw snapshot JSON 670,245 B, SHA-256
+  `4ba1f442c90fb22ad4031ccf74f7cb129d4d4b219fe395fcd6618340e5022639`
+  pinned in `data/data_source.json`, gitignored by exact path
+  `data/raw/jobicy_snapshot.json` (project choice, not a licence
+  restriction; no description text committed), `synthetic: false`.
+  Committed data: frozen 30-skill `data/lexicon.csv` + illustrative
+  `data/reference_profile.csv` inputs, 9 processed tables
+  (minimal posting extract, posting×skill long table, role/skill/
+  co-occurrence/geo/salary/gap/data-quality), `data/README.md` and
+  `data/data_source.json`; every committed data file <1 MB.
+- Funnel 72 at every stage: S0 raw 72 → S1 unique `id` 72 (0
+  duplicates dropped, 0 duplicate title+company pairs) → S2
+  analysis universe 72 (0 missing title/description) → S3 skill
+  denominator 72 (0 descriptions <200 chars). Roles by title only
+  (priority regex, management guard): Other data role 33, Data
+  Engineer 11, Data Scientist 10, Other Analyst 7, ML/AI Engineer
+  6, Data Analyst 4, Analytics Engineer 1, BI Analyst 0. Analyst
+  family n=11 (DA 4 + BI 0 + Other Analyst 7) is the headline
+  scope; DA-only figures are counts + Wilson intervals only, BI/AE
+  reported as not measurable this week, never padded by widening
+  the universe. 5 titles matched multiple role patterns
+  (auditable in `postings.csv`).
+- Skills from HTML-stripped description only (never title, to
+  avoid circularity) with the frozen 30-skill lexicon v1 committed
+  as data before the fetch; mention ≠ requirement/preferred/
+  boilerplate. Universe SQL 50/72, Python 49/72; Analyst family
+  Dashboards & reporting and SQL 9/11 each, Python 3/11; Data
+  Scientist Python/SQL 10/10, Machine learning 7/10. Exactly 3
+  role differences clear both-n≥10 + non-overlapping Wilson 95%
+  intervals (Dashboards family-higher; Python, Machine learning
+  DS-higher); all other skills indistinguishable at this n,
+  including SQL and Statistics. No p-values. Hand-validated R
+  defect kept, not retuned: universe R 4/72 = 1 true hit + 3
+  "with R&D" false positives; Analyst-family R 0/11 unaffected.
+- Geography is applicant eligibility (`jobGeo`, multi-label,
+  shares can sum >100%), not employer location: eligible in USA
+  36/72, UK 12/72, Canada 7/72. Senior+Director 51/72,
+  Entry-Level/Junior 2/72; Full-Time 59, Contract 11, Internship
+  2 — senior, remote, holiday-week, one-board demand; entry-level
+  and whole-market inference not supported, absence ≠ closed.
+- Salary disclosed 38/72, all complete (0 invalid); currency×period
+  USD yearly 26, EUR yearly 4, USD hourly 3, GBP yearly 2,
+  CAD/PLN/SGD yearly 1 each, counted/listed, never converted,
+  annualised or pooled. Complete USD-yearly subset n=26: median
+  midpoint $166,185, Q1 $126,250, Q3 $224,488, IQR $98,238,
+  midpoint range $72,000–$281,250. Analyst-family (n=4) and Data
+  Scientist (n=6) salary stats suppressed below n=8; no role
+  salary claim, no external benchmark pooled. Disclosure rate is
+  itself reported with a Wilson interval.
+- Gap briefing against the labelled illustrative early-career
+  reference profile (10 have / 9 learning / 11 none — not Victor's
+  CV, not any real person's skills), ranked Analyst-family-first
+  by Wilson lower bound: Data quality and Experimentation 4/11
+  top, Data modelling and Looker 3/11, then A/B testing/BigQuery/
+  dbt and Forecasting/Redshift 2/11; Machine learning, R,
+  Snowflake, AWS, Spark and the rest of the gap set 0/11 in the
+  family. Ranks separated by one or two mentions at n=11; advice
+  carries the senior/remote/tech over-weight beside it. Three
+  documented stdlib-`sqlite3` SQL queries reproduce headline
+  tables from the committed CSVs as a cross-check.
+- 28 tests passed, coverage 81.11% (single publish figure);
+  black/ruff/mypy strict clean; notebook executed, 0 errors
+  (committed CSVs only); offline rebuild from the pinned raw
+  cache byte-identical 9/9 processed tables; Streamlit smoke on
+  port 8502, HTTP 200 + health, real screenshot; orchestrator
+  validate 11/11. CI never calls Jobicy; fresh CI has no raw
+  cache, so the full offline byte-compare test skips by design
+  there. Code MIT; listing terms are Jobicy's, attribution above
+  and in the day README/`data/README.md`/dashboard.
+
 ## 2026-12-31 — Day 54: AI Product Review Insights
 
 - Women's E-Commerce Clothing Reviews (Kaggle `nicapotato` v1,
