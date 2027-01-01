@@ -77,7 +77,8 @@ code, README, requirements, charts and example results.
 | [52](day-52-e-commerce-product-recommendation-engine/) | E-commerce Product Recommendation Engine — Online Retail II (UCI 502, Chen 2012, DOI 10.24432/C5CG6D, CC BY 4.0; **disjoint 2009–2010 cohort only** — sheet `Year 2009-2010`, `InvoiceDate < 2010-12-01`, zero transaction overlap with Days 10–12; one UK wholesale gift-ware retailer, identified customers only, purchase ≠ preference, offline P@k ≠ online uplift), 385,427 cleaned lines / 4,239 customers / 3,998 items / 18,192 invoices, median basket 16 distinct items; temporal next-basket holdout (train <2010-10-01, first basket Oct–Nov 2010, pre-Christmas seasonality inflates popularity), 1,742 eligible: test P@10 popularity 0.075832 vs item-item CF (β=25, 10 neighbours, validation-locked) 0.152985 (+0.077153, bootstrap 95% CI [0.070149, 0.085077]) vs own-code implicit ALS (f=32, α=5, λ=0.1) 0.162629 (+0.086797 [0.079964, 0.094835]), NDCG@10 0.092850 / 0.175012 / 0.197128; new-item discovery slice (1,622 eligible) item-item leads P@10 0.060296 vs ALS 0.055179 vs popularity 0.029038; catalog coverage@10 0.002607 (popularity) vs 0.225756 / 0.225235; cold customers 701/2,443 (28.69%) get popularity fallback, unseen relevant items 4.10% cap recall; CF vs TF-IDF related-items Jaccard@10 mean 0.209; not a production recommender; pytest 26/26, coverage 83.26% | E-commerce | ✅ Done (2026-12-29) |
 | [53](day-53-customer-churn-prediction/) | Customer Churn Prediction — Iranian Churn (UCI 563, 2020, DOI 10.24432/C5JW3Z, CC BY 4.0; **telecom, not e-commerce** — roadmap suggested Online Retail / e-commerce reviews, but Day 52 already used Online Retail II and retail has no churn label, so a constructed inactivity label would import right-censoring and an arbitrary window; one Iranian operator, months 1–9 behaviour, 3-month planning gap, recorded churn by month 12, calendar dates unpublished, label 0 = not churned by month 12, ≥3-month survivors only, 314 duplicate rows grouped in every split/fold, never deduped), 3,150 customers, 495 churners (15.71%); duplicate-grouped holdout (train 2,517/395, test 633/100, tuning/calibration/thresholds OOF-in-train only, test once): HistGradientBoosting headline (learning_rate 0.1, max_leaf_nodes 31, min_samples_leaf 50; OOF PR-AUC 0.945180 vs logistic C=10 0.756417) test PR-AUC **0.971431** vs prevalence baseline 0.157978, complains/non-active rule 0.692733 (difference +0.278698, bootstrap 95% CI [0.186424, 0.374153]), logistic calibrated 0.787634; ROC-AUC 0.994250, Platt-calibrated Brier 0.020984, ECE 0.013651; alert top 10% (k=64) precision 0.984375, recall 0.630000; ablation without `Status` OOF 0.945180 → 0.930363 (no collapse), adding undisclosed-formula `Customer Value` +0.002382; **0.971 is unusually separable — a property of this file's aggregates, not production performance, uplift, or a causal effect**; pytest 30/30, coverage 83.95% | Telecom | ✅ Done (2026-12-30) |
 | [54](day-54-ai-product-review-insights/) | AI Product Review Insights — Women's E-Commerce Clothing Reviews (Kaggle `nicapotato` v1, 2018, CC0: Public Domain as granted by the uploader over anonymised data from an unnamed retailer, "Anonymous but real source"; **roadmap deviation** — the roadmap suggested UCI Online Retail / public reviews, but Online Retail has invoice lines only, no review text or ratings, so this day uses public reviews and recommends nothing and predicts no churn; downloaded 2026-12-31 via the AWS S3 mirror, raw 8,483,448 B SHA-256 `bd93cc51…e36ee0` pinned and gitignored by exact path, mirror byte-identity to Kaggle v1 unverified beyond row/schema assertions), 23,486 reviews, text corpus 22,641 (845 empty-text excluded from text analysis only; 4–5★ is 77.06% of the corpus, 82.24% of all rows recommended — positivity skew): original lexicon (101 positive / 102 negative, authored before validation, never tuned, Review Text only, no `recommend*`) vs rating bands (n=19,818, 3★ mixed separate) accuracy **0.858412, below the always-positive majority baseline 0.880412**, coverage 0.926834, covered accuracy 0.926176, macro-F1 0.680071, balanced accuracy 0.614761, negative precision 0.765351 / recall 0.294515 (48.2% of 1–2★ reviews read lexicon-positive); vs Recommended IND (n=22,641) accuracy 0.800627 vs always-recommend 0.818868, macro-F1 0.636265; TF-IDF (1–2 grams, 4,000 features) + joint KMeans k=10 locked a priori (seed 42), silhouette **0.010263** (4,000-review subsample; k12 diagnostic 0.010638) — themes overlap and are descriptive constructs, not discovered truths: largest T1 "Tops: fabric and look, mixed-to-negative" n=5,879, mean 3.808811, 17.09% 1–2★, vs T10 "Compliments received" n=731, mean 4.808482, 98.22% recommended; worst priority cell (n≥100) T1×Dresses n=652, 21.78% 1–2★, mean 3.622699, strength T10×Dresses n=255, 99.22% recommended, mean 4.847059; one anonymised retailer, one undated snapshot, self-selected reviewers — themes describe these reviews only, not the market or current products, nothing causal, no returns/sales/churn estimate, not production; pytest 33/33, coverage 82.77% | E-commerce | ✅ Done (2026-12-31) |
-| 55–60 | See the roadmap catalog | — | Planned |
+| [55](day-55-data-analyst-job-market-intelligence/) | Data Analyst Job Market Intelligence — Jobicy public Jobs API snapshot retrieved 2027-01-01 ("Data Science & Analytics", remote only, holiday week 2026-12-25–2027-01-01; terms permit storing/redistributing/AI skill extraction with Jobicy credit + per-listing links; raw 670,245 B SHA-256 pinned and gitignored by exact path, committed minimal extract + aggregates only, no description text): funnel 72 at every stage (S0=S1=S2=S3), but analyst titles are thin — Analyst family n=11 (Data Analyst 4 + BI Analyst 0 + Other Analyst 7) vs Data Scientist 10, so the headline is family-vs-DS, never a DA-only percentage (DA n=4 counts + Wilson intervals only); universe SQL 50/72, Python 49/72, family Dashboards & reporting/SQL 9/11 each and Python only 3/11, DS Python/SQL 10/10 and Machine learning 7/10 — exactly 3 differences clear both-n≥10 + non-overlapping Wilson intervals (Dashboards family-higher; Python, ML DS-higher), everything else indistinguishable at this n; eligible in USA 36/72 (multi-label eligibility, not employer location), Senior+Director 51/72, entry-level 2/72; salary disclosed 38/72, complete USD-yearly subset n=26 median midpoint $166,185, Q1 $126,250, Q3 $224,488 (disclosed-only, no conversion/annualising, role salary suppressed); gap briefing vs a labelled illustrative profile (not a CV): Data quality and Experimentation 4/11 top, ML/R/Snowflake/AWS/Spark 0/11 in family; frozen 30-skill lexicon, mention ≠ requirement, R 4/72 includes 3 documented "with R&D" false positives (family 0/11 unaffected, pattern not retuned); pytest 28/28, coverage 81.11% | Jobs | ✅ Done (2027-01-01) |
+| 56–60 | See the roadmap catalog | — | Planned |
 
 ## Live demos
 
@@ -739,6 +740,59 @@ causal and nothing estimates return rates, sales impact or churn;
 not production.** Tests 33/33 pass, coverage 82.77%. Full detail in
 [Day 54](day-54-ai-product-review-insights/) →
 [`outputs/insights_summary.md`](day-54-ai-product-review-insights/outputs/insights_summary.md).
+
+Day 55 headline findings (Jobicy public Jobs API,
+`industry=data-science` "Data Science & Analytics", retrieved
+2027-01-01, postings published 2026-12-25–2027-01-01; Job listings
+data: Jobicy (https://jobicy.com) via its public Jobs API
+(https://jobicy.com/jobs-rss-feed) — listings are a dated historical
+snapshot and may be expired, check Jobicy for current status; terms
+expressly permit storing, processing, redistributing and
+AI-analysing listings to extract skills with Jobicy credited and
+per-listing links to the original Jobicy URL, raw snapshot 670,245 B
+SHA-256 pinned and gitignored by exact path by project choice, no
+description text committed): the funnel is 72 at every stage
+(S0 raw = S1 unique id = S2 universe = S3 skill denominator), yet
+only 4 of 72 postings carry a Data Analyst title, 0 BI Analyst and
+1 Analytics Engineer — so the honest headline is the **Analyst
+family (n=11: Data Analyst 4 + BI Analyst 0 + Other Analyst 7)
+contrasted with Data Scientist (n=10)**, with DA-only figures as
+counts + Wilson intervals only (SQL and Dashboards & reporting
+4 of 4, CI 51–100%; Python 2 of 4, CI 15–85%), never a bare
+DA percentage. Universe skill mentions (frozen 30-skill lexicon,
+description only, mention ≠ requirement): SQL 50/72 and Python
+49/72 lead; in the Analyst family Dashboards & reporting and SQL
+are each 9/11 while Python is only 3/11, against Data Scientist
+Python/SQL 10/10 and Machine learning 7/10. Exactly **three**
+differences clear the locked bar (both scopes n ≥ 10 and
+non-overlapping Wilson 95% intervals): Dashboards & reporting
+higher in the Analyst family in this snapshot, Python and Machine
+learning higher in Data Scientist postings; every other skill,
+including SQL and Statistics, is indistinguishable at this n.
+Eligibility is multi-label (shares can sum >100%): eligible in USA
+36/72, UK 12/72, Canada 7/72 — where applicants may be, not where
+employers or jobs are. Senior+Director is 51/72 and entry-level
+2/72, so this is senior, remote, holiday-week demand on one board,
+not the analyst labour market. Salary is disclosed in 38/72
+postings, all complete; the complete USD-yearly subset (n=26, no
+currency conversion, no annualising) has median midpoint $166,185,
+Q1 $126,250, Q3 $224,488 — disclosed-only, not a market salary
+estimate, and Analyst-family/DS salary stats are suppressed below
+n=8. Against the labelled illustrative early-career reference
+profile (not Victor's CV, not any real person's skills), the top
+Analyst-family gap skills are Data quality and Experimentation
+(4/11 each), then Data modelling and Looker (3/11 each), while
+Machine learning, R, Snowflake, AWS and Spark are 0/11 in the
+family — this feed gives no analyst-family reason to learn ML
+first. Known lexicon defect, documented and not retuned: universe
+R 4/72 includes 3 "with R&D" false positives (1 true hit; family
+R 0/11 unaffected). **Caveats: one board, one holiday week, remote
+only, senior-heavy, small n with wide intervals; absence from this
+feed ≠ closed; nothing here is a live vacancy list, a hiring
+forecast, or career advice for a specific person.** Tests 28/28
+pass, coverage 81.11%. Full detail in
+[Day 55](day-55-data-analyst-job-market-intelligence/) →
+[`outputs/insights_summary.md`](day-55-data-analyst-job-market-intelligence/outputs/insights_summary.md).
 
 ## Roadmap phases
 
