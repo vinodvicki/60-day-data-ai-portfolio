@@ -1,0 +1,31 @@
+skill_order,skill,category,pattern,flags,notes
+1,SQL,Languages & query,\bSQL\b|\bMySQL\b|\bPostgreSQL\b|\bPostgres\b|\bT-SQL\b|\bPL/SQL\b,i,Dialect mentions count as SQL
+2,Python,Languages & query,\bPython\b,i,
+3,R,Languages & query,"(?i:\bRStudio\b)|\bR\s+programming\b|\b(?:in|using|with)\s+R\b|\bexperience\s+in\s+R\b|\bPython\s*/\s*R\b|\bR\s*/\s*Python\b|\bR\s*,\s*(?:Python|SQL)\b|\b(?:Python|SQL)\s*,\s*R\b",,Capital-R contexts only; R&D and grades excluded; recall sacrificed for precision
+4,SAS,Languages & query,\bSAS\b,,Uppercase only; lowercase text does not count
+5,Excel,Spreadsheet & BI,\bMicrosoft\s+Excel\b|\bExcel\b(?!\s+(?:at|in|as)\b),i,Excellent excluded by boundary; verb excel at/in/as excluded
+6,Tableau,Spreadsheet & BI,\bTableau\b,i,Not table
+7,Power BI,Spreadsheet & BI,\bPower\s*BI\b|\bPowerBI\b,i,Spacing variants
+8,Looker,Spreadsheet & BI,\bLooker\b,i,Includes Looker Studio; not look
+9,Snowflake,Warehouse & cloud,\bSnowflake\b,i,Employer-boilerplate mentions possible; hand-validate
+10,BigQuery,Warehouse & cloud,\bBigQuery\b|\bBig\s+Query\b,i,
+11,Redshift,Warehouse & cloud,\b(?:Amazon\s+)?Redshift\b,i,
+12,AWS,Warehouse & cloud,\bAWS\b|\bAmazon\s+Web\s+Services\b,i,
+13,Azure,Warehouse & cloud,\b(?:Microsoft\s+)?Azure\b,i,
+14,GCP,Warehouse & cloud,\bGCP\b|\bGoogle\s+Cloud(?:\s+Platform)?\b,i,
+15,dbt,Pipelines & engineering,\bdbt\b,i,Lowercase tool name; case-insensitive
+16,Airflow,Pipelines & engineering,\b(?:Apache\s+)?Airflow\b,i,
+17,Spark,Pipelines & engineering,"\bApache\s+Spark\b|\bPySpark\b|\bSpark\s+SQL\b|\b(?:experience|proficiency|knowledge|using|with)\s+(?:in\s+|with\s+)?Spark\b|\bSpark\b(?=\s*(?:,|/|and|or)\s*(?:Airflow|Kafka|Hadoop|Scala|Python|SQL|dbt|Snowflake|Databricks)\b)",i,Generic verb spark does not count; list mentions caught by lookahead
+18,ETL/ELT,Pipelines & engineering,"\bETL\b|\bELT\b|\bextract[,\s]+transform[,\s]+load\b",i,
+19,Kafka,Pipelines & engineering,\b(?:Apache\s+)?Kafka\b,i,
+20,Statistics,Methods,\bstatistic\w*\b,i,Statistics/statistical
+21,A/B testing,Methods,\bA\s*/\s*B\s+test\w*\b|\bAB\s+test\w*\b,i,
+22,Machine learning,Methods,\bmachine\s+learning\b|(?-i:\bML\b),i,ML abbreviation uppercase-only; title text excluded
+23,Forecasting,Methods,\bforecast\w*\b,i,
+24,Experimentation,Methods,\bexperiment\w*\b,i,Distinct from A/B testing; overlap counted in both
+25,Git,Practice,\bGit\b|\bGitHub\b|\bGitLab\b,i,
+26,Dashboards & reporting,Practice,\bdashboard\w*\b|\bBI\s+reporting\b|\breporting\s+(?:tools|dashboards|solutions)\b,i,Bare reporting to a manager does not count
+27,Stakeholder,Practice,\bstakeholder\w*\b,i,Generic practice language not a tool
+28,Communication,Practice,\bcommunication\w*\b|\bcommunicate\b,i,Generic practice language not a tool
+29,Data modelling,Practice,\bdata\s+model\w*\b|\bdimensional\s+model\w*\b,i,US/UK spelling via model stem
+30,Data quality,Practice,\bdata\s+quality\b,i,

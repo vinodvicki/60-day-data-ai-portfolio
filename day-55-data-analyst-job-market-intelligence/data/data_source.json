@@ -1,0 +1,26 @@
+{
+  "analysis_n_s2": 72,
+  "api_version": "2.4.1",
+  "attribution": "Job listings data: Jobicy (https://jobicy.com) via its public Jobs API (https://jobicy.com/jobs-rss-feed). Listings are a dated historical snapshot and may be expired \u2014 check Jobicy for current status.",
+  "dataset": "Jobicy Data Science & Analytics postings snapshot",
+  "documentation_url": "https://jobicy.com/jobs-rss-feed",
+  "endpoint": "https://jobicy.com/api/jobs",
+  "friendly_notice": "Thanks for using Jobicy API! Please ensure Jobicy is clearly credited with a direct link to the source, and all application buttons redirect to the original job URL provided in this feed. That\u2019s all! You might be building something amazing, we wish you the best of luck!",
+  "licence_terms_summary": "Jobicy public Jobs API fair-use terms permit storing, caching, processing, redistributing and AI-analysing listings to extract skills, with Jobicy credited and per-listing links to the original Jobicy URL; listings must not be presented as own postings. Rate limit 30 requests/second/IP, at most one automated pass per hour, follow Retry-After on HTTP 429.",
+  "page_count": 1,
+  "pub_date_max_utc": "2027-01-01T06:17:18Z",
+  "pub_date_min_utc": "2026-12-25T20:21:08Z",
+  "query_params": {
+    "count": 100,
+    "industry": "data-science"
+  },
+  "raw_bytes": 670245,
+  "raw_path": "data/raw/jobicy_snapshot.json",
+  "raw_records_s0": 72,
+  "raw_sha256": "4ba1f442c90fb22ad4031ccf74f7cb129d4d4b219fe395fcd6618340e5022639",
+  "retrieved_at_utc": "2027-01-01T14:32:02Z",
+  "skill_denominator_n_s3": 72,
+  "snapshot_date_utc": "2027-01-01",
+  "source": "Jobicy public Jobs API",
+  "synthetic": false
+}
